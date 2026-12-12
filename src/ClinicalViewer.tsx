@@ -1,0 +1,1125 @@
+import {
+  forwardRef,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
+import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
+import {
+  Box3,
+  CatmullRomCurve3,
+  Group,
+  Mesh,
+  Euler,
+  MeshStandardMaterial,
+  Matrix4,
+  TubeGeometry,
+  Object3D,
+  Quaternion,
+  Raycaster,
+  Vector3,
+} from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { TransformControls } from "three/addons/controls/TransformControls.js";
+import { fdiForToothId, type PhotoMatchState, type PhotoToothOffset } from "./photoMatch";
+import placementD5C from "../frozen-assets/placement/D5C_Placement_Verification.json";
+import canineR7QA from "../frozen-assets/canine/QA.json";
+import premolarR1QA from "../frozen-assets/premolar/QA.json";
+// Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
+
+const MODEL_URL =
+  "https://raw.githubusercontent.com/organui/teeth-3d/f2cfe96f19dba7ec3982f2b06e6a34a1f6670450/public/models/teeth.glb";
+
+type ViewName = "Front" | "Right" | "Left" | "Upper" | "Lower";
+type TransformMode = "translate" | "rotate";
+
+type StoredTransform = {
+  position: Vector3;
+  quaternion: Quaternion;
+};
+
+export type ClinicalViewerHandle = {
+  setView: (view: ViewName) => void;
+  showInitial: () => void;
+  showTarget: () => void;
+  previewMovement: () => void;
+};
+
+type Props = {
+  onSelectionChange?: (label: string | null) => void;
+  photoFit?: PhotoMatchState | null;
+  onPhotoToothEdit?: (fdi: string, edit: PhotoToothOffset) => void;
+  selectedFdi?: string | null;
+  onSelectFdi?: (fdi: string | null) => void;
+  readOnly?: boolean;
+  showGingiva?: boolean;
+  showBrackets?: boolean;
+  showArchwire?: boolean;
+  modelUrl?: string; // Research-only local blob URL; normal product keeps its reference model
+};
+
+function isTooth(object: Object3D) {
+  const id = String(object.userData.structureId || object.name || "");
+  return (
+    id.includes("incisor") ||
+    id.includes("canine") ||
+    id.includes("premolar") ||
+    id.includes("molar")
+  );
+}
+
+function isReferenceGingiva(object: Object3D) {
+  const id = String(object.userData.structureId || object.name || "");
+  return id === "upper-gum" || id === "lower-gum";
+}
+
+function labelFor(object: Object3D | null) {
+  if (!object) return null;
+  const id = String(object.userData.structureId || object.name || "");
+  if (!id) return "Selected tooth";
+  return id
+    .split("-")
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(" ");
+}
+
+function cloneModel(source: Group, researchModel = false) {
+  const copy = source.clone(true);
+
+  copy.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+
+    if (!isTooth(object) && !isReferenceGingiva(object)) {
+      object.visible = false;
+      return;
+    }
+
+    // The original gingiva stays visible, but only teeth are selectable.
+    if (isReferenceGingiva(object)) object.raycast = () => {};
+
+    if (Array.isArray(object.material)) {
+      object.material = object.material.map((material) => material.clone());
+    } else {
+      object.material = object.material.clone();
+    }
+
+    if (researchModel) {
+      // The original photo-derived GLB stores tooth vertices in arch coordinates.
+      // Center only each tooth's OWN geometry; otherwise rotation swings it
+      // around the world's origin instead of the crown.
+      object.geometry.computeBoundingBox();
+      const box = object.geometry.boundingBox;
+      if (!box || box.isEmpty()) throw new Error("Research tooth has no finite crown bounds");
+      const center = box.getCenter(new Vector3());
+      const extent = box.getSize(new Vector3());
+      object.geometry = object.geometry.clone();
+      object.geometry.translate(-center.x, -center.y, -center.z);
+      object.position.add(center.multiply(object.scale).applyQuaternion(object.quaternion));
+      object.userData.bmCorrectionLimit = Math.max(extent.x, extent.y, extent.z) * 0.4;
+    }
+
+    object.userData.bmBase = {
+      position: object.position.clone(),
+      quaternion: object.quaternion.clone(),
+    } satisfies StoredTransform;
+
+    object.userData.bmTarget = {
+      position: object.position.clone(),
+      quaternion: object.quaternion.clone(),
+    } satisfies StoredTransform;
+  });
+
+  return copy;
+}
+
+function disposeModel(model: Group) {
+  model.traverse((object) => {
+    if (!(object instanceof Mesh)) return;
+    object.geometry.dispose();
+    const materials = Array.isArray(object.material)
+      ? object.material
+      : [object.material];
+    materials.forEach((material) => material.dispose());
+  });
+}
+
+function SceneModel({
+  model,
+  selected,
+  onSelect,
+}: {
+  model: Group;
+  selected: Object3D | null;
+  onSelect: (object: Object3D) => void;
+}) {
+  useEffect(() => {
+    model.traverse((object) => {
+      if (!(object instanceof Mesh) || !isTooth(object)) return;
+
+      const materials = Array.isArray(object.material)
+        ? object.material
+        : [object.material];
+
+      materials.forEach((material) => {
+        if (!(material instanceof MeshStandardMaterial)) return;
+
+        const selectedTooth = object === selected;
+        material.emissive.set(selectedTooth ? "#6d4cf5" : "#000000");
+        material.emissiveIntensity = selectedTooth ? 0.34 : 0;
+        material.roughness = 0.55;
+        material.needsUpdate = true;
+      });
+    });
+  }, [model, selected]);
+
+  return (
+    <primitive
+      object={model}
+      onClick={(event: ThreeEvent<MouseEvent>) => {
+        if (event.delta > 5 || !isTooth(event.object)) return;
+        event.stopPropagation();
+        onSelect(event.object);
+      }}
+    />
+  );
+}
+
+// Frozen appliance geometry. Blender authoring coordinates are Z-up; GLB / Three.js are Y-up.
+// This is a visual illustration, not a clinically calibrated bonding prescription.
+type ApplianceKey =
+  | "standard" | "canineRight" | "canineLeft"
+  | "premolarRight" | "premolarLeft" | "molarRight" | "molarLeft";
+
+const APPLIANCE_FILES: Record<ApplianceKey, string> = {
+  standard: "BracketMotion_Twin_Standard_D2R2.glb",
+  canineRight: "Canine_Right.glb",
+  canineLeft: "Canine_Left.glb",
+  premolarRight: "Premolar_Right.glb",
+  premolarLeft: "Premolar_Left.glb",
+  molarRight: "BracketMotion_D4B_Molar_Tube_Right.glb",
+  molarLeft: "BracketMotion_D4B_Molar_Tube_Left.glb",
+};
+const APPLIANCE_KEYS = Object.keys(APPLIANCE_FILES) as ApplianceKey[];
+const APPLIANCE_BASE = import.meta.env.BASE_URL + "appliances/";
+const BLENDER_TO_THREE = new Matrix4().makeRotationX(-Math.PI / 2);
+const THREE_TO_BLENDER = BLENDER_TO_THREE.clone().invert();
+const APPLIANCE_SLOT_Y = { standard: 4.8, canine: 4.8, premolar: 4.8, molar: 6.8 };
+// Crown-relative visual ratios measured from the five accepted case-1 placement proofs.
+// The research model uses uncalibrated units: these are not bracket prescriptions.
+const APPLIANCE_SCALE_RATIO = { standard: 0.392, canine: 0.382, premolar: 0.404, molar: 0.425 };
+const APPLIANCE_VISUAL_SCALE = {
+  upper: { standard: 0.84, canine: 0.82, premolar: 0.76, molar: 0.86 },
+  lower: { standard: 0.94, canine: 1.02, premolar: 0.76, molar: 0.86 },
+};
+const APPROVED_CASE1_MATRICES: Record<string, number[][]> = {
+  "11": placementD5C.appliances["11"].world_matrix,
+  "13": canineR7QA.proof.world_matrix,
+  "14": premolarR1QA.proof["14"].world_matrix,
+  "15": premolarR1QA.proof["15"].world_matrix,
+  "16": placementD5C.appliances["16"].world_matrix,
+};
+
+let frozenAssetRequest: Promise<Record<ApplianceKey, Group>> | null = null;
+function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
+  if (!frozenAssetRequest) {
+    const loader = new GLTFLoader();
+    frozenAssetRequest = Promise.all(APPLIANCE_KEYS.map(async (key) => {
+      const gltf = await loader.loadAsync(APPLIANCE_BASE + APPLIANCE_FILES[key]);
+      return [key, gltf.scene] as const;
+    })).then((entries) => Object.fromEntries(entries) as Record<ApplianceKey, Group>)
+      .catch((error: unknown) => {
+        frozenAssetRequest = null;
+        throw error;
+      });
+  }
+  return frozenAssetRequest;
+}
+
+function blenderWorldToThree(rows: number[][]): Matrix4 {
+  if (rows.length !== 4 || rows.some((row) => row.length !== 4)) {
+    throw new Error("Approved appliance placement requires a 4 x 4 matrix.");
+  }
+  const b = new Matrix4().set(
+    rows[0][0], rows[0][1], rows[0][2], rows[0][3],
+    rows[1][0], rows[1][1], rows[1][2], rows[1][3],
+    rows[2][0], rows[2][1], rows[2][2], rows[2][3],
+    rows[3][0], rows[3][1], rows[3][2], rows[3][3],
+  );
+  return BLENDER_TO_THREE.clone().multiply(b).multiply(THREE_TO_BLENDER);
+}
+
+function crownFacialLongAxis(
+  tooth: Mesh,
+  center: Vector3,
+  measurementX: Vector3,
+  arch: "upper" | "lower",
+): Vector3 {
+  const globalGingival = new Vector3(0, arch === "upper" ? 1 : -1, 0);
+  const positions = tooth.geometry.getAttribute("position");
+  if (!positions || positions.count < 3) return globalGingival;
+
+  const vertex = new Vector3();
+  let meanX = 0;
+  let meanY = 0;
+  for (let i = 0; i < positions.count; i++) {
+    vertex.fromBufferAttribute(positions, i).applyMatrix4(tooth.matrixWorld).sub(center);
+    meanX += vertex.dot(measurementX);
+    meanY += vertex.dot(globalGingival);
+  }
+  meanX /= positions.count;
+  meanY /= positions.count;
+
+  let xx = 0;
+  let xy = 0;
+  let yy = 0;
+  for (let i = 0; i < positions.count; i++) {
+    vertex.fromBufferAttribute(positions, i).applyMatrix4(tooth.matrixWorld).sub(center);
+    const x = vertex.dot(measurementX) - meanX;
+    const y = vertex.dot(globalGingival) - meanY;
+    xx += x * x;
+    xy += x * y;
+    yy += y * y;
+  }
+
+  // The rejected first D6C-2 used extreme top/bottom vertex bands. On the
+  // faceted research crowns those bands can be asymmetric and over-rotate an
+  // otherwise acceptable bracket. Use the whole crown silhouette instead,
+  // and only correct a crown whose vertical axis is clearly dominant.
+  if (yy <= xx * 1.1) return globalGingival;
+  const rawAngle = 0.5 * Math.atan2(2 * xy, yy - xx);
+  const maxCorrection = Math.PI / 18; // 10 degrees: D6C-1b pose remains the baseline.
+  const angle = Math.max(-maxCorrection, Math.min(maxCorrection, rawAngle));
+  return globalGingival.multiplyScalar(Math.cos(angle))
+    .addScaledVector(measurementX, Math.sin(angle))
+    .normalize();
+}
+
+type PlacedAppliance = {
+  id: string;
+  arch: "upper" | "lower";
+  tooth: Mesh;
+  model: Group;
+  toothRelative: Matrix4;
+  slotLocal: Vector3;
+  slotWorld: Vector3;
+};
+type ApplianceSetup = {
+  group: Group;
+  appliances: PlacedAppliance[];
+  wires: { upper: Mesh; lower: Mesh };
+  applianceMaterial: MeshStandardMaterial;
+  wireMaterial: MeshStandardMaterial;
+};
+
+function makeWire(material: MeshStandardMaterial): Mesh {
+  const path = new CatmullRomCurve3([new Vector3(), new Vector3(0, 0.01, 0)]);
+  const mesh = new Mesh(new TubeGeometry(path, 2, 0.01, 6, false), material);
+  mesh.visible = false;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
+function ApplianceIllustration({
+  model, fit, brackets, archwire, researchModel,
+}: {
+  model: Group;
+  fit: PhotoMatchState | null;
+  brackets: boolean;
+  archwire: boolean;
+  researchModel: boolean;
+}) {
+  const [library, setLibrary] = useState<Record<ApplianceKey, Group> | null>(null);
+  const [assetError, setAssetError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    void loadFrozenAppliances()
+      .then((assets) => { if (!cancelled) setLibrary(assets); })
+      .catch((cause: unknown) => {
+        if (!cancelled) setAssetError(cause instanceof Error ? cause.message : String(cause));
+      });
+    return () => { cancelled = true; };
+  }, []);
+
+  useEffect(() => {
+    if (assetError) console.error("BracketMotion approved appliances failed to load:", assetError);
+  }, [assetError]);
+
+  const setup = useMemo<ApplianceSetup | null>(() => {
+    if (!library) return null;
+    model.updateWorldMatrix(true, true);
+    const teeth = new Map<string, { tooth: Mesh; center: Vector3; size: Vector3 }>();
+    model.traverse((item) => {
+      if (!(item instanceof Mesh) || !isTooth(item)) return;
+      const id = fdiForToothId(String(item.userData.structureId || item.name || ""));
+      if (!id || teeth.has(id)) return;
+      const box = new Box3().setFromObject(item);
+      if (!box.isEmpty()) teeth.set(id, {
+        tooth: item, center: box.getCenter(new Vector3()), size: box.getSize(new Vector3()),
+      });
+    });
+    const case1Thirteen = teeth.get("13")?.center;
+    const case1Sixteen = teeth.get("16")?.center;
+    const case1 =
+      researchModel && Boolean(case1Thirteen && case1Sixteen) &&
+      case1Thirteen!.distanceTo(new Vector3(-15.839813, 0.078507, 6.834099)) < 2.5 &&
+      case1Sixteen!.distanceTo(new Vector3(-24.225410, -0.074694, -12.538185)) < 2.5;
+
+    const group = new Group();
+    // Neutral stainless presentation for the frozen geometry. The source GLB
+    // materials were too dark in the web viewer without an environment map.
+    const applianceMaterial = new MeshStandardMaterial({
+      name: "BM_Stainless_Steel",
+      color: "#d4d8dd",
+      metalness: 0.68,
+      roughness: 0.24,
+    });
+    const wiresMaterial = new MeshStandardMaterial({
+      name: "BM_NiTi_Archwire",
+      color: "#e2e6ea",
+      metalness: 0.92,
+      roughness: 0.1,
+    });
+    const wires = { upper: makeWire(wiresMaterial), lower: makeWire(wiresMaterial) };
+    group.add(wires.upper, wires.lower);
+    const appliances: PlacedAppliance[] = [];
+    const archCenters: Record<"upper" | "lower", Vector3> = {
+      upper: new Vector3(), lower: new Vector3(),
+    };
+    const counts = { upper: 0, lower: 0 };
+    for (const [id, entry] of teeth) {
+      const arch = Number(id[0]) <= 2 ? "upper" : "lower";
+      archCenters[arch].add(entry.center);
+      counts[arch] += 1;
+    }
+    (["upper", "lower"] as const).forEach((arch) => {
+      if (counts[arch]) archCenters[arch].divideScalar(counts[arch]);
+    });
+
+    // The pad is compound-contoured. Its most lingual bounding-box vertex is
+    // at the rim, NOT at the bonding center; placing that rim at the central
+    // enamel hit leaves the center visibly floating above the crown.
+    const bondingDepth = new Map<ApplianceKey, number>();
+    for (const key of APPLIANCE_KEYS) {
+      const source = library[key];
+      source.updateWorldMatrix(true, true);
+      const bounds = new Box3().setFromObject(source);
+      const extent = bounds.getSize(new Vector3());
+      const sample = new Vector3();
+      let centerDepth = -Infinity;
+      source.traverse((child) => {
+        if (!(child instanceof Mesh)) return;
+        const positions = child.geometry.getAttribute("position");
+        for (let i = 0; i < positions.count; i++) {
+          sample.fromBufferAttribute(positions, i).applyMatrix4(child.matrixWorld);
+          if (Math.abs(sample.x) <= extent.x * 0.18 &&
+              Math.abs(sample.y) <= extent.y * 0.15) {
+            centerDepth = Math.max(centerDepth, sample.z);
+          }
+        }
+      });
+      bondingDepth.set(key, Number.isFinite(centerDepth) ? centerDepth : bounds.max.z);
+    }
+
+    for (const [id, entry] of teeth) {
+      const { tooth, center, size } = entry;
+      const arch: "upper" | "lower" = Number(id[0]) <= 2 ? "upper" : "lower";
+      const family = Number(id[1]) <= 2 ? "standard"
+        : id[1] === "3" ? "canine"
+        : Number(id[1]) <= 5 ? "premolar" : "molar";
+      const gingival = new Vector3(0, arch === "upper" ? 1 : -1, 0);
+      const radial = center.clone().sub(archCenters[arch]).setY(0);
+      if (radial.lengthSq() < 1e-8) radial.set(0, 0, 1);
+      radial.normalize();
+
+      const quadrant = id[0];
+      const digit = Number(id[1]);
+      const mesial = teeth.get(quadrant + String(digit - 1))?.center;
+      const distal = teeth.get(quadrant + String(digit + 1))?.center;
+      // A local neighbor tangent follows the buccal surface far better than
+      // a line from the entire arch centroid, especially at premolars/molars.
+      const towardDistal = distal && mesial ? distal.clone().sub(mesial)
+        : distal ? distal.clone().sub(center)
+        : mesial ? center.clone().sub(mesial)
+        : new Vector3(-radial.z, 0, radial.x);
+      towardDistal.setY(0);
+      if (towardDistal.lengthSq() < 1e-8) towardDistal.set(-radial.z, 0, radial.x);
+      towardDistal.normalize();
+      const outward = new Vector3(towardDistal.z, 0, -towardDistal.x);
+      if (outward.dot(radial) < 0) outward.negate();
+
+      const localZ = outward.clone().negate();
+      // D6C-2R1 keeps the accepted D6C-1b pose as the baseline. Molar tubes are
+      // left exactly on that baseline; bracket families receive only a small,
+      // confidence-gated long-axis correction from the whole crown silhouette.
+      const measurementVertical = family === "molar" ? gingival.clone().negate() : gingival;
+      const measurementX = new Vector3().crossVectors(measurementVertical, localZ).normalize();
+      const crownGingival = family === "molar"
+        ? gingival
+        : crownFacialLongAxis(tooth, center, measurementX, arch);
+      const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;
+      const localX = new Vector3().crossVectors(vertical, localZ).normalize();
+      const rightHand = family === "molar"
+        ? measurementX.dot(towardDistal) < 0
+        : measurementX.dot(towardDistal) >= 0;
+      const sourceKey: ApplianceKey = family === "standard" ? "standard"
+        : ((family + (rightHand ? "Right" : "Left")) as ApplianceKey);
+      const source = library[sourceKey];
+      const object = source.clone(true);
+      object.name = "BM_Approved_" + family + "_" + id;
+      object.traverse((child) => {
+        if (!(child instanceof Mesh)) return;
+        child.raycast = () => {};
+        child.material = applianceMaterial;
+      });
+      object.matrixAutoUpdate = false;
+
+      const slotY = APPLIANCE_SLOT_Y[family];
+      const slotLocal = new Vector3(0, 0, -slotY);
+      let world: Matrix4;
+      if (case1 && APPROVED_CASE1_MATRICES[id]) {
+        world = blenderWorldToThree(APPROVED_CASE1_MATRICES[id]);
+      } else {
+        // The world AABB inflates widths on rotated and crowded crowns. Measure
+        // actual mesh vertices along this tooth's mesiodistal frame instead.
+        const positions = tooth.geometry.getAttribute("position");
+        const vertex = new Vector3();
+        let near = Infinity;
+        let far = -Infinity;
+        for (let i = 0; i < positions.count; i++) {
+          vertex.fromBufferAttribute(positions, i).applyMatrix4(tooth.matrixWorld);
+          const distance = vertex.dot(measurementX);
+          near = Math.min(near, distance);
+          far = Math.max(far, distance);
+        }
+        const mdWidth = far - near;
+        const sourceWidth = new Box3().setFromObject(source).getSize(new Vector3()).x;
+        const scale = Math.max(0.00001, mdWidth * APPLIANCE_SCALE_RATIO[family] / Math.max(sourceWidth, 1e-6));
+        // Find the visible enamel surface, not the bounding-box corner.
+        const rayLength = size.length() * 2;
+        const facialRay = new Raycaster(
+          center.clone().addScaledVector(outward, rayLength),
+          outward.clone().negate(), 0, rayLength * 2,
+        );
+        const surface = facialRay.intersectObject(tooth, false)[0]?.point ||
+          center.clone().addScaledVector(outward,
+            (Math.abs(outward.x) * size.x + Math.abs(outward.z) * size.z) * 0.5);
+        const padInset = (bondingDepth.get(sourceKey)! - slotLocal.z) * scale;
+        // Place the actual bonding center against the facial enamel hit.
+        const slotPoint = surface.addScaledVector(outward, padInset);
+        world = new Matrix4().makeTranslation(slotPoint.x, slotPoint.y, slotPoint.z)
+          .multiply(new Matrix4().makeBasis(localX, vertical, localZ))
+          .multiply(new Matrix4().makeScale(scale, scale, scale))
+          .multiply(new Matrix4().makeTranslation(-slotLocal.x, -slotLocal.y, -slotLocal.z));
+      }
+      // D6C-1: calibrate crown coverage without disturbing the clinically meaningful
+      // slot/lumen point. Shrinking around slotLocal preserves the wire anchor exactly.
+      const visualScale = APPLIANCE_VISUAL_SCALE[arch][family];
+      world = world
+        .multiply(new Matrix4().makeTranslation(slotLocal.x, slotLocal.y, slotLocal.z))
+        .multiply(new Matrix4().makeScale(visualScale, visualScale, visualScale))
+        .multiply(new Matrix4().makeTranslation(-slotLocal.x, -slotLocal.y, -slotLocal.z));
+
+      // Store the pose relative to the UNEDITED tooth. Editing the tooth can never
+      // leave an appliance at a stale world-space position.
+      const base = tooth.userData.bmBase as StoredTransform | undefined;
+      const toothBase = base
+        ? new Matrix4().compose(base.position, base.quaternion, tooth.scale)
+        : tooth.matrix.clone();
+      const parentWorld = tooth.parent?.matrixWorld || new Matrix4();
+      const baseWorld = parentWorld.clone().multiply(toothBase);
+      const toothRelative = baseWorld.invert().multiply(world);
+      object.matrix.copy(world);
+      object.matrixWorldNeedsUpdate = true;
+      group.add(object);
+      appliances.push({
+        id, arch, tooth, model: object, toothRelative, slotLocal,
+        slotWorld: new Vector3(),
+      });
+    }
+    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial };
+  }, [model, library, researchModel]);
+
+  useEffect(() => () => {
+    if (!setup) return;
+    setup.wires.upper.geometry.dispose();
+    setup.wires.lower.geometry.dispose();
+    setup.applianceMaterial.dispose();
+    setup.wireMaterial.dispose();
+  }, [setup]);
+
+  useFrame(() => {
+    if (!setup) return;
+    model.updateWorldMatrix(true, true);
+    const slotRows = { upper: [] as { id: string; pos: Vector3 }[],
+      lower: [] as { id: string; pos: Vector3 }[] };
+    for (const attachment of setup.appliances) {
+      const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
+      attachment.model.visible = brackets && visible;
+      if (!visible) continue;
+      attachment.model.matrix.multiplyMatrices(attachment.tooth.matrixWorld, attachment.toothRelative);
+      attachment.model.matrixWorldNeedsUpdate = true;
+      attachment.slotWorld.copy(attachment.slotLocal).applyMatrix4(attachment.model.matrix);
+      slotRows[attachment.arch].push({ id: attachment.id, pos: attachment.slotWorld });
+    }
+    for (const arch of ["upper", "lower"] as const) {
+      const wire = setup.wires[arch];
+      // Follow the anatomical FDI arch sequence, not world X: crowded or edited teeth
+      // must not reorder the wire or make it double back through unrelated brackets.
+      const rightQuadrant = arch === "upper" ? "1" : "4";
+      const ordered = slotRows[arch].sort((a, b) => {
+        const aIndex = a.id[0] === rightQuadrant ? 8 - Number(a.id[1]) : 8 + Number(a.id[1]);
+        const bIndex = b.id[0] === rightQuadrant ? 8 - Number(b.id[1]) : 8 + Number(b.id[1]);
+        return aIndex - bIndex;
+      });
+      wire.visible = archwire && ordered.length >= 2;
+      if (!wire.visible) continue;
+      const points = ordered.map(({ pos }) => pos);
+      const key = points.map((p) => [p.x, p.y, p.z].map((v) => v.toFixed(4)).join(",")).join(";");
+      if (wire.userData.pathKey === key) continue;
+      wire.userData.pathKey = key;
+      const avgSpacing = points.slice(1).reduce((total, p, i) =>
+        total + p.distanceTo(points[i]), 0) / Math.max(1, points.length - 1);
+      const radius = Math.max(0.002, Math.min(0.16, avgSpacing * 0.017));
+      const next = new TubeGeometry(
+        new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal"),
+        Math.max(40, points.length * 12),
+        radius,
+        12,
+        false,
+      );
+      wire.geometry.dispose();
+      wire.geometry = next;
+    }
+  });
+
+  return setup ? <primitive object={setup.group} /> : null;
+}
+
+function ViewerControls({
+  model,
+  selected,
+  mode,
+  view,
+  viewNonce,
+  onToothEdit,
+  readOnly = false,
+  researchModel = false,
+}: {
+  model: Group;
+  selected: Object3D | null;
+  mode: TransformMode;
+  view: ViewName;
+  viewNonce: number;
+  onToothEdit?: (fdi: string, edit: PhotoToothOffset) => void;
+  readOnly?: boolean;
+  researchModel?: boolean;
+}) {
+  const { camera, gl, scene } = useThree();
+  const orbitRef = useRef<OrbitControls | null>(null);
+  const transformRef = useRef<TransformControls | null>(null);
+  const selectedRef = useRef<Object3D | null>(selected);
+  const editRef = useRef(onToothEdit);
+  useEffect(() => { editRef.current = onToothEdit; }, [onToothEdit]);
+
+  useEffect(() => {
+    selectedRef.current = selected;
+  }, [selected]);
+
+  const bounds = useMemo(() => {
+    const box = new Box3();
+
+    model.traverse((object) => {
+      if (object instanceof Mesh && isTooth(object)) {
+        box.expandByObject(object);
+      }
+    });
+
+    if (box.isEmpty()) {
+      box.setFromObject(model);
+    }
+
+    const center = box.getCenter(new Vector3());
+    const radius = Math.max(1, box.getSize(new Vector3()).length() / 2);
+    return { center, radius };
+  }, [model]);
+
+  useEffect(() => {
+    const orbit = new OrbitControls(camera, gl.domElement);
+    orbit.enableDamping = true;
+    orbit.enablePan = true;
+    orbit.rotateSpeed = 0.65;
+    orbit.zoomSpeed = 0.8;
+    orbit.panSpeed = 0.6;
+    orbit.minDistance = bounds.radius * 1.15;
+    orbit.maxDistance = bounds.radius * 7;
+    orbit.target.copy(bounds.center);
+    orbitRef.current = orbit;
+
+    const transform = new TransformControls(camera, gl.domElement);
+    transform.setMode(mode);
+    transform.setSize(0.72);
+    scene.add(transform.getHelper());
+    transformRef.current = transform;
+
+    const onMouseDown = () => {
+      orbit.enabled = false;
+    };
+    const onMouseUp = () => {
+      orbit.enabled = true;
+    };
+    const onObjectChange = () => {
+      const current = selectedRef.current;
+      if (!current || !isTooth(current)) return;
+      const fdi = fdiForToothId(String(current.userData.structureId || current.name || ""));
+      const base = current.userData.bmBase as StoredTransform | undefined;
+      if (fdi && base && editRef.current) {
+        const shift = current.position.clone().sub(base.position);
+        const localRotation = new Euler().setFromQuaternion(
+          base.quaternion.clone().invert().multiply(current.quaternion), "XYZ",
+        );
+        const clamp = (v: number, limit: number) => Math.max(-limit, Math.min(limit, v));
+        const limit = researchModel
+          ? Number(current.userData.bmCorrectionLimit) || 0.24 : 0.24;
+        const edit: PhotoToothOffset = {
+          position: [clamp(shift.x, limit), clamp(shift.y, limit), clamp(shift.z, limit)],
+          rotation: [clamp(localRotation.x, researchModel ? 0.55 : 0.32),
+            clamp(localRotation.y, researchModel ? 0.55 : 0.32),
+            clamp(localRotation.z, researchModel ? 0.55 : 0.32)],
+        };
+        current.position.copy(base.position).add(new Vector3(...edit.position));
+        current.quaternion.copy(base.quaternion).multiply(
+          new Quaternion().setFromEuler(new Euler(...edit.rotation)),
+        );
+        current.userData.bmTarget = {
+          position: current.position.clone(),
+          quaternion: current.quaternion.clone(),
+        } satisfies StoredTransform;
+        editRef.current(fdi, edit);
+      }
+    };
+
+    transform.addEventListener("mouseDown", onMouseDown);
+    transform.addEventListener("mouseUp", onMouseUp);
+    transform.addEventListener("objectChange", onObjectChange);
+
+    return () => {
+      transform.detach();
+      transform.removeEventListener("mouseDown", onMouseDown);
+      transform.removeEventListener("mouseUp", onMouseUp);
+      transform.removeEventListener("objectChange", onObjectChange);
+      scene.remove(transform.getHelper());
+      transform.dispose();
+      orbit.dispose();
+      transformRef.current = null;
+      orbitRef.current = null;
+    };
+  }, [bounds.center, bounds.radius, camera, gl.domElement, scene, researchModel]);
+
+  useEffect(() => {
+    const orbit = orbitRef.current;
+    const transform = transformRef.current;
+    if (!orbit || !transform) return;
+
+    transform.setMode(mode);
+    if (selected?.visible && !readOnly) transform.attach(selected);
+    else transform.detach();
+  }, [mode, selected, readOnly]);
+
+  useEffect(() => {
+    const orbit = orbitRef.current;
+    if (!orbit) return;
+
+    const direction =
+      view === "Right"
+        ? new Vector3(-1, 0, 0)
+        : view === "Left"
+          ? new Vector3(1, 0, 0)
+          : view === "Upper"
+            ? new Vector3(0, 1, 0)
+            : view === "Lower"
+              ? new Vector3(0, -1, 0)
+              : new Vector3(0, 0, 1);
+
+    camera.up.set(
+      0,
+      view === "Upper" || view === "Lower" ? 0 : 1,
+      view === "Upper" ? -1 : view === "Lower" ? 1 : 0,
+    );
+
+    orbit.target.copy(bounds.center);
+    camera.position
+      .copy(bounds.center)
+      .add(direction.multiplyScalar(bounds.radius * 2.55));
+    camera.lookAt(bounds.center);
+    orbit.update();
+  }, [bounds.center, bounds.radius, camera, view, viewNonce]);
+
+  useFrame(() => orbitRef.current?.update());
+
+  return null;
+}
+
+function MovementAnimator({
+  selected,
+  animationNonce,
+}: {
+  selected: Object3D | null;
+  animationNonce: number;
+}) {
+  const animation = useRef<{
+    object: Object3D;
+    start: StoredTransform;
+    target: StoredTransform;
+    elapsed: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!selected || !isTooth(selected) || animationNonce === 0) return;
+
+    const base = selected.userData.bmBase as StoredTransform | undefined;
+    const storedTarget = selected.userData.bmTarget as StoredTransform | undefined;
+    if (!base || !storedTarget) return;
+
+    const target = {
+      position: storedTarget.position.clone(),
+      quaternion: storedTarget.quaternion.clone(),
+    };
+
+    const unchanged =
+      target.position.distanceTo(base.position) < 0.001 &&
+      1 - Math.abs(target.quaternion.dot(base.quaternion)) < 0.0001;
+
+    if (unchanged) {
+      target.position.x += 0.18;
+      target.position.y += 0.06;
+      target.quaternion.multiply(
+        new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.12),
+      );
+      selected.userData.bmTarget = {
+        position: target.position.clone(),
+        quaternion: target.quaternion.clone(),
+      } satisfies StoredTransform;
+    }
+
+    selected.position.copy(base.position);
+    selected.quaternion.copy(base.quaternion);
+
+    animation.current = {
+      object: selected,
+      start: {
+        position: base.position.clone(),
+        quaternion: base.quaternion.clone(),
+      },
+      target,
+      elapsed: 0,
+    };
+  }, [animationNonce, selected]);
+
+  useFrame((_, delta) => {
+    const current = animation.current;
+    if (!current) return;
+
+    current.elapsed += delta;
+    const progress = Math.min(1, current.elapsed / 1.15);
+    const eased = 1 - Math.pow(1 - progress, 3);
+
+    current.object.position.lerpVectors(
+      current.start.position,
+      current.target.position,
+      eased,
+    );
+    current.object.quaternion
+      .copy(current.start.quaternion)
+      .slerp(current.target.quaternion, eased);
+
+    if (progress >= 1) animation.current = null;
+  });
+
+  return null;
+}
+
+const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
+  function ClinicalViewer({
+    onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
+    readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
+    modelUrl,
+  }, ref) {
+    const [model, setModel] = useState<Group | null>(null);
+    const [selected, setSelected] = useState<Object3D | null>(null);
+    const [mode, setMode] = useState<TransformMode>("translate");
+    const [view, setView] = useState<ViewName>("Front");
+    const [viewNonce, setViewNonce] = useState(0);
+    const [animationNonce, setAnimationNonce] = useState(0);
+    const [error, setError] = useState<string | null>(null);
+    const [loading, setLoading] = useState(true);
+    const researchModel = Boolean(modelUrl);
+
+    useEffect(() => {
+      let cancelled = false;
+      let loaded: Group | null = null;
+
+      async function loadModel() {
+        setLoading(true);
+        setError(null);
+        setSelected(null);
+
+        try {
+          const response = await fetch(modelUrl || MODEL_URL);
+          if (!response.ok) {
+            throw new Error(`Model request failed with HTTP ${response.status}.`);
+          }
+
+          const data = await response.arrayBuffer();
+          const gltf = await new GLTFLoader().parseAsync(data, "");
+          loaded = cloneModel(gltf.scene, researchModel);
+          if (researchModel) {
+            const fdis = new Set<string>();
+            loaded.traverse((item) => {
+              if (item instanceof Mesh) {
+                const fdi = fdiForToothId(String(item.userData.structureId || item.name || ""));
+                if (fdi) fdis.add(fdi);
+              }
+            });
+            if (fdis.size !== 28) throw new Error("Research GLB must contain 28 identifiable FDI teeth");
+          }
+
+          if (cancelled) {
+            disposeModel(loaded);
+            return;
+          }
+
+          setModel(loaded);
+        } catch (cause) {
+          if (!cancelled) {
+            setError(
+              cause instanceof Error ? cause.message : "The demo model could not load.",
+            );
+          }
+        } finally {
+          if (!cancelled) setLoading(false);
+        }
+      }
+
+      void loadModel();
+
+      return () => {
+        cancelled = true;
+        if (loaded) disposeModel(loaded);
+      };
+    }, [modelUrl, researchModel]);
+
+    useEffect(() => {
+      if (!model) return;
+      model.traverse((object) => {
+        if (isReferenceGingiva(object)) object.visible = showGingiva;
+      });
+    }, [model, showGingiva]);
+
+    // Changes are visual suggestions on a generic source model, not a patient-specific mesh.
+    useEffect(() => {
+      if (!model || !photoFit) return;
+      model.traverse((object) => {
+        if (!(object instanceof Mesh) || !isTooth(object)) return;
+        const fdi = fdiForToothId(String(object.userData.structureId || object.name || ""));
+        const base = object.userData.bmBase as StoredTransform | undefined;
+        if (!fdi || !base) return;
+        const edit = photoFit.offsets[fdi];
+        object.position.copy(base.position);
+        object.quaternion.copy(base.quaternion);
+        if (edit) {
+          object.position.add(new Vector3(...edit.position));
+          object.quaternion.multiply(new Quaternion().setFromEuler(new Euler(...edit.rotation)));
+        }
+        object.visible = !photoFit.absent.includes(fdi);
+      });
+    }, [model, photoFit]);
+
+    useEffect(() => {
+      if (!model || !photoFit || selectedFdi === undefined) return;
+      let tooth: Object3D | null = null;
+      if (selectedFdi) model.traverse((object) => {
+        if (isTooth(object) &&
+          fdiForToothId(String(object.userData.structureId || object.name || "")) === selectedFdi) {
+          tooth = object;
+        }
+      });
+      setSelected(tooth);
+    }, [model, Boolean(photoFit), selectedFdi]);
+
+    const selectedLabel = labelFor(selected);
+    const selectedToothFdi = selected
+      ? fdiForToothId(String(selected.userData.structureId || selected.name || "")) : null;
+
+    useEffect(() => {
+      onSelectionChange?.(selectedLabel);
+    }, [onSelectionChange, selectedLabel]);
+
+    const showInitial = () => {
+      if (!selected) return;
+      const base = selected.userData.bmBase as StoredTransform | undefined;
+      if (!base) return;
+      selected.position.copy(base.position);
+      selected.quaternion.copy(base.quaternion);
+    };
+
+    const showTarget = () => {
+      if (!selected) return;
+      const target = selected.userData.bmTarget as StoredTransform | undefined;
+      if (!target) return;
+      selected.position.copy(target.position);
+      selected.quaternion.copy(target.quaternion);
+    };
+
+    const previewMovement = useCallback(() => {
+      if (!selected) return;
+      setAnimationNonce((value) => value + 1);
+    }, [selected]);
+
+    useImperativeHandle(
+      ref,
+      () => ({
+        setView(nextView) {
+          setView(nextView);
+          setViewNonce((value) => value + 1);
+        },
+        showInitial,
+        showTarget,
+        previewMovement,
+      }),
+      [selected],
+    );
+
+    return (
+      <div className="clinical-viewer">
+        {loading && (
+          <div className="clinical-viewer__message" role="status">
+            <span className="clinical-loader" aria-hidden="true" />
+            <strong>Loading dental reference</strong>
+          </div>
+        )}
+
+        {error && (
+          <div className="clinical-viewer__message is-error" role="alert">
+            <strong>3D reference unavailable</strong>
+            <span>{error}</span>
+          </div>
+        )}
+
+        {model && !error && (
+          <>
+            <Canvas
+              camera={{ fov: 35, near: 0.01, far: 1000 }}
+              dpr={[1, 1.5]}
+              onPointerMissed={() => { setSelected(null); onSelectFdi?.(null); }}
+            >
+              <color attach="background" args={["#edf1f7"]} />
+              <ambientLight intensity={0.85} />
+              <hemisphereLight args={["#ffffff", "#9aa2b0", 1.35]} />
+              <directionalLight position={[-5, 7, 8]} intensity={3.2} />
+              <directionalLight position={[6, 3, 6]} intensity={1.8} />
+              <directionalLight position={[0, 6, -7]} intensity={1.6} />
+              <SceneModel
+                model={model}
+                selected={selected}
+                onSelect={(object) => {
+                  setSelected(object);
+                  onSelectFdi?.(fdiForToothId(String(object.userData.structureId || object.name || "")));
+                }}
+              />
+              <ApplianceIllustration
+                model={model} fit={photoFit ?? null}
+                brackets={showBrackets} archwire={showArchwire} researchModel={researchModel}
+              />
+              <ViewerControls
+                model={model}
+                selected={selected}
+                mode={mode}
+                view={view}
+                viewNonce={viewNonce}
+                onToothEdit={photoFit && !readOnly ? onPhotoToothEdit : undefined}
+                readOnly={readOnly}
+                researchModel={researchModel}
+              />
+              {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
+            </Canvas>
+
+            <div className="clinical-viewer__views" role="group" aria-label="3D camera view">
+              {(["Front", "Right", "Left", "Upper", "Lower"] as const).map((cameraView) => (
+                <button type="button" key={cameraView}
+                  className={cameraView === view ? "is-active" : ""}
+                  aria-pressed={cameraView === view}
+                  onClick={() => {
+                    setView(cameraView);
+                    setViewNonce((value) => value + 1);
+                  }}>
+                  {cameraView}
+                </button>
+              ))}
+            </div>
+            {!readOnly && selected && (
+            <div className="clinical-viewer__controls">
+              <div className="clinical-viewer__control-group">
+                <button
+                  className={`viewer-mode-button${mode === "translate" ? " is-active" : ""}`}
+                  type="button"
+                  disabled={!selected}
+                  onClick={() => setMode("translate")}
+                >
+                  Move
+                </button>
+                <button
+                  className={`viewer-mode-button${mode === "rotate" ? " is-active" : ""}`}
+                  type="button"
+                  disabled={!selected}
+                  onClick={() => setMode("rotate")}
+                >
+                  Rotate
+                </button>
+                <button
+                  className="viewer-mode-button"
+                  type="button"
+                  disabled={!selected}
+                  onClick={photoFit && selectedToothFdi
+                    ? () => onPhotoToothEdit?.(selectedToothFdi, { position: [0, 0, 0], rotation: [0, 0, 0] })
+                    : showInitial}
+                >
+                  {photoFit ? "Reset tooth" : "Initial"}
+                </button>
+                {!photoFit && (
+                  <>
+                    <button className="viewer-mode-button" type="button" disabled={!selected}
+                      onClick={showTarget}>Target</button>
+                    <button className="viewer-preview-button" type="button" disabled={!selected}
+                      onClick={previewMovement}>Preview movement</button>
+                  </>
+                )}
+              </div>
+            </div>
+            )}
+
+            {researchModel ? (
+              <a className="clinical-viewer__credit"
+                href="https://github.com/SJTUzhou/3D-Teeth-Reconstruction-from-Five-Intra-oral-Images"
+                target="_blank" rel="noreferrer">
+                Public research approximation · SJTU five-photo model · clinician correction required
+              </a>
+            ) : (
+              <a className="clinical-viewer__credit"
+                href="https://github.com/organui/teeth-3d" target="_blank" rel="noreferrer">
+                Generic dental reference: BodyParts3D / DBCLS · CC BY-SA 2.1 JP · adapted by OrganUI
+              </a>
+            )}
+
+          </>
+        )}
+      </div>
+    );
+  },
+);
+
+export default ClinicalViewer;
