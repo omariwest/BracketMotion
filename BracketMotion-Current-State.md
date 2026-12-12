@@ -12,9 +12,11 @@
 
 ## Current gate
 
-**Repository/domain migration takes precedence before clinical visual work resumes. D6C-2R1 remains open and is not yet frozen.**
+**Repository migration is COMPLETE. Domain/Vercel cutover remains before clinical visual work resumes. D6C-2R1 remains open and is not yet frozen.**
 
-BracketMotion now has its own repository and the founder purchased `bracketmotion.com` on 12 December 2026. The active codebase is being moved out of DentAIstudy; DNS/production cutover is the remaining infrastructure step. After that, visual development resumes with the planned Blender-capable worker workflow.
+On 12 December 2026, active BracketMotion source moved to `omariwest/BracketMotion` on `main`; standalone GitHub CI passed. The old DentAIstudy `bracketmotion` branch is now historical fallback only. The founder owns `bracketmotion.com`.
+
+Vercel cutover is currently blocked only because the Vercel GitHub App has not yet been granted access to the new repository. Once that repository permission is enabled, create/link the dedicated `bracketmotion` Vercel project, attach `bracketmotion.com` + `www.bracketmotion.com`, then complete Namecheap DNS. After infrastructure is stable, visual development resumes with the planned Blender-capable worker workflow.
 
 **D6C-2R1 — repeat long-axis / bracket orientation correction — ENGINEERING COMPLETE; FOUNDER BROWSER VISUAL APPROVAL PENDING.**
 
@@ -222,4 +224,4 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Complete/verify standalone-repository + `bracketmotion.com` cutover first. D6C-2R1 remains open. After infrastructure is stable, resume D6C-2 using the new Blender-capable execution workflow; do not return to active development in the DentAIstudy branch.**
+**Active repository is now `omariwest/BracketMotion` / `main`. First verify the Vercel GitHub App can access this repository, create/link the dedicated Vercel project, attach `bracketmotion.com` and `www.bracketmotion.com`, and verify DNS. D6C-2R1 remains open. After infrastructure is stable, resume visual development using the new Blender-capable execution workflow.**
