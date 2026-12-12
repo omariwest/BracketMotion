@@ -1,0 +1,585 @@
+import fs from "node:fs";
+
+const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
+const app = read("../src/App.tsx");
+const css = read("../src/styles.css");
+const dataLayer = read("../src/supabase.ts");
+const ceph = read("../src/CephAnalysis.tsx");
+const photoMatch = read("../src/photoMatch.ts");
+const photoWorkspace = read("../src/PhotoMatchWorkspace.tsx");
+const genericViewer = read("../src/ClinicalViewer.tsx");
+
+// D6B: published appliance GLBs must be byte-identical to the frozen, founder-approved assets.
+const approvedAppliances = [
+  ["BracketMotion_Twin_Standard_D2R2.glb", "standard-twin/BracketMotion_Twin_Standard_D2R2.glb"],
+  ["Canine_Right.glb", "canine/Canine_Right.glb"],
+  ["Canine_Left.glb", "canine/Canine_Left.glb"],
+  ["Premolar_Right.glb", "premolar/Premolar_Right.glb"],
+  ["Premolar_Left.glb", "premolar/Premolar_Left.glb"],
+  ["BracketMotion_D4B_Molar_Tube_Right.glb", "molar/BracketMotion_D4B_Molar_Tube_Right.glb"],
+  ["BracketMotion_D4B_Molar_Tube_Left.glb", "molar/BracketMotion_D4B_Molar_Tube_Left.glb"],
+];
+for (const [served, frozen] of approvedAppliances) {
+  const servedBytes = fs.readFileSync(new URL("../public/appliances/" + served, import.meta.url));
+  const frozenBytes = fs.readFileSync(new URL("../frozen-assets/" + frozen, import.meta.url));
+  if (!servedBytes.equals(frozenBytes)) {
+    throw new Error("D6B validation failed: appliance is missing or differs from frozen source: " + served);
+  }
+}
+for (const obsolete of ["function RoundedMetalBlock(", "function TwinBracketBody(", "function MolarBuccalTube("]) {
+  if (genericViewer.includes(obsolete)) throw new Error("D6B validation failed: procedural appliance still exists.");
+}
+for (const required of ["blenderWorldToThree(", "toothRelative", "slotLocal", "slotRows", 'family === "molar"']) {
+  if (!genericViewer.includes(required)) throw new Error("D6B validation failed: missing " + required);
+}
+// D6B-3: frozen appliance geometry must use the shared stainless presentation
+// rather than the dark authored GLB materials, with a real key/fill/rim light setup.
+for (const required of [
+  'name: "BM_Stainless_Steel"',
+  "child.material = applianceMaterial",
+  "<ambientLight intensity={0.85}",
+  "<directionalLight position={[0, 6, -7]} intensity={1.6}",
+]) {
+  if (!genericViewer.includes(required)) {
+    throw new Error("D6B-3 validation failed: missing metallic rendering contract " + required);
+  }
+}
+
+// D6C-1b: crown coverage is calibrated by arch and appliance family while
+// scaling around the real slot/lumen anchor. Upper incisors/canine, premolars
+// and molars remain frozen; only lower incisors and lower canine are increased.
+for (const required of [
+  "upper: { standard: 0.84, canine: 0.82, premolar: 0.76, molar: 0.86 }",
+  "lower: { standard: 0.94, canine: 1.02, premolar: 0.76, molar: 0.86 }",
+  "const visualScale = APPLIANCE_VISUAL_SCALE[arch][family]",
+  ".makeTranslation(slotLocal.x, slotLocal.y, slotLocal.z)",
+  ".makeScale(visualScale, visualScale, visualScale)",
+  ".makeTranslation(-slotLocal.x, -slotLocal.y, -slotLocal.z)",
+]) {
+  if (!genericViewer.includes(required)) {
+    throw new Error("D6C-1 validation failed: missing slot-anchored proportion calibration " + required);
+  }
+}
+
+// D6C-2R1: the rejected band-average orientation is gone. The accepted
+// D6C-1b pose remains the baseline; molar tubes stay unchanged, and bracket
+// families receive only a confidence-gated, max-10-degree silhouette correction.
+for (const required of [
+  "function crownFacialLongAxis(",
+  "if (yy <= xx * 1.1) return globalGingival;",
+  "const maxCorrection = Math.PI / 18;",
+  'const crownGingival = family === "molar"',
+  "? gingival",
+  ": crownFacialLongAxis(tooth, center, measurementX, arch);",
+  'const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;',
+  "const distance = vertex.dot(measurementX);",
+]) {
+  if (!genericViewer.includes(required)) {
+    throw new Error("D6C-2R1 validation failed: missing conservative crown-axis contract " + required);
+  }
+}
+for (const rejected of [
+  "const gingivalBand = new Vector3();",
+  "const occlusalBand = new Vector3();",
+  "const bandStart = size.y * 0.18;",
+  "axis.addScaledVector(outward, -axis.dot(outward));",
+]) {
+  if (genericViewer.includes(rejected)) {
+    throw new Error("D6C-2R1 validation failed: rejected D6C-2 band-axis logic remains " + rejected);
+  }
+}
+if (genericViewer.includes("const distance = vertex.dot(localX);")) {
+  throw new Error("D6C-2R1 validation failed: orientation must not alter D6C-1b width scaling.");
+}
+
+// D6B-4: the existing anchored wire must read as a smooth, restrained NiTi
+// archwire rather than a dark generic tube. Routing/anchors remain unchanged.
+for (const required of [
+  'name: "BM_NiTi_Archwire"',
+  'color: "#e2e6ea"',
+  "metalness: 0.92",
+  "roughness: 0.1",
+  'new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal")',
+  "Math.max(40, points.length * 12)",
+]) {
+  if (!genericViewer.includes(required)) {
+    throw new Error("D6B-4 validation failed: missing NiTi presentation contract " + required);
+  }
+}
+
+// D6B: wire segments must follow the FDI arch, even when teeth are crowded or edited.
+if (genericViewer.includes("a.pos.x - b.pos.x") ||
+    !genericViewer.includes("const rightQuadrant = arch === \"upper\" ? \"1\" : \"4\";") ||
+    !genericViewer.includes("return aIndex - bIndex;")) {
+  throw new Error("D6B validation failed: wire must follow anatomical FDI ordering.");
+}
+// D6B-2: the provisional appliance must use real crown geometry and its
+// bonding-center depth. Reject the old rotation-inflated AABB and rim seats.
+for (const required of [
+  "const towardDistal = distal && mesial",
+  "const outward = new Vector3(towardDistal.z, 0, -towardDistal.x);",
+  'const positions = tooth.geometry.getAttribute("position");',
+  "const mdWidth = far - near;",
+  "bondingDepth.get(sourceKey)!",
+  "const slotPoint = surface.addScaledVector(outward, padInset);",
+]) {
+  if (!genericViewer.includes(required)) {
+    throw new Error("D6B-2 validation failed: missing crown-relative placement: " + required);
+  }
+}
+for (const obsolete of [
+  "Math.abs(localX.x) * size.x + Math.abs(localX.z) * size.z",
+  "(new Box3().setFromObject(source).max.z - slotLocal.z)",
+  "padInset + mdWidth * 0.01",
+]) {
+  if (genericViewer.includes(obsolete)) {
+    throw new Error("D6B-2 validation failed: old provisional placement remains: " + obsolete);
+  }
+}
+
+
+const cephWorker = read("../src/cephInference.worker.ts");
+const cephGeometry = read("../src/cephGeometry.ts");
+const clinicalAI = read("../supabase/functions/bracketmotion-clinical-reasoning/index.ts");
+const index = read("../index.html");
+const manifest = JSON.parse(read("../public/manifest.webmanifest"));
+const serviceWorker = read("../public/sw.js");
+const finalBrandMark = read("../public/icons/bracketmotion-icon.svg");
+
+function requireText(source, token, label) {
+  if (!source.includes(token)) {
+    throw new Error(`V1 validation failed: ${label} is missing (${token}).`);
+  }
+}
+
+const clinicalRecordInputs = [
+  "Patient label / case ID",
+  "Patient and clinical history",
+  "Chief complaint / treatment goal",
+  "Medical history",
+  "Dental / orthodontic history",
+  "Allergies / habits / clinical notes",
+  "Five intraoral photographs",
+  "Facial photographs",
+  "Radiographic records",
+];
+clinicalRecordInputs.forEach((token) => requireText(app, token, "clinical records input"));
+if (app.includes("Additional clinical records") || app.includes("RecordStatus") || app.includes('"Local Case"')) {
+  throw new Error("V1 validation failed: obsolete clinical record checklist or demo label remains.");
+}
+[
+  'chiefComplaint: "Improve my smile."',
+  'medicalHistory: "Not provided"',
+  'dentalHistory: "Not provided"',
+  'notes: "Not provided"',
+  'placeholder="Patient name or case ID"',
+].forEach((token) => requireText(app, token, "neutral new-case defaults"));
+
+const recordPage = app.split("function CaseRecordsView(")[1]?.split("function FindingsView(")[0] || "";
+const diagnosisPage = app.split("function FindingsView(")[1]?.split("type TreatmentPlanState")[0] || "";
+const recordCards = ["case-details-title", "intraoral-photos-title", "facial-photos-title", "radiographs-title"];
+const cardPositions = recordCards.map((id) => recordPage.indexOf(`aria-labelledby="${id}"`));
+if (cardPositions.some((position) => position < 0) ||
+    cardPositions.some((position, index) => index > 0 && position <= cardPositions[index - 1]) ||
+    recordPage.includes('className="case-content-column"')) {
+  throw new Error("V1 validation failed: Clinical Records grid must preserve natural mobile reading order.");
+}
+const rightColumn = diagnosisPage.lastIndexOf('className="case-content-column"');
+const facial = diagnosisPage.indexOf('aria-labelledby="facial-title"');
+const cephSection = diagnosisPage.indexOf('aria-labelledby="ceph-title"');
+if (rightColumn < 0 || facial <= rightColumn || cephSection <= facial) {
+  throw new Error("V1 validation failed: Diagnosis facial and cephalometry sections must keep their layout order.");
+}
+for (const removed of [
+  'aria-labelledby="scope-screen-title"',
+  'onScopeIssue',
+  'ceph-tracing__clinical-fields',
+  'Primary unsupported treatment need',
+]) {
+  if (diagnosisPage.includes(removed)) {
+    throw new Error(`V1 validation failed: removed clinical UI returned (${removed}).`);
+  }
+}
+for (const selector of [
+  ".case-workflow-page__header {", ".readiness-card {", ".case-section {",
+  ".ai-review-card {", ".plan-blocked-card {", ".plan-strategy-grid {",
+  ".plan-approval-panel {",
+]) {
+  // Match an actual top-level selector, not an earlier nested rule that ends in the same name.
+  const start = css.indexOf("\n" + selector);
+  const end = start < 0 ? -1 : css.indexOf("}", start);
+  if (start < 0 || end < 0 || !css.slice(start, end).includes("width: min(1280px, 100%);")) {
+    throw new Error(`V1 validation failed: workflow width is inconsistent (${selector}).`);
+  }
+}
+if (!css.includes(".ceph-tracing__viewer {\n  display: grid;\n  grid-template-rows: minmax(0, 1fr);") ||
+    !css.includes(".ceph-tracing__svg {\n  display: block;\n  width: 100%;\n  min-width: 0;\n  height: 100%;\n  min-height: 0;")) {
+  throw new Error("V1 validation failed: cephalogram SVG must fit the bounded viewer without clipping.");
+}
+if (!css.includes("height: clamp(340px, calc(100dvh - 210px), 730px);") ||
+    css.includes(".ceph-tracing__progress") ||
+    ceph.includes('className="ceph-tracing__progress"') ||
+    !ceph.includes('sessionActive ? () => void run() : onSignIn') ||
+    !ceph.includes('busy ? progress || "Checking image…"') ||
+    !ceph.includes('<span aria-live="polite">') || ceph.includes('<span role="status" aria-live="polite">') ||
+    !ceph.includes('preserveAspectRatio="xMidYMid meet"') ||
+    !cephWorker.includes('text: "Preparing analysis…"') ||
+    !cephWorker.includes('text: "Finding landmarks…"') ||
+    !cephWorker.includes('text: "Finishing tracing…"')) {
+  throw new Error("V1 validation failed: cephalometric viewer size or inline progress has regressed.");
+}
+// R3: Only a high-confidence lateral-view classification may unlock local CephViT.
+if (!app.includes('mode: "ceph_modality_check"') ||
+    !app.includes("cephTrace.modalityVerified === true") ||
+    !ceph.includes('const view = await onCheckModality(photo.file);') ||
+    !ceph.includes('if (view !== "lateral_cephalogram")') ||
+    !ceph.includes("modalityVerified: true") ||
+    !ceph.includes("sessionActive ? () => void run() : onSignIn") ||
+    !cephGeometry.includes("modalityVerified: boolean;") ||
+    !clinicalAI.includes('body?.mode === "ceph_modality_check"') ||
+    !clinicalAI.includes('responseJsonSchema: cephModalitySchema') ||
+    !clinicalAI.includes('generated?.confidence !== "high"') ||
+    !clinicalAI.includes('if (input.mode === "ceph_modality_check") {') ||
+    ceph.indexOf('if (view !== "lateral_cephalogram")') >= ceph.indexOf('const worker = new Worker(') ||
+    clinicalAI.indexOf("console.info(\"BM_STAGE auth_ok\");") >= clinicalAI.indexOf("const rawBody = await req.text();")) {
+  throw new Error("V1 validation failed: panoramic/unknown radiographs must be rejected before CephViT.");
+}
+
+// R4: AI may flag image-grounded key-point concerns but cannot mutate geometry.
+if (!app.includes('mode: "ceph_landmark_review"') ||
+    !app.includes('ctx.strokeText(landmark') ||
+    !app.includes('onReviewLandmarks={reviewCephLandmarks}') ||
+    !ceph.includes('aiReview = await onReviewLandmarks(photo.file, points, width, height);') ||
+    !ceph.includes('if (request !== runRef.current) return;') ||
+    !ceph.includes('aiReview: { assessment: "stale", flags: [] }') ||
+    !ceph.includes('ceph-tracing__quality-flags') ||
+    !ceph.includes('Clinician approved') ||
+    !ceph.includes('onClick={() => void recheckLandmarks()}') ||
+    !cephGeometry.includes('export type CephQualityReview = {') ||
+    !css.includes('.ceph-tracing__results-heading {') ||
+    !css.includes('.ceph-tracing__quality {') ||
+    !clinicalAI.includes('responseJsonSchema: cephLandmarkReviewSchema') ||
+    !clinicalAI.includes('geometry_write_access: false') ||
+    !clinicalAI.includes('if (input.mode === "ceph_landmark_review") {') ||
+    !clinicalAI.includes('const assessment = flags.length > 0 ? "review_required"')) {
+  throw new Error("V1 validation failed: R4 non-mutating image-based landmark review is incomplete.");
+}
+const cephResultHandler = ceph.split('worker.onmessage = async')[1]?.split('worker.onerror =')[0] || "";
+if (!cephResultHandler.includes('setProgress("Reviewing landmark positions…");') ||
+    cephResultHandler.indexOf('setProgress("Reviewing landmark positions…");') >= cephResultHandler.indexOf('onTraceChange({') ||
+    cephResultHandler.includes('points: aiReview') ||
+    !ceph.includes('if (!current || busy) return;')) {
+  throw new Error("V1 validation failed: R4 landmark review must complete before display and cannot replace model points.");
+}
+
+// Founder review follow-up: full-box loading shimmer, explicit keyboard point focus,
+// contextual empty plan state, and no raw Proffit source tokens in AI prose.
+if (!ceph.includes('ceph-tracing__empty-result${busy ? " is-loading" : ""}') ||
+    !ceph.includes('aria-busy={busy}') ||
+    !ceph.includes('event.currentTarget.focus();') ||
+    !ceph.includes('keyboard arrow keys for fine adjustment') ||
+    !css.includes('.ceph-tracing__empty-result.is-loading {') ||
+    !css.includes('animation: clinical-action-shimmer 1.5s ease-in-out infinite;') ||
+    !app.includes('case-section plan-options-empty') ||
+    !app.includes('cleanAiSourceMarkers(item.mechanics)') ||
+    !css.includes('.plan-options-empty strong {') ||
+    !clinicalAI.includes('function cleanClinicalProse(value: unknown') ||
+    !clinicalAI.includes('mechanics: cleanClinicalProse(item?.mechanics') ||
+    !clinicalAI.includes('source_ids: cleanSourceIds(item?.source_ids)') ||
+    !clinicalAI.includes('NEVER put an ID such as [PROFFIT_2025_CH15_ALIGNMENT]')) {
+  throw new Error("V1 validation failed: founder ceph/loading/plan typography or source-ID review regressions.");
+}
+
+const diagnosisSource = app.split("function FindingsView(")[1]?.split("function TreatmentPlanView(")[0] || "";
+const planSource = app.split("function TreatmentPlanView(")[1]?.split("function AuthDialog(")[0] || "";
+for (const [label, source, busy] of [
+  ["Diagnosis", diagnosisSource, "diagnosisLoading"],
+  ["Treatment", planSource, "suggestionsLoading"],
+]) {
+  if (!source.includes(`className="ai-review-gate" aria-busy={${busy}}`) ||
+      !source.includes(`aria-busy={${busy}}`)) {
+    throw new Error(`V1 validation failed: ${label} working button must expose progress state.`);
+  }
+}
+if (!ceph.includes('aria-busy={busy} onClick={sessionActive ? () => void run() : onSignIn}') ||
+    !css.includes('.ai-review-button[aria-busy="true"],') ||
+    !css.includes('.ceph-tracing__actions > .app-quiet-button[aria-busy="true"]') ||
+    !css.includes('animation: clinical-action-shimmer 1.45s linear infinite;') ||
+    !css.includes('@keyframes clinical-action-shimmer')) {
+  throw new Error("V1 validation failed: meaningful clinical action shimmer is missing.");
+}
+for (const id of ["diagnosis-draft-title", "occlusion-title", "oral-title", "facial-title"]) {
+  requireText(diagnosisPage, `aria-labelledby="${id}" aria-busy={diagnosisLoading}`, "draft heading shimmer state");
+}
+if (!css.includes('.case-section[aria-busy="true"] .case-section__heading h2 {') ||
+    !css.includes('background-clip: text;') ||
+    !css.includes('animation: clinical-action-shimmer 1.45s linear infinite;') ||
+    !css.includes('@media (prefers-reduced-motion: reduce)') ||
+    css.includes(".scope-select") || css.includes(".scope-warning") ||
+    css.includes(".ceph-tracing__clinical-fields") ||
+    !ceph.includes('ceph-tracing__empty-result${busy ? " is-loading" : ""}') ||
+    ceph.includes("ReactNode") || ceph.includes("{children}") ||
+    !app.includes('Clinician-verified numeric measurements:')) {
+  throw new Error("V1 validation failed: diagnosis shimmer and uncluttered measured cephalometry have regressed.");
+}
+
+if (css.includes(".case-workflow-page--split") || app.includes("case-workflow-page--split")) {
+  throw new Error("V1 validation failed: obsolete split-layout overrides remain.");
+}
+
+const photoFirstGate = [
+  'const missingCount = intraoralPhotoSlots.filter((slot) => !photos[slot.key]).length;',
+  'const facialMissing = facialPhotoSlots.filter((slot) => !photos[slot.key]).length;',
+  'const radiographsMissing = radiographSlots.filter((slot) => !photos[slot.key]).length;',
+  'const caseDetailsReady =',
+  'const planningReady = missingCount === 0 && facialMissing === 0 &&',
+  'radiographsMissing === 0 && caseDetailsReady && !scopeIssue;',
+  'if (section !== "Case" && !planningReady)',
+  'facialMissing={facialMissing}',
+  'radiographsMissing={radiographsMissing}',
+  'caseDetailsReady={caseDetailsReady}',
+  'cephTrace.modalityVerified === true &&',
+  'const canOpenTreatment = planningReady && diagnosis.approved && cephVerified;',
+  'activeSection === "Case" ? "Findings" : activeSection === "Findings" ? "Plan" : "Setup"',
+  '(activeSection === "Findings" ? canOpenTreatment : planApproved)',
+  'if ((section === "Plan" || section === "Setup" || section === "Stages") && !canOpenTreatment)',
+  'if ((section === "Setup" || section === "Stages") && !planApproved)',
+  'if (section === "Stages" && !setupApproved)',
+  'photos: photoInputs,',
+  'onApproveDiagnosis',
+  'canOpenTreatment={canOpenTreatment}',
+  'disabled={!canOpenTreatment}',
+  'if (!canOpenTreatment || !plan.problemList.trim() || !plan.goals.trim()) return;',
+  'if (!canOpenTreatment) {',
+  'planningReady={canOpenTreatment}',
+  'onApprove={approveTreatmentPlan}',
+  'onOptionChange={updateTreatmentOption}',
+];
+photoFirstGate.forEach((token) => requireText(app, token, "photo-first clinical gate"));
+const cephChanges = app.split('onCephTraceChange={(next) => {')[1]?.split('onOpenRecords={() =>', 1)[0] || "";
+const cephReapproval = cephChanges.split('onApproveCeph={(next) => {')[1] || "";
+const cephEdits = cephChanges.split('onApproveCeph={(next) => {')[0] || "";
+if (!cephEdits.includes('if (cephTrace?.approved) {') ||
+    !cephEdits.includes('setDiagnosis((current) => ({ ...current, approved: false }));') ||
+    !cephEdits.includes('setPlanApproved(false);') ||
+    !cephReapproval.includes('setCephTrace(next);') ||
+    cephReapproval.includes('setDiagnosis((current) => ({ ...current, approved: false }));') ||
+    !ceph.includes('corrected: true, approved: false') ||
+    !ceph.includes('if (trace) onTraceChange(null);') ||
+    !app.includes('if (key !== "ceph" || photos.ceph) {')) {
+  throw new Error("V1 validation failed: cephalometric approval and edited-landmark invalidation must preserve the review flow.");
+}
+
+["frontal", "upperOcclusal", "lowerOcclusal", "rightBuccal", "leftBuccal"].forEach((slot) => {
+  requireText(app, `{ key: "${slot}",`, "five-photo input");
+});
+["Skeletal analysis", "Dental analysis", "Soft tissue analysis"].forEach((title) => {
+  requireText(ceph, title, "cephalometric analysis group");
+});
+["SN_MP", "SN_PP", "PP_MP", "IMPA", "INTERINCISAL"].forEach((name) => {
+  requireText(cephGeometry, name, "additional cephalometric measurement");
+});
+["sanitizePhotos", "inlineData", "diagnosisSchema", "gates.diagnosis_approved"].forEach((token) => {
+  requireText(clinicalAI, token, "single Gemini clinical review");
+});
+if (ceph.includes("Initial model download") || ceph.includes("Source and attribution")) {
+  throw new Error("V1 validation failed: clinical workspace contains developer metadata.");
+}
+
+// The complete ten-image case, facial/periodontal drafting and full-record plan must
+// share the same validated request, while real patient files are never persisted by these checks.
+for (const token of [
+  'additional_photos: additionalPhotoInputs,',
+  'const [photoInputs, additionalPhotoInputs] = await Promise.all([',
+  'const structured = review?.structured_findings;',
+  'setFindings((current) => {',
+  'aria-labelledby="problem-list-title" aria-busy={suggestionsLoading}',
+  'case-content-grid--records',
+  'case-content-grid--diagnosis',
+]) requireText(app, token, "complete-record AI drafting");
+for (const token of [
+  'sanitizeAdditionalPhotos', 'structured_findings: {', 'normalizeStructuredFindings',
+  'input.additional_photos.length !== additionalSlots.length',
+  'parts.push({ text: `Clinical record: ${labels[photo.slot]}.` });',
+  'body?.mode === "diagnosis_draft"',
+  'input.mode === "treatment_suggestions"',
+  'clinicalCase',
+]) requireText(clinicalAI, token, "multimodal diagnosis and treatment contract");
+for (const token of [
+  '.case-content-grid--records .case-photo-slot__preview',
+  '.case-content-grid--diagnosis > .case-content-column:first-child',
+  '.case-workflow-page--plan > .case-section[aria-busy="true"] .plan-objectives-grid textarea',
+  '.photo-match__rail-title span{white-space:nowrap;',
+]) requireText(css, token, "row alignment and full treatment shimmer");
+
+// Photo-only product boundary and clinician-correctable three-column studio.
+for (const [source, token, label] of [
+  [app, 'mode: "photo_3d_match"', 'authenticated five-photo matching'],
+  [app, 'setPhotoFit(normalizePhotoMatch(result.match))', 'AI match hydration'],
+  [app, 'photoMatchRequestRef.current += 1;', 'stale draft invalidation'],
+  [app, 'onPhotoFitChange={updatePhotoFit}', 'clinician-controlled edits'],
+  [app, 'photos={references}', 'single clinical photo source'],
+  [photoWorkspace, 'className="photo-match__studio"', 'complete 3D studio'],
+  [photoWorkspace, 'Patient photographs', 'five-photo left rail'],
+  [photoWorkspace, 'aria-label="Interactive three-dimensional dental model"', 'interactive model canvas'],
+  [photoWorkspace, 'Tooth controls', 'clinician tools panel'],
+  [photoWorkspace, 'Prepare 3D match', 'explicit AI trigger'],
+  [photoWorkspace, 'confirmReplacement && !isStages', 'protected regeneration'],
+  [photoWorkspace, 'readOnly={!fit || isStages}', 'approved stage view-only'],
+  [photoWorkspace, 'showBrackets={showBrackets}', 'bracket illustration toggle'],
+  [photoWorkspace, 'showArchwire={showArchwire}', 'wire illustration toggle'],
+  [photoWorkspace, 'Approve 3D fit', 'explicit clinician acceptance'],
+  [photoWorkspace, 'Mark tooth absent', 'clinician-only tooth absence'],
+  [photoWorkspace, 'Start manual fit', 'visible generic model before match'],
+  [photoMatch, 'fdiForToothId', 'FDI-based tooth identification'],
+  [genericViewer, 'ApplianceIllustration', 'generic appliance visualization'],
+  [genericViewer, 'aria-label="3D camera view"', 'real five-view camera controls'],
+  [genericViewer, 'readOnly={readOnly}', 'read-only stage controls'],
+  [genericViewer, 'CC BY-SA 2.1 JP', 'reference license attribution'],
+  [css, '.photo-match__studio{', 'bounded desktop photo/model/tool grid'],
+  [css, '@media(max-width:620px)', 'mobile non-overflow layout'],
+  [clinicalAI, 'body?.mode === "photo_3d_match"', 'existing authenticated backend'],
+  [clinicalAI, 'automatic_tooth_removal: false', 'no model-driven tooth deletion'],
+  [clinicalAI, 'normalizePhotoMatch(generated)', 'structured safe AI output'],
+  [app, 'cleanAiSourceMarkers(old.mechanics)', 'clean older stored plan narrative'],
+  [clinicalAI, 'cleanClinicalProse(item?.mechanics', 'source ID separation'],
+]) requireText(source, token, label);
+if (photoWorkspace.includes('photo-match__overview') ||
+    photoWorkspace.includes('photo-match__scene-footer') ||
+    photoWorkspace.includes('photo-match__scene-heading') ||
+    photoWorkspace.includes('photo-match__disclosure') ||
+    genericViewer.includes('clinical-viewer__hint') ||
+    genericViewer.includes('clinical-viewer__selection') ||
+    !genericViewer.includes('!readOnly && selected &&') ||
+    !genericViewer.includes('bounds.radius * 2.55') ||
+    !css.includes('height:clamp(525px,78dvh,850px)') ||
+    !css.includes('.photo-match__header-actions .app-primary-action') ||
+    !css.includes('.ceph-tracing__point.is-selected {') ||
+    !css.includes('fill: #aebbc9;') ||
+    !css.includes('.case-content-grid .case-section > .plan-approval-panel {')) {
+  throw new Error("V1 validation failed: current compact 3D, landmark selection or diagnosis card separation regressed.");
+}
+if (fs.existsSync(new URL("../src/ScanWorkflow.tsx", import.meta.url)) ||
+    app.includes("ScanWorkflow") || /\b(?:STL|PLY)\b/i.test(app) ||
+    /\b(?:STL|PLY)\b/i.test(photoWorkspace) ||
+    css.includes(".scan-workflow") ||
+    dataLayer.includes("uploadBracketMotionScan") ||
+    dataLayer.includes("downloadBracketMotionScan")) {
+  throw new Error("V1 validation failed: the obsolete scanner product route must be absent.");
+}
+
+const representativeFamilies = [
+  ["Class I crowding / non-extraction", [
+    [app, "maxillaryCrowding"], [app, "mandibularCrowding"],
+    [clinicalAI, "Initial alignment"], [photoWorkspace, "Photo findings ("],
+  ]],
+  ["Class I spacing", [
+    [app, "maxillaryCrowding"], [clinicalAI, "Space closure"],
+    [photoMatch, "spacing"], [photoWorkspace, "Tooth controls"],
+  ]],
+  ["First-premolar extraction decision", [
+    [app, "plan.selectedOption"], [clinicalAI, "extractions"],
+    [photoMatch, "first-premolar"],
+  ]],
+  ["Class II considerations", [
+    [app, '"Class II"'], [app, "overjet"],
+    [clinicalAI, "Interarch elastics"],
+  ]],
+  ["Deep bite considerations", [
+    [app, "curveOfSpee"], [app, "overbite"],
+    [cephGeometry, "ANB"],
+  ]],
+  ["Anterior open bite considerations", [
+    [app, "overbite"], [app, "crossbite"],
+    [clinicalAI, "vertical components"],
+  ]],
+];
+for (const [name, checks] of representativeFamilies) {
+  for (const [source, token] of checks) requireText(source, token, "clinical guidance coverage: " + name);
+}
+for (const [source, token] of [
+  [app, "Clinical Plan Approval"],
+  [photoWorkspace, "Approve 3D fit"],
+  [app, 'if (section === "Stages" && !setupApproved)'],
+  [photoWorkspace, 'Illustration only. No force or movement prediction.'],
+]) requireText(source, token, "end-to-end clinician approval gate");
+
+if (manifest.start_url !== "/app" || manifest.display !== "standalone") {
+  throw new Error("V1 validation failed: PWA manifest start/display mode regressed.");
+}
+if (manifest.id !== "/app") {
+  throw new Error("V1 validation failed: PWA manifest ID regressed.");
+}
+if (manifest.theme_color !== "#000000") {
+  throw new Error("V1 validation failed: final BracketMotion PWA theme color regressed.");
+}
+const approvedIconVersion = "?v=black-20261128";
+const approvedFiles = [
+  ["../public/favicon.ico", "../assets/BracketMotion-Icon-Kit/black/favicon.ico"],
+  ["../public/icons/bracketmotion-icon.svg", "../assets/BracketMotion-Icon-Kit/black/bracketmotion-black.svg"],
+  ["../public/icons/favicon-16.png", "../assets/BracketMotion-Icon-Kit/black/favicon-16x16.png"],
+  ["../public/icons/favicon-32.png", "../assets/BracketMotion-Icon-Kit/black/favicon-32x32.png"],
+  ["../public/icons/favicon-48.png", "../assets/BracketMotion-Icon-Kit/black/favicon-48x48.png"],
+  ["../public/icons/icon-180.png", "../assets/BracketMotion-Icon-Kit/black/app-icon-180x180.png"],
+  ["../public/icons/icon-192.png", "../assets/BracketMotion-Icon-Kit/black/app-icon-192x192.png"],
+  ["../public/icons/icon-512.png", "../assets/BracketMotion-Icon-Kit/black/app-icon-512x512.png"],
+];
+for (const [served, approved] of approvedFiles) {
+  const actual = fs.readFileSync(new URL(served, import.meta.url));
+  const source = fs.readFileSync(new URL(approved, import.meta.url));
+  if (!actual.equals(source)) {
+    throw new Error(`V1 validation failed: published icon does not match approved black kit (${served}).`);
+  }
+}
+for (const iconPath of [
+  "/manifest.webmanifest", "/favicon.ico", "/icons/bracketmotion-icon.svg",
+  "/icons/favicon-16.png", "/icons/favicon-32.png", "/icons/icon-180.png",
+]) {
+  requireText(index, `href="${iconPath}${approvedIconVersion}"`, "current favicon/manifest link");
+}
+if (serviceWorker.includes('bracketmotion-shell-v3') ||
+    !serviceWorker.includes('const CACHE_NAME = "bracketmotion-shell-v4";')) {
+  throw new Error("V1 validation failed: stale icon service worker cache.");
+}
+for (const iconPath of [
+  "/manifest.webmanifest", "/favicon.ico", "/icons/bracketmotion-icon.svg",
+  "/icons/favicon-16.png", "/icons/favicon-32.png", "/icons/favicon-48.png",
+  "/icons/icon-180.png", "/icons/icon-192.png", "/icons/icon-512.png",
+]) {
+  requireText(serviceWorker, `"${iconPath}${approvedIconVersion}"`, "versioned cached icon");
+}
+for (const icon of manifest.icons) {
+  if (!icon.src.endsWith(approvedIconVersion)) {
+    throw new Error(`V1 validation failed: stale manifest icon URL (${icon.src}).`);
+  }
+}
+requireText(finalBrandMark, "BracketMotion black standalone mark", "final BracketMotion brand mark");
+if (finalBrandMark.includes("#6d4cf5")) {
+  throw new Error("V1 validation failed: temporary purple favicon artwork is still active.");
+}
+requireText(app, "NavigatorWithInstall", "modern browser install API");
+requireText(app, "beforeinstallprompt", "legacy browser install fallback");
+requireText(app, "installAvailable", "live install readiness state");
+requireText(app, "Preparing install…", "install dialog pending action");
+requireText(app, "Install BracketMotion", "install dialog primary action");
+if (app.includes('<img src="/icons/bracketmotion-icon.svg"')) {
+  throw new Error("V1 validation failed: favicon artwork must not be inserted into visible BracketMotion wordmarks.");
+}
+if (app.includes("Open web app")) {
+  throw new Error("V1 validation failed: install fallback must not imitate installation by navigating to the web app.");
+}
+if (!manifest.icons?.some((icon) => icon.sizes === "192x192")) {
+  throw new Error("V1 validation failed: 192x192 PWA icon missing.");
+}
+if (!manifest.icons?.some((icon) => icon.sizes === "512x512")) {
+  throw new Error("V1 validation failed: 512x512 PWA icon missing.");
+}
+requireText(serviceWorker, 'fetch("/app"', "first-install app-shell cache");
+requireText(serviceWorker, 'url.pathname.startsWith("/assets/")', "static asset cache");
+if (serviceWorker.includes("supabase.co")) {
+  throw new Error("V1 validation failed: service worker must not cache Supabase patient traffic.");
+}
+
+console.log(
+  `BracketMotion V1 validation passed: ${representativeFamilies.length}/6 clinician-guidance guard families, ${clinicalRecordInputs.length} clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, AI photo contract, ceph groups, and PWA invariants.`,
+);
