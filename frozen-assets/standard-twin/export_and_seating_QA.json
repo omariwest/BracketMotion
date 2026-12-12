@@ -1,0 +1,131 @@
+{
+  "Standard": {
+    "original_glb": {
+      "triangles": 14374,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "revised_glb": {
+      "triangles": 14374,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "full_mesh_position_set_matches": true,
+    "material_matches": true,
+    "moved_vertex_count": 352,
+    "gingival_vertex_delta": 0,
+    "bounds_delta": 0,
+    "roundtrip_import": true
+  },
+  "HookLeft": {
+    "original_glb": {
+      "triangles": 15938,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "revised_glb": {
+      "triangles": 15938,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "full_mesh_position_set_matches": true,
+    "material_matches": true,
+    "moved_vertex_count": 352,
+    "gingival_vertex_delta": 0,
+    "bounds_delta": 0,
+    "roundtrip_import": true
+  },
+  "HookRight": {
+    "original_glb": {
+      "triangles": 15938,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "revised_glb": {
+      "triangles": 15938,
+      "zero_area": 2,
+      "degenerate_centers": [
+        [
+          0.0,
+          -6.029844284057617,
+          -8.59999942779541
+        ],
+        [
+          0.0,
+          6.029844284057617,
+          -8.59999942779541
+        ]
+      ]
+    },
+    "full_mesh_position_set_matches": true,
+    "material_matches": true,
+    "moved_vertex_count": 352,
+    "gingival_vertex_delta": 0,
+    "bounds_delta": 0,
+    "roundtrip_import": true
+  },
+  "FDI11": {
+    "matrix_entry_error": 0.0,
+    "slot_displacement": 0.0,
+    "paired_samples": 9232,
+    "max_contact_gap_difference": 0.0,
+    "median_gap": 0.034440356568666175,
+    "within_point_one": 9138,
+    "penetrating": 2733
+  }
+}

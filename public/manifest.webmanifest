@@ -1,0 +1,32 @@
+{
+  "id": "/app",
+  "name": "BracketMotion",
+  "short_name": "BracketMotion",
+  "description": "Patient-specific orthodontic treatment planning and fixed-appliance mechanics visualization.",
+  "start_url": "/app",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f4f5f7",
+  "theme_color": "#000000",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png?v=black-20261128",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png?v=black-20261128",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/bracketmotion-icon.svg?v=black-20261128",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
