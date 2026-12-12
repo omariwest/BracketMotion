@@ -1,0 +1,194 @@
+{
+  "gate": "D2R3B-R1 / founder review pending",
+  "case_sha256": "9c0a70b4bdf0ef6ecb91dfd742ea325a13c0591f341dbac5ad26f408fa954091",
+  "body_source_sha256": "e9a56d0c9afa0b22acadaf068fb5ddbe32e9d8811b6577c42d94af82e61357f6",
+  "units": "Body and hook in bracket-local units. Seating in uncalibrated case units.",
+  "proof": {
+    "14": {
+      "world_matrix": [
+        [
+          -0.05672559142112732,
+          -0.11212782561779022,
+          -0.012994136661291122,
+          -23.081865310668945
+        ],
+        [
+          0.11287824809551239,
+          -0.05634848028421402,
+          -0.006530044600367546,
+          -2.375591516494751
+        ],
+        [
+          3.8338909824631173e-10,
+          -0.014542663469910622,
+          0.1254902333021164,
+          -0.5722801089286804
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "max_matrix_delta": 1.4901161193847656e-08,
+      "export_sha256": "271272e9a1af99d9ddb4e84f6e823b571af2c8fe1bb402b3350c043269ea19b1"
+    },
+    "15": {
+      "world_matrix": [
+        [
+          -0.043369464576244354,
+          -0.11734013259410858,
+          -0.017597466707229614,
+          -25.60064125061035
+        ],
+        [
+          0.1186523288488388,
+          -0.04288983717560768,
+          -0.006432177033275366,
+          3.636279582977295
+        ],
+        [
+          8.155192077197171e-10,
+          -0.018736159428954124,
+          0.12493296712636948,
+          -0.9149006605148315
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "max_matrix_delta": 1.4901161193847656e-08,
+      "export_sha256": "271272e9a1af99d9ddb4e84f6e823b571af2c8fe1bb402b3350c043269ea19b1"
+    }
+  },
+  "exports": {
+    "Right": {
+      "sha256": "271272e9a1af99d9ddb4e84f6e823b571af2c8fe1bb402b3350c043269ea19b1",
+      "triangles": 18450,
+      "connected_shells": 1,
+      "nonmanifold": 0,
+      "winding_errors": 0,
+      "loose_vertices": 0,
+      "nonadjacent_crossings": 0,
+      "min_area": 1.076245894182648e-06,
+      "roundtrip_oriented_triangles": true,
+      "material": "BracketMotion_Satin_Steel.001"
+    },
+    "Left": {
+      "sha256": "dc496fd85bb57931bd43461621530c6aeb04ad7c0d2d636d25bc4c8b04f10177",
+      "triangles": 18450,
+      "connected_shells": 1,
+      "nonmanifold": 0,
+      "winding_errors": 0,
+      "loose_vertices": 0,
+      "nonadjacent_crossings": 0,
+      "min_area": 1.0762480542325648e-06,
+      "roundtrip_oriented_triangles": true,
+      "material": "BracketMotion_Satin_Steel.002"
+    }
+  },
+  "diagnosis": "Inherited paired bridge recess in the D2R2 casting. D2R3B vertex relaxation distorts its bevel corners. The defect is present in ray intersections before triangulation and export. The baseline build had zero boundary edges to fill.",
+  "bridge": {
+    "-1": [
+      {
+        "abs_z": 3.95,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256000518798828
+      },
+      {
+        "abs_z": 4.5,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256000518798828
+      },
+      {
+        "abs_z": 5.08,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256000518798828
+      },
+      {
+        "abs_z": 5.75,
+        "before_center": 8.255331039428711,
+        "after_center": 9.408000946044922
+      },
+      {
+        "abs_z": 6.15,
+        "before_center": 8.255722045898438,
+        "after_center": 9.408000946044922
+      }
+    ],
+    "1": [
+      {
+        "abs_z": 3.95,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256000518798828
+      },
+      {
+        "abs_z": 4.5,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256000518798828
+      },
+      {
+        "abs_z": 5.08,
+        "before_center": 5.952001571655273,
+        "after_center": 8.256002426147461
+      },
+      {
+        "abs_z": 5.75,
+        "before_center": 8.255331039428711,
+        "after_center": 9.408000946044922
+      },
+      {
+        "abs_z": 6.15,
+        "before_center": 8.255722045898438,
+        "after_center": 9.408000946044922
+      }
+    ]
+  },
+  "exterior": [
+    {
+      "difference_triangles": 1478,
+      "max_exterior_distance": 1.3394599669790594e-06
+    },
+    {
+      "difference_triangles": 1746,
+      "max_exterior_distance": 1.499020894233332e-06
+    }
+  ],
+  "identical_oriented_triangles": 16704,
+  "max_slot_floor_lip_delta": 2.384185791015625e-07,
+  "inherited_body_WHD": [
+    22.295000076293945,
+    24.02400016784668,
+    15.716575145721436
+  ],
+  "inherited_hook": {
+    "straight_shaft_diameter": 2.360000628455127,
+    "cylindrical_length": 4.07,
+    "deck_to_apex": 6.659999847412109,
+    "cap_width_depth_height": [
+      4.680000305175781,
+      4.039999961853027,
+      2.039999008178711
+    ],
+    "shaft_to_slot_deg": 90.0,
+    "axis": [
+      0.0,
+      0.0,
+      1.0
+    ],
+    "right_anchor": [
+      8.0,
+      7.9,
+      11.719144821166992
+    ],
+    "left_anchor": [
+      -8.0,
+      7.9,
+      11.719144821166992
+    ]
+  }
+}

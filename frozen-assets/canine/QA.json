@@ -1,0 +1,166 @@
+{
+  "gate": "D2R3A-R7 / pending founder visual approval",
+  "resolved_fdi13_placement": "D:\\Business\\BracketMotion\\BracketMotion\\BracketMotion_D3\\D5B_FDI13\\FDI13_Placement.json",
+  "nonadjacent_triangle_crossings": 0,
+  "variants": {
+    "Right": {
+      "triangles": 44674,
+      "min_triangle_area": 1.862645149230957e-09,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "loose_vertices": 0,
+      "connected_shells": 1,
+      "round_trip_positions_triangles_identity": true,
+      "sha256": "cc6c3f7c8f48ebd400d69f927507a8c8977e6055ece0ea89b8fdc443c5a82280"
+    },
+    "Left": {
+      "triangles": 44674,
+      "min_triangle_area": 3.259629011154175e-09,
+      "nonmanifold_edges": 0,
+      "winding_errors": 0,
+      "loose_vertices": 0,
+      "connected_shells": 1,
+      "round_trip_positions_triangles_identity": true,
+      "sha256": "64cf2d428b64c01e4611a3a0f513c9371b03246d1654ca049a651c4b393e0ec7"
+    }
+  },
+  "steel": {
+    "metallic": 1.0,
+    "roughness": 0.23999999463558197
+  },
+  "unchanged_body_triangles": {
+    "Right": 43158,
+    "Left": 43158
+  },
+  "tip": {
+    "wall_points": [
+      [
+        -10.8892822265625,
+        8.0,
+        -8.0
+      ],
+      [
+        -9.913280487060547,
+        8.0,
+        8.0
+      ]
+    ],
+    "slot_floor_points": [
+      [
+        -6.0,
+        4.80000114440918,
+        -0.21049737930297852
+      ],
+      [
+        6.0,
+        4.799999237060547,
+        0.21049737930297852
+      ]
+    ],
+    "wall_to_slot_degrees": 84.49999950551457,
+    "departure_from_square_deg": 5.500000494485434
+  },
+  "hook_local_dimensions": {
+    "stem_length": 7.9,
+    "stem_diameter": 2.36,
+    "button_diameter": 4.68,
+    "button_facial_depth": 4.04,
+    "flare_start_axial": 6.72
+  },
+  "measured_cap_extents": {
+    "mesiodistal": 4.679999828338623,
+    "facial": 4.039999485015869
+  },
+  "measured_shaft_widths": {
+    "4.1": 2.359999388533297,
+    "5.75": 2.3599999516678305,
+    "6.7": 2.3600000096781777
+  },
+  "hook_angles_deg": {
+    "to_slot": 84.49999950551457,
+    "to_body": 0.0
+  },
+  "pad_land_sag_local": {
+    "at_x_plus_minus_9_z0": 0.8505,
+    "at_z_plus_minus_12_mean_x0": 0.4608000000000001
+  },
+  "floor_to_pad_land_depth_at_x0": {
+    "-10": 7.12,
+    "0": 6.62,
+    "10": 6.76
+  },
+  "slot_clearance_local_at_y8": 5.243223667144775,
+  "proof": {
+    "case_sha256": "9c0a70b4bdf0ef6ecb91dfd742ea325a13c0591f341dbac5ad26f408fa954091",
+    "units": "uncalibrated reconstruction units",
+    "method": "Uniform 0.3 local XZ grid, first hit within bonding-surface relief envelope, signed pad minus enamel along D5B crown facial axis. R5 proof transform retained.",
+    "samples": 6728,
+    "preseat_min_median_max": [
+      0.0001987489958992228,
+      0.052211130037903786,
+      0.14428380131721497
+    ],
+    "facial_translation": 0.0,
+    "min_p05_median_p95_max": [
+      0.0001987489958992228,
+      0.01525732083246112,
+      0.052211130037903786,
+      0.10010059326887125,
+      0.14428380131721497
+    ],
+    "within_abs_010": 6391,
+    "penetrating": 0,
+    "wing_reference_to_D5B_long_axis_deg": 0.0,
+    "slot_world": [
+      -19.127843856811523,
+      -9.15924072265625,
+      0.07850717008113861
+    ],
+    "target_offset": {
+      "distal": 1.8347054719924927e-07,
+      "facial": -0.01383933611214161,
+      "gingival": -1.4901161193847656e-08
+    },
+    "hook_minus_slot": {
+      "distal": 1.0290739238262177,
+      "facial": 0.36298736929893494,
+      "gingival": 2.4228994846343994
+    },
+    "world_matrix": [
+      [
+        -0.06906842440366745,
+        -0.10575434565544128,
+        0.0022087888792157173,
+        -18.620222091674805
+      ],
+      [
+        0.10568621009588242,
+        -0.06910333782434464,
+        -0.003802935592830181,
+        -8.827545166015625
+      ],
+      [
+        0.004391762427985668,
+        -0.00023133205831982195,
+        0.12625348567962646,
+        0.07961756736040115
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "slot_to_arch_deg": 5.653363797718833
+  },
+  "R5_hook_local_dimensions": {
+    "stem_length": 7.9,
+    "stem_diameter": 2.7,
+    "button_diameter": 3.8
+  },
+  "R5_hook_angles_deg": {
+    "to_slot": 84.49999950551457,
+    "to_body": 0.0
+  }
+}

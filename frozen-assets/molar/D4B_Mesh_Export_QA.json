@@ -1,0 +1,188 @@
+{
+  "master": "C:\\Users\\HP Elitebook 830 G7\\Desktop\\BracketMotion_D4\\BracketMotion_D4A_Master.blend",
+  "master_sha256": "93846cd3a4353d8016d208843e16fb39ee4bf325a9dc8b1d8cbe5faf52715df3",
+  "approved_D4A_glb_sha256": "1269ef9d178b2e5f1d3318f0db258f03383f305dde0e83ce21f3c432e883eb55",
+  "fresh_master_export_matches_approved_positions_normals_oriented_faces_material": true,
+  "side_convention": "Canonical upper arch, patient side. The approved +X mesial frame is the upper-right reference. The upper-left reference has -X mesial. D5 must resolve tooth-frame handedness when assigning either asset across arches.",
+  "units": "nominal D2R2 visual units",
+  "family": "Two hands, each shared by first and second molars, unit scale.",
+  "reflection": "Local X negated; triangle winding reversed; reflected vertex normals retained exactly. No negative node scale.",
+  "blender_anchor": [
+    0.0,
+    6.800000190734863,
+    0.0
+  ],
+  "glTF_anchor": [
+    0,
+    0,
+    -6.8
+  ],
+  "base_mesh": {
+    "vertices": 11750,
+    "triangles": 23500,
+    "components": 1,
+    "euler": 0,
+    "signed_volume": 4265.01111,
+    "nonmanifold_edges": 0,
+    "inconsistent_winding": 0,
+    "loose_vertices": 0,
+    "degenerate_triangles": 0,
+    "nonadjacent_self_intersections": 0,
+    "clear_probes_from_each_end": [
+      81,
+      81
+    ],
+    "lumen_wall_distances_plusY_minusY_plusZ_minusZ_at_distal_mid_mesial": [
+      [
+        3.1601,
+        3.15999,
+        2.79995,
+        2.80008
+      ],
+      [
+        3.16007,
+        3.15999,
+        2.79996,
+        2.80005
+      ],
+      [
+        3.16006,
+        3.15998,
+        2.79999,
+        2.80008
+      ]
+    ],
+    "distal_hook_probe_hit_Blender": [
+      -13.199999809265137,
+      10.571817398071289,
+      -11.649999618530273
+    ],
+    "opposite_side_hook_probe_clear": true
+  },
+  "hands": {
+    "Right": {
+      "vertices": 11750,
+      "triangles": 23500,
+      "components": 1,
+      "euler": 0,
+      "signed_volume": 4265.01111,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding": 0,
+      "loose_vertices": 0,
+      "degenerate_triangles": 0,
+      "nonadjacent_self_intersections": 0,
+      "clear_probes_from_each_end": [
+        81,
+        81
+      ],
+      "lumen_wall_distances_plusY_minusY_plusZ_minusZ_at_distal_mid_mesial": [
+        [
+          3.1601,
+          3.15999,
+          2.79995,
+          2.80008
+        ],
+        [
+          3.16007,
+          3.15999,
+          2.79996,
+          2.80005
+        ],
+        [
+          3.16006,
+          3.15998,
+          2.79999,
+          2.80008
+        ]
+      ],
+      "distal_hook_probe_hit_Blender": [
+        -13.199999809265137,
+        10.571817398071289,
+        -11.649999618530273
+      ],
+      "opposite_side_hook_probe_clear": true,
+      "file": "BracketMotion_D4B_Molar_Tube_Right.glb",
+      "sha256": "cdcbe3145986fe28b1f8893fa191c439eff932ae3a92a401e99e8b6ca6a02313",
+      "glb_bytes": 424552,
+      "blender_mesial_X_sign": 1,
+      "blender_distal_X_sign": -1,
+      "blender_gingival_Z_sign": -1,
+      "physical_pad_rays": 2145,
+      "max_pad_relief_deviation": 0.0,
+      "max_exported_vertex_deviation_from_expected": 0,
+      "max_exported_normal_component_deviation_from_expected": 0,
+      "all_oriented_triangles_match_expected": true,
+      "material_matches_D4A": true,
+      "anchor_node": "D5_Lumen_Center",
+      "anchor_roundtrip_Blender": [
+        0.0,
+        6.800000190734863,
+        0.0
+      ],
+      "root_determinant": 1.0,
+      "byte_identical_on_second_independent_build": true
+    },
+    "Left": {
+      "vertices": 11750,
+      "triangles": 23500,
+      "components": 1,
+      "euler": 0,
+      "signed_volume": 4265.01111,
+      "nonmanifold_edges": 0,
+      "inconsistent_winding": 0,
+      "loose_vertices": 0,
+      "degenerate_triangles": 0,
+      "nonadjacent_self_intersections": 0,
+      "clear_probes_from_each_end": [
+        81,
+        81
+      ],
+      "lumen_wall_distances_plusY_minusY_plusZ_minusZ_at_distal_mid_mesial": [
+        [
+          3.1601,
+          3.15999,
+          2.79995,
+          2.80008
+        ],
+        [
+          3.16007,
+          3.15999,
+          2.79996,
+          2.80005
+        ],
+        [
+          3.16006,
+          3.15998,
+          2.79999,
+          2.80008
+        ]
+      ],
+      "distal_hook_probe_hit_Blender": [
+        13.199999809265137,
+        10.571817398071289,
+        -11.649999618530273
+      ],
+      "opposite_side_hook_probe_clear": true,
+      "file": "BracketMotion_D4B_Molar_Tube_Left.glb",
+      "sha256": "284144dc593ca32428b99e440a959b9a3dd302354c5a27749ff46d5588f221c2",
+      "glb_bytes": 424552,
+      "blender_mesial_X_sign": -1,
+      "blender_distal_X_sign": 1,
+      "blender_gingival_Z_sign": -1,
+      "physical_pad_rays": 2145,
+      "max_pad_relief_deviation": 5.7220458984375e-06,
+      "max_exported_vertex_deviation_from_expected": 0,
+      "max_exported_normal_component_deviation_from_expected": 0,
+      "all_oriented_triangles_match_expected": true,
+      "material_matches_D4A": true,
+      "anchor_node": "D5_Lumen_Center",
+      "anchor_roundtrip_Blender": [
+        0.0,
+        6.800000190734863,
+        0.0
+      ],
+      "root_determinant": 1.0,
+      "byte_identical_on_second_independent_build": true
+    }
+  }
+}

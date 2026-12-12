@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env.local
+public/models/*.onnx
+
+# Task 18 reconstruction research data, model outputs and isolated environments
+reconstruction/outputs/
+reconstruction/upstream/
+reconstruction/.venv/
+reconstruction/__pycache__/
+reconstruction/.pytest_cache/
