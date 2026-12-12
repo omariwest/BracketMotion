@@ -1,0 +1,51 @@
+name: BracketMotion Public Research Geometry QA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, migration-prep]
+    paths:
+      - reconstruction/**
+      - src/ClinicalViewer.tsx
+      - src/PhotoMatchWorkspace.tsx
+      - .github/workflows/research-geometry.yml
+
+permissions:
+  contents: read
+
+jobs:
+  public-research-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: "2"
+      OMP_NUM_THREADS: "2"
+      MPLBACKEND: Agg
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install isolated scientific mesh dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install --no-cache-dir             numpy==1.26.4 h5py==3.11.0 open3d==0.19.0             trimesh==4.5.3 matplotlib==3.9.2
+      - name: Verify source-only photo and FDI contract
+        run: python -m unittest discover -s reconstruction -p "test_*.py" -v
+      - name: Fetch pinned public research demo HDF5 results
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p reconstruction/outputs
+          for c in 0 1; do
+            curl --fail --location --retry 3 --silent --show-error               "https://raw.githubusercontent.com/SJTUzhou/3D-Teeth-Reconstruction-from-Five-Intra-oral-Images/4754279119ae871579b31877b2b24a308c73fc6d/demo/h5/demo-tag%3D$c.h5"               --output "reconstruction/outputs/demo-tag=$c.h5"
+            test "$(wc -c < "reconstruction/outputs/demo-tag=$c.h5")" -gt 1000000
+          done
+      - name: Reconstruct and validate public cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          for c in 0 1; do
+            python reconstruction/export_emopt.py               --h5 "reconstruction/outputs/demo-tag=$c.h5"               --glb "reconstruction/outputs/research-$c.glb"               --manifest "reconstruction/outputs/research-$c.json"               --max-faces 6000
+            python reconstruction/verify_saved_cases.py               --h5 "reconstruction/outputs/demo-tag=$c.h5"               --glb "reconstruction/outputs/research-$c.glb"               --manifest "reconstruction/outputs/research-$c.json"               --report "reconstruction/outputs/qa-$c.json"               --preview "reconstruction/outputs/mesh-only-$c.png"
+          done

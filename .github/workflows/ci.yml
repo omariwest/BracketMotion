@@ -1,0 +1,26 @@
+name: BracketMotion CI
+
+on:
+  push:
+    branches: [main, migration-prep]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  viewer-v1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install dependencies without changing repository state
+        run: npm install --ignore-scripts --no-package-lock --no-audit --no-fund
+      - name: Validate V1 contracts
+        run: npm run validate:v1
+      - name: TypeScript
+        run: ./node_modules/.bin/tsc -b

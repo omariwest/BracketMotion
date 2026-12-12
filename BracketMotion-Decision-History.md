@@ -1,0 +1,197 @@
+# BracketMotion — Decision History
+
+> This file preserves the reasons behind major project pivots.
+>
+> It is intentionally concise. Git history and `bracketmotion-archive-v135` contain the detailed evidence.
+
+## 1. Why the project exists
+
+BracketMotion grew out of the founder's interest in practical digital orthodontics, including earlier ImageJ/clinical-measurement work.
+
+The objective was never only “make a small website.” The founder wanted a real product that could become useful to clinicians and also demonstrate enough clinical/product/engineering ability to create future opportunities: employment in digital orthodontics, collaboration, research, sponsorship, strategic partnerships, or eventual commercial interest.
+
+Immediate revenue is therefore optional. A respected, useful product is the primary V1 success condition.
+
+## 2. Initial lesson — do not build a generic technology demo
+
+Early product exploration showed that simply reproducing complex orthodontic software or creating a feature-heavy CAD-style system would miss the opportunity.
+
+The adopted product principle became:
+
+**professional outcome-focused simplicity.**
+
+The product should help an orthodontist complete a recognizable job quickly, not force the clinician to become a CAD operator.
+
+## 3. Photo-first pivot
+
+The major product pivot was from scan/STL-first thinking to:
+
+**five standard intraoral photos → approximate 3D dentition → clinician correction → fixed-appliance visualization.**
+
+Why:
+
+- five intraoral photographs are already familiar clinical records;
+- mandatory scanner/STL workflows add friction and cost;
+- the founder wanted BracketMotion to be useful before requiring manufacturing-grade data;
+- the system can remain honest by presenting the output as a clinician-reviewed approximation rather than a scan.
+
+This is why STL/PLY is not the default V1 entry point.
+
+## 4. Clinical boundary
+
+The product is for visualization, communication and clinician-controlled exploration.
+
+It is not:
+
+- an indirect-bonding manufacturing system;
+- a digital impression replacement;
+- a force simulator;
+- an autonomous treatment planner;
+- a manufacturer-specific prescription engine.
+
+Unknown roots, bone, periodontal support, hidden surfaces and biologic response must not be invented.
+
+## 5. Five-photo reconstruction research
+
+The project investigated the MIT-licensed SJTU five-intraoral-image reconstruction work.
+
+The research pipeline proved that public examples could produce 28 separately named crown meshes and that a clinician could manually correct a reconstructed public case.
+
+The founder tested one public case and corrected only FDI 31 and 41 rotations in about 65 seconds, judging it usable after correction.
+
+That demonstrated workflow usefulness for one case, not scan-equivalent accuracy or general clinical validation.
+
+The retained product conclusion:
+
+**automation proposes the approximate model; the clinician must be able to correct it quickly.**
+
+## 6. Why the first appliance implementation was rejected
+
+The first browser appliance approach used procedural block/cylinder geometry.
+
+It technically worked, but the founder rejected the result because:
+
+- brackets looked toy-like and cheap;
+- family differences were visually weak;
+- tooth-face placement was poor;
+- the wire and attachments could sit unnaturally;
+- a technically passing build did not meet the quality expected from professional orthodontic software.
+
+A roughly decade-old public 3D braces reference still looked materially better, making it clear that “good enough because it compiles” was unacceptable.
+
+This was an important process correction: **visual quality became a real acceptance gate.**
+
+## 7. Why the AI-agent-team approach was abandoned
+
+Multiple-agent/team-style attempts created too much delegation overhead and did not produce reliable visual convergence.
+
+The working method changed to:
+
+**one assistant self-prompts → inspects evidence → makes one bounded correction → verifies technically → founder reviews visually → only then proceed.**
+
+This method produced better continuity and accountability.
+
+## 8. Blender-authored appliance pivot
+
+Instead of continuing to fight low-detail procedural bracket geometry, the project moved to original, generic Blender-authored appliance families.
+
+The guiding rule was not to copy a manufacturer's protected product or reconstruct paid competitor geometry.
+
+The result was a deliberately small generic family:
+
+- standard twin;
+- canine twin;
+- premolar twin;
+- molar buccal tube.
+
+The founder repeatedly rejected intermediate geometry until each family met the visual standard.
+
+## 9. Frozen appliance milestones
+
+The final accepted families are:
+
+- **D2R2** — standard twin;
+- **D2R3A-R7** — canine;
+- **D2R3B-R1** — premolar;
+- **D4B** — molar tube.
+
+The long R1–R7 canine iteration is historical evidence of refinement, not a reason to reopen earlier variants.
+
+These final meshes are now protected assets.
+
+## 10. Real-viewer integration
+
+D6 replaced the old procedural appliances in the real `ClinicalViewer.tsx` with the frozen GLB families.
+
+Important integration decisions:
+
+- use the real frozen meshes rather than duplicate procedural stand-ins;
+- use actual bracket slot / molar lumen landmarks for the wire;
+- keep appliance transforms relative to each live tooth so edited teeth carry their appliances;
+- preserve missing-tooth behavior;
+- map appliance families by tooth group;
+- preserve existing React Three Fiber / Three.js viewer architecture.
+
+The first integration passed builds but was visually rejected.
+
+## 11. D6 visual-correction sequence
+
+The browser review exposed several integration problems.
+
+### D6B-1
+The archwire had been ordered by global world X. In crowded/edited arches this could connect teeth in the wrong sequence.
+
+It was replaced with anatomical FDI ordering.
+
+### D6B-2
+Provisional appliance sizing/orientation/seating still had technical errors:
+
+- rotated world bounding boxes inflated width;
+- whole-arch centroid direction was a weak facial direction;
+- the rear rim of the GLB was incorrectly used as the enamel seating reference.
+
+These were replaced with:
+
+- real crown-vertex mesiodistal projection;
+- local neighbor-derived facial direction;
+- central bonding-pad seating against the crown surface.
+
+Build/CI passed; subsequent material and wire presentation work completed D6B, which the founder accepted on 11 December 2026.
+
+## 12. Current quality philosophy
+
+Do not reopen frozen geometry to solve a rendering problem.
+
+D6B is closed. D6C is deliberately separated into:
+
+1. bracket proportion calibration;
+2. crown long-axis / bracket orientation;
+3. whole-arch final visual calibration;
+4. only then natural tooth presentation and auxiliaries.
+
+This separation protects accepted work from being destabilized by unrelated visual corrections.
+
+## 13. Documentation lesson
+
+The project accumulated `Master-Project-Plan-v7` through `v135`, plus repeated handoffs and raw chat archives.
+
+That preserved evidence but made every new assistant spend too much context reconstructing the project before working.
+
+The new documentation model is:
+
+- `BRACKETMOTION-START-HERE.md` — takeover instructions;
+- `BracketMotion-Product-Identity.md` — stable product truth;
+- `BracketMotion-Current-State.md` — one living execution state;
+- `BracketMotion-Decision-History.md` — concise reasoning/history;
+- Git history + `bracketmotion-archive-v135` — deep archive.
+
+The raw chat ZIP remains optional historical evidence. Normal takeover reads only the latest three chats when supplied, not the entire archive.
+
+
+## 14. Standalone repository and domain
+
+On 12 December 2026, the founder purchased `bracketmotion.com` and created the dedicated GitHub repository `omariwest/BracketMotion`.
+
+Active development is moving permanently out of the DentAIstudy branch. The dedicated repository becomes the product source of truth; the old DentAIstudy BracketMotion branches remain historical fallback evidence only.
+
+The migration deliberately excludes old clinical-record imagery that is unnecessary for the product source. Frozen appliance masters, GLBs, reconstruction code, validation code and product documentation are retained.
