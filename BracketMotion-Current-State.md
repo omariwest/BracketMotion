@@ -147,19 +147,74 @@ Known remaining issues / review boundaries:
 - the public research crown reconstruction remains visibly faceted and must not drive unnecessary appliance redesign;
 - natural tooth color/material presentation remains a later task.
 
+## Current worker environment — ready
+
+The new bounded-worker setup is complete on the founder's Windows machine.
+
+- clean local clone: `D:\Business\BracketMotion\BracketMotion-live\BracketMotion`;
+- Codex is opened on this clone and has read `AGENTS.md` plus all four project handoff documents;
+- Antigravity is opened on the same clone and has independently read the same project documents;
+- both workers correctly identified `omariwest/BracketMotion` / `main`, the frozen appliance families and the D6C-2 gate;
+- Antigravity imported the existing Blender MCP as plugin `blender-mcp`;
+- Blender MCP was upgraded and verified at protocol `19`, addon `2.3`, connected to Blender `5.3.0`;
+- no worker should edit the same files/assets concurrently; use isolated task branches/worktrees once parallel editing begins.
+
+Worker roles are controlled, not autonomous:
+- lead assistant = director / task splitter / reviewer;
+- Codex = primary engineering/code inspection + implementation worker;
+- Antigravity = browser/visual inspection + second bounded worker, with Blender MCP available;
+- founder = final clinical/visual approval.
+
+## D6C-2R2 diagnosis completed — no implementation yet
+
+Independent visual and engineering diagnosis was completed after the D6C-2R1 rejection.
+
+### Antigravity visual findings
+
+Antigravity inspected the live preview itself in Front, Right, Left, Upper and Lower views.
+
+Most important orientation failures:
+- lower canines **43 and 33** show a symmetric long-axis failure: crowns visibly incline mesially while brackets remain too upright / counter-rotated;
+- upper molars **16 and 26** show visible tube-tip errors;
+- second molars **17, 27, 37 and 47** show repeated mesial/occlusal placement problems, with 47 also showing a stronger tip error;
+- lower molar **36** shows a milder tube-tip/centering problem;
+- **25** has a pronounced vertical/occlusal step, but this is a height/whole-arch issue and must not be mixed blindly into the current long-axis correction task.
+
+Placements reported as broadly acceptable and worth protecting include upper incisors 11/21/12, upper canines 13/23, lower incisors 31/32/41/42, lower first premolars 34/44, lower second premolar 35 and lower first molar 46.
+
+### Codex engineering findings
+
+Codex confirmed that `crownFacialLongAxis()` is not a true clinical crown-axis measurement. It projects **all crown vertices** into a 2D frame and derives a covariance/PCA-style dominant direction. Lingual geometry, occlusal anatomy, cusps, faceting and asymmetric reconstruction therefore influence an axis that should represent the visible facial clinical long axis.
+
+Founder-approved fixed matrices bypass the automatic orientation only for:
+- 11
+- 13
+- 14
+- 15
+- 16
+
+The remaining case-1 teeth still depend on automatic orientation logic.
+
+Codex initially proposed removing the PCA correction and falling back to the global gingival baseline. **That proposed fix is NOT approved** because the visual evidence on 33 and 43 proves that a globally upright bracket would preserve an existing clinical long-axis error.
+
 ## Next allowed task
 
-### D6C-2R2 — diagnose before correcting
+### D6C-2R2 — facial-surface axis investigation only
 
-Do not make another blind orientation tweak.
+Do **not** implement yet.
 
-First:
-- independently identify the visibly misaligned teeth and the direction of correction from the live browser case;
-- inspect the current `crownFacialLongAxis` / placement logic and explain why it disagrees with the visible facial crown axis;
-- compare the fixed founder-approved case-1 matrices with heuristic-driven teeth;
-- only then implement one bounded replacement/correction strategy.
+The next worker task is a read-only Codex engineering investigation:
 
-The next implementation must be visually reviewed by the founder before D6C-3.
+- determine whether the existing per-tooth `outward` facial direction can isolate a robust facial/buccal subset of crown vertices;
+- project only that facial subset into the mesiodistal/vertical plane;
+- evaluate whether a long-axis estimate from that facial subset better represents the visible clinical crown axis;
+- define a confidence/rejection rule for insufficient or ambiguous facial subsets;
+- preserve the approved matrices, D6C-1 scale, slot/lumen anchoring, frozen appliance geometry and tooth-relative behavior;
+- inspect actual case-1 geometry if useful, but do not modify source files or Blender.
+
+Do not replace the rejected PCA method with global vertical or another unvalidated heuristic.
+
+Only after this investigation is reviewed should one bounded implementation be assigned. The next implementation must then pass founder browser visual review before D6C-3.
 
 D6C-3 remains blocked.
 
@@ -246,4 +301,4 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Active repository is `omariwest/BracketMotion` / `main`, production is connected through the dedicated Vercel project at `https://bracketmotion.com`, and the domain cutover is complete. D6C-2R1 was rejected on founder visual review. The current task is D6C-2R2 diagnosis-first orientation correction; do not advance to D6C-3 until a replacement passes founder visual approval.**
+**Active repository is `omariwest/BracketMotion` / `main`. Codex, Antigravity and Blender MCP are aligned and ready. D6C-2R1 is rejected; independent visual/code diagnosis is complete. The immediate next task is a read-only Codex investigation of a facial-surface-only crown long-axis method using the existing `outward` direction. Do not implement, do not fall back to global vertical, and do not advance to D6C-3 until a replacement later passes founder visual approval.**

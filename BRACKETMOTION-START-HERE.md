@@ -39,6 +39,25 @@ Engineering rules:
 - Do not create a second renderer, duplicate state system, or parallel implementation unless absolutely necessary.
 - Finish a bounded task cleanly rather than leaving a knowingly temporary hack for “later”.
 
+
+
+## Current controlled-worker setup
+
+As of 14 December 2026 the founder uses a controlled two-worker local setup, not a free-running multi-agent team.
+
+- **Lead assistant:** director, architecture/task splitter, reviewer and GitHub/Vercel controller.
+- **Codex:** primary engineering/code worker.
+- **Antigravity:** browser/visual inspection and second bounded worker; Blender MCP is available.
+- **Founder:** final clinical/visual approval.
+- **Shared rules:** root `AGENTS.md` applies to both workers.
+- **Parallel safety:** never let both workers edit the same file, Blender source or exported asset concurrently. Use isolated branches/worktrees for concurrent implementation.
+
+Current local clone on the founder's Windows machine:
+
+`D:\Business\BracketMotion\BracketMotion-live\BracketMotion`
+
+Both workers are already aligned to the project documents. Do not waste a new chat repeating setup unless the local environment is actually missing.
+
 ## Read these files, in this order
 
 1. `BracketMotion-Product-Identity.md`

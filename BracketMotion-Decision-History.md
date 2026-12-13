@@ -213,3 +213,24 @@ On 13 December 2026 the founder rejected D6C-2R1 after browser review. Multiple 
 The important process lesson is that the replacement must not be another blind numerical tweak. D6C-2R1 used a confidence-gated whole-crown silhouette/PCA-style estimate. That still allows non-facial crown geometry, faceting and asymmetric reconstruction artifacts to influence the estimated axis, so a technically bounded 10-degree correction can remain clinically wrong.
 
 The next task is D6C-2R2 and begins with independent visual/code diagnosis before implementation. Frozen appliance geometry, D6B materials/wire and D6C-1 proportions remain protected.
+
+
+## 17. Controlled dual-worker workflow — visual eyes plus code eyes
+
+After D6C-2R1 was rejected, the founder deliberately changed the execution method again.
+
+This is **not** a return to the earlier autonomous AI-agent team that created delegation noise. The new method is centrally directed:
+
+- the lead assistant owns scope, architecture and task assignment;
+- Codex acts as the primary engineering/code worker;
+- Antigravity acts as an independent browser/visual inspector and second bounded worker, with Blender MCP available;
+- only one worker owns an implementation area at a time;
+- founder clinical/visual approval remains the gate.
+
+The first use of this method exposed a concrete advantage. Antigravity independently saw symmetric lower-canine long-axis errors and molar placement/orientation problems in the live browser. Codex independently traced the failure to the whole-crown PCA-style `crownFacialLongAxis()` heuristic. The lead assistant then rejected Codex's first proposed fallback to global vertical because it contradicted the visual evidence on 33 and 43 **before any code was changed**.
+
+The retained lesson is:
+
+**visual evidence and engineering reasoning must agree before implementation.**
+
+For D6C-2R2, diagnosis is complete. The next step is a read-only investigation of whether the existing facial `outward` direction can isolate a facial crown-vertex subset for a more clinically meaningful long-axis estimate.
