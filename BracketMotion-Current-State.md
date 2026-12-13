@@ -42,6 +42,10 @@ Completed on 13 December 2026.
 
 Infrastructure no longer blocks clinical visual work.
 
+### Deferred housekeeping — CephViT release hosting
+
+The verified CephViT ONNX browser model is still hosted as a GitHub Release asset in `omariwest/dentaistudy-site` and is fetched by `scripts/fetch-ceph-model.mjs` using fixed size/SHA verification. This is intentional for now: it is stable, it does not couple the model to the BracketMotion Supabase/Gemini clinical-reasoning function, and moving the binary adds avoidable migration work/risk while core product gates remain unfinished. Re-home the release asset into `omariwest/BracketMotion` only after the site is otherwise complete, then verify identical bytes/build behavior before retiring the legacy release.
+
 ## Last completed clinical task — D6C-2R1
 
 Implemented on 11 December 2026. **Engineering/build complete; founder browser visual approval pending.**

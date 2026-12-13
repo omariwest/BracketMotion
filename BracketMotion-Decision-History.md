@@ -195,3 +195,12 @@ On 12 December 2026, the founder purchased `bracketmotion.com` and created the d
 Active development is moving permanently out of the DentAIstudy branch. The dedicated repository becomes the product source of truth; the old DentAIstudy BracketMotion branches remain historical fallback evidence only.
 
 The migration deliberately excludes old clinical-record imagery that is unnecessary for the product source. Frozen appliance masters, GLBs, reconstruction code, validation code and product documentation are retained.
+
+
+## 15. CephViT release hosting is temporarily retained in DentAIstudy
+
+The browser CephViT ONNX model currently remains hosted as the `cephvit-web-v1` GitHub Release asset in `omariwest/dentaistudy-site`.
+
+This is a temporary hosting dependency only. The BracketMotion browser downloads the verified model during build, while the dedicated Supabase `bracketmotion-clinical-reasoning` Edge Function separately handles Gemini-based modality/clinical review and does not host or execute CephViT.
+
+The founder chose to defer moving the 90 MB release asset until the main site is otherwise complete. Reason: the current asset is stable and hash-verified, and migrating it now adds housekeeping work and unnecessary breakage risk without advancing the current clinical/visual gates. When migrated later, copy first, verify identical size/SHA and production behavior, then retire the legacy release only after success.
