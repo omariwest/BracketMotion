@@ -12,11 +12,11 @@
 
 ## Current gate
 
-**Repository migration is COMPLETE. Domain/Vercel cutover remains before clinical visual work resumes. D6C-2R1 remains open and is not yet frozen.**
+**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 remains open and is not yet frozen.**
 
 On 12 December 2026, active BracketMotion source moved to `omariwest/BracketMotion` on `main`; standalone GitHub CI passed. The old DentAIstudy `bracketmotion` branch is now historical fallback only. The founder owns `bracketmotion.com`.
 
-Vercel cutover is currently blocked only because the Vercel GitHub App has not yet been granted access to the new repository. Once that repository permission is enabled, create/link the dedicated `bracketmotion` Vercel project, attach `bracketmotion.com` + `www.bracketmotion.com`, then complete Namecheap DNS. After infrastructure is stable, visual development resumes with the planned Blender-capable worker workflow.
+Production infrastructure cutover completed on 13 December 2026. The dedicated Vercel project, custom domains, Namecheap DNS and TLS are now configured. Visual development may resume with the planned Blender-capable worker workflow.
 
 **D6C-2R1 — repeat long-axis / bracket orientation correction — ENGINEERING COMPLETE; FOUNDER BROWSER VISUAL APPROVAL PENDING.**
 
@@ -26,7 +26,23 @@ The first D6C-2 attempt was **REJECTED by the founder on 11 December 2026** afte
 
 D6B remains **PASSED**.
 
-## Last completed task — D6C-2R1
+## Last completed infrastructure task — standalone production cutover
+
+Completed on 13 December 2026.
+
+- Vercel GitHub App access is installed for the standalone repository;
+- dedicated Vercel project `bracketmotion` is linked to `omariwest/BracketMotion` / `main`;
+- initial standalone production deployment from commit `15b99a67eeba774a46c34be95dff0290b468f170` reached **READY**;
+- `bracketmotion.com` is the primary custom domain;
+- `www.bracketmotion.com` is verified and configured as an HTTP 308 redirect to the apex domain;
+- Namecheap apex DNS uses Vercel A records `216.198.79.1` and `64.29.17.1`;
+- Namecheap `www` uses CNAME `b98dc2277ec4e071.vercel-dns-017.com`;
+- existing Zoho verification, SPF, DKIM and MX records were preserved;
+- Vercel reports both custom domains correctly configured and has auto-renewing TLS certificates for both hostnames.
+
+Infrastructure no longer blocks clinical visual work.
+
+## Last completed clinical task — D6C-2R1
 
 Implemented on 11 December 2026. **Engineering/build complete; founder browser visual approval pending.**
 
@@ -224,4 +240,4 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Active repository is now `omariwest/BracketMotion` / `main`. First verify the Vercel GitHub App can access this repository, create/link the dedicated Vercel project, attach `bracketmotion.com` and `www.bracketmotion.com`, and verify DNS. D6C-2R1 remains open. After infrastructure is stable, resume visual development using the new Blender-capable execution workflow.**
+**Active repository is `omariwest/BracketMotion` / `main`, production is connected through the dedicated Vercel project at `https://bracketmotion.com`, and the domain cutover is complete. D6C-2R1 remains open for founder browser visual approval. Resume visual development using the bounded Blender-capable worker workflow; do not advance to D6C-3 until D6C-2R1 is approved.**

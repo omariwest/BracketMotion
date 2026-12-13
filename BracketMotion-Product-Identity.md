@@ -4,7 +4,7 @@
 > **Status:** Photo-first, clinician-reviewed product direction is active. Five-photo reconstruction has demonstrated limited public-case correction feasibility; frozen appliance families are integrated into the real viewer, D6B is founder-approved, and D6C full-arch visual calibration is active. STL/PLY is not the default V1 workflow.  
 > **Product:** BracketMotion  
 > **Positioning:** *Five intraoral photos → clinician-reviewed 3D illustration → clear fixed-appliance treatment options and mechanics.*  
-> **Task execution:** `BracketMotion-Current-State.md` is the single living execution source of truth on the `bracketmotion` branch.  
+> **Task execution:** `BracketMotion-Current-State.md` is the single living execution source of truth on `omariwest/BracketMotion` branch `main`.  
 > **Takeover:** Read `BRACKETMOTION-START-HERE.md` first. Historical master plans are preserved only in Git history and the `bracketmotion-archive-v135` snapshot.
 
 ## Why BracketMotion exists
@@ -106,7 +106,7 @@ Reuse is a product/implementation decision; do **not** blindly import DentAIstud
 
 - **Development repository:** `omariwest/BracketMotion`; stable branch **`main`**. Execution agents should use isolated task branches/worktrees so parallel work cannot collide.
 - **App source:** repository root — React/TypeScript, Vite, Three.js / React Three Fiber, existing shared UI patterns.
-- **Domain:** `bracketmotion.com`, purchased by the founder on 12 December 2026. **Deployment:** dedicated Vercel project/cutover is the active infrastructure step; the former `bracketmotion-preview` project remains legacy preview infrastructure until the new deployment is verified.
+- **Domain:** `bracketmotion.com`, purchased by the founder on 12 December 2026. **Deployment:** the dedicated Vercel project `bracketmotion` is connected to `omariwest/BracketMotion` / `main`; `bracketmotion.com` is the primary production domain and `www.bracketmotion.com` redirects to it. The former `bracketmotion-preview` project is legacy preview infrastructure only.
 - **Official V1 clinical desktop target:** Windows and macOS in current Chrome/Edge; browser use or optional installed PWA. Phone UI must not break or overflow, but full mobile 3D planning is not a V1 requirement.
 - **Supabase (current implementation):** temporarily shares DentAIstudy authentication and Supabase infrastructure while keeping case records owner-scoped. The proposed photos must not be ingested or stored as real patient data before consent, appropriate healthcare data handling, retention controls and actual upload security are assessed.
 - **Gemini (current implementation):** BracketMotion's dedicated `bracketmotion-clinical-reasoning` Edge Function uses a shared server-side key. Gemini should not be assumed capable of dependable tooth geometry reconstruction; the five-photo fitting method requires separate feasibility work. No patient photos sent to third-party AI by default.
