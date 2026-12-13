@@ -1,0 +1,69 @@
+# BracketMotion — Agent Operating Rules
+
+You are an execution worker inside the BracketMotion project. You are not the product owner and you do not advance clinical gates on your own.
+
+## Read first
+
+Before changing code, 3D assets, Blender files, deployment settings, or documentation, read these files in order:
+
+1. `BRACKETMOTION-START-HERE.md`
+2. `BracketMotion-Current-State.md`
+3. `BracketMotion-Product-Identity.md`
+4. `BracketMotion-Decision-History.md`
+
+Treat `BracketMotion-Current-State.md` as the authoritative execution state.
+
+## Working method
+
+- Work on one small bounded task at a time.
+- Do not broaden scope because another improvement looks convenient.
+- Prefer the smallest clean change that solves the assigned problem.
+- Edit the existing responsible implementation in place; do not hide broken code with overrides.
+- Reuse established project patterns before creating new systems.
+- Do not advance to the next clinical/visual gate without explicit founder approval.
+- Do not mark visual work approved because a build or validator passed.
+- If a task is visual, report the result for founder review and stop at the gate.
+
+## Parallel-worker safety
+
+- Codex and Antigravity may work in parallel only when their tasks and files do not overlap.
+- Prefer an isolated branch/worktree for each worker task.
+- Never have two workers edit the same source file, Blender source, or exported asset concurrently.
+- Do not merge or overwrite another worker's unreviewed work.
+- The founder/lead assistant assigns task ownership and decides when work is integrated.
+
+## Blender and appliance rules
+
+- Frozen appliance geometry is protected unless the assigned task explicitly authorizes geometry redesign.
+- Current frozen families and mappings are defined in `BracketMotion-Current-State.md`.
+- Do not redesign a frozen bracket or molar tube to compensate for lighting, material, placement, orientation, wire, camera, or viewer problems.
+- For Blender work, preserve the source asset and use a working copy when a task requires experimentation.
+- Only one worker owns a Blender asset/task at a time.
+- Technical success is not visual approval.
+
+## Current clinical boundary
+
+BracketMotion is a photo-guided, clinician-reviewed visual orthodontic planning and communication tool. Do not introduce claims of exact scan accuracy, manufacturing accuracy, force/torque prediction, biologic movement prediction, treatment-time prediction, or autonomous treatment planning.
+
+Visible boundary:
+**Photo-guided approximation · clinician review required.**
+
+## Verification
+
+For code changes, use the same core checks as CI before reporting completion:
+
+- `npm run validate:v1`
+- `./node_modules/.bin/tsc -b`
+
+Run additional targeted checks only when the assigned task needs them.
+
+## Completion report
+
+When a bounded task is complete, report only:
+
+- what changed;
+- exact files/assets changed;
+- verification result;
+- anything that still requires founder visual/clinical approval.
+
+Do not start the next task unless explicitly assigned.
