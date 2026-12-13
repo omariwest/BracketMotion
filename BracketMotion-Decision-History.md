@@ -204,3 +204,12 @@ The browser CephViT ONNX model currently remains hosted as the `cephvit-web-v1` 
 This is a temporary hosting dependency only. The BracketMotion browser downloads the verified model during build, while the dedicated Supabase `bracketmotion-clinical-reasoning` Edge Function separately handles Gemini-based modality/clinical review and does not host or execute CephViT.
 
 The founder chose to defer moving the 90 MB release asset until the main site is otherwise complete. Reason: the current asset is stable and hash-verified, and migrating it now adds housekeeping work and unnecessary breakage risk without advancing the current clinical/visual gates. When migrated later, copy first, verify identical size/SHA and production behavior, then retire the legacy release only after success.
+
+
+## 16. D6C-2R1 rejection — diagnosis before another correction
+
+On 13 December 2026 the founder rejected D6C-2R1 after browser review. Multiple brackets remained visibly misaligned with the clinical long axis of their crowns.
+
+The important process lesson is that the replacement must not be another blind numerical tweak. D6C-2R1 used a confidence-gated whole-crown silhouette/PCA-style estimate. That still allows non-facial crown geometry, faceting and asymmetric reconstruction artifacts to influence the estimated axis, so a technically bounded 10-degree correction can remain clinically wrong.
+
+The next task is D6C-2R2 and begins with independent visual/code diagnosis before implementation. Frozen appliance geometry, D6B materials/wire and D6C-1 proportions remain protected.

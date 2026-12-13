@@ -12,13 +12,13 @@
 
 ## Current gate
 
-**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 remains open and is not yet frozen.**
+**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 was REJECTED by the founder on 13 December 2026. D6C-2R2 diagnosis is the current task.**
 
 On 12 December 2026, active BracketMotion source moved to `omariwest/BracketMotion` on `main`; standalone GitHub CI passed. The old DentAIstudy `bracketmotion` branch is now historical fallback only. The founder owns `bracketmotion.com`.
 
 Production infrastructure cutover completed on 13 December 2026. The dedicated Vercel project, custom domains, Namecheap DNS and TLS are now configured. Visual development may resume with the planned Blender-capable worker workflow.
 
-**D6C-2R1 — repeat long-axis / bracket orientation correction — ENGINEERING COMPLETE; FOUNDER BROWSER VISUAL APPROVAL PENDING.**
+**D6C-2R1 — REJECTED by founder visual review on 13 December 2026. Multiple brackets remain visibly misaligned with the clinical long axis of their crowns. Do not freeze or restore this result.**
 
 D6C-1 is **PASSED** and remains frozen.
 
@@ -46,9 +46,9 @@ Infrastructure no longer blocks clinical visual work.
 
 The verified CephViT ONNX browser model is still hosted as a GitHub Release asset in `omariwest/dentaistudy-site` and is fetched by `scripts/fetch-ceph-model.mjs` using fixed size/SHA verification. This is intentional for now: it is stable, it does not couple the model to the BracketMotion Supabase/Gemini clinical-reasoning function, and moving the binary adds avoidable migration work/risk while core product gates remain unfinished. Re-home the release asset into `omariwest/BracketMotion` only after the site is otherwise complete, then verify identical bytes/build behavior before retiring the legacy release.
 
-## Last completed clinical task — D6C-2R1
+## Rejected clinical task — D6C-2R1
 
-Implemented on 11 December 2026. **Engineering/build complete; founder browser visual approval pending.**
+Implemented on 11 December 2026 and visually reviewed on 13 December 2026. **REJECTED by founder.**
 
 This is a clean repeat from the accepted D6C-1b placement baseline, not a patch on top of the rejected D6C-2 result.
 
@@ -73,7 +73,7 @@ Verification:
 - Vercel preview deployment `dpl_BbXns3wf3YtAmEx25vaGC5T1TGQX` — **READY** from the exact code commit;
 - review URL: `https://bracketmotion-preview-f5skuzz7w-amarsaaliomer-6121.vercel.app/appliance-preview`.
 
-The validator explicitly rejects the failed vertex-band D6C-2 logic and protects the conservative D6C-2R1 contract.
+The validator rejects the earlier vertex-band D6C-2 logic, but D6C-2R1 is also visually rejected and must not be treated as an accepted orientation contract. Founder review showed that the whole-crown silhouette/PCA-style heuristic still produces clinically obvious long-axis errors on multiple crowns.
 
 ### Rejected D6C-2 attempt — do not restore
 
@@ -141,7 +141,7 @@ The current viewer uses the frozen local GLB assets and actual slot/lumen landma
 
 Known remaining issues / review boundaries:
 
-- D6C-2R1 requires founder visual approval;
+- D6C-2R1 is rejected: multiple brackets are visibly misaligned to crown long axes;
 - D6C-1 appliance proportions are frozen and should not be reopened during this orientation review;
 - molar tubes intentionally retain their accepted D6C-1b orientation in this repeat;
 - the public research crown reconstruction remains visibly faceted and must not drive unnecessary appliance redesign;
@@ -149,17 +149,19 @@ Known remaining issues / review boundaries:
 
 ## Next allowed task
 
-### Founder visual review — D6C-2R1
+### D6C-2R2 — diagnose before correcting
 
-Review:
+Do not make another blind orientation tweak.
 
-`https://bracketmotion-preview-f5skuzz7w-amarsaaliomer-6121.vercel.app/appliance-preview`
+First:
+- independently identify the visibly misaligned teeth and the direction of correction from the live browser case;
+- inspect the current `crownFacialLongAxis` / placement logic and explain why it disagrees with the visible facial crown axis;
+- compare the fixed founder-approved case-1 matrices with heuristic-driven teeth;
+- only then implement one bounded replacement/correction strategy.
 
-Judge **orientation and visual centering only** against the accepted D6C-1b baseline.
+The next implementation must be visually reviewed by the founder before D6C-3.
 
-If approved:
-
-**D6C-3 — whole-arch final visual calibration review only.**
+D6C-3 remains blocked.
 
 ## Remaining planned gates
 
@@ -244,4 +246,4 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Active repository is `omariwest/BracketMotion` / `main`, production is connected through the dedicated Vercel project at `https://bracketmotion.com`, and the domain cutover is complete. D6C-2R1 remains open for founder browser visual approval. Resume visual development using the bounded Blender-capable worker workflow; do not advance to D6C-3 until D6C-2R1 is approved.**
+**Active repository is `omariwest/BracketMotion` / `main`, production is connected through the dedicated Vercel project at `https://bracketmotion.com`, and the domain cutover is complete. D6C-2R1 was rejected on founder visual review. The current task is D6C-2R2 diagnosis-first orientation correction; do not advance to D6C-3 until a replacement passes founder visual approval.**
