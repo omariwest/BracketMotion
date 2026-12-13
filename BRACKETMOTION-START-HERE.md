@@ -58,6 +58,31 @@ Current local clone on the founder's Windows machine:
 
 Both workers are already aligned to the project documents. Do not waste a new chat repeating setup unless the local environment is actually missing.
 
+### Lead-assistant worker routing and reasoning budget
+
+The lead assistant owns worker selection, prompting, conversation continuity and reasoning-level choice. Do not make the founder decide these repeatedly.
+
+Route work by **task modality and comparative strength**, not by calling one worker the “big” worker and the other the “small” worker:
+
+- **Antigravity default strengths:** live-browser inspection, screenshot/image comparison, visual 3D judgment, browser-state verification and a second independent visual opinion. It may also use Blender MCP or implement code when specifically assigned.
+- **Codex default strengths:** repository/code tracing, engineering diagnosis, implementation, tests/validators, CLI/Git work and precise source-level changes. It may also inspect visuals or use Blender when the task benefits from it.
+- For mixed visual/engineering failures, prefer independent eyes when useful: one worker diagnoses the visible result, the other diagnoses the responsible code/geometry; the lead assistant compares both before assigning **one bounded implementation owner**.
+- Do not run both workers on the same task merely because both are available. Use the second worker only when independent evidence materially reduces risk or when workload/usage limits justify a handoff.
+- The founder remains the final visual/clinical acceptance gate regardless of which worker implemented the change.
+
+**Conversation continuity:**
+- Continue the existing worker conversation when it is still focused on the same gate/bounded problem; its accumulated context is useful.
+- Start a fresh worker conversation when the thread becomes long/noisy, the gate materially changes, the worker shows stale/confused context, or a clean handoff has been written.
+- A fresh worker chat should reread `AGENTS.md` and the current handoff/state needed for the task, but should not repeat environment setup that is already confirmed working.
+
+**Reasoning/usage policy:**
+- Default to **Medium** for normal repo inspection, routine coding, configuration, Git work, straightforward Blender automation and most bounded investigations.
+- Use **Low/Fast** only for truly mechanical or obvious tasks when that level is available and reliability is not sacrificed.
+- Escalate to **High** for difficult visual/3D reasoning, ambiguous architecture, high-risk changes, hard debugging, or after a Medium attempt exposes unresolved uncertainty.
+- Use **Extra High/Max** only when the task has demonstrated that lower levels are insufficient; never use it by default.
+- Choose the **lowest reasoning level that can reliably complete the task**. Escalate per task, not for the whole project.
+- When assigning a worker, the lead assistant should state the worker, bounded objective, edit/read-only status and reasoning level whenever doing so improves clarity or controls usage.
+
 ## Read these files, in this order
 
 1. `BracketMotion-Product-Identity.md`
