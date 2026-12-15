@@ -234,3 +234,16 @@ The retained lesson is:
 **visual evidence and engineering reasoning must agree before implementation.**
 
 For D6C-2R2, diagnosis is complete. The next step is a read-only investigation of whether the existing facial `outward` direction can isolate a facial crown-vertex subset for a more clinically meaningful long-axis estimate.
+
+## 18. D6C-2R2 case-1 lower-canine correction accepted
+
+The generic crown-axis investigations were stopped after whole-crown PCA, facial-surface centerline, frontmost-depth ridge and geometric landmark approaches failed to produce a clinically reliable signal without unnecessary movement on acceptable teeth.
+
+The founder therefore approved the smallest bounded public-case calibration: an explicit symmetric correction for only the automatic lower canines in case 1. On branch `codex/d6c-2r2-case1-canine-correction`, commit `43cd696c8a9f6932f12be3e7f685572afa5435aa`, the implementation applies approximately:
+
+- 33 → `-12°`;
+- 43 → `+12°`.
+
+Read-only visual verification passed for both 33 and 43. All other non-molar teeth remained visually unchanged, including explicitly deferred 22. Molars were excluded from this acceptance because their remaining issues mix orientation, placement and height.
+
+The case-1 lower-canine correction is now frozen. This decision is a public-case visual calibration, not a new universal clinical long-axis algorithm or a reason to reopen frozen appliance geometry, D6C-1 proportions, anchors, materials, wire or viewer architecture.
