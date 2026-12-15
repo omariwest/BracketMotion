@@ -214,23 +214,45 @@ Key findings:
 
 This validation successfully prevented another blind implementation.
 
+## D6C-2R2 frontmost-envelope investigation result — rejected before implementation
+
+Codex completed the read-only validation of a true frontmost facial depth-envelope method.
+
+Result: **NOT YET STABLE. No implementation was approved.**
+
+Key findings:
+
+- the frontmost envelope itself was numerically stable across 32/64/128 grids;
+- however, its deepest-ridge axis often followed cusps or local facial prominences rather than a clinically meaningful crown long axis;
+- 33 and 43 remained close to the current PCA result and changed by only about 1–2 degrees, so the method did not recover the visually observed canine discrepancy;
+- several visually acceptable control teeth shifted by roughly 2–5 degrees for no clinically supported reason;
+- 33/43 and 34/44 showed internal gingival-vs-occlusal ridge instability;
+- therefore numerical convergence did not equal anatomical validity;
+- no production files, Blender assets, project state or thresholds were changed.
+
+This is the second candidate orientation estimator rejected before implementation.
+
 ## Next allowed task
 
-### D6C-2R2 — frontmost facial depth-envelope investigation only
+### D6C-2R2 — clinically grounded facial landmark-axis investigation only
 
 Do **not** implement yet.
 
-The next bounded worker task is another read-only Codex engineering investigation:
+Stop iterating generic dominant-direction/surface-statistics methods. The next bounded investigation should test whether the visible clinical crown axis can be represented by **clinically meaningful facial landmarks** derived from the projected crown geometry rather than PCA, centerline dominance or deepest-surface ridges.
 
-- evaluate a true **frontmost facial depth-envelope** rather than a simple outward-facing subset or fixed depth quantile;
-- use the existing `outward`, `measurementX` and gingival frame;
-- determine the frontmost crown surface across projected mesiodistal/vertical locations;
-- derive a candidate clinical long-axis signal from that frontmost envelope without arbitrary tooth-specific tuning;
-- test whether this method naturally separates the known canine failures 33/43 from visually acceptable teeth such as 34/44;
-- define geometry-based confidence/rejection conditions;
-- preserve approved matrices, D6C-1 scale, slot/lumen anchoring, frozen appliance geometry, tooth-relative behavior and viewer architecture.
+Investigate a tooth-type-aware but generic landmark concept such as:
 
-Do not modify source files or Blender. Do not tune per-tooth angles. Do not advance to implementation unless this investigation demonstrates a stable signal.
+- incisors: incisal midpoint / facial crown center toward cervical midpoint;
+- canines: cusp-tip region toward cervical midpoint;
+- premolars: buccal cusp region toward cervical midpoint;
+
+using only geometry already present in the crown mesh and without per-tooth angle tuning.
+
+The investigation must determine whether the crown mesh exposes a reliable cervical boundary and occlusal/incisal/cusp landmark from the facial projection, whether these landmarks remain stable on case-1 teeth, and whether the resulting axis naturally distinguishes the known 33/43 failures while preserving acceptable controls.
+
+Approved matrices, all molars, D6C-1 scale, slot/lumen anchoring, frozen assets, tooth-relative behavior and viewer architecture remain protected.
+
+No source or Blender changes. No implementation until the landmark concept proves stable across the case.
 
 D6C-3 remains blocked.
 
