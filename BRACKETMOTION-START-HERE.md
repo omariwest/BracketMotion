@@ -82,6 +82,7 @@ Route work by **task modality and comparative strength**, not by calling one wor
 - Use **Extra High/Max** only when the task has demonstrated that lower levels are insufficient; never use it by default.
 - Choose the **lowest reasoning level that can reliably complete the task**. Escalate per task, not for the whole project.
 - When assigning a worker, the lead assistant should state the worker, bounded objective, edit/read-only status and reasoning level whenever doing so improves clarity or controls usage.
+- After every worker Git/branch action, the lead assistant must explicitly tell the founder the required GitHub Desktop state: **do nothing**, **pull**, **push**, **switch branch**, or **merge**. Never leave the founder to infer the next GitHub Desktop action from screenshots or worker output.
 
 ## Read these files, in this order
 
