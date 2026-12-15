@@ -12,7 +12,7 @@
 
 ## Current gate
 
-**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 was REJECTED by the founder on 13 December 2026. D6C-2R2 diagnosis is the current task.**
+**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 was REJECTED by the founder on 13 December 2026. D6C-2R2 lower-canine correction is ACCEPTED and frozen.**
 
 On 12 December 2026, active BracketMotion source moved to `omariwest/BracketMotion` on `main`; standalone GitHub CI passed. The old DentAIstudy `bracketmotion` branch is now historical fallback only. The founder owns `bracketmotion.com`.
 
@@ -141,7 +141,7 @@ The current viewer uses the frozen local GLB assets and actual slot/lumen landma
 
 Known remaining issues / review boundaries:
 
-- D6C-2R1 is rejected: multiple brackets are visibly misaligned to crown long axes;
+- D6C-2R2 is accepted and frozen for 33/43; no further canine orientation changes are authorized in this pass;
 - D6C-1 appliance proportions are frozen and should not be reopened during this orientation review;
 - molar tubes intentionally retain their accepted D6C-1b orientation in this repeat;
 - the public research crown reconstruction remains visibly faceted and must not drive unnecessary appliance redesign;
@@ -165,7 +165,7 @@ Worker roles are controlled, not autonomous:
 - Antigravity = browser/visual inspection + second bounded worker, with Blender MCP available;
 - founder = final clinical/visual approval.
 
-## D6C-2R2 diagnosis completed — no implementation yet
+## D6C-2R2 diagnosis completed
 
 Independent visual and engineering diagnosis was completed after the D6C-2R1 rejection.
 
@@ -251,31 +251,32 @@ All other non-molar teeth were visually acceptable enough to protect for this bo
 - **22** showed only a mild possible 4–6° correction with Medium confidence and is intentionally deferred;
 - molars remain excluded because their visible problems mix orientation, placement and height and should not be folded into this canine-only correction.
 
-This visual target is now the basis for the next implementation. The goal is not to invent another generic crown-axis heuristic; it is to make the smallest controlled correction that closes the known public-case orientation failure while preserving accepted work.
+This visual target was implemented as the smallest controlled public-case correction, without inventing another generic crown-axis heuristic.
+
+The bounded case-1 implementation was completed on branch `codex/d6c-2r2-case1-canine-correction`, commit `43cd696c8a9f6932f12be3e7f685572afa5435aa`, and passed read-only visual verification:
+
+- 33: **PASS**;
+- 43: **PASS**;
+- all other non-molar teeth remained visually unchanged;
+- 22 remained unchanged;
+- molars were not part of this acceptance and remain outside this bounded pass.
+
+The case-1 lower-canine correction is now **ACCEPTED and FROZEN**:
+
+- 33 → approximately `-12°`;
+- 43 → approximately `+12°`.
+
+This is a public case-1 visual calibration correction, not a universal clinical crown-axis algorithm.
 
 ## Next allowed task
 
-### D6C-2R2 — bounded lower-canine orientation implementation
+### D6C-3 — whole-arch final visual calibration review
 
-Assign Codex as the single implementation owner.
-
-Implement only the public case-1 lower-canine orientation correction for **33 and 43**:
-
-- preserve the existing accepted D6C-1b placement baseline;
-- preserve all approved matrices, frozen geometry, D6C-1 scales, slot/lumen anchoring, materials/wire and tooth-relative behavior;
-- do not modify 22, molars, or any other tooth;
-- use a small explicit case-specific correction rather than another automatic geometry heuristic;
-- initial target should be symmetric and conservative, centered within the Antigravity visual range, then validated in the live browser;
-- run the existing V1 validator and TypeScript build;
-- do not advance the gate on technical success alone.
-
-After implementation, deploy a reviewable preview and return to Antigravity/browser visual inspection plus founder approval.
-
-D6C-3 remains blocked.
+D6C-2R2 is accepted and frozen. Proceed only to the bounded whole-arch visual calibration review. Do not reopen the accepted 33/43 correction, modify 22, or fold molar placement/orientation issues into this pass.
 
 ## Remaining planned gates
 
-**10 gates remain including the current D6C-2 founder approval gate. Once D6C-2 is approved, 9 planned gates remain:**
+**9 planned gates remain after accepted D6C-2R2:**
 
 1. D6C-3 whole-arch final visual calibration review.
 2. Natural tooth material/color presentation.
@@ -356,4 +357,4 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Active repository is `omariwest/BracketMotion` / `main`. Codex, Antigravity and Blender MCP are aligned and ready. D6C-2R1 is rejected; independent visual/code diagnosis is complete. The immediate next task is a read-only Codex investigation of a facial-surface-only crown long-axis method using the existing `outward` direction. Do not implement, do not fall back to global vertical, and do not advance to D6C-3 until a replacement later passes founder visual approval.**
+**Active repository is `omariwest/BracketMotion` / `main`. D6C-2R2 case-1 lower-canine correction is accepted and frozen at approximately -12° for 33 and +12° for 43; all other non-molars, including 22, remained unchanged, and molars remain outside this bounded pass. The next allowed task is D6C-3 whole-arch final visual calibration review.**
