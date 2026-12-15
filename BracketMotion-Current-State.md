@@ -214,45 +214,45 @@ Key findings:
 
 This validation successfully prevented another blind implementation.
 
-## D6C-2R2 frontmost-envelope investigation result — rejected before implementation
+## D6C-2R2 automatic-axis investigations — stopped before implementation
 
-Codex completed the read-only validation of a true frontmost facial depth-envelope method.
+Three read-only replacement strategies were tested after the D6C-2R1 rejection. None was allowed into production.
 
-Result: **NOT YET STABLE. No implementation was approved.**
+### 1. Facial-visible-surface centerline
+**Rejected — NOT YET STABLE.**
 
-Key findings:
+It stayed close to the current PCA result on the known lower-canine failures 33/43 and showed unstable gingival-vs-occlusal behavior on some canines/premolars.
 
-- the frontmost envelope itself was numerically stable across 32/64/128 grids;
-- however, its deepest-ridge axis often followed cusps or local facial prominences rather than a clinically meaningful crown long axis;
-- 33 and 43 remained close to the current PCA result and changed by only about 1–2 degrees, so the method did not recover the visually observed canine discrepancy;
-- several visually acceptable control teeth shifted by roughly 2–5 degrees for no clinically supported reason;
-- 33/43 and 34/44 showed internal gingival-vs-occlusal ridge instability;
-- therefore numerical convergence did not equal anatomical validity;
-- no production files, Blender assets, project state or thresholds were changed.
+### 2. True frontmost facial depth envelope / deepest ridge
+**Rejected — NOT YET STABLE.**
 
-This is the second candidate orientation estimator rejected before implementation.
+The depth envelope was numerically convergent, but the ridge often followed cusps or local facial prominences rather than a clinical crown axis. It did not naturally correct 33/43 and moved some acceptable controls by several degrees.
+
+### 3. Clinically grounded geometric landmarks
+**Rejected — NOT YET STABLE.**
+
+The reconstructed crown meshes do not expose a consistent semantic cervical margin. Several are closed manifold meshes with no boundary edges; others contain inconsistent fragments. Occlusal/cusp extrema are often single vertices rather than reliable regions. The endpoint stress test again failed to correct 33/43 and could disturb acceptable controls.
+
+**Conclusion:** stop iterating generic automatic crown-axis heuristics on these reconstructed meshes. The evidence now shows that the available crown geometry does not contain a sufficiently trustworthy generic clinical long-axis signal for this gate. No source files, Blender assets, production thresholds or viewer behavior were changed by these investigations.
+
+This investigation phase saved full implementation/deploy/visual-review cycles by rejecting weak methods before code changes.
 
 ## Next allowed task
 
-### D6C-2R2 — clinically grounded facial landmark-axis investigation only
+### D6C-2R2 — visual target / controlled-calibration strategy
 
-Do **not** implement yet.
+Bring Antigravity back as the visual worker.
 
-Stop iterating generic dominant-direction/surface-statistics methods. The next bounded investigation should test whether the visible clinical crown axis can be represented by **clinically meaningful facial landmarks** derived from the projected crown geometry rather than PCA, centerline dominance or deepest-surface ridges.
+The next bounded task is read-only visual analysis of the live case to convert the already identified orientation failures into a controlled visual target:
 
-Investigate a tooth-type-aware but generic landmark concept such as:
+- inspect the live Front / Right / Left / Upper / Lower views again;
+- focus only on long-axis orientation, not vertical height or mesiodistal placement;
+- identify which non-molar brackets actually need rotation and the approximate direction/magnitude needed to visually align with the crown;
+- explicitly protect teeth that are already acceptable;
+- keep molars out of this bounded long-axis correction because their issues mix tip/placement/height and belong to a separate calibration problem;
+- do not modify code, Blender, browser state or project files.
 
-- incisors: incisal midpoint / facial crown center toward cervical midpoint;
-- canines: cusp-tip region toward cervical midpoint;
-- premolars: buccal cusp region toward cervical midpoint;
-
-using only geometry already present in the crown mesh and without per-tooth angle tuning.
-
-The investigation must determine whether the crown mesh exposes a reliable cervical boundary and occlusal/incisal/cusp landmark from the facial projection, whether these landmarks remain stable on case-1 teeth, and whether the resulting axis naturally distinguishes the known 33/43 failures while preserving acceptable controls.
-
-Approved matrices, all molars, D6C-1 scale, slot/lumen anchoring, frozen assets, tooth-relative behavior and viewer architecture remain protected.
-
-No source or Blender changes. No implementation until the landmark concept proves stable across the case.
+After that visual target is reviewed, the lead assistant should choose the smallest controlled implementation strategy rather than invent another generic geometry heuristic. Likely options are a conservative automatic baseline plus explicit clinician/case correction, or founder-approved reference poses for the public validation case. The implementation must preserve the product truth that future clinician correction is part of the workflow.
 
 D6C-3 remains blocked.
 
