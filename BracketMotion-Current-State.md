@@ -237,22 +237,39 @@ The reconstructed crown meshes do not expose a consistent semantic cervical marg
 
 This investigation phase saved full implementation/deploy/visual-review cycles by rejecting weak methods before code changes.
 
+## D6C-2R2 visual target confirmed
+
+Antigravity re-inspected the live preview across Front, Right, Left, Upper and Lower views, focusing only on non-molar bracket long-axis orientation.
+
+High-confidence visual target:
+
+- **43** — rotate clockwise approximately **10–15°**;
+- **33** — rotate counterclockwise approximately **10–15°**.
+
+All other non-molar teeth were visually acceptable enough to protect for this bounded step.
+
+- **22** showed only a mild possible 4–6° correction with Medium confidence and is intentionally deferred;
+- molars remain excluded because their visible problems mix orientation, placement and height and should not be folded into this canine-only correction.
+
+This visual target is now the basis for the next implementation. The goal is not to invent another generic crown-axis heuristic; it is to make the smallest controlled correction that closes the known public-case orientation failure while preserving accepted work.
+
 ## Next allowed task
 
-### D6C-2R2 — visual target / controlled-calibration strategy
+### D6C-2R2 — bounded lower-canine orientation implementation
 
-Bring Antigravity back as the visual worker.
+Assign Codex as the single implementation owner.
 
-The next bounded task is read-only visual analysis of the live case to convert the already identified orientation failures into a controlled visual target:
+Implement only the public case-1 lower-canine orientation correction for **33 and 43**:
 
-- inspect the live Front / Right / Left / Upper / Lower views again;
-- focus only on long-axis orientation, not vertical height or mesiodistal placement;
-- identify which non-molar brackets actually need rotation and the approximate direction/magnitude needed to visually align with the crown;
-- explicitly protect teeth that are already acceptable;
-- keep molars out of this bounded long-axis correction because their issues mix tip/placement/height and belong to a separate calibration problem;
-- do not modify code, Blender, browser state or project files.
+- preserve the existing accepted D6C-1b placement baseline;
+- preserve all approved matrices, frozen geometry, D6C-1 scales, slot/lumen anchoring, materials/wire and tooth-relative behavior;
+- do not modify 22, molars, or any other tooth;
+- use a small explicit case-specific correction rather than another automatic geometry heuristic;
+- initial target should be symmetric and conservative, centered within the Antigravity visual range, then validated in the live browser;
+- run the existing V1 validator and TypeScript build;
+- do not advance the gate on technical success alone.
 
-After that visual target is reviewed, the lead assistant should choose the smallest controlled implementation strategy rather than invent another generic geometry heuristic. Likely options are a conservative automatic baseline plus explicit clinician/case correction, or founder-approved reference poses for the public validation case. The implementation must preserve the product truth that future clinician correction is part of the workflow.
+After implementation, deploy a reviewable preview and return to Antigravity/browser visual inspection plus founder approval.
 
 D6C-3 remains blocked.
 
