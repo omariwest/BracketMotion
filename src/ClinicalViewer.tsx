@@ -222,6 +222,10 @@ const APPROVED_CASE1_MATRICES: Record<string, number[][]> = {
   "15": premolarR1QA.proof["15"].world_matrix,
   "16": placementD5C.appliances["16"].world_matrix,
 };
+const CASE1_CANINE_ORIENTATION_CORRECTIONS: Record<string, number> = {
+  "33": -12 * Math.PI / 180,
+  "43": 12 * Math.PI / 180,
+};
 
 let frozenAssetRequest: Promise<Record<ApplianceKey, Group>> | null = null;
 function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
@@ -458,9 +462,17 @@ function ApplianceIllustration({
       // confidence-gated long-axis correction from the whole crown silhouette.
       const measurementVertical = family === "molar" ? gingival.clone().negate() : gingival;
       const measurementX = new Vector3().crossVectors(measurementVertical, localZ).normalize();
+      const case1CanineCorrection = case1 && family === "canine"
+        ? CASE1_CANINE_ORIENTATION_CORRECTIONS[id]
+        : undefined;
       const crownGingival = family === "molar"
         ? gingival
         : crownFacialLongAxis(tooth, center, measurementX, arch);
+      if (case1CanineCorrection !== undefined) {
+        crownGingival.copy(gingival).multiplyScalar(Math.cos(case1CanineCorrection))
+          .addScaledVector(measurementX, Math.sin(case1CanineCorrection))
+          .normalize();
+      }
       const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;
       const localX = new Vector3().crossVectors(vertical, localZ).normalize();
       const rightHand = family === "molar"
