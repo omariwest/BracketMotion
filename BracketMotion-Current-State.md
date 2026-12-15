@@ -197,24 +197,40 @@ The remaining case-1 teeth still depend on automatic orientation logic.
 
 Codex initially proposed removing the PCA correction and falling back to the global gingival baseline. **That proposed fix is NOT approved** because the visual evidence on 33 and 43 proves that a globally upright bracket would preserve an existing clinical long-axis error.
 
+## D6C-2R2 facial-surface investigation result — rejected before implementation
+
+Codex completed the read-only validation of the proposed facial-visible-surface / centerline replacement.
+
+Result: **NOT YET STABLE. No implementation was approved.**
+
+Key findings:
+
+- on many visually acceptable teeth, the proposed facial centerline stayed close to the current whole-crown PCA result;
+- on the known lower-canine failures 33 and 43, the validated facial centerline also stayed close to the current result and would change orientation by only about 1 degree;
+- therefore it does **not** naturally recover the clinically visible 8–12 degree canine discrepancy;
+- the earlier exploratory approximately ±34 degree values came from an arbitrary extreme-depth subset and are not valid correction angles;
+- lower canine facial halves and first premolars showed unstable split-axis behavior, so confidence is insufficient for automatic use;
+- no production thresholds, correction caps, source files, Blender assets or project state were changed.
+
+This validation successfully prevented another blind implementation.
+
 ## Next allowed task
 
-### D6C-2R2 — facial-surface axis investigation only
+### D6C-2R2 — frontmost facial depth-envelope investigation only
 
 Do **not** implement yet.
 
-The next worker task is a read-only Codex engineering investigation:
+The next bounded worker task is another read-only Codex engineering investigation:
 
-- determine whether the existing per-tooth `outward` facial direction can isolate a robust facial/buccal subset of crown vertices;
-- project only that facial subset into the mesiodistal/vertical plane;
-- evaluate whether a long-axis estimate from that facial subset better represents the visible clinical crown axis;
-- define a confidence/rejection rule for insufficient or ambiguous facial subsets;
-- preserve the approved matrices, D6C-1 scale, slot/lumen anchoring, frozen appliance geometry and tooth-relative behavior;
-- inspect actual case-1 geometry if useful, but do not modify source files or Blender.
+- evaluate a true **frontmost facial depth-envelope** rather than a simple outward-facing subset or fixed depth quantile;
+- use the existing `outward`, `measurementX` and gingival frame;
+- determine the frontmost crown surface across projected mesiodistal/vertical locations;
+- derive a candidate clinical long-axis signal from that frontmost envelope without arbitrary tooth-specific tuning;
+- test whether this method naturally separates the known canine failures 33/43 from visually acceptable teeth such as 34/44;
+- define geometry-based confidence/rejection conditions;
+- preserve approved matrices, D6C-1 scale, slot/lumen anchoring, frozen appliance geometry, tooth-relative behavior and viewer architecture.
 
-Do not replace the rejected PCA method with global vertical or another unvalidated heuristic.
-
-Only after this investigation is reviewed should one bounded implementation be assigned. The next implementation must then pass founder browser visual review before D6C-3.
+Do not modify source files or Blender. Do not tune per-tooth angles. Do not advance to implementation unless this investigation demonstrates a stable signal.
 
 D6C-3 remains blocked.
 
