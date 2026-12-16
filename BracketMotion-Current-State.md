@@ -341,6 +341,38 @@ Recommended implementation waves remain:
 
 Before editing, convert the accepted visual clockwise/counterclockwise directions into exact local-axis signs and derive a conservative geometry-based translation magnitude for 25. No broad re-diagnosis is needed.
 
+## D6C-3 signed calibration mapping — Wave 1 authorized
+
+Codex completed the read-only signed calibration mapping against the actual case-1 GLB.
+
+Key accepted engineering targets:
+
+- **25** — vertical translation only; move approximately **+2.04 model units along `gingival`**. This is geometry-derived from the current slot height and the neighboring 24/26 wire path, and is the minimum measured shift to remove the pronounced local archwire step.
+- **16** — approximately **+12°** slot/lumen-pivoted post-matrix rotation; translation 0.
+- **47** — approximately **+10°** rotation and approximately **+2.68 units gingival**; distal direction is known but distance remains unresolved.
+- **17** — approximately **+4°** rotation and approximately **+0.84 units gingival**; distal distance unresolved.
+- **27** — approximately **+4°** rotation and approximately **+1.02 units gingival**; distal distance unresolved.
+- **37** — approximately **-5°** rotation and approximately **+1.69 units gingival**; distal distance unresolved.
+- **36** — approximately **-7°** rotation; distal direction known but distance unresolved.
+- **26** — approximately **-6°** rotation only.
+
+All rotations are to be applied around the existing slot/lumen pivot. Translation moves the complete appliance pose so the wire anchor follows automatically.
+
+Because molar mesiodistal distances are not geometry-supported yet, do not implement those translations blindly.
+
+### Next allowed implementation
+
+**D6C-3 Wave 1 — tooth 25 only**
+
+Implement only the case-1 gingival translation for 25, approximately **+2.04 model units**, with:
+
+- no rotation;
+- no mesiodistal translation;
+- no changes to 24, 26 or any other tooth;
+- no changes to 33/43, 22, approved matrices, frozen meshes, scale, materials, wire appearance, slot/lumen anchors or viewer architecture.
+
+Create an isolated task branch, run validation/build, commit locally, then stop for preview publication and founder/lead-assistant visual review before proceeding to Wave 2.
+
 ## Remaining planned gates
 
 **9 planned gates remain after accepted D6C-2R2:**
