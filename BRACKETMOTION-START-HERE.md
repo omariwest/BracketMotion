@@ -83,6 +83,7 @@ Route work by **task modality and comparative strength**, not by calling one wor
 - Choose the **lowest reasoning level that can reliably complete the task**. Escalate per task, not for the whole project.
 - When assigning a worker, the lead assistant should state the worker, bounded objective, edit/read-only status and reasoning level whenever doing so improves clarity or controls usage.
 - After every worker Git/branch action, the lead assistant must explicitly tell the founder the required GitHub Desktop state: **do nothing**, **pull**, **push**, **switch branch**, or **merge**. Never leave the founder to infer the next GitHub Desktop action from screenshots or worker output.
+- **Quota/unavailability fallback:** worker limits must not stop BracketMotion. If Codex or Antigravity/Gemini hits a usage cap, becomes unavailable, or has a long reset window, immediately route eligible work to the other available worker until access returns. Preserve task boundaries and do not force a visually weak worker to make an unreviewed visual decision; when the visual specialist is unavailable, use the available worker for engineering and let the lead assistant + founder carry the visual acceptance gate from live previews/screenshots. Restore normal strength-based routing when the limited worker returns. Treat displayed reset windows as temporary account state, not permanent product facts.
 
 ## Read these files, in this order
 
