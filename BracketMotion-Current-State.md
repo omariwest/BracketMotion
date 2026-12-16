@@ -165,6 +165,17 @@ Worker roles are controlled, not autonomous:
 - Antigravity = browser/visual inspection + second bounded worker, with Blender MCP available;
 - founder = final clinical/visual approval.
 
+### Temporary worker availability — 16 December 2026
+
+Antigravity/Gemini is currently near its weekly usage limit and has a multi-day reset window. Do not stop the project waiting for it.
+
+Until its quota returns:
+- Codex is the active implementation/engineering worker;
+- use the existing Antigravity visual findings as frozen evidence where already sufficient;
+- for new visual acceptance, the lead assistant + founder should review the live preview/screenshots directly;
+- do not let Codex make an unreviewed clinical/visual acceptance decision merely because Antigravity is unavailable;
+- resume normal strength-based two-worker routing when Antigravity access returns.
+
 ## D6C-2R2 diagnosis completed
 
 Independent visual and engineering diagnosis was completed after the D6C-2R1 rejection.
@@ -268,11 +279,45 @@ The case-1 lower-canine correction is now **ACCEPTED and FROZEN**:
 
 This is a public case-1 visual calibration correction, not a universal clinical crown-axis algorithm.
 
+## D6C-3 visual review result — bounded correction required
+
+Antigravity completed the read-only whole-arch review across Front, Right, Left, Upper and Lower views after the accepted D6C-2R2 canine correction.
+
+Protected regression status:
+- 33 / 43 remain **PASS**;
+- all other non-molars remain unchanged;
+- 22 remains unchanged.
+
+High-confidence **must-fix before D6C-3 can pass**:
+
+- **25** — moderate-to-severe vertical height error creating a pronounced upper-left archwire step;
+- **16** — moderate tube tip error, approximately 10–15°;
+- **47** — moderate mesiodistal centering + vertical height error and moderate tip error, approximately 10–12°;
+- **17** — moderate mesiodistal centering + slight vertical height error with mild tip, approximately 3–5°;
+- **27** — moderate mesiodistal centering + slight vertical height error with mild opposite tip, approximately 3–5°;
+- **37** — moderate mesiodistal centering + vertical height error with mild tip, approximately 5°;
+- **36** — mild-to-moderate mesiodistal centering + tip error, approximately 6–8°;
+- **26** — mild-to-moderate tube tip error, approximately 6–8°.
+
+Minor/acceptable findings are deferred: 22, 15, 45 and negligible 14/44/34 variation.
+
 ## Next allowed task
 
-### D6C-3 — whole-arch final visual calibration review
+### D6C-3 — read-only engineering mapping before correction
 
-D6C-2R2 is accepted and frozen. Proceed only to the bounded whole-arch visual calibration review. Do not reopen the accepted 33/43 correction, modify 22, or fold molar placement/orientation issues into this pass.
+Use Codex on **Medium**, read-only first.
+
+Map each of the eight must-fix visual findings to the existing case-1 placement/orientation implementation and determine the smallest safe correction structure before editing:
+
+- identify which issues are rotation-only versus translation/height;
+- identify the exact local axes/signs that correspond to AG's visual directions;
+- determine whether the existing case-specific matrix/override structure can be extended cleanly;
+- protect frozen 33/43, 22 and all visually acceptable teeth;
+- do not reopen appliance geometry, D6C-1 scale, materials, wire or slot/lumen anchors;
+- do not invent another universal crown-axis heuristic;
+- explicitly flag the special status of 16 because it already has an approved case-1 matrix and should only be reopened if the D6C-3 visual evidence requires a bounded case-specific refinement.
+
+After the mapping is reviewed, implement in the smallest bounded wave(s), deploy a preview, and use founder/lead-assistant visual review while Antigravity is quota-limited.
 
 ## Remaining planned gates
 
