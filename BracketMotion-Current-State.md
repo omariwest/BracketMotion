@@ -456,4 +456,35 @@ The visible product label/boundary remains:
 
 If this file is current, the next assistant should continue from:
 
-**Active repository is `omariwest/BracketMotion` / `main`. D6C-2R2 case-1 lower-canine correction is accepted and frozen at approximately -12° for 33 and +12° for 43; all other non-molars, including 22, remained unchanged, and molars remain outside this bounded pass. The next allowed task is D6C-3 whole-arch final visual calibration review.**
+**Active repository is `omariwest/BracketMotion` / `main`. D6C-2R2 is accepted and frozen. D6C-3 visual review and engineering mapping are complete. The next allowed action is D6C-3 Wave 1 implementation for tooth 25 only: approximately +2.04 model units along the existing gingival direction, with 0 rotation and 0 mesiodistal translation. The founder has already run GitHub Desktop Fetch origin → Pull origin on `main` and has NOT yet sent the implementation prompt to Codex. Do not repeat setup or diagnosis first. Continue the same Codex conversation on Medium, create an isolated task branch, implement tooth 25 only, run TypeScript + validator, commit locally, do not terminal-push, and stop for preview/visual review. Antigravity/Gemini is temporarily quota-limited, so Codex is the active worker; use founder + lead-assistant visual review until AG returns.**
+
+### Exact next Codex task contract
+
+The next assistant should preserve this bounded implementation contract:
+
+- task: **D6C-3 Wave 1 — tooth 25 only**;
+- create an isolated task branch from current `main`;
+- apply approximately `+2.04` model units along existing `gingival`;
+- rotation = `0`;
+- mesiodistal translation = `0`;
+- purpose: remove the pronounced local upper-left archwire step between 24, 25 and 26;
+- protect 24, 26, 33, 43, 22 and all other accepted teeth;
+- protect approved matrices, D6C-1 scales, frozen meshes, materials, wire appearance, slot/lumen anchors, tooth-relative behavior and viewer architecture;
+- use the existing responsible case-1 placement structure; do not create a new generic heuristic or parallel placement system;
+- run `./node_modules/.bin/tsc -b`;
+- run `npm run validate:v1`; if it reaches the known unrelated cephalogram SVG clipping failure, report it accurately rather than treating it as a D6C regression;
+- commit locally on the task branch;
+- **do not push from terminal** because local Git authentication has been unreliable;
+- do not update documentation yet;
+- do not proceed to molars;
+- report exact file changed, exact correction, scope, TypeScript result, validator result, branch name, full commit SHA and git status;
+- then stop for visual review.
+
+### GitHub Desktop state at handoff
+
+At the moment of this handoff:
+
+- current local branch should be `main`;
+- latest `main` was already pulled by the founder;
+- **do nothing else in GitHub Desktop before sending the Codex Wave 1 prompt**;
+- after Codex commits locally, the lead assistant must explicitly tell the founder the next GitHub Desktop action, expected to be **Publish branch** if the implementation is clean.
