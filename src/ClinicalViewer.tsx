@@ -226,6 +226,7 @@ const CASE1_CANINE_ORIENTATION_CORRECTIONS: Record<string, number> = {
   "33": -12 * Math.PI / 180,
   "43": 12 * Math.PI / 180,
 };
+const CASE1_TOOTH25_GINGIVAL_SHIFT = 2.04;
 
 let frozenAssetRequest: Promise<Record<ApplianceKey, Group>> | null = null;
 function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
@@ -527,6 +528,13 @@ function ApplianceIllustration({
           .multiply(new Matrix4().makeBasis(localX, vertical, localZ))
           .multiply(new Matrix4().makeScale(scale, scale, scale))
           .multiply(new Matrix4().makeTranslation(-slotLocal.x, -slotLocal.y, -slotLocal.z));
+      }
+      if (case1 && id === "25") {
+        world.premultiply(new Matrix4().makeTranslation(
+          gingival.x * CASE1_TOOTH25_GINGIVAL_SHIFT,
+          gingival.y * CASE1_TOOTH25_GINGIVAL_SHIFT,
+          gingival.z * CASE1_TOOTH25_GINGIVAL_SHIFT,
+        ));
       }
       // D6C-1: calibrate crown coverage without disturbing the clinically meaningful
       // slot/lumen point. Shrinking around slotLocal preserves the wire anchor exactly.
