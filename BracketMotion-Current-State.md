@@ -319,6 +319,28 @@ Map each of the eight must-fix visual findings to the existing case-1 placement/
 
 After the mapping is reviewed, implement in the smallest bounded wave(s), deploy a preview, and use founder/lead-assistant visual review while Antigravity is quota-limited.
 
+## D6C-3 engineering mapping result — code paths confirmed, signs still to resolve
+
+Codex completed the read-only D6C-3 mapping.
+
+Confirmed correction structures:
+
+- **25** — automatic premolar path; vertical translation only; move gingivally.
+- **16** — approved case-1 matrix; rotation-only refinement must be applied after the matrix and pivoted around the slot/lumen anchor.
+- **47** — automatic molar path; distal + gingival translation + tip rotation.
+- **17 / 27 / 37** — automatic second-molar path; distal + gingival translation + small tip rotations.
+- **36** — automatic first-molar path; distal centering + tip rotation.
+- **26** — automatic first-molar path; tip rotation only.
+
+Recommended implementation waves remain:
+
+1. 25 alone;
+2. 16 alone;
+3. 17 / 27 / 37 / 47;
+4. 26 / 36.
+
+Before editing, convert the accepted visual clockwise/counterclockwise directions into exact local-axis signs and derive a conservative geometry-based translation magnitude for 25. No broad re-diagnosis is needed.
+
 ## Remaining planned gates
 
 **9 planned gates remain after accepted D6C-2R2:**
