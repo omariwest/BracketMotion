@@ -1,0 +1,271 @@
+{
+  "method": "canonical SSM prior frame; not semantic clinical metadata",
+  "targets": [
+    11,
+    21,
+    13,
+    23,
+    25,
+    33,
+    43,
+    34
+  ],
+  "teeth": [
+    {
+      "fdi": 11,
+      "canonical_origin": [
+        -4.139576665580273,
+        -0.07096070633083582,
+        16.158196559270223
+      ],
+      "frame_origin_fitted": [
+        -7.143595655125758,
+        -1.8354533012383754,
+        17.559446860882492
+      ],
+      "long_axis_fitted": [
+        -0.009246619875183916,
+        0.9963621164967204,
+        -0.084717370303024
+      ],
+      "facial_direction_fitted": [
+        -0.300979840081899,
+        0.07801901943212149,
+        0.9504336738937255
+      ],
+      "mesiodistal_direction_fitted": [
+        -0.9100825430756214,
+        -0.04348872041043292,
+        -0.412138928015873
+      ],
+      "fitted_rotation_degrees": 5.778751724944146,
+      "fitted_scale": 0.9806936582959639,
+      "cloud_extent": 8.722372055053711,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 21,
+      "canonical_origin": [
+        4.20426740936935,
+        -0.0029983243100189915,
+        16.150681458791098
+      ],
+      "frame_origin_fitted": [
+        6.980637929011717,
+        -2.1812050719230056,
+        16.551878631287593
+      ],
+      "long_axis_fitted": [
+        -0.00699944860254771,
+        0.999821960545716,
+        0.01752298290192188
+      ],
+      "facial_direction_fitted": [
+        0.26850167504583344,
+        -0.015000785489635727,
+        0.9631624094265078
+      ],
+      "mesiodistal_direction_fitted": [
+        0.7361715839649149,
+        -0.006707282858972516,
+        0.6767617094068179
+      ],
+      "fitted_rotation_degrees": 1.526594619759231,
+      "fitted_scale": 0.9753992722954341,
+      "cloud_extent": 8.871705055236816,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 13,
+      "canonical_origin": [
+        -16.35363826115926,
+        0.13988743597567857,
+        8.924023307482402
+      ],
+      "frame_origin_fitted": [
+        -18.361429202214715,
+        0.9855349123719086,
+        9.864516826564682
+      ],
+      "long_axis_fitted": [
+        0.05681336377539183,
+        0.9983133190849468,
+        0.011948164466649178
+      ],
+      "facial_direction_fitted": [
+        -0.8533951648032095,
+        0.042348110863500654,
+        0.5195414614800203
+      ],
+      "mesiodistal_direction_fitted": [
+        -0.5851672464727653,
+        0.04299312578696005,
+        -0.8097721190498897
+      ],
+      "fitted_rotation_degrees": 4.2291025136424345,
+      "fitted_scale": 0.9967235984086691,
+      "cloud_extent": 8.702529430389404,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 23,
+      "canonical_origin": [
+        16.401839179992677,
+        0.15680708513579641,
+        8.78171112505595
+      ],
+      "frame_origin_fitted": [
+        18.36779264352803,
+        1.4306525668265389,
+        10.225114364193475
+      ],
+      "long_axis_fitted": [
+        -0.07745994588803289,
+        0.9969405992326507,
+        -0.010459368272816374
+      ],
+      "facial_direction_fitted": [
+        0.8474453697322508,
+        0.07136370209717217,
+        0.5260642235909556
+      ],
+      "mesiodistal_direction_fitted": [
+        0.5921644434759451,
+        0.0375647761480225,
+        -0.8049410906866248
+      ],
+      "fitted_rotation_degrees": 5.6770364434810014,
+      "fitted_scale": 0.9993638480152185,
+      "cloud_extent": 8.793169498443604,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 25,
+      "canonical_origin": [
+        21.209587484995524,
+        -0.7373643838202891,
+        -4.650530893564224
+      ],
+      "frame_origin_fitted": [
+        26.4415779643921,
+        0.4548708544921344,
+        -4.352760900855721
+      ],
+      "long_axis_fitted": [
+        -0.018622020091360082,
+        0.9998140830822909,
+        0.00500196341798185
+      ],
+      "facial_direction_fitted": [
+        0.9777853941999144,
+        0.01925593976896354,
+        -0.20872213987244462
+      ],
+      "mesiodistal_direction_fitted": [
+        0.32296278059305544,
+        0.010749829112985323,
+        -0.946350613422765
+      ],
+      "fitted_rotation_degrees": 1.132237718730107,
+      "fitted_scale": 0.9994991379404499,
+      "cloud_extent": 8.921077728271484,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 33,
+      "canonical_origin": [
+        12.502847556432089,
+        -0.7847750436627927,
+        8.821829684257507
+      ],
+      "frame_origin_fitted": [
+        15.904657978172233,
+        -8.345573726101486,
+        11.458084483857753
+      ],
+      "long_axis_fitted": [
+        -3.175668088060458e-05,
+        0.9970116381322753,
+        0.07725148814301229
+      ],
+      "facial_direction_fitted": [
+        0.8421416206235982,
+        -0.041631697510502635,
+        0.537646996249262
+      ],
+      "mesiodistal_direction_fitted": [
+        0.6917862905592744,
+        0.05580538026879108,
+        -0.7199426975303623
+      ],
+      "fitted_rotation_degrees": 2.524995107028786,
+      "fitted_scale": 0.9954162589666123,
+      "cloud_extent": 8.71999979019165,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 43,
+      "canonical_origin": [
+        -12.491464907328288,
+        -0.7165479349362043,
+        8.856175840377807
+      ],
+      "frame_origin_fitted": [
+        -13.78938347923621,
+        -8.87371164272934,
+        12.02818767914911
+      ],
+      "long_axis_fitted": [
+        0.016569778413049168,
+        0.9988836831533123,
+        0.0442360709536422
+      ],
+      "facial_direction_fitted": [
+        -0.8214736603386346,
+        -0.011621560579047594,
+        0.5701280248326276
+      ],
+      "mesiodistal_direction_fitted": [
+        -0.7214051025982127,
+        0.04257716607634149,
+        -0.6912031994096745
+      ],
+      "fitted_rotation_degrees": 2.319713420205563,
+      "fitted_scale": 0.9976815632584531,
+      "cloud_extent": 8.600193500518799,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    },
+    {
+      "fdi": 34,
+      "canonical_origin": [
+        16.515368631362914,
+        -0.8598971067033708,
+        3.250063899987804
+      ],
+      "frame_origin_fitted": [
+        20.92503566892596,
+        -8.146311478493471,
+        5.240137227713369
+      ],
+      "long_axis_fitted": [
+        -0.032787081758855675,
+        0.9990926882751181,
+        0.02718101368484791
+      ],
+      "facial_direction_fitted": [
+        0.9881407511977147,
+        0.028321890661504825,
+        0.1509162891532044
+      ],
+      "mesiodistal_direction_fitted": [
+        0.4475257504670541,
+        0.038992518041574865,
+        -0.8934205539418028
+      ],
+      "fitted_rotation_degrees": 2.1744847800870915,
+      "fitted_scale": 0.9915563402066588,
+      "cloud_extent": 7.3595985770225525,
+      "clinical_semantics": "not encoded by upstream SSM; candidate prior frame only"
+    }
+  ]
+}
