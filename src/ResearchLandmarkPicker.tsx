@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useThree, type ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { Color, Vector3 } from "three";
@@ -57,6 +57,8 @@ function OrbitView({ center, radius }: { center: Vector3; radius: number }) {
 function CanonicalPointCloud({
   points, landmarks, onPick,
 }: { points: Point[]; landmarks: ToothLandmarks; onPick: (index: number) => void }) {
+  const { camera, gl } = useThree();
+  const pointerStart = useRef<{ x: number; y: number } | null>(null);
   const center = useMemo(() => {
     const result = new Vector3();
     points.forEach((point) => result.add(new Vector3(...point)));
@@ -82,13 +84,43 @@ function CanonicalPointCloud({
     return new Float32Array(values);
   }, [points.length, selectedByIndex]);
   const selectedMarkers = Object.entries(landmarks).filter((entry): entry is [LandmarkName, Landmark] => Boolean(entry[1]));
+  const pickFromScreen = (clientX: number, clientY: number) => {
+    const rect = gl.domElement.getBoundingClientRect();
+    const candidates = localPoints.map((point, index) => {
+      const projected = point.clone().project(camera);
+      const x = rect.left + (projected.x + 1) * 0.5 * rect.width;
+      const y = rect.top + (-projected.y + 1) * 0.5 * rect.height;
+      return { index, distance: Math.hypot(x - clientX, y - clientY), depth: projected.z };
+    });
+    const nearestDistance = Math.min(...candidates.map((candidate) => candidate.distance));
+    const maxPixelDistance = 14;
+    if (!Number.isFinite(nearestDistance) || nearestDistance > maxPixelDistance) return;
+    const overlap = candidates.filter((candidate) => candidate.distance <= nearestDistance + 2.5);
+    overlap.sort((a, b) => a.depth - b.depth || a.distance - b.distance);
+    onPick(overlap[0].index);
+  };
+  const pointerDown = (event: ThreeEvent<PointerEvent>) => {
+    pointerStart.current = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY };
+  };
+  const pointerUp = (event: ThreeEvent<PointerEvent>) => {
+    const start = pointerStart.current;
+    pointerStart.current = null;
+    if (!start) return;
+    const movement = Math.hypot(event.nativeEvent.clientX - start.x, event.nativeEvent.clientY - start.y);
+    if (movement <= 5) pickFromScreen(event.nativeEvent.clientX, event.nativeEvent.clientY);
+  };
 
   return (
     <group>
-      <points onPointerDown={(event: ThreeEvent<PointerEvent>) => {
-        event.stopPropagation();
-        if (typeof event.index === "number") onPick(event.index);
-      }}>
+      <mesh
+        onPointerDown={pointerDown}
+        onPointerUp={pointerUp}
+        onPointerCancel={() => { pointerStart.current = null; }}
+      >
+        <sphereGeometry args={[radius * 1.08, 24, 16]} />
+        <meshBasicMaterial transparent opacity={0} depthWrite={false} />
+      </mesh>
+      <points>
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" args={[positions, 3]} />
           <bufferAttribute attach="attributes-color" args={[colors, 3]} />
@@ -145,6 +177,10 @@ export default function ResearchLandmarkPicker() {
   const tooth = data?.teeth.find((item) => item.fdi === fdi);
 
   useEffect(() => {
+    if (!allowedLandmarks(fdi).includes(active)) setActive("O");
+  }, [active, fdi]);
+
+  useEffect(() => {
     fetch("/research/canonical-ssm-means.json")
       .then((response) => { if (!response.ok) throw new Error(`Canonical SSM data returned ${response.status}`); return response.json() as Promise<CanonicalPayload>; })
       .then((payload) => {
@@ -158,6 +194,7 @@ export default function ResearchLandmarkPicker() {
   const landmarks = landmarksByTooth[fdi] || {};
   const assignPoint = (index: number) => {
     if (!tooth) return;
+    if (!allowedLandmarks(fdi).includes(active)) return;
     setHistory((current) => ({ ...current, [fdi]: [...(current[fdi] || []), landmarks] }));
     setLandmarksByTooth((current) => ({
       ...current,
@@ -183,7 +220,7 @@ export default function ResearchLandmarkPicker() {
       </header>
       <div className="research-landmark-picker__layout">
         <aside className="research-landmark-picker__panel">
-          <label>Canonical tooth<select value={fdi} onChange={(event) => setFdi(event.target.value)}>{SUPPORTED_FDI.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <label>Canonical tooth<select value={fdi} onChange={(event) => { const next = event.target.value; setFdi(next); if (!allowedLandmarks(next).includes(active)) setActive("O"); }}>{SUPPORTED_FDI.map((item) => <option key={item}>{item}</option>)}</select></label>
           <p className="research-landmark-picker__instruction">Choose a landmark below, then click one canonical SSM point. Clicking again changes that landmark.</p>
           <div className="research-landmark-picker__landmarks">{allowedLandmarks(fdi).map((name) => <button key={name} className={active === name ? "is-active" : ""} style={{ borderColor: LANDMARK_COLORS[name] }} onClick={() => setActive(name)}><strong>{name}</strong><span>{LANDMARK_HELP[name]}</span>{landmarks[name] && <small>index {landmarks[name]!.centerIndex} · patch {landmarks[name]!.patchIndices.length}</small>}</button>)}</div>
           <div className="research-landmark-picker__actions"><button onClick={undo} disabled={!history[fdi]?.length}>Undo</button><button onClick={reset}>Reset tooth</button></div>
