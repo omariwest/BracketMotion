@@ -30,6 +30,7 @@ import {
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
 const CephAnalysis = lazy(() => import("./CephAnalysis"));
+const ResearchLandmarkPicker = lazy(() => import("./ResearchLandmarkPicker"));
 
 type Platform = "Windows" | "macOS";
 
@@ -4133,6 +4134,9 @@ function AppRoutes() {
 
   if (import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1") {
     if (path === "/research-correction") return <ResearchCorrectionReview />;
+    if (path === "/research-landmark-picker") {
+      return <Suspense fallback={<p>Loading landmark picker…</p>}><ResearchLandmarkPicker /></Suspense>;
+    }
     if (path === "/appliance-preview") return <ApplianceQuickPreview />;
   }
   if (path === "/app") {
