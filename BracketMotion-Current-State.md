@@ -279,6 +279,12 @@ The case-1 lower-canine correction is now **ACCEPTED and FROZEN**:
 
 This is a public case-1 visual calibration correction, not a universal clinical crown-axis algorithm.
 
+## D6C-P2 landmark-transfer proof — research-only
+
+On branch `codex/d6-landmark-transfer-proof`, the corrected canonical landmark patches were transferred through the pinned SSM point correspondence into public case 1 and held-out public case 0. The proof averages each stored patch, applies the existing fitted lower-arch `RELA_R`/`RELA_T` transform, derives an O→G / M→D / landmark-plane facial frame, and renders frozen bracket silhouettes beside a research reconstruction of the current production frame.
+
+Outputs are under `reconstruction/outputs/d6-landmark-transfer-proof/`. This proof does not modify `ClinicalViewer.tsx`, appliance meshes, materials, wire, D6C-1 scales or approved production matrices. It is evidence for the landmark architecture only; it does not advance a founder visual/clinical gate or integrate the method into production.
+
 ## D6C-3 visual review result — bounded correction required
 
 Antigravity completed the read-only whole-arch review across Front, Right, Left, Upper and Lower views after the accepted D6C-2R2 canine correction.
