@@ -19,6 +19,7 @@ import trimesh
 from source_contract import FDI_ORDER
 
 ANNOTATED = (11, 21, 13, 23, 24, 25, 26, 33, 43, 34, 16)
+REVERSED_OG = (11, 21, 24, 25)
 VIEWS = ("Front", "Right", "Left", "Upper", "Lower")
 COLORS = {"O": "#d62728", "G": "#1f77b4", "M": "#2ca02c", "D": "#ff7f0e", "BG": "#9467bd"}
 FAMILY_FILES = {
@@ -76,6 +77,14 @@ def family(fdi: int) -> str:
     return "molar"
 
 
+def transfer_marks(fdi: int, cloud: np.ndarray, patches: dict[str, list[int]]) -> dict[str, np.ndarray]:
+    """Transfer the stored patches; correct only the four confirmed O/G labels."""
+    marks = {name: cloud[indices].mean(axis=0) for name, indices in patches.items()}
+    if fdi in REVERSED_OG:
+        marks["O"], marks["G"] = marks["G"].copy(), marks["O"].copy()
+    return marks
+
+
 def frame_for(fdi: int, marks: dict[str, np.ndarray], cloud: np.ndarray) -> dict[str, np.ndarray]:
     o, g, m, d = (marks[name] for name in ("O", "G", "M", "D"))
     long_axis = unit(g - o)
@@ -95,6 +104,34 @@ def frame_for(fdi: int, marks: dict[str, np.ndarray], cloud: np.ndarray) -> dict
         fa = (fa + marks["BG"]) / 2.0
     return {"O": o, "G": g, "M": m, "D": d, **({"BG": marks["BG"]} if "BG" in marks else {}),
             "long_axis": long_axis, "mesiodistal": md, "facial": facial, "fa": fa}
+
+
+def outer_buccal_support(cloud: np.ndarray, frame: dict[str, np.ndarray]) -> np.ndarray:
+    """Find the fitted crown's outer buccal support for tooth 16.
+
+    The search is local to BG, bounded by the O/G span, and uses the already
+    derived facial normal. It is therefore a surface-contact calculation, not
+    a case-specific translation or a new orientation heuristic.
+    """
+    long_axis, md, facial = frame["long_axis"], frame["mesiodistal"], frame["facial"]
+    height = max(float(np.ptp(cloud @ long_axis)), 1e-6)
+    width = max(float(np.ptp(cloud @ md)), 1e-6)
+    long_values = cloud @ long_axis
+    md_values = cloud @ md
+    o_long, g_long = frame["O"] @ long_axis, frame["G"] @ long_axis
+    bg_md = frame["BG"] @ md
+    local = (
+        (long_values >= min(o_long, g_long) - 0.20 * height) &
+        (long_values <= max(o_long, g_long) + 0.20 * height) &
+        (np.abs(md_values - bg_md) <= 0.30 * width)
+    )
+    candidates = cloud[local]
+    if len(candidates) < 8:
+        # Deterministic fallback remains local to BG and uses the same facial
+        # support rule; it does not introduce a fitted-case offset.
+        distance = ((long_values - frame["BG"] @ long_axis) / height) ** 2 + ((md_values - bg_md) / width) ** 2
+        candidates = cloud[np.argsort(distance)[: max(8, min(64, len(cloud)))]]
+    return candidates[np.argmax(candidates @ facial)].copy()
 
 
 def baseline_frame(fdi: int, marks: dict[str, np.ndarray], cloud: np.ndarray, all_centres: dict[int, np.ndarray]) -> dict[str, np.ndarray]:
@@ -137,7 +174,8 @@ def bracket_vertices(path: Path, frame: dict[str, np.ndarray], scale: float, lef
     centre = vertices.mean(axis=0)
     local_x, local_y, local_z = frame["mesiodistal"], frame["long_axis"], -frame["facial"]
     basis = np.column_stack((local_x, local_y, local_z))
-    return (vertices - centre) @ basis.T * scale + frame["fa"]
+    origin = frame.get("bracket_origin", frame["fa"])
+    return (vertices - centre) @ basis.T * scale + origin
 
 
 def svg_board(path: Path, case_label: str, view: str, clouds: dict[int, np.ndarray], records: dict[int, dict], production: bool, assets: dict[str, Path]) -> None:
@@ -195,7 +233,7 @@ def run(args: argparse.Namespace) -> dict:
             raise FileNotFoundError(path)
     output = args.out
     output.mkdir(parents=True, exist_ok=True)
-    report = {"schema": "d6c-p2-landmark-transfer-proof-v1", "method": {"patch": "stored canonical patch_point_indices", "aggregation": "arithmetic centroid of transferred patch", "lower_arch_transform": "H5 EMOPT RELA_R/RELA_T, matching export_emopt.py", "frame": "O->G long axis; M->D mesiodistal; cross-product facial normal, flipped toward crown; 16 FA is biased halfway toward BG", "production_comparison": "research-only baseline frame using current viewer gingival axis and neighbouring-tooth tangent; no production code imported"}, "cases": {}}
+    report = {"schema": "d6c-p2-landmark-transfer-proof-r1", "method": {"patch": "stored canonical patch_point_indices", "aggregation": "arithmetic centroid of transferred patch", "og_correction": "swap transferred O/G centroids only for 11, 21, 24, 25; canonical patch data unchanged", "lower_arch_transform": "H5 EMOPT RELA_R/RELA_T, matching export_emopt.py", "frame": "O->G long axis; M->D mesiodistal; cross-product facial normal, flipped toward crown; 16 FA remains biased halfway toward BG", "tooth16_contact": "map the frozen molar tube local contact reference (0, 0, -6.8) to the outer-buccal fitted crown support found near BG within the O/G span along the transferred facial normal", "production_comparison": "research-only baseline frame using current viewer gingival axis and neighbouring-tooth tangent; no production code imported"}, "cases": {}}
     for case_name, h5_path in (("case1", args.case1), ("case0-held-out", args.case0)):
         points, rela_r, rela_t, _ = load_h5(h5_path)
         clouds = {fdi: points[index] for fdi, index in ((fdi, FDI_ORDER.index(fdi)) for fdi in FDI_ORDER)}
@@ -203,7 +241,7 @@ def run(args: argparse.Namespace) -> dict:
         frames: dict[int, dict] = {}
         centres = {fdi: cloud.mean(axis=0) for fdi, cloud in clouds.items()}
         for fdi in ANNOTATED:
-            marks = {name: clouds[fdi][indices].mean(axis=0) for name, indices in landmarks[fdi].items()}
+            marks = transfer_marks(fdi, clouds[fdi], landmarks[fdi])
             marks_by_tooth[fdi] = marks
             frames[fdi] = frame_for(fdi, marks, clouds[fdi])
         records = {}
@@ -213,13 +251,20 @@ def run(args: argparse.Namespace) -> dict:
             crown_width = float(np.ptp(clouds[fdi] @ frame["mesiodistal"]))
             mesh = trimesh.load(str(assets[family(fdi)]), force="scene", process=False)
             source = np.concatenate([np.asarray(m.vertices) for m in mesh.geometry.values()])
-            records[fdi] = {"fdi": fdi, "frame": frame, "production_frame": prod, "bracket_scale": crown_width * 0.39 / max(float(np.ptp(source[:, 0])), 1e-6)}
+            bracket_scale = crown_width * 0.39 / max(float(np.ptp(source[:, 0])), 1e-6)
+            if fdi == 16:
+                support = outer_buccal_support(clouds[fdi], frame)
+                basis = np.column_stack((frame["mesiodistal"], frame["long_axis"], -frame["facial"]))
+                contact_local = np.array([0.0, 0.0, -6.8])
+                frame["bracket_origin"] = support - (contact_local - source.mean(axis=0)) @ basis.T * bracket_scale
+                frame["bracket_support"] = support
+            records[fdi] = {"fdi": fdi, "frame": frame, "production_frame": prod, "bracket_scale": bracket_scale}
         tooth_report = []
         for fdi in ANNOTATED:
             record = records[fdi]
             angle = math.degrees(math.acos(float(np.clip(abs(np.dot(record["frame"]["long_axis"], record["production_frame"]["long_axis"])), -1, 1))))
             facial_angle = math.degrees(math.acos(float(np.clip(abs(np.dot(record["frame"]["facial"], record["production_frame"]["facial"])), -1, 1))))
-            tooth_report.append({"fdi": fdi, "landmarks": {name: point.tolist() for name, point in record["frame"].items() if name in COLORS}, "frame": {name: record["frame"][name].tolist() for name in ("long_axis", "mesiodistal", "facial", "fa")}, "production_comparison": {"long_axis_angle_deg": angle, "facial_angle_deg": facial_angle}, "patch_sizes": landmarks[fdi]})
+            tooth_report.append({"fdi": fdi, "landmarks": {name: point.tolist() for name, point in record["frame"].items() if name in COLORS}, "frame": {name: record["frame"][name].tolist() for name in ("long_axis", "mesiodistal", "facial", "fa")}, "contact_support": record["frame"].get("bracket_support").tolist() if fdi == 16 else None, "bracket_origin": record["frame"].get("bracket_origin").tolist() if fdi == 16 else None, "production_comparison": {"long_axis_angle_deg": angle, "facial_angle_deg": facial_angle}, "patch_sizes": landmarks[fdi]})
         report["cases"][case_name] = {"h5": str(h5_path), "lower_relative_rotation": rela_r.tolist(), "lower_relative_translation": rela_t.tolist(), "teeth": tooth_report}
         case_dir = output / case_name
         case_dir.mkdir(exist_ok=True)

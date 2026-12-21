@@ -1,10 +1,12 @@
 {
-  "schema": "d6c-p2-landmark-transfer-proof-v1",
+  "schema": "d6c-p2-landmark-transfer-proof-r1",
   "method": {
     "patch": "stored canonical patch_point_indices",
     "aggregation": "arithmetic centroid of transferred patch",
+    "og_correction": "swap transferred O/G centroids only for 11, 21, 24, 25; canonical patch data unchanged",
     "lower_arch_transform": "H5 EMOPT RELA_R/RELA_T, matching export_emopt.py",
-    "frame": "O->G long axis; M->D mesiodistal; cross-product facial normal, flipped toward crown; 16 FA is biased halfway toward BG",
+    "frame": "O->G long axis; M->D mesiodistal; cross-product facial normal, flipped toward crown; 16 FA remains biased halfway toward BG",
+    "tooth16_contact": "map the frozen molar tube local contact reference (0, 0, -6.8) to the outer-buccal fitted crown support found near BG within the O/G span along the transferred facial normal",
     "production_comparison": "research-only baseline frame using current viewer gingival axis and neighbouring-tooth tangent; no production code imported"
   },
   "cases": {
@@ -37,14 +39,14 @@
           "fdi": 11,
           "landmarks": {
             "O": [
-              -4.675262498855591,
-              4.789602041244507,
-              15.791149616241455
-            ],
-            "G": [
               -4.361556482315064,
               -3.7505521297454836,
               17.247112464904784
+            ],
+            "G": [
+              -4.675262498855591,
+              4.789602041244507,
+              15.791149616241455
             ],
             "M": [
               -0.2643337070941925,
@@ -59,9 +61,9 @@
           },
           "frame": {
             "long_axis": [
-              0.03618688591762291,
-              -0.9851312005825104,
-              0.16794947730328494
+              -0.03618688591762291,
+              0.9851312005825104,
+              -0.16794947730328494
             ],
             "mesiodistal": [
               -0.9933778800891739,
@@ -79,6 +81,8 @@
               16.152849531173707
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 9.892707636170048,
             "facial_angle_deg": 18.328115042434078
@@ -138,14 +142,14 @@
           "fdi": 21,
           "landmarks": {
             "O": [
-              4.295294904708863,
-              4.28789370059967,
-              15.503992176055908
-            ],
-            "G": [
               4.156071496009827,
               -3.987946796417236,
               16.687937355041505
+            ],
+            "G": [
+              4.295294904708863,
+              4.28789370059967,
+              15.503992176055908
             ],
             "M": [
               0.31873856484889984,
@@ -160,9 +164,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.016651010985145907,
-              -0.9897840622839039,
-              0.14159891907054167
+              0.016651010985145907,
+              0.9897840622839039,
+              -0.14159891907054167
             ],
             "mesiodistal": [
               0.9998577397691937,
@@ -180,6 +184,8 @@
               15.692782521247864
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 8.196853441265766,
             "facial_angle_deg": 20.1216828733992
@@ -281,6 +287,8 @@
               9.116006553173065
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 3.425894279721176,
             "facial_angle_deg": 4.695356329515533
@@ -382,6 +390,8 @@
               9.169873023033142
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 2.8245651824156006,
             "facial_angle_deg": 8.093498890018381
@@ -441,14 +451,14 @@
           "fdi": 24,
           "landmarks": {
             "O": [
-              22.742962646484376,
-              3.1986224174499513,
-              3.455246686935425
-            ],
-            "G": [
               22.162120246887206,
               -3.8630452394485473,
               3.933584380149841
+            ],
+            "G": [
+              22.742962646484376,
+              3.1986224174499513,
+              3.455246686935425
             ],
             "M": [
               20.157246589660645,
@@ -463,9 +473,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.08178986048147026,
-              -0.9943709564329353,
-              0.06735591826314404
+              0.08178986048147026,
+              0.9943709564329353,
+              -0.06735591826314404
             ],
             "mesiodistal": [
               0.41944022832781425,
@@ -483,6 +493,8 @@
               3.405250408221036
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 6.082174382481381,
             "facial_angle_deg": 2.615951962437594
@@ -542,14 +554,14 @@
           "fdi": 25,
           "landmarks": {
             "O": [
-              26.144994926452636,
-              1.800605797767639,
-              -3.114398193359375
-            ],
-            "G": [
               25.102073669433594,
               -3.8798141479492188,
               -2.890968418121338
+            ],
+            "G": [
+              26.144994926452636,
+              1.800605797767639,
+              -3.114398193359375
             ],
             "M": [
               24.070657539367676,
@@ -564,9 +576,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.1804459898995794,
-              -0.9828249191889646,
-              0.03865776701215711
+              0.1804459898995794,
+              0.9828249191889646,
+              -0.03865776701215711
             ],
             "mesiodistal": [
               -0.17967050709776813,
@@ -584,6 +596,8 @@
               -3.4026049681007864
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 10.634340902287423,
             "facial_angle_deg": 11.315164086256514
@@ -685,6 +699,8 @@
               -11.034957599639892
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 15.349425997844959,
             "facial_angle_deg": 14.081510316520813
@@ -786,6 +802,8 @@
               11.39801057853522
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 9.968684022251686,
             "facial_angle_deg": 6.513493286924134
@@ -887,6 +905,8 @@
               11.40581980506226
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 8.516871437848629,
             "facial_angle_deg": 20.696184634881718
@@ -988,6 +1008,8 @@
               5.5970538237208975
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 22.608923070114542,
             "facial_angle_deg": 22.374347905191208
@@ -1094,6 +1116,16 @@
               -12.063743603229522
             ]
           },
+          "contact_support": [
+            -30.042940139770508,
+            -0.6701011657714844,
+            -11.890604972839355
+          ],
+          "bracket_origin": [
+            -29.270298164171205,
+            -0.6488217260299464,
+            -12.01661355409085
+          ],
           "production_comparison": {
             "long_axis_angle_deg": 11.66386862394078,
             "facial_angle_deg": 14.652453894406555
@@ -1192,14 +1224,14 @@
           "fdi": 11,
           "landmarks": {
             "O": [
-              -4.254668641090393,
-              4.088377594947815,
-              15.580017948150635
-            ],
-            "G": [
               -3.403487491607666,
               -4.368637561798096,
               16.00788345336914
+            ],
+            "G": [
+              -4.254668641090393,
+              4.088377594947815,
+              15.580017948150635
             ],
             "M": [
               0.5894214093685151,
@@ -1214,9 +1246,9 @@
           },
           "frame": {
             "long_axis": [
-              0.100015359669963,
-              -0.9937149256069552,
-              0.05027498837445473
+              -0.100015359669963,
+              0.9937149256069552,
+              -0.05027498837445473
             ],
             "mesiodistal": [
               -0.9877068590702904,
@@ -1234,6 +1266,8 @@
               15.36115334033966
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 6.427181561972225,
             "facial_angle_deg": 6.22631432409236
@@ -1293,14 +1327,14 @@
           "fdi": 21,
           "landmarks": {
             "O": [
-              4.12258141040802,
-              4.23873724937439,
-              15.333098793029786
-            ],
-            "G": [
               3.7222394704818726,
               -4.064373707771301,
               16.223020839691163
+            ],
+            "G": [
+              4.12258141040802,
+              4.23873724937439,
+              15.333098793029786
             ],
             "M": [
               -0.006132318614982068,
@@ -1315,9 +1349,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.04788632339233057,
-              -0.9931646345362417,
-              0.10644674132381135
+              0.04788632339233057,
+              0.9931646345362417,
+              -0.10644674132381135
             ],
             "mesiodistal": [
               0.9988510809129438,
@@ -1335,6 +1369,8 @@
               15.368019533157348
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 6.702953256827347,
             "facial_angle_deg": 11.399812341834103
@@ -1436,6 +1472,8 @@
               8.985353422164918
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 7.271769200949713,
             "facial_angle_deg": 11.007888786422313
@@ -1537,6 +1575,8 @@
               9.02916669845581
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 10.76121531478655,
             "facial_angle_deg": 12.314775331088855
@@ -1596,14 +1636,14 @@
           "fdi": 24,
           "landmarks": {
             "O": [
-              22.886265182495116,
-              2.8465686798095704,
-              2.1089325904846192
-            ],
-            "G": [
               21.858944511413576,
               -3.6223854780197144,
               2.964404010772705
+            ],
+            "G": [
+              22.886265182495116,
+              2.8465686798095704,
+              2.1089325904846192
             ],
             "M": [
               20.284708786010743,
@@ -1618,9 +1658,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.15552155569376475,
-              -0.9793065034679959,
-              0.12950605383486694
+              0.15552155569376475,
+              0.9793065034679959,
+              -0.12950605383486694
             ],
             "mesiodistal": [
               0.32506363075851924,
@@ -1638,6 +1678,8 @@
               2.304367461800575
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 11.676329706481685,
             "facial_angle_deg": 7.174525994303566
@@ -1697,14 +1739,14 @@
           "fdi": 25,
           "landmarks": {
             "O": [
-              26.08476448059082,
-              1.7865126490592957,
-              -3.100653624534607
-            ],
-            "G": [
               24.504514503479005,
               -3.846452307701111,
               -2.693597173690796
+            ],
+            "G": [
+              26.08476448059082,
+              1.7865126490592957,
+              -3.100653624534607
             ],
             "M": [
               23.7046688079834,
@@ -1719,9 +1761,9 @@
           },
           "frame": {
             "long_axis": [
-              -0.2694571002125779,
-              -0.9605077834722404,
-              0.0694094304419256
+              0.2694571002125779,
+              0.9605077834722404,
+              -0.0694094304419256
             ],
             "mesiodistal": [
               -0.16171824898322637,
@@ -1739,6 +1781,8 @@
               -3.251730560511351
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 16.155972986592225,
             "facial_angle_deg": 14.656482696669244
@@ -1840,6 +1884,8 @@
               -11.795709931850432
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 14.211434881046253,
             "facial_angle_deg": 11.461201959869152
@@ -1941,6 +1987,8 @@
               10.501105064920267
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 9.43140831316999,
             "facial_angle_deg": 9.781700180235777
@@ -2042,6 +2090,8 @@
               8.215648261659096
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 11.658321310278886,
             "facial_angle_deg": 27.30378240817248
@@ -2143,6 +2193,8 @@
               4.774904044426872
             ]
           },
+          "contact_support": null,
+          "bracket_origin": null,
           "production_comparison": {
             "long_axis_angle_deg": 23.752864964543516,
             "facial_angle_deg": 23.534879787247778
@@ -2249,6 +2301,16 @@
               -13.272948503494263
             ]
           },
+          "contact_support": [
+            -28.413545608520508,
+            -0.9412803649902344,
+            -13.506160736083984
+          ],
+          "bracket_origin": [
+            -27.635457192585132,
+            -0.900712242846154,
+            -13.578250103273572
+          ],
           "production_comparison": {
             "long_axis_angle_deg": 13.110918867738288,
             "facial_angle_deg": 10.32811500607101
