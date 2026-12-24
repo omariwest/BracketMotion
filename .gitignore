@@ -9,3 +9,7 @@ reconstruction/upstream/
 reconstruction/.venv/
 reconstruction/__pycache__/
 reconstruction/.pytest_cache/
+
+# Blender automatic backups and generator scratch space
+*.blend1
+reconstruction/outputs/**/_work/
