@@ -177,20 +177,27 @@ def export_appliance_frames(
     glb_sha256: str,
 ) -> dict:
     """Write frame data bound to the exact GLB and pre-remesh H5 fit."""
-    from appliance_frames import frame_to_json, derive_frame, transfer_landmarks, validate_landmark_dataset
-    import h5py
-    import numpy as np
+    from appliance_frames import (
+        GEOMETRIC_MATCH_THRESHOLD,
+        derive_frame,
+        frame_to_json,
+        load_h5_world_clouds,
+        transfer_landmarks,
+        validate_glb_geometry,
+        validate_landmark_dataset,
+    )
 
     if frames_manifest_path.exists():
         raise FileExistsError("Frame manifest already exists; choose a new output path")
     dataset = validate_landmark_dataset(landmarks_path, canonical_path)
-    if origin == "new_five_photo_fit":
-        from appliance_frames import apply_lower_relative_pose
-        world_clouds = list(upper) + list(apply_lower_relative_pose(lower, rela_r, rela_t))
-        lower_applied = True
-    else:
-        world_clouds = list(upper) + list(lower)
-        lower_applied = False
+    lower_applied = origin == "new_five_photo_fit"
+    # Reload the actual supplied H5 rather than trusting caller-provided arrays.
+    # This makes the provenance and the geometry check refer to one source.
+    world_clouds = load_h5_world_clouds(h5_path, lower_applied)
+    actual_glb_sha256 = hashlib.sha256(glb_path.read_bytes()).hexdigest()
+    if actual_glb_sha256 != glb_sha256:
+        raise ValueError("The GLB hash changed before frame validation")
+    geometry = validate_glb_geometry(glb_path, world_clouds, GEOMETRIC_MATCH_THRESHOLD)
     frames = []
     for index, fdi in enumerate(FDI_ORDER):
         marks = transfer_landmarks(fdi, world_clouds[index], dataset.by_fdi[fdi])
@@ -215,6 +222,7 @@ def export_appliance_frames(
         "units": "unverified",
         "clinical_approval": False,
         "surface_support_is_not_mesh_placement": True,
+        "geometric_validation": geometry,
         "teeth": frames,
     }
     frames_manifest_path.parent.mkdir(parents=True, exist_ok=True)
@@ -237,6 +245,7 @@ def main():
         parser.error("The input HDF5 reconstruction result does not exist")
     manifest = export_saved_case(args.h5, args.glb, args.manifest, args.max_faces, origin=args.origin)
     if args.landmarks:
+        from appliance_frames import validate_frame_manifest_binding
         canonical = args.canonical or (Path(__file__).resolve().parents[1] / "public" / "research" / "canonical-ssm-means.json")
         frames_path = args.frames_manifest or args.glb.with_name(f"{args.glb.stem}.appliance-frames.json")
         with __import__("h5py").File(args.h5, "r") as saved:
@@ -247,6 +256,7 @@ def main():
             rela_t = __import__("numpy").asarray(group["RELA_T"][:], dtype=float)
         export_appliance_frames(args.h5, args.glb, frames_path, args.landmarks, canonical, args.origin,
                                 upper, lower, rela_r, rela_t, manifest["glb_sha256"])
+        validate_frame_manifest_binding(frames_path, args.glb, args.landmarks, args.h5)
         print(f"Wrote {len(FDI_ORDER)} validated appliance frames to {frames_path}")
     print(f"Exported {len(manifest['teeth'])} separately named research teeth; clinical fit not established.")
 

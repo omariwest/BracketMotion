@@ -14,11 +14,12 @@ from typing import Any
 
 import numpy as np
 
-from source_contract import FDI_ORDER, POINTS_PER_TOOTH, UPSTREAM_COMMIT
+from source_contract import FDI_ORDER, POINTS_PER_TOOTH, UPSTREAM_COMMIT, tooth_structure_id
 
 MOLAR_FDI = frozenset((16, 17, 26, 27, 36, 37, 46, 47))
 LANDMARKS = ("O", "G", "M", "D")
 ALL_LANDMARKS = LANDMARKS + ("BG",)
+GEOMETRIC_MATCH_THRESHOLD = 0.5
 
 
 class FrameValidationError(ValueError):
@@ -142,6 +143,87 @@ def apply_lower_relative_pose(points: np.ndarray, rotation_row: np.ndarray, tran
     return cloud @ rotation + offset
 
 
+def load_h5_world_clouds(h5_path: Path, lower_relative_pose_applied: bool) -> list[np.ndarray]:
+    """Load the supplied H5 and apply its lower pose exactly once when requested."""
+    try:
+        import h5py
+    except ImportError as exc:
+        raise FrameValidationError("h5py is required to validate H5 provenance") from exc
+    with h5py.File(h5_path, "r") as handle:
+        if "EMOPT" not in handle:
+            raise FrameValidationError("H5 is missing EMOPT provenance group")
+        group = handle["EMOPT"]
+        for name in ("UPPER_PRED", "LOWER_PRED"):
+            if name not in group:
+                raise FrameValidationError(f"H5 is missing EMOPT/{name}")
+        upper = np.asarray(group["UPPER_PRED"][:], dtype=np.float64)
+        lower = np.asarray(group["LOWER_PRED"][:], dtype=np.float64)
+        if upper.shape != (14, POINTS_PER_TOOTH, 3) or lower.shape != (14, POINTS_PER_TOOTH, 3):
+            raise FrameValidationError("H5 point clouds do not match the 28-tooth contract")
+        if lower_relative_pose_applied:
+            if "RELA_R" not in group or "RELA_T" not in group:
+                raise FrameValidationError("H5 is missing RELA_R/RELA_T for posed export")
+            lower = apply_lower_relative_pose(lower, group["RELA_R"][:], group["RELA_T"][:])
+    if not np.isfinite(upper).all() or not np.isfinite(lower).all():
+        raise FrameValidationError("H5 point clouds contain non-finite coordinates")
+    return list(upper) + list(lower)
+
+
+def _median_nearest_distance(source: np.ndarray, target: np.ndarray, chunk_size: int = 4096) -> float:
+    """Median distance from source vertices to the nearest target fit point."""
+    distances: list[np.ndarray] = []
+    for start in range(0, len(source), chunk_size):
+        chunk = source[start:start + chunk_size]
+        squared = ((chunk[:, None, :] - target[None, :, :]) ** 2).sum(axis=2)
+        distances.append(np.sqrt(np.min(squared, axis=1)))
+    return float(np.median(np.concatenate(distances)))
+
+
+def validate_glb_geometry(
+    glb_path: Path,
+    fitted_clouds: list[np.ndarray],
+    threshold: float = GEOMETRIC_MATCH_THRESHOLD,
+) -> dict[str, Any]:
+    """Validate every world-space GLB tooth against its matching fitted cloud."""
+    if threshold <= 0 or not np.isfinite(threshold):
+        raise FrameValidationError("Geometric match threshold must be positive and finite")
+    try:
+        import trimesh
+    except ImportError as exc:
+        raise FrameValidationError("trimesh is required to validate GLB geometry") from exc
+    if len(fitted_clouds) != len(FDI_ORDER):
+        raise FrameValidationError("Expected one fitted cloud per supported FDI tooth")
+    scene = trimesh.load(str(glb_path), force="scene", process=False)
+    measurements = []
+    for index, (fdi, cloud) in enumerate(zip(FDI_ORDER, fitted_clouds)):
+        name = tooth_structure_id(fdi)
+        if name not in scene.geometry:
+            raise FrameValidationError(f"GLB is missing tooth node {name}")
+        vertices = np.asarray(scene.geometry[name].vertices, dtype=np.float64)
+        transform = scene.graph.get(name)[0]
+        world_vertices = trimesh.transform_points(vertices, transform)
+        fitted = np.asarray(cloud, dtype=np.float64)
+        if len(world_vertices) < 4 or not np.isfinite(world_vertices).all():
+            raise FrameValidationError(f"FDI {fdi}: GLB tooth has invalid vertices")
+        median = _median_nearest_distance(world_vertices, fitted)
+        measurements.append({
+            "fdi": str(fdi),
+            "median_nearest_distance": median,
+            "threshold": threshold,
+            "passed": median <= threshold,
+        })
+        if median > threshold:
+            raise FrameValidationError(
+                f"FDI {fdi}: GLB/fitted geometry median {median:.6g} exceeds {threshold:.6g}"
+            )
+    return {
+        "threshold": threshold,
+        "units": "unverified model units",
+        "direction": "GLB world vertices to nearest fitted H5 point",
+        "teeth": measurements,
+    }
+
+
 def _local_buccal_support(cloud: np.ndarray, marks: dict[str, np.ndarray], long_axis: np.ndarray,
                           mesiodistal: np.ndarray, facial: np.ndarray) -> np.ndarray:
     """Find a local fitted-cloud support near a molar's buccal-groove landmark."""
@@ -206,12 +288,60 @@ def derive_frame(fdi: int, marks: dict[str, np.ndarray], cloud: np.ndarray) -> d
     return result
 
 
+def canonical_direction_references(canonical_points_by_fdi: dict[int, np.ndarray], fdi: int) -> dict[str, np.ndarray]:
+    """Return independent arch references, without reading O/G/M/D labels."""
+    quadrant = fdi // 10
+    arch = tuple(quadrant * 10 + position for position in range(1, 8))
+    if any(tooth not in canonical_points_by_fdi for tooth in arch):
+        raise FrameValidationError(f"FDI {fdi}: incomplete canonical quadrant")
+    centres = np.asarray([np.asarray(canonical_points_by_fdi[tooth]).mean(axis=0) for tooth in arch])
+    index = fdi % 10 - 1
+    previous = max(0, index - 1)
+    following = min(6, index + 1)
+    tangent_xz = centres[following, [0, 2]] - centres[previous, [0, 2]]
+    mesiodistal = _unit(np.array([tangent_xz[0], 0.0, tangent_xz[1]]), f"FDI {fdi} canonical mesiodistal reference")
+    radial_xz = centres[index, [0, 2]] - centres[:, [0, 2]].mean(axis=0)
+    facial = _unit(np.array([radial_xz[0], 0.0, radial_xz[1]]), f"FDI {fdi} canonical facial reference")
+    gingival = np.array([0.0, 1.0 if quadrant in (1, 2) else -1.0, 0.0])
+    return {"gingival": gingival, "mesiodistal": mesiodistal, "facial": facial}
+
+
+def validate_landmark_directions(
+    fdi: int,
+    marks: dict[str, np.ndarray],
+    canonical_points_by_fdi: dict[int, np.ndarray],
+    minimum_dot: float = 0.0,
+    raise_on_failure: bool = False,
+) -> dict[str, Any]:
+    """Compare transferred landmark directions with independent canonical references."""
+    references = canonical_direction_references(canonical_points_by_fdi, fdi)
+    cloud = np.asarray(canonical_points_by_fdi[fdi], dtype=np.float64)
+    frame = derive_frame(fdi, marks, cloud)
+    checks = {
+        "og_gingival_dot": float(np.dot(frame["long_axis"], references["gingival"])),
+        "md_distal_dot": float(np.dot(frame["mesiodistal"], references["mesiodistal"])),
+        "facial_outward_dot": float(np.dot(frame["facial"], references["facial"])),
+    }
+    checks["og_gingival"] = checks["og_gingival_dot"] > minimum_dot
+    checks["md_distal"] = checks["md_distal_dot"] > minimum_dot
+    checks["facial_outward"] = checks["facial_outward_dot"] > minimum_dot
+    if raise_on_failure and not all(checks[name] for name in ("og_gingival", "md_distal", "facial_outward")):
+        failed = [name for name in ("og_gingival", "md_distal", "facial_outward") if not checks[name]]
+        raise FrameValidationError(f"FDI {fdi}: direction validation failed: {', '.join(failed)}")
+    return checks
+
+
 def frame_to_json(frame: dict[str, np.ndarray]) -> dict[str, list[float]]:
     return {key: np.asarray(value, dtype=np.float64).tolist() for key, value in frame.items()}
 
 
-def validate_frame_manifest_binding(manifest_path: Path, glb_path: Path, landmarks_path: Path) -> dict[str, Any]:
-    """Reject a manifest paired with a different GLB or landmark dataset."""
+def validate_frame_manifest_binding(
+    manifest_path: Path,
+    glb_path: Path,
+    landmarks_path: Path,
+    h5_path: Path | None = None,
+) -> dict[str, Any]:
+    """Reject a manifest paired with different GLB, landmarks, or supplied H5."""
     try:
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
@@ -222,6 +352,18 @@ def validate_frame_manifest_binding(manifest_path: Path, glb_path: Path, landmar
         raise FrameValidationError("Frame manifest does not match the exported GLB")
     if manifest.get("landmarks_sha256") != _sha256(landmarks_path):
         raise FrameValidationError("Frame manifest does not match the landmark dataset")
+    if h5_path is not None:
+        if manifest.get("h5_sha256") != _sha256(h5_path):
+            raise FrameValidationError("Frame manifest does not match the supplied H5")
+        geometry = validate_glb_geometry(
+            glb_path,
+            load_h5_world_clouds(h5_path, bool(manifest.get("lower_relative_pose_applied"))),
+            float(manifest.get("geometric_validation", {}).get("threshold", GEOMETRIC_MATCH_THRESHOLD)),
+        )
+        manifest_measurements = manifest.get("geometric_validation", {}).get("teeth", [])
+        if manifest_measurements and manifest_measurements != geometry["teeth"]:
+            raise FrameValidationError("Frame manifest geometric measurements do not match the bound GLB/H5")
+        manifest["geometric_validation"] = geometry
     if tuple(int(fdi) for fdi in manifest.get("fdi_order", [])) != FDI_ORDER:
         raise FrameValidationError("Frame manifest has the wrong FDI order")
     if len(manifest.get("teeth", [])) != len(FDI_ORDER):
