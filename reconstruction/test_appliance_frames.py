@@ -164,10 +164,8 @@ class ApplianceFrameTests(unittest.TestCase):
             results[fdi] = validate_landmark_directions(fdi, marks, canonical)
             self.assertTrue(results[fdi]["og_gingival"], f"FDI {fdi} O->G is not gingival")
             self.assertTrue(results[fdi]["md_distal"], f"FDI {fdi} M->D is not distal")
-        # The committed annotation has one genuine outward-reference exception;
-        # keep it visible instead of changing founder data to satisfy the test.
         facial_failures = [fdi for fdi, result in results.items() if not result["facial_outward"]]
-        self.assertEqual(facial_failures, [37])
+        self.assertEqual(facial_failures, [])
 
         reversed_og = transfer_landmarks(11, canonical[11], dataset.by_fdi[11])
         reversed_og["O"], reversed_og["G"] = reversed_og["G"], reversed_og["O"]

@@ -301,7 +301,15 @@ def canonical_direction_references(canonical_points_by_fdi: dict[int, np.ndarray
     tangent_xz = centres[following, [0, 2]] - centres[previous, [0, 2]]
     mesiodistal = _unit(np.array([tangent_xz[0], 0.0, tangent_xz[1]]), f"FDI {fdi} canonical mesiodistal reference")
     radial_xz = centres[index, [0, 2]] - centres[:, [0, 2]].mean(axis=0)
-    facial = _unit(np.array([radial_xz[0], 0.0, radial_xz[1]]), f"FDI {fdi} canonical facial reference")
+    # A quadrant-centroid radial vector becomes predominantly distal at the
+    # terminal molars.  Use the local arch normal instead, choosing its sign
+    # by the independent quadrant-centroid radial side.
+    normal_options = np.asarray((
+        (-tangent_xz[1], tangent_xz[0]),
+        (tangent_xz[1], -tangent_xz[0]),
+    ), dtype=np.float64)
+    local_normal_xz = normal_options[int(np.argmax(normal_options @ radial_xz))]
+    facial = _unit(np.array([local_normal_xz[0], 0.0, local_normal_xz[1]]), f"FDI {fdi} canonical facial reference")
     gingival = np.array([0.0, 1.0 if quadrant in (1, 2) else -1.0, 0.0])
     return {"gingival": gingival, "mesiodistal": mesiodistal, "facial": facial}
 
