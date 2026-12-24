@@ -5,7 +5,12 @@ import { Color, Vector3 } from "three";
 import "./researchLandmarkPicker.css";
 
 const PINNED_UPSTREAM_COMMIT = "4754279119ae871579b31877b2b24a308c73fc6d";
-const SUPPORTED_FDI = ["11", "21", "13", "23", "24", "25", "26", "33", "43", "34", "16"] as const;
+const SUPPORTED_FDI = [
+  "11", "12", "13", "14", "15", "16", "17",
+  "21", "22", "23", "24", "25", "26", "27",
+  "31", "32", "33", "34", "35", "36", "37",
+  "41", "42", "43", "44", "45", "46", "47",
+] as const;
 const LANDMARKS = ["O", "G", "M", "D", "BG"] as const;
 type LandmarkName = typeof LANDMARKS[number];
 type Point = [number, number, number];
@@ -13,6 +18,9 @@ type Landmark = { centerIndex: number; patchIndices: number[]; coordinates: Poin
 type ToothLandmarks = Partial<Record<LandmarkName, Landmark>>;
 type CanonicalTooth = { fdi: string; points: Point[] };
 type CanonicalPayload = { upstream_commit: string; teeth: CanonicalTooth[] };
+const MOLAR_FDI = new Set(["16", "17", "26", "27", "36", "37", "46", "47"]);
+const CANONICAL_DATASET_VERSION = `${PINNED_UPSTREAM_COMMIT}:canonical-28x1500-v1`;
+const LANDMARK_STORAGE_KEY = `bracketmotion:research-landmarks:${CANONICAL_DATASET_VERSION}`;
 
 const LANDMARK_HELP: Record<LandmarkName, string> = {
   O: "cusp / incisal reference",
@@ -26,7 +34,51 @@ const LANDMARK_COLORS: Record<LandmarkName, string> = {
 };
 
 function allowedLandmarks(fdi: string): LandmarkName[] {
-  return fdi === "16" ? [...LANDMARKS] : ["O", "G", "M", "D"];
+  return MOLAR_FDI.has(fdi) ? [...LANDMARKS] : ["O", "G", "M", "D"];
+}
+
+function sanitizeLandmarks(value: unknown): Record<string, ToothLandmarks> {
+  if (!value || typeof value !== "object") return {};
+  const source = value as Record<string, unknown>;
+  const result: Record<string, ToothLandmarks> = {};
+  SUPPORTED_FDI.forEach((fdi) => {
+    const rawTooth = source[fdi];
+    if (!rawTooth || typeof rawTooth !== "object") return;
+    const rawLandmarks = rawTooth as Record<string, unknown>;
+    const clean: ToothLandmarks = {};
+    allowedLandmarks(fdi).forEach((name) => {
+      const raw = rawLandmarks[name];
+      if (!raw || typeof raw !== "object") return;
+      const landmark = raw as Partial<Landmark>;
+      const centerIndex = landmark.centerIndex;
+      const patchIndices = landmark.patchIndices;
+      const coordinates = landmark.coordinates;
+      if (typeof centerIndex !== "number" || !Number.isInteger(centerIndex) || centerIndex < 0 || centerIndex >= 1500) return;
+      if (!Array.isArray(patchIndices) || patchIndices.length !== 10) return;
+      if (!Array.isArray(coordinates) || coordinates.length !== 3) return;
+      clean[name] = {
+        centerIndex,
+        patchIndices: patchIndices.filter((index): index is number => Number.isInteger(index) && index >= 0 && index < 1500),
+        coordinates: coordinates as Point,
+      };
+      if (clean[name]!.patchIndices.length !== 10) delete clean[name];
+    });
+    if (Object.keys(clean).length) result[fdi] = clean;
+  });
+  return result;
+}
+
+function loadPersistedLandmarks(): Record<string, ToothLandmarks> {
+  try {
+    const raw = window.localStorage.getItem(LANDMARK_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as { datasetVersion?: string; landmarksByTooth?: unknown };
+    return parsed.datasetVersion === CANONICAL_DATASET_VERSION
+      ? sanitizeLandmarks(parsed.landmarksByTooth)
+      : {};
+  } catch {
+    return {};
+  }
 }
 
 function patchFor(points: Point[], centerIndex: number) {
@@ -172,9 +224,20 @@ export default function ResearchLandmarkPicker() {
   const [error, setError] = useState("");
   const [fdi, setFdi] = useState<string>(SUPPORTED_FDI[0]);
   const [active, setActive] = useState<LandmarkName>("O");
-  const [landmarksByTooth, setLandmarksByTooth] = useState<Record<string, ToothLandmarks>>({});
+  const [landmarksByTooth, setLandmarksByTooth] = useState<Record<string, ToothLandmarks>>(loadPersistedLandmarks);
   const [history, setHistory] = useState<Record<string, ToothLandmarks[]>>({});
   const tooth = data?.teeth.find((item) => item.fdi === fdi);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LANDMARK_STORAGE_KEY, JSON.stringify({
+        datasetVersion: CANONICAL_DATASET_VERSION,
+        landmarksByTooth,
+      }));
+    } catch {
+      // Persistence is a convenience; annotation remains usable if storage is unavailable.
+    }
+  }, [landmarksByTooth]);
 
   useEffect(() => {
     if (!allowedLandmarks(fdi).includes(active)) setActive("O");
@@ -185,7 +248,8 @@ export default function ResearchLandmarkPicker() {
       .then((response) => { if (!response.ok) throw new Error(`Canonical SSM data returned ${response.status}`); return response.json() as Promise<CanonicalPayload>; })
       .then((payload) => {
         if (payload.upstream_commit !== PINNED_UPSTREAM_COMMIT) throw new Error("Canonical SSM commit does not match the pinned research source.");
-        if (payload.teeth.length !== SUPPORTED_FDI.length || payload.teeth.some((item) => item.points.length !== 1500)) throw new Error("Expected 1,500 canonical points for every supported tooth.");
+        const fdiSet = new Set(payload.teeth.map((item) => item.fdi));
+        if (payload.teeth.length !== SUPPORTED_FDI.length || fdiSet.size !== SUPPORTED_FDI.length || SUPPORTED_FDI.some((item) => !fdiSet.has(item)) || payload.teeth.some((item) => item.points.length !== 1500)) throw new Error("Expected all 28 supported teeth with 1,500 canonical points each.");
         setData(payload);
       })
       .catch((reason: unknown) => setError(reason instanceof Error ? reason.message : "Could not load canonical SSM data."));
@@ -211,11 +275,16 @@ export default function ResearchLandmarkPicker() {
     setHistory((current) => ({ ...current, [fdi]: [...(current[fdi] || []), landmarks] }));
     setLandmarksByTooth((current) => ({ ...current, [fdi]: {} }));
   };
+  const clearAll = () => {
+    if (!window.confirm("Clear every saved canonical landmark? This cannot be undone.")) return;
+    setHistory({});
+    setLandmarksByTooth({});
+  };
 
   return (
     <main className="research-landmark-picker">
       <header className="research-landmark-picker__header">
-        <div><span className="research-landmark-picker__eyebrow">RESEARCH ONLY · D6C-P1</span><h1>Canonical clinical landmark picker</h1><p>Select semantic points once on the canonical SSM mean. No fitted case or bracket placement is involved.</p></div>
+        <div><span className="research-landmark-picker__eyebrow">RESEARCH ONLY · D6C-P3-0a</span><h1>Canonical clinical landmark picker</h1><p>Select semantic points once on the canonical SSM mean. No fitted case or bracket placement is involved.</p></div>
         <button className="research-landmark-picker__export" disabled={!data} onClick={() => data && exportLandmarks(landmarksByTooth, data)}>Export JSON</button>
       </header>
       <div className="research-landmark-picker__layout">
@@ -223,8 +292,8 @@ export default function ResearchLandmarkPicker() {
           <label>Canonical tooth<select value={fdi} onChange={(event) => { const next = event.target.value; setFdi(next); if (!allowedLandmarks(next).includes(active)) setActive("O"); }}>{SUPPORTED_FDI.map((item) => <option key={item}>{item}</option>)}</select></label>
           <p className="research-landmark-picker__instruction">Choose a landmark below, then click one canonical SSM point. Clicking again changes that landmark.</p>
           <div className="research-landmark-picker__landmarks">{allowedLandmarks(fdi).map((name) => <button key={name} className={active === name ? "is-active" : ""} style={{ borderColor: LANDMARK_COLORS[name] }} onClick={() => setActive(name)}><strong>{name}</strong><span>{LANDMARK_HELP[name]}</span>{landmarks[name] && <small>index {landmarks[name]!.centerIndex} · patch {landmarks[name]!.patchIndices.length}</small>}</button>)}</div>
-          <div className="research-landmark-picker__actions"><button onClick={undo} disabled={!history[fdi]?.length}>Undo</button><button onClick={reset}>Reset tooth</button></div>
-          <p className="research-landmark-picker__note">Each selected centre keeps its original 0–1499 SSM point index. The stored patch is the 10 nearest canonical points; the clinician selects only the centre.</p>
+          <div className="research-landmark-picker__actions"><button onClick={undo} disabled={!history[fdi]?.length}>Undo</button><button onClick={reset}>Reset tooth</button><button onClick={clearAll}>Clear all</button></div>
+          <p className="research-landmark-picker__note">Each selected centre keeps its original 0–1499 SSM point index. The stored patch is the 10 nearest canonical points; the clinician selects only the centre. Saved locally for this canonical dataset.</p>
           {error && <p className="research-landmark-picker__error">{error}</p>}
         </aside>
         <section className="research-landmark-picker__viewer" aria-label="Interactive canonical tooth viewer">

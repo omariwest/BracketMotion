@@ -285,6 +285,10 @@ On branch `codex/d6-landmark-transfer-proof`, the corrected canonical landmark p
 
 Outputs are under `reconstruction/outputs/d6-landmark-transfer-proof/`. This proof does not modify `ClinicalViewer.tsx`, appliance meshes, materials, wire, D6C-1 scales or approved production matrices. It is evidence for the landmark architecture only; it does not advance a founder visual/clinical gate or integrate the method into production.
 
+## D6C-P3-0a complete — 28-tooth canonical picker, research-only
+
+On branch `codex/d6c-p3-28-tooth-annotation`, the canonical SSM payload now contains all 28 supported permanent teeth with 1,500 original points per tooth. The picker supports O/G/M/D on every tooth, BG on all eight molars, version-scoped localStorage persistence, undo/reset and confirmed clear-all. The existing 11 canonical arrays were verified unchanged, and the frozen 11-tooth landmark JSON was not imported or modified. No landmark transfer or production integration was added.
+
 ## D6C-3 visual review result — bounded correction required
 
 Antigravity completed the read-only whole-arch review across Front, Right, Left, Upper and Lower views after the accepted D6C-2R2 canine correction.
