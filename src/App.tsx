@@ -4105,10 +4105,9 @@ function ApplianceQuickPreview() {
   }));
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
-  const legacyPlacement = query.get("placement") === "legacy";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
   const caseModel = previewBase + `case${previewCase}.glb`;
-  const frameManifestUrl = legacyPlacement ? undefined : previewBase + `case${previewCase}.appliance-frames.json`;
+  const frameManifestUrl = previewBase + `case${previewCase}.appliance-frames.json`;
 
   return (
     <main className="clinical-app">

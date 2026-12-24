@@ -27,9 +27,6 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { fdiForToothId, type PhotoMatchState, type PhotoToothOffset } from "./photoMatch";
-import placementD5C from "../frozen-assets/placement/D5C_Placement_Verification.json";
-import canineR7QA from "../frozen-assets/canine/QA.json";
-import premolarR1QA from "../frozen-assets/premolar/QA.json";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -207,8 +204,6 @@ const APPLIANCE_FILES: Record<ApplianceKey, string> = {
 };
 const APPLIANCE_KEYS = Object.keys(APPLIANCE_FILES) as ApplianceKey[];
 const APPLIANCE_BASE = import.meta.env.BASE_URL + "appliances/";
-const BLENDER_TO_THREE = new Matrix4().makeRotationX(-Math.PI / 2);
-const THREE_TO_BLENDER = BLENDER_TO_THREE.clone().invert();
 const APPLIANCE_SLOT_Y = { standard: 4.8, canine: 4.8, premolar: 4.8, molar: 6.8 };
 // Crown-relative visual ratios measured from the five accepted case-1 placement proofs.
 // The research model uses uncalibrated units: these are not bracket prescriptions.
@@ -217,18 +212,6 @@ const APPLIANCE_VISUAL_SCALE = {
   upper: { standard: 0.84, canine: 0.82, premolar: 0.76, molar: 0.86 },
   lower: { standard: 0.94, canine: 1.02, premolar: 0.76, molar: 0.86 },
 };
-const APPROVED_CASE1_MATRICES: Record<string, number[][]> = {
-  "11": placementD5C.appliances["11"].world_matrix,
-  "13": canineR7QA.proof.world_matrix,
-  "14": premolarR1QA.proof["14"].world_matrix,
-  "15": premolarR1QA.proof["15"].world_matrix,
-  "16": placementD5C.appliances["16"].world_matrix,
-};
-const CASE1_CANINE_ORIENTATION_CORRECTIONS: Record<string, number> = {
-  "33": -12 * Math.PI / 180,
-  "43": 12 * Math.PI / 180,
-};
-
 type LandmarkFrame = {
   long_axis: number[];
   mesiodistal: number[];
@@ -312,19 +295,6 @@ function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
       });
   }
   return frozenAssetRequest;
-}
-
-function blenderWorldToThree(rows: number[][]): Matrix4 {
-  if (rows.length !== 4 || rows.some((row) => row.length !== 4)) {
-    throw new Error("Approved appliance placement requires a 4 x 4 matrix.");
-  }
-  const b = new Matrix4().set(
-    rows[0][0], rows[0][1], rows[0][2], rows[0][3],
-    rows[1][0], rows[1][1], rows[1][2], rows[1][3],
-    rows[2][0], rows[2][1], rows[2][2], rows[2][3],
-    rows[3][0], rows[3][1], rows[3][2], rows[3][3],
-  );
-  return BLENDER_TO_THREE.clone().multiply(b).multiply(THREE_TO_BLENDER);
 }
 
 function crownFacialLongAxis(
@@ -487,13 +457,6 @@ function ApplianceIllustration({
         tooth: item, center: box.getCenter(new Vector3()), size: box.getSize(new Vector3()),
       });
     });
-    const case1Thirteen = teeth.get("13")?.center;
-    const case1Sixteen = teeth.get("16")?.center;
-    const case1 =
-      !frameManifest && researchModel && Boolean(case1Thirteen && case1Sixteen) &&
-      case1Thirteen!.distanceTo(new Vector3(-15.839813, 0.078507, 6.834099)) < 2.5 &&
-      case1Sixteen!.distanceTo(new Vector3(-24.225410, -0.074694, -12.538185)) < 2.5;
-
     const group = new Group();
     // Neutral stainless presentation for the frozen geometry. The source GLB
     // materials were too dark in the web viewer without an environment map.
@@ -581,9 +544,8 @@ function ApplianceIllustration({
       const localZ = frameManifest?.get(id)
         ? new Vector3(...frameManifest.get(id)!.facial).normalize().negate()
         : outward.clone().negate();
-      // D6C-2R1 keeps the accepted D6C-1b pose as the baseline. Molar tubes are
-      // left exactly on that baseline; bracket families receive only a small,
-      // confidence-gated long-axis correction from the whole crown silhouette.
+      // Generic models retain the conservative PCA fallback. Valid research
+      // manifests use the transferred clinical frame below instead.
       const landmark = frameManifest?.get(id);
       const measurementVertical = family === "molar" ? gingival.clone().negate() : gingival;
       const landmarkVertical = landmark
@@ -594,18 +556,10 @@ function ApplianceIllustration({
       const landmarkLocalX = new Vector3().crossVectors(landmarkVertical, localZ).normalize();
       const measurementX = landmark ? landmarkLocalX.clone()
         : new Vector3().crossVectors(measurementVertical, localZ).normalize();
-      const case1CanineCorrection = case1 && family === "canine"
-        ? CASE1_CANINE_ORIENTATION_CORRECTIONS[id]
-        : undefined;
       const crownGingival = family === "molar"
         ? gingival
         : crownFacialLongAxis(tooth, center, measurementX, arch);
       if (landmark) crownGingival.copy(new Vector3(...landmark.long_axis).normalize());
-      if (case1CanineCorrection !== undefined) {
-        crownGingival.copy(gingival).multiplyScalar(Math.cos(case1CanineCorrection))
-          .addScaledVector(measurementX, Math.sin(case1CanineCorrection))
-          .normalize();
-      }
       const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;
       if (landmark && family === "molar") vertical.copy(crownGingival).negate();
       const localX = landmark ? landmarkLocalX : new Vector3().crossVectors(vertical, localZ).normalize();
@@ -631,9 +585,7 @@ function ApplianceIllustration({
       const slotY = APPLIANCE_SLOT_Y[family];
       const slotLocal = new Vector3(0, 0, -slotY);
       let world: Matrix4;
-      if (case1 && APPROVED_CASE1_MATRICES[id]) {
-        world = blenderWorldToThree(APPROVED_CASE1_MATRICES[id]);
-      } else if (landmark) {
+      if (landmark) {
         const facialCentre = new Vector3(...landmark.facial_centre);
         let surface: Vector3 | null = null;
         if (family === "molar") {

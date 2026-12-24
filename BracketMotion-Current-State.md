@@ -442,6 +442,14 @@ Preserve:
 
 Do not resurrect old procedural box-style appliance geometry.
 
+## D6C-P3 outcome - landmark-driven placement accepted
+
+D6C-P3-0 through P3-3 completed the 28-tooth canonical annotation, offline frame export, viewer integration, surface seating and handedness correction. The landmark-driven architecture is accepted for the research preview. It uses transferred clinical frames, preserves frozen appliance families/scales/materials, keeps tooth-relative parenting and retains the generic PCA fallback only for models without a frame manifest.
+
+The earlier case-specific calibration waves and temporary legacy preview comparison are superseded and removed from production viewer code. The committed case-0 and case-1 preview pairs remain research assets; reconstruction accuracy is independently unverified, units remain unverified and `clinical_approval` remains false.
+
+Known limitation: the case-0 lower 43-44 wire segment still intersects a crown in the independent placement report. This is documented for review and does not authorize wire redesign. Molar O-landmark review remains deferred.
+
 ## Clinical/product truth
 
 BracketMotion is currently a **photo-first, clinician-reviewed visual orthodontic planning and communication tool**.
@@ -462,7 +470,7 @@ The visible product label/boundary remains:
 
 **Photo-guided approximation · clinician review required.**
 
-## Immediate handoff sentence
+## Historical D6C-3 handoff - superseded by D6C-P3
 
 If this file is current, the next assistant should continue from:
 

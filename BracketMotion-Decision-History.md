@@ -247,3 +247,9 @@ The founder therefore approved the smallest bounded public-case calibration: an 
 Read-only visual verification passed for both 33 and 43. All other non-molar teeth remained visually unchanged, including explicitly deferred 22. Molars were excluded from this acceptance because their remaining issues mix orientation, placement and height.
 
 The case-1 lower-canine correction is now frozen. This decision is a public-case visual calibration, not a new universal clinical long-axis algorithm or a reason to reopen frozen appliance geometry, D6C-1 proportions, anchors, materials, wire or viewer architecture.
+
+## 19. D6C-P3 landmark architecture supersedes case calibration
+
+D6C-P3-0 through P3-3 established and visually accepted the landmark-driven research-preview path for both committed public cases: 28 canonical teeth, transferred O/G/M/D frames, facial surface seating, right-handed appliance bases and preserved tooth-relative movement. The earlier case-1 matrices, lower-canine corrections and temporary legacy comparison were calibration scaffolding and are not part of the retained production placement path. Generic models without manifests retain the conservative PCA fallback.
+
+The remaining evidence boundary is explicit: reconstruction accuracy and units are independently unverified, clinical approval remains false, molar O-landmark review is deferred and the case-0 lower 43-44 wire intersection remains a documented wire limitation rather than a reason to redesign the wire.
