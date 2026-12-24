@@ -11,6 +11,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   Box3,
   CatmullRomCurve3,
+  DoubleSide,
   Group,
   Mesh,
   Euler,
@@ -388,6 +389,37 @@ function scaleForLandmark(source: Group, tooth: Mesh, measurementX: Vector3, fam
   return Math.max(0.00001, mdWidth * APPLIANCE_SCALE_RATIO[family] / Math.max(sourceWidth, 1e-6));
 }
 
+function projectLandmarkSurface(
+  tooth: Mesh,
+  reference: Vector3,
+  facial: Vector3,
+  rayLength: number,
+): Vector3 | null {
+  const normal = facial.clone().normalize();
+  const probe = tooth.clone(false) as Mesh;
+  const originalMaterial = tooth.material;
+  const probeMaterials = (Array.isArray(originalMaterial) ? originalMaterial : [originalMaterial])
+    .map((material) => {
+      const clone = material.clone();
+      clone.side = DoubleSide;
+      return clone;
+    });
+  probe.material = Array.isArray(originalMaterial) ? probeMaterials : probeMaterials[0];
+  probe.matrixAutoUpdate = false;
+  probe.matrixWorld.copy(tooth.matrixWorld);
+  probe.matrixWorldNeedsUpdate = false;
+
+  const ray = new Raycaster(
+    reference.clone().addScaledVector(normal, rayLength),
+    normal.clone().negate(),
+    0,
+    rayLength * 2,
+  );
+  const hits = ray.intersectObject(probe, false);
+  probeMaterials.forEach((material) => material.dispose());
+  return hits[0]?.point?.clone() || null;
+}
+
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -403,6 +435,7 @@ type ApplianceSetup = {
   wires: { upper: Mesh; lower: Mesh };
   applianceMaterial: MeshStandardMaterial;
   wireMaterial: MeshStandardMaterial;
+  diagnosticError: string | null;
 };
 
 function makeWire(material: MeshStandardMaterial): Mesh {
@@ -414,7 +447,7 @@ function makeWire(material: MeshStandardMaterial): Mesh {
 }
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, researchModel, frameManifest,
+  model, fit, brackets, archwire, researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
@@ -422,6 +455,7 @@ function ApplianceIllustration({
   archwire: boolean;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
+  onDiagnostic?: (message: string | null) => void;
 }) {
   const [library, setLibrary] = useState<Record<ApplianceKey, Group> | null>(null);
   const [assetError, setAssetError] = useState<string | null>(null);
@@ -478,6 +512,7 @@ function ApplianceIllustration({
     const wires = { upper: makeWire(wiresMaterial), lower: makeWire(wiresMaterial) };
     group.add(wires.upper, wires.lower);
     const appliances: PlacedAppliance[] = [];
+    let diagnosticError: string | null = null;
     const archCenters: Record<"upper" | "lower", Vector3> = {
       upper: new Vector3(), lower: new Vector3(),
     };
@@ -551,15 +586,14 @@ function ApplianceIllustration({
       // confidence-gated long-axis correction from the whole crown silhouette.
       const landmark = frameManifest?.get(id);
       const measurementVertical = family === "molar" ? gingival.clone().negate() : gingival;
-      const measurementX = landmark
-        ? new Vector3().crossVectors(
-          family === "molar"
-            ? new Vector3(...landmark.long_axis).normalize().negate()
-            : new Vector3(...landmark.long_axis).normalize(),
-          localZ,
-        ).normalize()
+      const landmarkVertical = landmark
+        ? (family === "molar"
+          ? new Vector3(...landmark.long_axis).normalize().negate()
+          : new Vector3(...landmark.long_axis).normalize())
+        : measurementVertical;
+      const landmarkLocalX = new Vector3().crossVectors(landmarkVertical, localZ).normalize();
+      const measurementX = landmark ? landmarkLocalX.clone()
         : new Vector3().crossVectors(measurementVertical, localZ).normalize();
-      if (landmark && measurementX.dot(new Vector3(...landmark.mesiodistal)) < 0) measurementX.negate();
       const case1CanineCorrection = case1 && family === "canine"
         ? CASE1_CANINE_ORIENTATION_CORRECTIONS[id]
         : undefined;
@@ -574,9 +608,11 @@ function ApplianceIllustration({
       }
       const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;
       if (landmark && family === "molar") vertical.copy(crownGingival).negate();
-      const localX = landmark ? measurementX.clone() : new Vector3().crossVectors(vertical, localZ).normalize();
+      const localX = landmark ? landmarkLocalX : new Vector3().crossVectors(vertical, localZ).normalize();
       const rightHand = landmark
-        ? measurementX.dot(towardDistal) >= 0
+        ? (family === "molar"
+          ? localX.dot(new Vector3(...landmark.mesiodistal)) < 0
+          : localX.dot(new Vector3(...landmark.mesiodistal)) >= 0)
         : family === "molar"
           ? measurementX.dot(towardDistal) < 0
           : measurementX.dot(towardDistal) >= 0;
@@ -599,19 +635,30 @@ function ApplianceIllustration({
         world = blenderWorldToThree(APPROVED_CASE1_MATRICES[id]);
       } else if (landmark) {
         const facialCentre = new Vector3(...landmark.facial_centre);
-        let surface = facialCentre;
+        let surface: Vector3 | null = null;
         if (family === "molar") {
           const support = new Vector3(...landmark.buccal_support!);
+          const facial = new Vector3(...landmark.facial).normalize();
           // Buccal support contributes depth only. The frame centre retains the
           // clinical long-axis/mesiodistal position; the tube lumen never uses BG.
-          surface = facialCentre.addScaledVector(
-            new Vector3(...landmark.facial).normalize(),
-            support.clone().sub(facialCentre).dot(new Vector3(...landmark.facial).normalize()),
+          surface = facialCentre.addScaledVector(facial, support.clone().sub(facialCentre).dot(facial));
+        } else {
+          surface = projectLandmarkSurface(
+            tooth,
+            facialCentre,
+            new Vector3(...landmark.facial),
+            Math.max(size.length() * 2, 1),
           );
+          if (!surface) {
+            diagnosticError = `Appliance surface projection failed for FDI ${id}; landmark placement was not used.`;
+            continue;
+          }
         }
         const landmarkScale = scaleForLandmark(source, tooth, measurementX, family);
-        const padInset = (bondingDepth.get(sourceKey)! - slotLocal.z) * landmarkScale;
-        const slotPoint = surface.addScaledVector(new Vector3(...landmark.facial).normalize(), padInset);
+        const facial = new Vector3(...landmark.facial).normalize();
+        const finalVisualScale = APPLIANCE_VISUAL_SCALE[arch][family];
+        const padInset = (bondingDepth.get(sourceKey)! - slotLocal.z) * landmarkScale * finalVisualScale;
+        const slotPoint = surface.addScaledVector(facial, padInset);
         world = new Matrix4().makeTranslation(slotPoint.x, slotPoint.y, slotPoint.z)
           .multiply(new Matrix4().makeBasis(localX, vertical, localZ))
           .multiply(new Matrix4().makeScale(landmarkScale, landmarkScale, landmarkScale))
@@ -674,7 +721,7 @@ function ApplianceIllustration({
         slotWorld: new Vector3(),
       });
     }
-    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial };
+    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial, diagnosticError };
   }, [model, library, researchModel, frameManifest]);
 
   useEffect(() => () => {
@@ -684,6 +731,10 @@ function ApplianceIllustration({
     setup.applianceMaterial.dispose();
     setup.wireMaterial.dispose();
   }, [setup]);
+
+  useEffect(() => {
+    onDiagnostic?.(setup?.diagnosticError || null);
+  }, [onDiagnostic, setup]);
 
   useFrame(() => {
     if (!setup) return;
@@ -991,6 +1042,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [frameManifest, setFrameManifest] = useState<Map<string, LandmarkFrame> | null>(null);
+    const [placementError, setPlacementError] = useState<string | null>(null);
     const researchModel = Boolean(modelUrl);
 
     useEffect(() => {
@@ -1002,6 +1054,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         setError(null);
         setSelected(null);
         setFrameManifest(null);
+        setPlacementError(null);
 
         try {
           const response = await fetch(modelUrl || MODEL_URL);
@@ -1163,6 +1216,13 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           </div>
         )}
 
+        {placementError && (
+          <div className="clinical-viewer__message is-error" role="alert">
+            <strong>Appliance placement unavailable</strong>
+            <span>{placementError}</span>
+          </div>
+        )}
+
         {model && !error && (
           <>
             <Canvas
@@ -1188,6 +1248,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} researchModel={researchModel}
                 frameManifest={frameManifest}
+                onDiagnostic={setPlacementError}
               />
               <ViewerControls
                 model={model}
