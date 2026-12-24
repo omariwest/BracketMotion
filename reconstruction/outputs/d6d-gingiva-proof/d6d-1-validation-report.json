@@ -1,0 +1,67 @@
+{
+  "schema": "bracketmotion-d6d-1-validation-v1",
+  "checks": {
+    "case0_transform_fit": {
+      "teeth": 14,
+      "points_per_tooth": 1500,
+      "max_rms": 0.15592932398325016,
+      "mean_rms": 0.09217400965335927,
+      "passed": true
+    },
+    "case1_transform_fit": {
+      "teeth": 14,
+      "points_per_tooth": 1500,
+      "max_rms": 0.09905942018761664,
+      "mean_rms": 0.06372597593546954,
+      "passed": true
+    },
+    "case0_export": {
+      "vertices": 5082,
+      "faces": 10160,
+      "watertight": true,
+      "non_two_incident_edges": 0,
+      "skin_count": 1,
+      "joint_count": 7,
+      "render_count": 10,
+      "passed": true
+    },
+    "case1_export": {
+      "vertices": 5082,
+      "faces": 10160,
+      "watertight": true,
+      "non_two_incident_edges": 0,
+      "skin_count": 1,
+      "joint_count": 7,
+      "render_count": 10,
+      "passed": true
+    },
+    "rotate12_export": {
+      "vertices": 5082,
+      "faces": 10160,
+      "watertight": true,
+      "non_two_incident_edges": 0,
+      "skin_count": 1,
+      "joint_count": 7,
+      "render_count": 10,
+      "passed": true
+    },
+    "diastema_export": {
+      "vertices": 5082,
+      "faces": 10160,
+      "watertight": true,
+      "non_two_incident_edges": 0,
+      "skin_count": 1,
+      "joint_count": 7,
+      "render_count": 10,
+      "passed": true
+    },
+    "movement_contract": {
+      "rotate12_degrees": 15.0,
+      "diastema_fraction_of_each_OG": 0.15,
+      "case1_original_preserved": true,
+      "fit_case0_uses_transforms_only": true,
+      "passed": true
+    }
+  },
+  "overall_passed": true
+}
