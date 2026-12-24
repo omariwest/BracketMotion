@@ -1,0 +1,2929 @@
+{
+  "schema": "bracket-landmarks-v2",
+  "upstream": {
+    "repository": "SJTUzhou/3D-Teeth-Reconstruction-from-Five-Intra-oral-Images",
+    "commit": "4754279119ae871579b31877b2b24a308c73fc6d"
+  },
+  "coordinate_space": "canonical_mean_ssm_points",
+  "clinical_approval": false,
+  "provenance": {
+    "canonical_commit": "40a6c0fffa9c81eee54e7ac86ce084220a20bb56",
+    "sources": {
+      "proof": {
+        "filename": "bracket-landmarks-proof-v1-complete-corrected.json",
+        "sha256": "507ab7280601340c10d99a01865e912f5081d74611d9736dc9853c3c02816ad2"
+      },
+      "initial": {
+        "filename": "bracket-landmarks-proof-v1(2).json",
+        "sha256": "5f97ad5a52a633aa2c8c2a9f9ec597da6e36d30a398c186b6a02fc5c6e47ad92"
+      },
+      "revision": {
+        "filename": "bracket-landmarks-proof-v1 (1)(2).json",
+        "sha256": "493b55bccf42734a054b264b9386b5112b4c1edac6e00b48afb0037de748669f"
+      }
+    },
+    "merge": "Retain proof entries unless explicitly replaced by the revision. Empty tooth entries ignored. Initial export compared for changed selections. Original labels recorded before normalization."
+  },
+  "teeth": [
+    {
+      "fdi": "11",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 502,
+          "patch_point_indices": [
+            502,
+            1015,
+            953,
+            270,
+            80,
+            91,
+            676,
+            308,
+            394,
+            140
+          ],
+          "canonical_coordinates": [
+            -4.441298007965088,
+            -4.365829944610596,
+            17.76094627380371
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 121,
+          "patch_point_indices": [
+            121,
+            742,
+            302,
+            41,
+            966,
+            906,
+            1245,
+            615,
+            580,
+            1433
+          ],
+          "canonical_coordinates": [
+            -4.723717212677002,
+            4.606884479522705,
+            17.094257354736328
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1272,
+          "patch_point_indices": [
+            1272,
+            893,
+            455,
+            1238,
+            272,
+            1307,
+            1289,
+            1267,
+            744,
+            1240
+          ],
+          "canonical_coordinates": [
+            -0.0911065861582756,
+            -0.9373819231987,
+            16.749357223510742
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1128,
+          "patch_point_indices": [
+            1128,
+            1084,
+            578,
+            561,
+            917,
+            1001,
+            346,
+            1079,
+            577,
+            174
+          ],
+          "canonical_coordinates": [
+            -8.36506462097168,
+            -1.0768176317214966,
+            16.209293365478516
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "12",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 14,
+          "patch_point_indices": [
+            14,
+            192,
+            72,
+            95,
+            457,
+            331,
+            520,
+            690,
+            188,
+            517
+          ],
+          "canonical_coordinates": [
+            -11.286855697631836,
+            -3.680790424346924,
+            15.115199089050293
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 733,
+          "patch_point_indices": [
+            733,
+            474,
+            691,
+            1349,
+            816,
+            1348,
+            1439,
+            1055,
+            1437,
+            1212
+          ],
+          "canonical_coordinates": [
+            -11.720685005187988,
+            3.7604520320892334,
+            14.472701072692871
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 772,
+          "patch_point_indices": [
+            772,
+            581,
+            1094,
+            492,
+            1098,
+            1109,
+            578,
+            1059,
+            835,
+            660
+          ],
+          "canonical_coordinates": [
+            -8.22380256652832,
+            -0.25774532556533813,
+            15.55331802368164
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1204,
+          "patch_point_indices": [
+            1204,
+            126,
+            498,
+            1147,
+            853,
+            208,
+            146,
+            1056,
+            871,
+            825
+          ],
+          "canonical_coordinates": [
+            -14.288857460021973,
+            -0.5238710045814514,
+            13.107816696166992
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "13",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 285,
+          "patch_point_indices": [
+            285,
+            104,
+            298,
+            34,
+            156,
+            177,
+            722,
+            733,
+            102,
+            1038
+          ],
+          "canonical_coordinates": [
+            -17.42835807800293,
+            -4.193808555603027,
+            9.971319198608398
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1303,
+          "patch_point_indices": [
+            1303,
+            28,
+            1427,
+            656,
+            960,
+            720,
+            19,
+            873,
+            728,
+            538
+          ],
+          "canonical_coordinates": [
+            -18.189624786376953,
+            4.351835250854492,
+            10.266436576843262
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 969,
+          "patch_point_indices": [
+            969,
+            1185,
+            1099,
+            565,
+            174,
+            364,
+            300,
+            204,
+            955,
+            1308
+          ],
+          "canonical_coordinates": [
+            -14.726445198059082,
+            -0.49147263169288635,
+            12.493813514709473
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 552,
+          "patch_point_indices": [
+            552,
+            1298,
+            630,
+            639,
+            937,
+            1190,
+            188,
+            517,
+            510,
+            513
+          ],
+          "canonical_coordinates": [
+            -19.249502182006836,
+            -0.6195101737976074,
+            6.374670028686523
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "14",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 170,
+          "patch_point_indices": [
+            170,
+            265,
+            452,
+            1346,
+            891,
+            2,
+            772,
+            225,
+            441,
+            215
+          ],
+          "canonical_coordinates": [
+            -21.707334518432617,
+            -3.7001373767852783,
+            3.3756356239318848
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1352,
+          "patch_point_indices": [
+            1352,
+            996,
+            1343,
+            815,
+            1120,
+            456,
+            911,
+            715,
+            1323,
+            1093
+          ],
+          "canonical_coordinates": [
+            -22.604747772216797,
+            2.3839592933654785,
+            3.8217296600341797
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1017,
+          "patch_point_indices": [
+            1017,
+            1098,
+            1018,
+            871,
+            570,
+            1126,
+            904,
+            1067,
+            784,
+            36
+          ],
+          "canonical_coordinates": [
+            -20.001697540283203,
+            -0.5629681944847107,
+            5.849549293518066
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1249,
+          "patch_point_indices": [
+            1249,
+            1355,
+            506,
+            925,
+            319,
+            1094,
+            1242,
+            991,
+            1354,
+            1245
+          ],
+          "canonical_coordinates": [
+            -22.39504623413086,
+            -1.1082746982574463,
+            -0.12249208986759186
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "15",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 844,
+          "patch_point_indices": [
+            844,
+            1175,
+            981,
+            90,
+            102,
+            653,
+            543,
+            740,
+            1182,
+            1068
+          ],
+          "canonical_coordinates": [
+            -23.9207763671875,
+            -3.686347723007202,
+            -3.2851552963256836
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 449,
+          "patch_point_indices": [
+            449,
+            11,
+            809,
+            1184,
+            357,
+            26,
+            173,
+            345,
+            725,
+            95
+          ],
+          "canonical_coordinates": [
+            -25.27134132385254,
+            2.06540846824646,
+            -3.1034653186798096
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 585,
+          "patch_point_indices": [
+            585,
+            662,
+            329,
+            980,
+            78,
+            586,
+            846,
+            715,
+            44,
+            1158
+          ],
+          "canonical_coordinates": [
+            -22.514759063720703,
+            -1.3423725366592407,
+            -0.7033812999725342
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1028,
+          "patch_point_indices": [
+            1028,
+            414,
+            238,
+            676,
+            52,
+            82,
+            371,
+            1031,
+            408,
+            925
+          ],
+          "canonical_coordinates": [
+            -24.668926239013672,
+            -1.298771858215332,
+            -6.615697860717773
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "16",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 184,
+          "patch_point_indices": [
+            184,
+            275,
+            917,
+            141,
+            199,
+            871,
+            772,
+            338,
+            1068,
+            1144
+          ],
+          "canonical_coordinates": [
+            -27.05718994140625,
+            -2.1655986309051514,
+            -11.854218482971191
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1242,
+          "patch_point_indices": [
+            1242,
+            1294,
+            1162,
+            1251,
+            556,
+            1442,
+            206,
+            834,
+            322,
+            15
+          ],
+          "canonical_coordinates": [
+            -27.926342010498047,
+            2.892608404159546,
+            -10.940947532653809
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 719,
+          "patch_point_indices": [
+            719,
+            266,
+            591,
+            715,
+            375,
+            529,
+            863,
+            913,
+            127,
+            1117
+          ],
+          "canonical_coordinates": [
+            -24.61168098449707,
+            -1.0214930772781372,
+            -7.221254348754883
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 0,
+          "patch_point_indices": [
+            0,
+            1437,
+            681,
+            249,
+            800,
+            737,
+            1486,
+            1368,
+            630,
+            1487
+          ],
+          "canonical_coordinates": [
+            -25.80592155456543,
+            -0.440845251083374,
+            -17.648399353027344
+          ],
+          "source": "proof",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 267,
+          "patch_point_indices": [
+            267,
+            562,
+            839,
+            55,
+            76,
+            108,
+            610,
+            539,
+            81,
+            255
+          ],
+          "canonical_coordinates": [
+            -25.81252670288086,
+            -1.8224141597747803,
+            -12.268589973449707
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "17",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 136,
+          "patch_point_indices": [
+            136,
+            396,
+            908,
+            614,
+            382,
+            563,
+            771,
+            575,
+            1120,
+            95
+          ],
+          "canonical_coordinates": [
+            -30.35369873046875,
+            -0.14159010350704193,
+            -22.3240909576416
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1487,
+          "patch_point_indices": [
+            1487,
+            1281,
+            1400,
+            1178,
+            249,
+            1486,
+            916,
+            1490,
+            645,
+            715
+          ],
+          "canonical_coordinates": [
+            -30.361196517944336,
+            4.332558631896973,
+            -21.37799072265625
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 987,
+          "patch_point_indices": [
+            987,
+            446,
+            120,
+            454,
+            978,
+            786,
+            3,
+            142,
+            895,
+            932
+          ],
+          "canonical_coordinates": [
+            -28.70780372619629,
+            0.978394627571106,
+            -17.062728881835938
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1254,
+          "patch_point_indices": [
+            1254,
+            1236,
+            677,
+            194,
+            1250,
+            144,
+            860,
+            1196,
+            159,
+            1249
+          ],
+          "canonical_coordinates": [
+            -30.665178298950195,
+            2.1998558044433594,
+            -25.403013229370117
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 272,
+          "patch_point_indices": [
+            272,
+            226,
+            969,
+            767,
+            771,
+            719,
+            908,
+            452,
+            247,
+            471
+          ],
+          "canonical_coordinates": [
+            -29.448959350585938,
+            -0.20191113650798798,
+            -22.24526596069336
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "21",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 953,
+          "patch_point_indices": [
+            953,
+            1325,
+            874,
+            1214,
+            782,
+            256,
+            134,
+            370,
+            712,
+            930
+          ],
+          "canonical_coordinates": [
+            4.046291828155518,
+            -4.025753498077393,
+            18.452880859375
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 814,
+          "patch_point_indices": [
+            814,
+            1202,
+            1307,
+            1183,
+            1172,
+            590,
+            335,
+            1309,
+            783,
+            1186
+          ],
+          "canonical_coordinates": [
+            4.283102989196777,
+            4.5697736740112305,
+            17.22794532775879
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 113,
+          "patch_point_indices": [
+            113,
+            1110,
+            1417,
+            1399,
+            1112,
+            1251,
+            550,
+            1236,
+            427,
+            824
+          ],
+          "canonical_coordinates": [
+            0.10019194334745407,
+            -0.9399499297142029,
+            16.985424041748047
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1164,
+          "patch_point_indices": [
+            1164,
+            249,
+            466,
+            1415,
+            802,
+            956,
+            672,
+            970,
+            1056,
+            1310
+          ],
+          "canonical_coordinates": [
+            8.280782699584961,
+            -0.7336333394050598,
+            17.02044677734375
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "22",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 240,
+          "patch_point_indices": [
+            240,
+            431,
+            413,
+            39,
+            543,
+            545,
+            135,
+            410,
+            228,
+            168
+          ],
+          "canonical_coordinates": [
+            11.419723510742188,
+            -3.683711051940918,
+            15.003763198852539
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1185,
+          "patch_point_indices": [
+            1185,
+            950,
+            36,
+            608,
+            1187,
+            595,
+            1268,
+            1120,
+            1101,
+            1293
+          ],
+          "canonical_coordinates": [
+            11.874505996704102,
+            3.806979179382324,
+            14.257670402526855
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1028,
+          "patch_point_indices": [
+            1028,
+            823,
+            185,
+            736,
+            946,
+            693,
+            277,
+            451,
+            817,
+            264
+          ],
+          "canonical_coordinates": [
+            8.599508285522461,
+            -0.5122658610343933,
+            15.650091171264648
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1063,
+          "patch_point_indices": [
+            1063,
+            1034,
+            1087,
+            258,
+            481,
+            755,
+            692,
+            1057,
+            644,
+            85
+          ],
+          "canonical_coordinates": [
+            14.073811531066895,
+            -0.602326512336731,
+            11.817169189453125
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "23",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 858,
+          "patch_point_indices": [
+            858,
+            227,
+            424,
+            175,
+            987,
+            520,
+            805,
+            4,
+            74,
+            907
+          ],
+          "canonical_coordinates": [
+            17.296405792236328,
+            -4.255839824676514,
+            9.815624237060547
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 726,
+          "patch_point_indices": [
+            726,
+            736,
+            651,
+            792,
+            447,
+            1349,
+            998,
+            1081,
+            704,
+            623
+          ],
+          "canonical_coordinates": [
+            18.43558120727539,
+            4.312788486480713,
+            10.209806442260742
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1063,
+          "patch_point_indices": [
+            1063,
+            1045,
+            289,
+            123,
+            1059,
+            1103,
+            363,
+            38,
+            973,
+            310
+          ],
+          "canonical_coordinates": [
+            14.79839038848877,
+            -0.8467604517936707,
+            12.356714248657227
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1176,
+          "patch_point_indices": [
+            1176,
+            99,
+            945,
+            783,
+            1128,
+            1252,
+            93,
+            872,
+            178,
+            742
+          ],
+          "canonical_coordinates": [
+            18.640134811401367,
+            -0.6909379363059998,
+            5.554809093475342
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "24",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 207,
+          "patch_point_indices": [
+            207,
+            663,
+            336,
+            233,
+            443,
+            68,
+            348,
+            133,
+            5,
+            442
+          ],
+          "canonical_coordinates": [
+            21.06768798828125,
+            -4.154295921325684,
+            3.1800286769866943
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1258,
+          "patch_point_indices": [
+            1258,
+            1199,
+            1160,
+            1374,
+            893,
+            977,
+            1477,
+            1087,
+            400,
+            488
+          ],
+          "canonical_coordinates": [
+            22.362125396728516,
+            2.967987537384033,
+            3.164929151535034
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 629,
+          "patch_point_indices": [
+            629,
+            126,
+            810,
+            408,
+            35,
+            591,
+            1224,
+            776,
+            973,
+            619
+          ],
+          "canonical_coordinates": [
+            19.411666870117188,
+            -1.0140711069107056,
+            5.809216499328613
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 784,
+          "patch_point_indices": [
+            784,
+            582,
+            1340,
+            1022,
+            1118,
+            645,
+            658,
+            290,
+            505,
+            1122
+          ],
+          "canonical_coordinates": [
+            22.159608840942383,
+            -1.6118987798690796,
+            -0.5992195010185242
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "25",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 145,
+          "patch_point_indices": [
+            145,
+            664,
+            497,
+            27,
+            85,
+            127,
+            308,
+            368,
+            291,
+            1026
+          ],
+          "canonical_coordinates": [
+            24.2285099029541,
+            -3.7087996006011963,
+            -3.221189498901367
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 100,
+          "patch_point_indices": [
+            100,
+            1323,
+            110,
+            99,
+            723,
+            67,
+            1487,
+            116,
+            128,
+            744
+          ],
+          "canonical_coordinates": [
+            25.446714401245117,
+            1.9505927562713623,
+            -3.4642179012298584
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 454,
+          "patch_point_indices": [
+            454,
+            850,
+            569,
+            387,
+            1337,
+            349,
+            589,
+            223,
+            689,
+            1350
+          ],
+          "canonical_coordinates": [
+            21.882905960083008,
+            -1.3932175636291504,
+            -0.7962745428085327
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 607,
+          "patch_point_indices": [
+            607,
+            848,
+            131,
+            64,
+            354,
+            792,
+            883,
+            217,
+            924,
+            615
+          ],
+          "canonical_coordinates": [
+            25.078449249267578,
+            -1.6635650396347046,
+            -6.1073079109191895
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "26",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 987,
+          "patch_point_indices": [
+            987,
+            1148,
+            690,
+            719,
+            1228,
+            513,
+            406,
+            425,
+            271,
+            709
+          ],
+          "canonical_coordinates": [
+            27.84945297241211,
+            -1.7163724899291992,
+            -11.246503829956055
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1106,
+          "patch_point_indices": [
+            1106,
+            545,
+            1055,
+            960,
+            633,
+            1121,
+            914,
+            1015,
+            1462,
+            114
+          ],
+          "canonical_coordinates": [
+            28.4218807220459,
+            2.3490521907806396,
+            -10.291206359863281
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 591,
+          "patch_point_indices": [
+            591,
+            41,
+            454,
+            1034,
+            1069,
+            452,
+            998,
+            804,
+            1022,
+            573
+          ],
+          "canonical_coordinates": [
+            25.20433807373047,
+            -0.8694251179695129,
+            -7.306003570556641
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1243,
+          "patch_point_indices": [
+            1243,
+            830,
+            548,
+            1123,
+            848,
+            80,
+            9,
+            671,
+            627,
+            666
+          ],
+          "canonical_coordinates": [
+            26.338315963745117,
+            0.24673877656459808,
+            -17.332256317138672
+          ],
+          "source": "proof",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 911,
+          "patch_point_indices": [
+            911,
+            964,
+            570,
+            366,
+            389,
+            938,
+            663,
+            1032,
+            492,
+            246
+          ],
+          "canonical_coordinates": [
+            25.333364486694336,
+            -1.7206265926361084,
+            -12.03641414642334
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "27",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 636,
+          "patch_point_indices": [
+            636,
+            487,
+            258,
+            1310,
+            244,
+            734,
+            605,
+            802,
+            413,
+            71
+          ],
+          "canonical_coordinates": [
+            30.636280059814453,
+            -0.010698823258280754,
+            -21.916189193725586
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 333,
+          "patch_point_indices": [
+            333,
+            1396,
+            415,
+            73,
+            126,
+            951,
+            1336,
+            1436,
+            433,
+            1266
+          ],
+          "canonical_coordinates": [
+            31.13465118408203,
+            4.381271839141846,
+            -21.81885528564453
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 174,
+          "patch_point_indices": [
+            174,
+            434,
+            850,
+            874,
+            227,
+            724,
+            756,
+            1025,
+            1075,
+            1295
+          ],
+          "canonical_coordinates": [
+            29.727733612060547,
+            0.5597863793373108,
+            -17.80673599243164
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 556,
+          "patch_point_indices": [
+            556,
+            36,
+            426,
+            4,
+            872,
+            1230,
+            847,
+            1231,
+            503,
+            634
+          ],
+          "canonical_coordinates": [
+            29.17282485961914,
+            1.8739973306655884,
+            -26.63723373413086
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 193,
+          "patch_point_indices": [
+            193,
+            386,
+            806,
+            572,
+            105,
+            176,
+            87,
+            212,
+            1112,
+            340
+          ],
+          "canonical_coordinates": [
+            28.889328002929688,
+            -0.550148069858551,
+            -21.70077896118164
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "31",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 106,
+          "patch_point_indices": [
+            106,
+            1037,
+            293,
+            181,
+            469,
+            645,
+            1190,
+            780,
+            230,
+            458
+          ],
+          "canonical_coordinates": [
+            2.57867169380188,
+            3.5533909797668457,
+            14.734743118286133
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 900,
+          "patch_point_indices": [
+            900,
+            461,
+            493,
+            242,
+            525,
+            1070,
+            399,
+            446,
+            406,
+            1012
+          ],
+          "canonical_coordinates": [
+            2.423225164413452,
+            -3.695797920227051,
+            14.624444007873535
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1351,
+          "patch_point_indices": [
+            1351,
+            719,
+            416,
+            1372,
+            1261,
+            1339,
+            100,
+            1094,
+            923,
+            964
+          ],
+          "canonical_coordinates": [
+            0.2118057906627655,
+            0.2351032942533493,
+            14.287087440490723
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1383,
+          "patch_point_indices": [
+            1383,
+            329,
+            1324,
+            1256,
+            517,
+            409,
+            961,
+            724,
+            1219,
+            915
+          ],
+          "canonical_coordinates": [
+            5.060244560241699,
+            0.032119471579790115,
+            14.027923583984375
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "32",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 171,
+          "patch_point_indices": [
+            171,
+            180,
+            183,
+            156,
+            277,
+            607,
+            2,
+            123,
+            174,
+            341
+          ],
+          "canonical_coordinates": [
+            7.753016948699951,
+            3.8653252124786377,
+            12.705323219299316
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 526,
+          "patch_point_indices": [
+            526,
+            415,
+            449,
+            824,
+            987,
+            345,
+            154,
+            491,
+            346,
+            964
+          ],
+          "canonical_coordinates": [
+            7.910899639129639,
+            -3.859346866607666,
+            13.538639068603516
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 990,
+          "patch_point_indices": [
+            990,
+            1208,
+            1360,
+            178,
+            1152,
+            1288,
+            1289,
+            1309,
+            808,
+            1272
+          ],
+          "canonical_coordinates": [
+            4.966596603393555,
+            0.07639862596988678,
+            13.023592948913574
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 624,
+          "patch_point_indices": [
+            624,
+            1106,
+            1176,
+            696,
+            1100,
+            4,
+            1076,
+            1065,
+            416,
+            263
+          ],
+          "canonical_coordinates": [
+            10.332942962646484,
+            -0.22665652632713318,
+            11.4415864944458
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "33",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 949,
+          "patch_point_indices": [
+            949,
+            174,
+            615,
+            127,
+            472,
+            535,
+            213,
+            199,
+            1335,
+            850
+          ],
+          "canonical_coordinates": [
+            12.892719268798828,
+            3.6277756690979004,
+            10.029250144958496
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 384,
+          "patch_point_indices": [
+            384,
+            54,
+            385,
+            538,
+            386,
+            187,
+            313,
+            1287,
+            530,
+            1327
+          ],
+          "canonical_coordinates": [
+            14.263395309448242,
+            -4.689106464385986,
+            10.727313995361328
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 7,
+          "patch_point_indices": [
+            7,
+            137,
+            678,
+            1162,
+            263,
+            281,
+            734,
+            376,
+            738,
+            1221
+          ],
+          "canonical_coordinates": [
+            10.987142562866211,
+            -0.6300100684165955,
+            11.806241035461426
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 261,
+          "patch_point_indices": [
+            261,
+            675,
+            573,
+            1091,
+            921,
+            483,
+            620,
+            484,
+            624,
+            741
+          ],
+          "canonical_coordinates": [
+            15.523565292358398,
+            -0.528152346611023,
+            7.610572338104248
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "34",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 184,
+          "patch_point_indices": [
+            184,
+            824,
+            402,
+            978,
+            160,
+            737,
+            1303,
+            612,
+            479,
+            251
+          ],
+          "canonical_coordinates": [
+            16.91168975830078,
+            2.848141670227051,
+            4.220287799835205
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 55,
+          "patch_point_indices": [
+            55,
+            1009,
+            1314,
+            662,
+            589,
+            708,
+            517,
+            908,
+            376,
+            811
+          ],
+          "canonical_coordinates": [
+            19.436378479003906,
+            -3.967714786529541,
+            5.316792964935303
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 41,
+          "patch_point_indices": [
+            41,
+            73,
+            859,
+            588,
+            670,
+            736,
+            1204,
+            110,
+            711,
+            1016
+          ],
+          "canonical_coordinates": [
+            16.13520622253418,
+            -1.0523357391357422,
+            6.963569164276123
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 661,
+          "patch_point_indices": [
+            661,
+            587,
+            984,
+            858,
+            658,
+            911,
+            1090,
+            286,
+            343,
+            7
+          ],
+          "canonical_coordinates": [
+            19.38489532470703,
+            -0.874863862991333,
+            1.294473648071289
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "35",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 950,
+          "patch_point_indices": [
+            950,
+            575,
+            472,
+            646,
+            536,
+            444,
+            948,
+            144,
+            635,
+            372
+          ],
+          "canonical_coordinates": [
+            20.780502319335938,
+            2.302638053894043,
+            -1.487779974937439
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 228,
+          "patch_point_indices": [
+            228,
+            770,
+            1080,
+            272,
+            676,
+            159,
+            562,
+            195,
+            394,
+            164
+          ],
+          "canonical_coordinates": [
+            22.969709396362305,
+            -2.883632183074951,
+            -1.5470072031021118
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 711,
+          "patch_point_indices": [
+            711,
+            878,
+            552,
+            927,
+            1065,
+            969,
+            130,
+            1062,
+            750,
+            493
+          ],
+          "canonical_coordinates": [
+            19.090309143066406,
+            0.7091465592384338,
+            0.5868462324142456
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 424,
+          "patch_point_indices": [
+            424,
+            232,
+            795,
+            566,
+            971,
+            419,
+            200,
+            319,
+            970,
+            411
+          ],
+          "canonical_coordinates": [
+            21.95499610900879,
+            1.5460439920425415,
+            -4.573784351348877
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "36",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 965,
+          "patch_point_indices": [
+            965,
+            586,
+            793,
+            141,
+            402,
+            1047,
+            618,
+            773,
+            482,
+            638
+          ],
+          "canonical_coordinates": [
+            25.3023738861084,
+            2.2139997482299805,
+            -10.064559936523438
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 774,
+          "patch_point_indices": [
+            774,
+            34,
+            733,
+            686,
+            1211,
+            1407,
+            1292,
+            509,
+            1233,
+            335
+          ],
+          "canonical_coordinates": [
+            26.496044158935547,
+            -2.4142796993255615,
+            -9.36574649810791
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 660,
+          "patch_point_indices": [
+            660,
+            1248,
+            682,
+            1087,
+            175,
+            697,
+            653,
+            599,
+            614,
+            621
+          ],
+          "canonical_coordinates": [
+            22.229570388793945,
+            0.7028570175170898,
+            -6.094030857086182
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 669,
+          "patch_point_indices": [
+            669,
+            432,
+            598,
+            229,
+            1239,
+            187,
+            167,
+            43,
+            642,
+            39
+          ],
+          "canonical_coordinates": [
+            25.014667510986328,
+            2.131810426712036,
+            -16.341705322265625
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 299,
+          "patch_point_indices": [
+            299,
+            325,
+            447,
+            19,
+            23,
+            42,
+            29,
+            901,
+            980,
+            925
+          ],
+          "canonical_coordinates": [
+            23.348983764648438,
+            2.784050941467285,
+            -10.279650688171387
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "37",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 961,
+          "patch_point_indices": [
+            961,
+            1008,
+            929,
+            1007,
+            1034,
+            315,
+            98,
+            254,
+            470,
+            273
+          ],
+          "canonical_coordinates": [
+            27.099796295166016,
+            4.41826868057251,
+            -20.870574951171875
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1228,
+          "patch_point_indices": [
+            1228,
+            1133,
+            0,
+            463,
+            863,
+            1347,
+            245,
+            467,
+            336,
+            637
+          ],
+          "canonical_coordinates": [
+            29.611522674560547,
+            0.4077821671962738,
+            -20.555898666381836
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 20,
+          "patch_point_indices": [
+            20,
+            1137,
+            947,
+            880,
+            595,
+            1439,
+            1375,
+            867,
+            557,
+            1155
+          ],
+          "canonical_coordinates": [
+            26.190885543823242,
+            1.2435587644577026,
+            -16.975662231445312
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 973,
+          "patch_point_indices": [
+            973,
+            464,
+            693,
+            103,
+            449,
+            935,
+            811,
+            564,
+            484,
+            708
+          ],
+          "canonical_coordinates": [
+            28.116846084594727,
+            4.080296993255615,
+            -25.779447555541992
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 278,
+          "patch_point_indices": [
+            278,
+            643,
+            999,
+            1119,
+            213,
+            18,
+            237,
+            313,
+            304,
+            273
+          ],
+          "canonical_coordinates": [
+            25.88038444519043,
+            4.17927360534668,
+            -21.119007110595703
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "41",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 646,
+          "patch_point_indices": [
+            646,
+            643,
+            273,
+            1082,
+            1335,
+            163,
+            767,
+            538,
+            168,
+            737
+          ],
+          "canonical_coordinates": [
+            -2.794623851776123,
+            3.648423194885254,
+            14.472103118896484
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 864,
+          "patch_point_indices": [
+            864,
+            275,
+            755,
+            504,
+            307,
+            1268,
+            838,
+            950,
+            1240,
+            569
+          ],
+          "canonical_coordinates": [
+            -2.612061023712158,
+            -3.4048657417297363,
+            14.587433815002441
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 875,
+          "patch_point_indices": [
+            875,
+            212,
+            1315,
+            521,
+            441,
+            252,
+            82,
+            392,
+            944,
+            980
+          ],
+          "canonical_coordinates": [
+            -0.11276715993881226,
+            0.33511850237846375,
+            13.857488632202148
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1041,
+          "patch_point_indices": [
+            1041,
+            366,
+            511,
+            861,
+            1267,
+            1225,
+            673,
+            675,
+            439,
+            401
+          ],
+          "canonical_coordinates": [
+            -4.980762958526611,
+            0.09318321198225021,
+            14.025299072265625
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "42",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 64,
+          "patch_point_indices": [
+            64,
+            1039,
+            67,
+            944,
+            332,
+            1031,
+            152,
+            118,
+            79,
+            623
+          ],
+          "canonical_coordinates": [
+            -7.941581726074219,
+            3.8755292892456055,
+            12.653799057006836
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 229,
+          "patch_point_indices": [
+            229,
+            471,
+            151,
+            473,
+            388,
+            470,
+            112,
+            601,
+            420,
+            555
+          ],
+          "canonical_coordinates": [
+            -8.106508255004883,
+            -3.7683377265930176,
+            13.424764633178711
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1156,
+          "patch_point_indices": [
+            1156,
+            1375,
+            1129,
+            346,
+            1120,
+            1296,
+            1171,
+            1293,
+            726,
+            1208
+          ],
+          "canonical_coordinates": [
+            -5.25851583480835,
+            0.419251948595047,
+            13.52269172668457
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1278,
+          "patch_point_indices": [
+            1278,
+            816,
+            1049,
+            1269,
+            1284,
+            1333,
+            105,
+            188,
+            863,
+            665
+          ],
+          "canonical_coordinates": [
+            -10.396822929382324,
+            -0.13240863382816315,
+            11.356597900390625
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "43",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 310,
+          "patch_point_indices": [
+            310,
+            196,
+            303,
+            111,
+            147,
+            41,
+            116,
+            235,
+            62,
+            0
+          ],
+          "canonical_coordinates": [
+            -13.278334617614746,
+            3.7156550884246826,
+            9.876320838928223
+          ],
+          "source": "proof",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 240,
+          "patch_point_indices": [
+            240,
+            719,
+            231,
+            352,
+            295,
+            417,
+            100,
+            220,
+            379,
+            1295
+          ],
+          "canonical_coordinates": [
+            -14.462821960449219,
+            -4.73537015914917,
+            10.510086059570312
+          ],
+          "source": "proof",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 423,
+          "patch_point_indices": [
+            423,
+            346,
+            826,
+            38,
+            425,
+            157,
+            230,
+            1111,
+            1151,
+            47
+          ],
+          "canonical_coordinates": [
+            -11.523773193359375,
+            -0.4985327124595642,
+            12.077286720275879
+          ],
+          "source": "proof",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 369,
+          "patch_point_indices": [
+            369,
+            160,
+            866,
+            394,
+            935,
+            51,
+            74,
+            1138,
+            1259,
+            123
+          ],
+          "canonical_coordinates": [
+            -14.9593505859375,
+            -0.8799136281013489,
+            6.597179889678955
+          ],
+          "source": "proof",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "44",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 197,
+          "patch_point_indices": [
+            197,
+            1025,
+            83,
+            1087,
+            178,
+            208,
+            938,
+            1015,
+            1022,
+            729
+          ],
+          "canonical_coordinates": [
+            -17.582477569580078,
+            2.913341999053955,
+            4.380371570587158
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 99,
+          "patch_point_indices": [
+            99,
+            289,
+            1054,
+            887,
+            666,
+            912,
+            690,
+            1050,
+            1452,
+            337
+          ],
+          "canonical_coordinates": [
+            -19.59977912902832,
+            -4.248270511627197,
+            4.74285888671875
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 707,
+          "patch_point_indices": [
+            707,
+            179,
+            621,
+            649,
+            158,
+            705,
+            623,
+            644,
+            555,
+            932
+          ],
+          "canonical_coordinates": [
+            -15.53475570678711,
+            0.10188625007867813,
+            7.024975776672363
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1261,
+          "patch_point_indices": [
+            1261,
+            1377,
+            1380,
+            380,
+            836,
+            1127,
+            1456,
+            863,
+            1379,
+            151
+          ],
+          "canonical_coordinates": [
+            -19.092687606811523,
+            -0.00997936725616455,
+            0.9514553546905518
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "45",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 242,
+          "patch_point_indices": [
+            242,
+            812,
+            480,
+            376,
+            994,
+            570,
+            237,
+            916,
+            898,
+            495
+          ],
+          "canonical_coordinates": [
+            -20.55818748474121,
+            2.67280912399292,
+            -2.104909896850586
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1357,
+          "patch_point_indices": [
+            1357,
+            825,
+            736,
+            660,
+            389,
+            516,
+            542,
+            890,
+            373,
+            995
+          ],
+          "canonical_coordinates": [
+            -22.884130477905273,
+            -3.193917989730835,
+            -2.3314483165740967
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 1365,
+          "patch_point_indices": [
+            1365,
+            1458,
+            1238,
+            198,
+            1488,
+            271,
+            979,
+            110,
+            765,
+            1366
+          ],
+          "canonical_coordinates": [
+            -18.324398040771484,
+            0.6362581849098206,
+            0.5105007886886597
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 195,
+          "patch_point_indices": [
+            195,
+            200,
+            734,
+            1359,
+            451,
+            950,
+            259,
+            1358,
+            372,
+            236
+          ],
+          "canonical_coordinates": [
+            -21.0434627532959,
+            1.4808266162872314,
+            -5.719853401184082
+          ],
+          "source": "revision",
+          "original_label": "D"
+        }
+      ]
+    },
+    {
+      "fdi": "46",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 517,
+          "patch_point_indices": [
+            517,
+            157,
+            1047,
+            891,
+            692,
+            189,
+            297,
+            592,
+            44,
+            532
+          ],
+          "canonical_coordinates": [
+            -24.468563079833984,
+            2.8166134357452393,
+            -10.569026947021484
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1112,
+          "patch_point_indices": [
+            1112,
+            132,
+            1176,
+            1279,
+            298,
+            1387,
+            1038,
+            1382,
+            1280,
+            808
+          ],
+          "canonical_coordinates": [
+            -25.133983612060547,
+            -2.3543808460235596,
+            -10.444270133972168
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 381,
+          "patch_point_indices": [
+            381,
+            946,
+            400,
+            100,
+            477,
+            432,
+            551,
+            782,
+            883,
+            847
+          ],
+          "canonical_coordinates": [
+            -22.640911102294922,
+            0.28991982340812683,
+            -6.152064323425293
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 1014,
+          "patch_point_indices": [
+            1014,
+            1064,
+            1019,
+            569,
+            529,
+            155,
+            1323,
+            188,
+            716,
+            103
+          ],
+          "canonical_coordinates": [
+            -26.438302993774414,
+            0.8325181603431702,
+            -14.595157623291016
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 670,
+          "patch_point_indices": [
+            670,
+            472,
+            635,
+            64,
+            864,
+            787,
+            603,
+            535,
+            1117,
+            175
+          ],
+          "canonical_coordinates": [
+            -22.737567901611328,
+            2.7022135257720947,
+            -10.151156425476074
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    },
+    {
+      "fdi": "47",
+      "landmarks": [
+        {
+          "landmark": "O",
+          "center_point_index": 53,
+          "patch_point_indices": [
+            53,
+            931,
+            256,
+            137,
+            1044,
+            179,
+            265,
+            1131,
+            87,
+            281
+          ],
+          "canonical_coordinates": [
+            -27.014179229736328,
+            4.452846050262451,
+            -21.338876724243164
+          ],
+          "source": "revision",
+          "original_label": "O"
+        },
+        {
+          "landmark": "G",
+          "center_point_index": 1196,
+          "patch_point_indices": [
+            1196,
+            1272,
+            1241,
+            1299,
+            77,
+            974,
+            569,
+            1386,
+            877,
+            821
+          ],
+          "canonical_coordinates": [
+            -30.002273559570312,
+            0.6790555119514465,
+            -21.33600425720215
+          ],
+          "source": "revision",
+          "original_label": "G"
+        },
+        {
+          "landmark": "M",
+          "center_point_index": 58,
+          "patch_point_indices": [
+            58,
+            462,
+            801,
+            598,
+            982,
+            228,
+            410,
+            150,
+            97,
+            1349
+          ],
+          "canonical_coordinates": [
+            -27.26112937927246,
+            1.8701012134552002,
+            -17.472728729248047
+          ],
+          "source": "revision",
+          "original_label": "M"
+        },
+        {
+          "landmark": "D",
+          "center_point_index": 595,
+          "patch_point_indices": [
+            595,
+            803,
+            522,
+            883,
+            76,
+            124,
+            382,
+            309,
+            1073,
+            593
+          ],
+          "canonical_coordinates": [
+            -27.422208786010742,
+            3.9994008541107178,
+            -26.388141632080078
+          ],
+          "source": "revision",
+          "original_label": "D"
+        },
+        {
+          "landmark": "BG",
+          "center_point_index": 881,
+          "patch_point_indices": [
+            881,
+            728,
+            540,
+            223,
+            769,
+            664,
+            659,
+            815,
+            558,
+            677
+          ],
+          "canonical_coordinates": [
+            -25.572837829589844,
+            3.895516872406006,
+            -21.759103775024414
+          ],
+          "source": "revision",
+          "original_label": "BG"
+        }
+      ]
+    }
+  ]
+}

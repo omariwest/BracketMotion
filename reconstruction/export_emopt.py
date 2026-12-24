@@ -11,6 +11,7 @@ Copyright 2023 CHEN Yizhou). Keep the accompanying license notice.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -157,7 +158,67 @@ def export_saved_case(h5_path: Path, glb_path: Path, manifest_path: Path, max_fa
     if not isinstance(glb_bytes, bytes) or not glb_bytes.startswith(b"glTF"):
         raise ValueError("GLB exporter returned an invalid asset")
     glb_path.write_bytes(glb_bytes)
+    manifest["glb_sha256"] = hashlib.sha256(glb_bytes).hexdigest()
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return manifest
+
+
+def export_appliance_frames(
+    h5_path: Path,
+    glb_path: Path,
+    frames_manifest_path: Path,
+    landmarks_path: Path,
+    canonical_path: Path,
+    origin: str,
+    upper,
+    lower,
+    rela_r,
+    rela_t,
+    glb_sha256: str,
+) -> dict:
+    """Write frame data bound to the exact GLB and pre-remesh H5 fit."""
+    from appliance_frames import frame_to_json, derive_frame, transfer_landmarks, validate_landmark_dataset
+    import h5py
+    import numpy as np
+
+    if frames_manifest_path.exists():
+        raise FileExistsError("Frame manifest already exists; choose a new output path")
+    dataset = validate_landmark_dataset(landmarks_path, canonical_path)
+    if origin == "new_five_photo_fit":
+        from appliance_frames import apply_lower_relative_pose
+        world_clouds = list(upper) + list(apply_lower_relative_pose(lower, rela_r, rela_t))
+        lower_applied = True
+    else:
+        world_clouds = list(upper) + list(lower)
+        lower_applied = False
+    frames = []
+    for index, fdi in enumerate(FDI_ORDER):
+        marks = transfer_landmarks(fdi, world_clouds[index], dataset.by_fdi[fdi])
+        frame = derive_frame(fdi, marks, world_clouds[index])
+        frames.append({
+            "fdi": str(fdi),
+            "point_cloud_index": index,
+            "landmarks": {name: value.tolist() for name, value in marks.items()},
+            "frame": frame_to_json(frame),
+        })
+    manifest = {
+        "schema": "bracketmotion-appliance-frames-v1",
+        "glb_sha256": glb_sha256,
+        "landmarks_sha256": dataset.sha256,
+        "h5_sha256": hashlib.sha256(h5_path.read_bytes()).hexdigest(),
+        "upstream_commit": UPSTREAM_COMMIT,
+        "fdi_order": [str(fdi) for fdi in FDI_ORDER],
+        "coordinate_convention": "H5 row points; GLB world uses upper points and lower points @ RELA_R + RELA_T; frame vectors are GLB world directions",
+        "lower_relative_pose_applied": lower_applied,
+        "lower_relative_rotation": rela_r.tolist(),
+        "lower_relative_translation": rela_t.tolist(),
+        "units": "unverified",
+        "clinical_approval": False,
+        "surface_support_is_not_mesh_placement": True,
+        "teeth": frames,
+    }
+    frames_manifest_path.parent.mkdir(parents=True, exist_ok=True)
+    frames_manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
@@ -168,10 +229,25 @@ def main():
     parser.add_argument("--manifest", type=Path, required=True, help="Output research-only JSON manifest")
     parser.add_argument("--max-faces", type=int, default=10000, help="Maximum triangles per tooth")
     parser.add_argument("--origin", choices=("upstream_saved_demo", "new_five_photo_fit"), default="upstream_saved_demo")
+    parser.add_argument("--landmarks", type=Path, help="v2 canonical landmark dataset; emits <glb>.appliance-frames.json")
+    parser.add_argument("--canonical", type=Path, help="Canonical SSM means used to validate --landmarks")
+    parser.add_argument("--frames-manifest", type=Path, help="Optional explicit appliance frame manifest path")
     args = parser.parse_args()
     if not args.h5.is_file():
         parser.error("The input HDF5 reconstruction result does not exist")
     manifest = export_saved_case(args.h5, args.glb, args.manifest, args.max_faces, origin=args.origin)
+    if args.landmarks:
+        canonical = args.canonical or (Path(__file__).resolve().parents[1] / "public" / "research" / "canonical-ssm-means.json")
+        frames_path = args.frames_manifest or args.glb.with_name(f"{args.glb.stem}.appliance-frames.json")
+        with __import__("h5py").File(args.h5, "r") as saved:
+            group = saved["EMOPT"]
+            upper = __import__("numpy").asarray(group["UPPER_PRED"][:], dtype=float)
+            lower = __import__("numpy").asarray(group["LOWER_PRED"][:], dtype=float)
+            rela_r = __import__("numpy").asarray(group["RELA_R"][:], dtype=float)
+            rela_t = __import__("numpy").asarray(group["RELA_T"][:], dtype=float)
+        export_appliance_frames(args.h5, args.glb, frames_path, args.landmarks, canonical, args.origin,
+                                upper, lower, rela_r, rela_t, manifest["glb_sha256"])
+        print(f"Wrote {len(FDI_ORDER)} validated appliance frames to {frames_path}")
     print(f"Exported {len(manifest['teeth'])} separately named research teeth; clinical fit not established.")
 
 
