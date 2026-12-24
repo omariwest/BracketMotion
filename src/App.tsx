@@ -30,6 +30,7 @@ import {
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
 const CephAnalysis = lazy(() => import("./CephAnalysis"));
+const ResearchLandmarkPicker = lazy(() => import("./ResearchLandmarkPicker"));
 
 type Platform = "Windows" | "macOS";
 
@@ -4102,7 +4103,11 @@ function ApplianceQuickPreview() {
     ...emptyPhotoMatch(),
     source: "five_intraoral_photos",
   }));
-  const case1Model = "https://raw.githubusercontent.com/omariwest/dentaistudy-site/bracketmotion/bracketmotion-site/public/appliances/NEW-photo-fit-case1.glb";
+  const query = new URLSearchParams(window.location.search);
+  const previewCase = query.get("case") === "0" ? "0" : "1";
+  const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
+  const caseModel = previewBase + `case${previewCase}.glb`;
+  const frameManifestUrl = previewBase + `case${previewCase}.appliance-frames.json`;
 
   return (
     <main className="clinical-app">
@@ -4111,7 +4116,8 @@ function ApplianceQuickPreview() {
         <strong>Loading appliance preview</strong>
       </div>}>
         <ClinicalViewer
-          modelUrl={case1Model}
+          modelUrl={caseModel}
+          frameManifestUrl={frameManifestUrl}
           photoFit={fit}
           onPhotoToothEdit={(fdi, edit) => {
             setFit((current) => ({
@@ -4133,6 +4139,9 @@ function AppRoutes() {
 
   if (import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1") {
     if (path === "/research-correction") return <ResearchCorrectionReview />;
+    if (path === "/research-landmark-picker") {
+      return <Suspense fallback={<p>Loading landmark picker…</p>}><ResearchLandmarkPicker /></Suspense>;
+    }
     if (path === "/appliance-preview") return <ApplianceQuickPreview />;
   }
   if (path === "/app") {

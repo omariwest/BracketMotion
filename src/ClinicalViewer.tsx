@@ -11,6 +11,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   Box3,
   CatmullRomCurve3,
+  DoubleSide,
   Group,
   Mesh,
   Euler,
@@ -26,9 +27,6 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { fdiForToothId, type PhotoMatchState, type PhotoToothOffset } from "./photoMatch";
-import placementD5C from "../frozen-assets/placement/D5C_Placement_Verification.json";
-import canineR7QA from "../frozen-assets/canine/QA.json";
-import premolarR1QA from "../frozen-assets/premolar/QA.json";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -60,6 +58,7 @@ type Props = {
   showBrackets?: boolean;
   showArchwire?: boolean;
   modelUrl?: string; // Research-only local blob URL; normal product keeps its reference model
+  frameManifestUrl?: string; // Optional validated P3 appliance frame manifest
 };
 
 function isTooth(object: Object3D) {
@@ -205,8 +204,6 @@ const APPLIANCE_FILES: Record<ApplianceKey, string> = {
 };
 const APPLIANCE_KEYS = Object.keys(APPLIANCE_FILES) as ApplianceKey[];
 const APPLIANCE_BASE = import.meta.env.BASE_URL + "appliances/";
-const BLENDER_TO_THREE = new Matrix4().makeRotationX(-Math.PI / 2);
-const THREE_TO_BLENDER = BLENDER_TO_THREE.clone().invert();
 const APPLIANCE_SLOT_Y = { standard: 4.8, canine: 4.8, premolar: 4.8, molar: 6.8 };
 // Crown-relative visual ratios measured from the five accepted case-1 placement proofs.
 // The research model uses uncalibrated units: these are not bracket prescriptions.
@@ -215,17 +212,74 @@ const APPLIANCE_VISUAL_SCALE = {
   upper: { standard: 0.84, canine: 0.82, premolar: 0.76, molar: 0.86 },
   lower: { standard: 0.94, canine: 1.02, premolar: 0.76, molar: 0.86 },
 };
-const APPROVED_CASE1_MATRICES: Record<string, number[][]> = {
-  "11": placementD5C.appliances["11"].world_matrix,
-  "13": canineR7QA.proof.world_matrix,
-  "14": premolarR1QA.proof["14"].world_matrix,
-  "15": premolarR1QA.proof["15"].world_matrix,
-  "16": placementD5C.appliances["16"].world_matrix,
+type LandmarkFrame = {
+  long_axis: number[];
+  mesiodistal: number[];
+  facial: number[];
+  facial_centre: number[];
+  buccal_support?: number[];
 };
-const CASE1_CANINE_ORIENTATION_CORRECTIONS: Record<string, number> = {
-  "33": -12 * Math.PI / 180,
-  "43": 12 * Math.PI / 180,
+
+type FrameManifest = {
+  schema: "bracketmotion-appliance-frames-v1";
+  glb_sha256: string;
+  fdi_order: string[];
+  teeth: Array<{ fdi: string; frame: LandmarkFrame }>;
 };
+
+const FRAME_FDI_ORDER = [
+  "11", "12", "13", "14", "15", "16", "17", "21", "22", "23", "24", "25", "26", "27",
+  "31", "32", "33", "34", "35", "36", "37", "41", "42", "43", "44", "45", "46", "47",
+];
+const MOLAR_IDS = new Set(["16", "17", "26", "27", "36", "37", "46", "47"]);
+
+function finiteVector(value: unknown, label: string): Vector3 {
+  if (!Array.isArray(value) || value.length !== 3 || value.some((item) => typeof item !== "number" || !Number.isFinite(item))) {
+    throw new Error(`${label} must be three finite numbers.`);
+  }
+  return new Vector3(value[0], value[1], value[2]);
+}
+
+function validateFrameManifest(value: unknown, glbHash: string): Map<string, LandmarkFrame> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("Appliance frame manifest must be a JSON object.");
+  }
+  const manifest = value as Partial<FrameManifest>;
+  if (manifest.schema !== "bracketmotion-appliance-frames-v1") {
+    throw new Error("Appliance frame manifest has an unsupported schema.");
+  }
+  if (manifest.glb_sha256 !== glbHash) {
+    throw new Error("Appliance frame manifest does not match the supplied GLB hash.");
+  }
+  if (!Array.isArray(manifest.fdi_order) || manifest.fdi_order.length !== FRAME_FDI_ORDER.length ||
+      manifest.fdi_order.some((fdi, index) => fdi !== FRAME_FDI_ORDER[index])) {
+    throw new Error("Appliance frame manifest has the wrong 28-tooth FDI order.");
+  }
+  if (!Array.isArray(manifest.teeth) || manifest.teeth.length !== FRAME_FDI_ORDER.length) {
+    throw new Error("Appliance frame manifest must contain exactly 28 teeth.");
+  }
+
+  const frames = new Map<string, LandmarkFrame>();
+  manifest.teeth.forEach((entry, index) => {
+    if (!entry || entry.fdi !== FRAME_FDI_ORDER[index] || frames.has(entry.fdi)) {
+      throw new Error(`Appliance frame manifest has invalid tooth identity at index ${index}.`);
+    }
+    const frame = entry.frame;
+    if (!frame || typeof frame !== "object") throw new Error(`FDI ${entry.fdi} is missing its frame.`);
+    finiteVector(frame.long_axis, `FDI ${entry.fdi} long axis`);
+    finiteVector(frame.mesiodistal, `FDI ${entry.fdi} mesiodistal direction`);
+    finiteVector(frame.facial, `FDI ${entry.fdi} facial normal`);
+    finiteVector(frame.facial_centre, `FDI ${entry.fdi} facial centre`);
+    if (MOLAR_IDS.has(entry.fdi)) finiteVector(frame.buccal_support, `FDI ${entry.fdi} buccal support`);
+    frames.set(entry.fdi, frame);
+  });
+  return frames;
+}
+
+async function sha256Hex(data: ArrayBuffer): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", data);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
 
 let frozenAssetRequest: Promise<Record<ApplianceKey, Group>> | null = null;
 function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
@@ -241,19 +295,6 @@ function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
       });
   }
   return frozenAssetRequest;
-}
-
-function blenderWorldToThree(rows: number[][]): Matrix4 {
-  if (rows.length !== 4 || rows.some((row) => row.length !== 4)) {
-    throw new Error("Approved appliance placement requires a 4 x 4 matrix.");
-  }
-  const b = new Matrix4().set(
-    rows[0][0], rows[0][1], rows[0][2], rows[0][3],
-    rows[1][0], rows[1][1], rows[1][2], rows[1][3],
-    rows[2][0], rows[2][1], rows[2][2], rows[2][3],
-    rows[3][0], rows[3][1], rows[3][2], rows[3][3],
-  );
-  return BLENDER_TO_THREE.clone().multiply(b).multiply(THREE_TO_BLENDER);
 }
 
 function crownFacialLongAxis(
@@ -302,6 +343,53 @@ function crownFacialLongAxis(
     .normalize();
 }
 
+function scaleForLandmark(source: Group, tooth: Mesh, measurementX: Vector3, family: "standard" | "canine" | "premolar" | "molar"): number {
+  const positions = tooth.geometry.getAttribute("position");
+  const vertex = new Vector3();
+  let near = Infinity;
+  let far = -Infinity;
+  for (let i = 0; i < positions.count; i++) {
+    vertex.fromBufferAttribute(positions, i).applyMatrix4(tooth.matrixWorld);
+    const distance = vertex.dot(measurementX);
+    near = Math.min(near, distance);
+    far = Math.max(far, distance);
+  }
+  const mdWidth = far - near;
+  const sourceWidth = new Box3().setFromObject(source).getSize(new Vector3()).x;
+  return Math.max(0.00001, mdWidth * APPLIANCE_SCALE_RATIO[family] / Math.max(sourceWidth, 1e-6));
+}
+
+function projectLandmarkSurface(
+  tooth: Mesh,
+  reference: Vector3,
+  facial: Vector3,
+  rayLength: number,
+): Vector3 | null {
+  const normal = facial.clone().normalize();
+  const probe = tooth.clone(false) as Mesh;
+  const originalMaterial = tooth.material;
+  const probeMaterials = (Array.isArray(originalMaterial) ? originalMaterial : [originalMaterial])
+    .map((material) => {
+      const clone = material.clone();
+      clone.side = DoubleSide;
+      return clone;
+    });
+  probe.material = Array.isArray(originalMaterial) ? probeMaterials : probeMaterials[0];
+  probe.matrixAutoUpdate = false;
+  probe.matrixWorld.copy(tooth.matrixWorld);
+  probe.matrixWorldNeedsUpdate = false;
+
+  const ray = new Raycaster(
+    reference.clone().addScaledVector(normal, rayLength),
+    normal.clone().negate(),
+    0,
+    rayLength * 2,
+  );
+  const hits = ray.intersectObject(probe, false);
+  probeMaterials.forEach((material) => material.dispose());
+  return hits[0]?.point?.clone() || null;
+}
+
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -317,6 +405,7 @@ type ApplianceSetup = {
   wires: { upper: Mesh; lower: Mesh };
   applianceMaterial: MeshStandardMaterial;
   wireMaterial: MeshStandardMaterial;
+  diagnosticError: string | null;
 };
 
 function makeWire(material: MeshStandardMaterial): Mesh {
@@ -328,13 +417,15 @@ function makeWire(material: MeshStandardMaterial): Mesh {
 }
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, researchModel,
+  model, fit, brackets, archwire, researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
   brackets: boolean;
   archwire: boolean;
   researchModel: boolean;
+  frameManifest: Map<string, LandmarkFrame> | null;
+  onDiagnostic?: (message: string | null) => void;
 }) {
   const [library, setLibrary] = useState<Record<ApplianceKey, Group> | null>(null);
   const [assetError, setAssetError] = useState<string | null>(null);
@@ -366,13 +457,6 @@ function ApplianceIllustration({
         tooth: item, center: box.getCenter(new Vector3()), size: box.getSize(new Vector3()),
       });
     });
-    const case1Thirteen = teeth.get("13")?.center;
-    const case1Sixteen = teeth.get("16")?.center;
-    const case1 =
-      researchModel && Boolean(case1Thirteen && case1Sixteen) &&
-      case1Thirteen!.distanceTo(new Vector3(-15.839813, 0.078507, 6.834099)) < 2.5 &&
-      case1Sixteen!.distanceTo(new Vector3(-24.225410, -0.074694, -12.538185)) < 2.5;
-
     const group = new Group();
     // Neutral stainless presentation for the frozen geometry. The source GLB
     // materials were too dark in the web viewer without an environment map.
@@ -391,6 +475,7 @@ function ApplianceIllustration({
     const wires = { upper: makeWire(wiresMaterial), lower: makeWire(wiresMaterial) };
     group.add(wires.upper, wires.lower);
     const appliances: PlacedAppliance[] = [];
+    let diagnosticError: string | null = null;
     const archCenters: Record<"upper" | "lower", Vector3> = {
       upper: new Vector3(), lower: new Vector3(),
     };
@@ -456,28 +541,35 @@ function ApplianceIllustration({
       const outward = new Vector3(towardDistal.z, 0, -towardDistal.x);
       if (outward.dot(radial) < 0) outward.negate();
 
-      const localZ = outward.clone().negate();
-      // D6C-2R1 keeps the accepted D6C-1b pose as the baseline. Molar tubes are
-      // left exactly on that baseline; bracket families receive only a small,
-      // confidence-gated long-axis correction from the whole crown silhouette.
+      const localZ = frameManifest?.get(id)
+        ? new Vector3(...frameManifest.get(id)!.facial).normalize().negate()
+        : outward.clone().negate();
+      // Generic models retain the conservative PCA fallback. Valid research
+      // manifests use the transferred clinical frame below instead.
+      const landmark = frameManifest?.get(id);
       const measurementVertical = family === "molar" ? gingival.clone().negate() : gingival;
-      const measurementX = new Vector3().crossVectors(measurementVertical, localZ).normalize();
-      const case1CanineCorrection = case1 && family === "canine"
-        ? CASE1_CANINE_ORIENTATION_CORRECTIONS[id]
-        : undefined;
+      const landmarkVertical = landmark
+        ? (family === "molar"
+          ? new Vector3(...landmark.long_axis).normalize().negate()
+          : new Vector3(...landmark.long_axis).normalize())
+        : measurementVertical;
+      const landmarkLocalX = new Vector3().crossVectors(landmarkVertical, localZ).normalize();
+      const measurementX = landmark ? landmarkLocalX.clone()
+        : new Vector3().crossVectors(measurementVertical, localZ).normalize();
       const crownGingival = family === "molar"
         ? gingival
         : crownFacialLongAxis(tooth, center, measurementX, arch);
-      if (case1CanineCorrection !== undefined) {
-        crownGingival.copy(gingival).multiplyScalar(Math.cos(case1CanineCorrection))
-          .addScaledVector(measurementX, Math.sin(case1CanineCorrection))
-          .normalize();
-      }
+      if (landmark) crownGingival.copy(new Vector3(...landmark.long_axis).normalize());
       const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;
-      const localX = new Vector3().crossVectors(vertical, localZ).normalize();
-      const rightHand = family === "molar"
-        ? measurementX.dot(towardDistal) < 0
-        : measurementX.dot(towardDistal) >= 0;
+      if (landmark && family === "molar") vertical.copy(crownGingival).negate();
+      const localX = landmark ? landmarkLocalX : new Vector3().crossVectors(vertical, localZ).normalize();
+      const rightHand = landmark
+        ? (family === "molar"
+          ? localX.dot(new Vector3(...landmark.mesiodistal)) < 0
+          : localX.dot(new Vector3(...landmark.mesiodistal)) >= 0)
+        : family === "molar"
+          ? measurementX.dot(towardDistal) < 0
+          : measurementX.dot(towardDistal) >= 0;
       const sourceKey: ApplianceKey = family === "standard" ? "standard"
         : ((family + (rightHand ? "Right" : "Left")) as ApplianceKey);
       const source = library[sourceKey];
@@ -493,8 +585,36 @@ function ApplianceIllustration({
       const slotY = APPLIANCE_SLOT_Y[family];
       const slotLocal = new Vector3(0, 0, -slotY);
       let world: Matrix4;
-      if (case1 && APPROVED_CASE1_MATRICES[id]) {
-        world = blenderWorldToThree(APPROVED_CASE1_MATRICES[id]);
+      if (landmark) {
+        const facialCentre = new Vector3(...landmark.facial_centre);
+        let surface: Vector3 | null = null;
+        if (family === "molar") {
+          const support = new Vector3(...landmark.buccal_support!);
+          const facial = new Vector3(...landmark.facial).normalize();
+          // Buccal support contributes depth only. The frame centre retains the
+          // clinical long-axis/mesiodistal position; the tube lumen never uses BG.
+          surface = facialCentre.addScaledVector(facial, support.clone().sub(facialCentre).dot(facial));
+        } else {
+          surface = projectLandmarkSurface(
+            tooth,
+            facialCentre,
+            new Vector3(...landmark.facial),
+            Math.max(size.length() * 2, 1),
+          );
+          if (!surface) {
+            diagnosticError = `Appliance surface projection failed for FDI ${id}; landmark placement was not used.`;
+            continue;
+          }
+        }
+        const landmarkScale = scaleForLandmark(source, tooth, measurementX, family);
+        const facial = new Vector3(...landmark.facial).normalize();
+        const finalVisualScale = APPLIANCE_VISUAL_SCALE[arch][family];
+        const padInset = (bondingDepth.get(sourceKey)! - slotLocal.z) * landmarkScale * finalVisualScale;
+        const slotPoint = surface.addScaledVector(facial, padInset);
+        world = new Matrix4().makeTranslation(slotPoint.x, slotPoint.y, slotPoint.z)
+          .multiply(new Matrix4().makeBasis(localX, vertical, localZ))
+          .multiply(new Matrix4().makeScale(landmarkScale, landmarkScale, landmarkScale))
+          .multiply(new Matrix4().makeTranslation(-slotLocal.x, -slotLocal.y, -slotLocal.z));
       } else {
         // The world AABB inflates widths on rotated and crowded crowns. Measure
         // actual mesh vertices along this tooth's mesiodistal frame instead.
@@ -553,8 +673,8 @@ function ApplianceIllustration({
         slotWorld: new Vector3(),
       });
     }
-    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial };
-  }, [model, library, researchModel]);
+    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial, diagnosticError };
+  }, [model, library, researchModel, frameManifest]);
 
   useEffect(() => () => {
     if (!setup) return;
@@ -563,6 +683,10 @@ function ApplianceIllustration({
     setup.applianceMaterial.dispose();
     setup.wireMaterial.dispose();
   }, [setup]);
+
+  useEffect(() => {
+    onDiagnostic?.(setup?.diagnosticError || null);
+  }, [onDiagnostic, setup]);
 
   useFrame(() => {
     if (!setup) return;
@@ -859,7 +983,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
   function ClinicalViewer({
     onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
     readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
-    modelUrl,
+    modelUrl, frameManifestUrl,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [selected, setSelected] = useState<Object3D | null>(null);
@@ -869,6 +993,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [animationNonce, setAnimationNonce] = useState(0);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+    const [frameManifest, setFrameManifest] = useState<Map<string, LandmarkFrame> | null>(null);
+    const [placementError, setPlacementError] = useState<string | null>(null);
     const researchModel = Boolean(modelUrl);
 
     useEffect(() => {
@@ -879,6 +1005,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         setLoading(true);
         setError(null);
         setSelected(null);
+        setFrameManifest(null);
+        setPlacementError(null);
 
         try {
           const response = await fetch(modelUrl || MODEL_URL);
@@ -887,6 +1015,20 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           }
 
           const data = await response.arrayBuffer();
+          let validatedFrames: Map<string, LandmarkFrame> | null = null;
+          if (frameManifestUrl) {
+            const manifestResponse = await fetch(frameManifestUrl);
+            if (!manifestResponse.ok) {
+              throw new Error(`Appliance frame manifest request failed with HTTP ${manifestResponse.status}.`);
+            }
+            let manifestJson: unknown;
+            try {
+              manifestJson = await manifestResponse.json();
+            } catch (cause) {
+              throw new Error(`Appliance frame manifest is not valid JSON: ${cause instanceof Error ? cause.message : String(cause)}`);
+            }
+            validatedFrames = validateFrameManifest(manifestJson, await sha256Hex(data));
+          }
           const gltf = await new GLTFLoader().parseAsync(data, "");
           loaded = cloneModel(gltf.scene, researchModel);
           if (researchModel) {
@@ -898,6 +1040,9 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               }
             });
             if (fdis.size !== 28) throw new Error("Research GLB must contain 28 identifiable FDI teeth");
+            if (validatedFrames && [...validatedFrames.keys()].some((fdi) => !fdis.has(fdi))) {
+              throw new Error("Appliance frame manifest tooth identities do not match the GLB.");
+            }
           }
 
           if (cancelled) {
@@ -906,6 +1051,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           }
 
           setModel(loaded);
+          setFrameManifest(validatedFrames);
         } catch (cause) {
           if (!cancelled) {
             setError(
@@ -923,7 +1069,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         cancelled = true;
         if (loaded) disposeModel(loaded);
       };
-    }, [modelUrl, researchModel]);
+    }, [modelUrl, frameManifestUrl, researchModel]);
 
     useEffect(() => {
       if (!model) return;
@@ -1022,6 +1168,13 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           </div>
         )}
 
+        {placementError && (
+          <div className="clinical-viewer__message is-error" role="alert">
+            <strong>Appliance placement unavailable</strong>
+            <span>{placementError}</span>
+          </div>
+        )}
+
         {model && !error && (
           <>
             <Canvas
@@ -1046,6 +1199,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <ApplianceIllustration
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} researchModel={researchModel}
+                frameManifest={frameManifest}
+                onDiagnostic={setPlacementError}
               />
               <ViewerControls
                 model={model}

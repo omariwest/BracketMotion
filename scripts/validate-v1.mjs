@@ -1,6 +1,8 @@
 import fs from "node:fs";
 
-const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
+const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8")
+  .replace(/\r\n/g, "\n")
+  .replace(/\r/g, "\n");
 const app = read("../src/App.tsx");
 const css = read("../src/styles.css");
 const dataLayer = read("../src/supabase.ts");
@@ -29,7 +31,7 @@ for (const [served, frozen] of approvedAppliances) {
 for (const obsolete of ["function RoundedMetalBlock(", "function TwinBracketBody(", "function MolarBuccalTube("]) {
   if (genericViewer.includes(obsolete)) throw new Error("D6B validation failed: procedural appliance still exists.");
 }
-for (const required of ["blenderWorldToThree(", "toothRelative", "slotLocal", "slotRows", 'family === "molar"']) {
+for (const required of ["toothRelative", "slotLocal", "slotRows", 'family === "molar"']) {
   if (!genericViewer.includes(required)) throw new Error("D6B validation failed: missing " + required);
 }
 // D6B-3: frozen appliance geometry must use the shared stainless presentation
@@ -61,21 +63,29 @@ for (const required of [
   }
 }
 
-// D6C-2R1: the rejected band-average orientation is gone. The accepted
-// D6C-1b pose remains the baseline; molar tubes stay unchanged, and bracket
-// families receive only a confidence-gated, max-10-degree silhouette correction.
+// D6C-P3: landmark placement is the only prepared-preview path. Generic
+// models retain the conservative PCA fallback, but case-specific calibration
+// must not remain in the production viewer.
+for (const obsolete of [
+  "APPROVED_CASE1_MATRICES",
+  "CASE1_CANINE_ORIENTATION_CORRECTIONS",
+  "case1Thirteen",
+  "case1Sixteen",
+  "blenderWorldToThree(",
+]) {
+  if (genericViewer.includes(obsolete)) {
+    throw new Error("D6C-P3 validation failed: obsolete case-specific placement remains " + obsolete);
+  }
+}
 for (const required of [
   "function crownFacialLongAxis(",
-  "if (yy <= xx * 1.1) return globalGingival;",
-  "const maxCorrection = Math.PI / 18;",
-  'const crownGingival = family === "molar"',
-  "? gingival",
-  ": crownFacialLongAxis(tooth, center, measurementX, arch);",
-  'const vertical = family === "molar" ? gingival.clone().negate() : crownGingival;',
-  "const distance = vertex.dot(measurementX);",
+  "function projectLandmarkSurface(",
+  "const landmarkLocalX = new Vector3().crossVectors(landmarkVertical, localZ).normalize();",
+  "const finalVisualScale = APPLIANCE_VISUAL_SCALE[arch][family]",
+  "onDiagnostic",
 ]) {
   if (!genericViewer.includes(required)) {
-    throw new Error("D6C-2R1 validation failed: missing conservative crown-axis contract " + required);
+    throw new Error("D6C-P3 validation failed: missing landmark placement contract " + required);
   }
 }
 for (const rejected of [

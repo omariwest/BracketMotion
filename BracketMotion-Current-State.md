@@ -12,21 +12,20 @@
 
 ## Resume here — 24 December 2026, Manila
 
-**Paused before D6C-P3-0a. The founder has taken no action since the picker prompt was prepared.** Claude's plan is still at “Accept this plan?” in VS Code. Neither Yes option was selected. The next Codex prompt below is **unsent**. Only the picker task is queued. No P3 code has been reported and annotation, integration and merge remain pending.
+**D6C-P3 implementation is complete on this feature branch. Final merge approval is pending.** P3-0 through P3-4 passed engineering review, and both research cases passed placement review. The remaining work in this handoff is final integration preparation, validation and documentation reconciliation; do not start subsequent appliance stages.
 
 | Item | Verified handoff state |
 | --- | --- |
 | Stable docs and production | `omariwest/BracketMotion` on `main`. Use these handoff files even if the worker's branch has an older copy. |
-| Research code to continue | [codex/d6-landmark-transfer-r1](https://github.com/omariwest/BracketMotion/tree/bd694ecfaf320612d44fb3e9dbe0770b3da4dff9) at `bd694ecfaf320612d44fb3e9dbe0770b3da4dff9`. Verified on GitHub. Last local Codex report was clean and the founder's screenshot showed this branch. Verify locally before editing. |
-| Proposed new branch | `codex/d6c-p3-28-tooth-annotation`. No published P3 branch found at handoff. Base it on R1. Starting from stable main alone would omit the picker and proof. |
-| Claude Code | Opus Medium, Plan mode, read-only review delivered. The architecture is accepted in principle with the corrections below. No Claude implementation. |
-| GitHub Desktop | **Do nothing now.** No pull, switch, publish, merge or PR before the prompt. The new handoff on main leaves R1 pinned. Resolve the older branch's state-file changes deliberately during later integration. |
+| Active branch | `codex/d6c-p3-4-placement-cleanup`; expected starting commit `7154f244c615655d3dfbfebb72d3fac386a33ebc`. |
+| P3 status | P3-0 through P3-4 complete and reviewed. Research preview cases 0 and 1 passed placement review. |
+| GitHub Desktop | **Do nothing.** This task ends after a local commit; do not push, merge into `main`, deploy or open a pull request. |
 
-### First response from the next manager
+### Historical queued P3-0a handoff — superseded; do not execute
 
 After the requested takeover reading, give a short findings summary and the immediate action together. If nothing has changed, tell the founder to select **No, keep planning** in Claude Code and leave it idle. Open the **same Codex thread that completed R1, Medium**, and send the prompt below once. If the founder has since sent it, review the new result first. No setup rerun, new architecture review, AG task or annotation yet.
 
-The old D6C-3 tooth 25 Wave 1 prompt in historical chats **was executed and rejected**. The canonical frame investigation, landmark picker and two-case proof were also completed. Do not send any of them again. [Decision History](BracketMotion-Decision-History.md) sections 19–21 explain the pivot. [START HERE](BRACKETMOTION-START-HERE.md) covers team routing, modes and quota fallback.
+The old P3-0a prompt below is retained only as historical evidence. It must not be sent or replayed. The canonical frame investigation, landmark picker, two-case proof, viewer integration and placement cleanup are complete. [Decision History](BracketMotion-Decision-History.md) records the architecture and review boundaries. [START HERE](BRACKETMOTION-START-HERE.md) covers team routing, modes and quota fallback.
 
 ## Ready-to-send Codex prompt — P3-0a only
 
@@ -170,19 +169,14 @@ The root `bracket-landmarks-proof-v1-complete-corrected.json` on R1 is frozen ev
 
 ## Remaining work
 
-**Seven strap-up stages including the current one.** Count review and sign-off until each has passed. A failed check can add a correction cycle.
+**Strap-up is complete for P3-0 through P3-4; final merge approval is the current gate.** Do not start subsequent appliance stages.
 
 | Stage | Gate |
 | --- | --- |
-| P3-0a | Expand and verify the research picker. Queued, unsent. |
-| P3-0b | Founder annotations, selective reviews and validated 28-tooth v2 dataset. |
-| P3-1 | Python frame export, matched GLB pairs and automated checks. |
-| P3-2 | Gated viewer integration and research comparison controls. |
-| P3-3 | Independent visual QA and founder review of both arches. |
-| P3-4 | Only after acceptance, separately retire obsolete case-specific code and comparison toggle, update validators and docs. Preserve frozen evidence and generic behavior. |
-| P3-5 | Verify CI and preview, obtain final founder sign-off and merge reviewed work. |
+| P3-0 through P3-4 | **Complete and reviewed.** 28-tooth picker, frame export, viewer integration, research placement review and legacy placement cleanup are in the feature branch. |
+| P3-5 | **Current:** reconcile `origin/main`, validate, document results and obtain final merge approval. |
 
-**Nine broader appliance gates including strap-up.** After strap-up come natural tooth material/color, archwire material/size/cross-section controls, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Keep these deferred until their prerequisite gates pass.
+**Nine broader appliance gates including strap-up.** Preserve these deferred gates: strap-up, natural tooth material/color, archwire material/size/cross-section controls, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Do not start them during P3-5.
 
 ## Protected baseline
 
@@ -238,6 +232,292 @@ Do not change these meshes merely to compensate for bad lighting, material respo
 
 The current viewer uses the frozen local GLB assets and actual slot/lumen landmarks.
 
+## Current visible problems
+
+Known remaining issues / review boundaries:
+
+- D6C-2R2 is accepted and frozen for 33/43; no further canine orientation changes are authorized in this pass;
+- D6C-1 appliance proportions are frozen and should not be reopened during this orientation review;
+- molar tubes intentionally retain their accepted D6C-1b orientation in this repeat;
+- the public research crown reconstruction remains visibly faceted and must not drive unnecessary appliance redesign;
+- natural tooth color/material presentation remains a later task.
+
+## Current worker environment — ready
+
+The new bounded-worker setup is complete on the founder's Windows machine.
+
+- clean local clone: `D:\Business\BracketMotion\BracketMotion-live\BracketMotion`;
+- Codex is opened on this clone and has read `AGENTS.md` plus all four project handoff documents;
+- Antigravity is opened on the same clone and has independently read the same project documents;
+- both workers correctly identified `omariwest/BracketMotion` / `main`, the frozen appliance families and the D6C-2 gate;
+- Antigravity imported the existing Blender MCP as plugin `blender-mcp`;
+- Blender MCP was upgraded and verified at protocol `19`, addon `2.3`, connected to Blender `5.3.0`;
+- no worker should edit the same files/assets concurrently; use isolated task branches/worktrees once parallel editing begins.
+
+Worker roles are controlled, not autonomous:
+- lead assistant = director / task splitter / reviewer;
+- Codex = primary engineering/code inspection + implementation worker;
+- Antigravity = browser/visual inspection + second bounded worker, with Blender MCP available;
+- founder = final clinical/visual approval.
+
+### Temporary worker availability — 16 December 2026
+
+Antigravity/Gemini is currently near its weekly usage limit and has a multi-day reset window. Do not stop the project waiting for it.
+
+Until its quota returns:
+- Codex is the active implementation/engineering worker;
+- use the existing Antigravity visual findings as frozen evidence where already sufficient;
+- for new visual acceptance, the lead assistant + founder should review the live preview/screenshots directly;
+- do not let Codex make an unreviewed clinical/visual acceptance decision merely because Antigravity is unavailable;
+- resume normal strength-based two-worker routing when Antigravity access returns.
+
+## D6C-2R2 diagnosis completed
+
+Independent visual and engineering diagnosis was completed after the D6C-2R1 rejection.
+
+### Antigravity visual findings
+
+Antigravity inspected the live preview itself in Front, Right, Left, Upper and Lower views.
+
+Most important orientation failures:
+- lower canines **43 and 33** show a symmetric long-axis failure: crowns visibly incline mesially while brackets remain too upright / counter-rotated;
+- upper molars **16 and 26** show visible tube-tip errors;
+- second molars **17, 27, 37 and 47** show repeated mesial/occlusal placement problems, with 47 also showing a stronger tip error;
+- lower molar **36** shows a milder tube-tip/centering problem;
+- **25** has a pronounced vertical/occlusal step, but this is a height/whole-arch issue and must not be mixed blindly into the current long-axis correction task.
+
+Placements reported as broadly acceptable and worth protecting include upper incisors 11/21/12, upper canines 13/23, lower incisors 31/32/41/42, lower first premolars 34/44, lower second premolar 35 and lower first molar 46.
+
+### Codex engineering findings
+
+Codex confirmed that `crownFacialLongAxis()` is not a true clinical crown-axis measurement. It projects **all crown vertices** into a 2D frame and derives a covariance/PCA-style dominant direction. Lingual geometry, occlusal anatomy, cusps, faceting and asymmetric reconstruction therefore influence an axis that should represent the visible facial clinical long axis.
+
+Founder-approved fixed matrices bypass the automatic orientation only for:
+- 11
+- 13
+- 14
+- 15
+- 16
+
+The remaining case-1 teeth still depend on automatic orientation logic.
+
+Codex initially proposed removing the PCA correction and falling back to the global gingival baseline. **That proposed fix is NOT approved** because the visual evidence on 33 and 43 proves that a globally upright bracket would preserve an existing clinical long-axis error.
+
+## D6C-2R2 facial-surface investigation result — rejected before implementation
+
+Codex completed the read-only validation of the proposed facial-visible-surface / centerline replacement.
+
+Result: **NOT YET STABLE. No implementation was approved.**
+
+Key findings:
+
+- on many visually acceptable teeth, the proposed facial centerline stayed close to the current whole-crown PCA result;
+- on the known lower-canine failures 33 and 43, the validated facial centerline also stayed close to the current result and would change orientation by only about 1 degree;
+- therefore it does **not** naturally recover the clinically visible 8–12 degree canine discrepancy;
+- the earlier exploratory approximately ±34 degree values came from an arbitrary extreme-depth subset and are not valid correction angles;
+- lower canine facial halves and first premolars showed unstable split-axis behavior, so confidence is insufficient for automatic use;
+- no production thresholds, correction caps, source files, Blender assets or project state were changed.
+
+This validation successfully prevented another blind implementation.
+
+## D6C-2R2 automatic-axis investigations — stopped before implementation
+
+Three read-only replacement strategies were tested after the D6C-2R1 rejection. None was allowed into production.
+
+### 1. Facial-visible-surface centerline
+**Rejected — NOT YET STABLE.**
+
+It stayed close to the current PCA result on the known lower-canine failures 33/43 and showed unstable gingival-vs-occlusal behavior on some canines/premolars.
+
+### 2. True frontmost facial depth envelope / deepest ridge
+**Rejected — NOT YET STABLE.**
+
+The depth envelope was numerically convergent, but the ridge often followed cusps or local facial prominences rather than a clinical crown axis. It did not naturally correct 33/43 and moved some acceptable controls by several degrees.
+
+### 3. Clinically grounded geometric landmarks
+**Rejected — NOT YET STABLE.**
+
+The reconstructed crown meshes do not expose a consistent semantic cervical margin. Several are closed manifold meshes with no boundary edges; others contain inconsistent fragments. Occlusal/cusp extrema are often single vertices rather than reliable regions. The endpoint stress test again failed to correct 33/43 and could disturb acceptable controls.
+
+**Conclusion:** stop iterating generic automatic crown-axis heuristics on these reconstructed meshes. The evidence now shows that the available crown geometry does not contain a sufficiently trustworthy generic clinical long-axis signal for this gate. No source files, Blender assets, production thresholds or viewer behavior were changed by these investigations.
+
+This investigation phase saved full implementation/deploy/visual-review cycles by rejecting weak methods before code changes.
+
+## D6C-2R2 visual target confirmed
+
+Antigravity re-inspected the live preview across Front, Right, Left, Upper and Lower views, focusing only on non-molar bracket long-axis orientation.
+
+High-confidence visual target:
+
+- **43** — rotate clockwise approximately **10–15°**;
+- **33** — rotate counterclockwise approximately **10–15°**.
+
+All other non-molar teeth were visually acceptable enough to protect for this bounded step.
+
+- **22** showed only a mild possible 4–6° correction with Medium confidence and is intentionally deferred;
+- molars remain excluded because their visible problems mix orientation, placement and height and should not be folded into this canine-only correction.
+
+This visual target was implemented as the smallest controlled public-case correction, without inventing another generic crown-axis heuristic.
+
+The bounded case-1 implementation was completed on branch `codex/d6c-2r2-case1-canine-correction`, commit `43cd696c8a9f6932f12be3e7f685572afa5435aa`, and passed read-only visual verification:
+
+- 33: **PASS**;
+- 43: **PASS**;
+- all other non-molar teeth remained visually unchanged;
+- 22 remained unchanged;
+- molars were not part of this acceptance and remain outside this bounded pass.
+
+The case-1 lower-canine correction is now **ACCEPTED and FROZEN**:
+
+- 33 → approximately `-12°`;
+- 43 → approximately `+12°`.
+
+This is a public case-1 visual calibration correction, not a universal clinical crown-axis algorithm.
+
+## D6C-P2 landmark-transfer proof — research-only
+
+On branch `codex/d6-landmark-transfer-proof`, the corrected canonical landmark patches were transferred through the pinned SSM point correspondence into public case 1 and held-out public case 0. The proof averages each stored patch, applies the existing fitted lower-arch `RELA_R`/`RELA_T` transform, derives an O→G / M→D / landmark-plane facial frame, and renders frozen bracket silhouettes beside a research reconstruction of the current production frame.
+
+Outputs are under `reconstruction/outputs/d6-landmark-transfer-proof/`. This proof does not modify `ClinicalViewer.tsx`, appliance meshes, materials, wire, D6C-1 scales or approved production matrices. It is evidence for the landmark architecture only; it does not advance a founder visual/clinical gate or integrate the method into production.
+
+## D6C-P3-0a complete — 28-tooth canonical picker, research-only
+
+On branch `codex/d6c-p3-28-tooth-annotation`, the canonical SSM payload now contains all 28 supported permanent teeth with 1,500 original points per tooth. The picker supports O/G/M/D on every tooth, BG on all eight molars, version-scoped localStorage persistence, undo/reset and confirmed clear-all. The existing 11 canonical arrays were verified unchanged, and the frozen 11-tooth landmark JSON was not imported or modified. No landmark transfer or production integration was added.
+
+## D6C-3 visual review result — bounded correction required
+
+Antigravity completed the read-only whole-arch review across Front, Right, Left, Upper and Lower views after the accepted D6C-2R2 canine correction.
+
+Protected regression status:
+- 33 / 43 remain **PASS**;
+- all other non-molars remain unchanged;
+- 22 remains unchanged.
+
+High-confidence **must-fix before D6C-3 can pass**:
+
+- **25** — moderate-to-severe vertical height error creating a pronounced upper-left archwire step;
+- **16** — moderate tube tip error, approximately 10–15°;
+- **47** — moderate mesiodistal centering + vertical height error and moderate tip error, approximately 10–12°;
+- **17** — moderate mesiodistal centering + slight vertical height error with mild tip, approximately 3–5°;
+- **27** — moderate mesiodistal centering + slight vertical height error with mild opposite tip, approximately 3–5°;
+- **37** — moderate mesiodistal centering + vertical height error with mild tip, approximately 5°;
+- **36** — mild-to-moderate mesiodistal centering + tip error, approximately 6–8°;
+- **26** — mild-to-moderate tube tip error, approximately 6–8°.
+
+Minor/acceptable findings are deferred: 22, 15, 45 and negligible 14/44/34 variation.
+
+## Next allowed task
+
+### D6C-3 — read-only engineering mapping before correction
+
+Use Codex on **Medium**, read-only first.
+
+Map each of the eight must-fix visual findings to the existing case-1 placement/orientation implementation and determine the smallest safe correction structure before editing:
+
+- identify which issues are rotation-only versus translation/height;
+- identify the exact local axes/signs that correspond to AG's visual directions;
+- determine whether the existing case-specific matrix/override structure can be extended cleanly;
+- protect frozen 33/43, 22 and all visually acceptable teeth;
+- do not reopen appliance geometry, D6C-1 scale, materials, wire or slot/lumen anchors;
+- do not invent another universal crown-axis heuristic;
+- explicitly flag the special status of 16 because it already has an approved case-1 matrix and should only be reopened if the D6C-3 visual evidence requires a bounded case-specific refinement.
+
+After the mapping is reviewed, implement in the smallest bounded wave(s), deploy a preview, and use founder/lead-assistant visual review while Antigravity is quota-limited.
+
+## D6C-3 engineering mapping result — code paths confirmed, signs still to resolve
+
+Codex completed the read-only D6C-3 mapping.
+
+Confirmed correction structures:
+
+- **25** — automatic premolar path; vertical translation only; move gingivally.
+- **16** — approved case-1 matrix; rotation-only refinement must be applied after the matrix and pivoted around the slot/lumen anchor.
+- **47** — automatic molar path; distal + gingival translation + tip rotation.
+- **17 / 27 / 37** — automatic second-molar path; distal + gingival translation + small tip rotations.
+- **36** — automatic first-molar path; distal centering + tip rotation.
+- **26** — automatic first-molar path; tip rotation only.
+
+Recommended implementation waves remain:
+
+1. 25 alone;
+2. 16 alone;
+3. 17 / 27 / 37 / 47;
+4. 26 / 36.
+
+Before editing, convert the accepted visual clockwise/counterclockwise directions into exact local-axis signs and derive a conservative geometry-based translation magnitude for 25. No broad re-diagnosis is needed.
+
+## D6C-3 signed calibration mapping — Wave 1 authorized
+
+Codex completed the read-only signed calibration mapping against the actual case-1 GLB.
+
+Key accepted engineering targets:
+
+- **25** — vertical translation only; move approximately **+2.04 model units along `gingival`**. This is geometry-derived from the current slot height and the neighboring 24/26 wire path, and is the minimum measured shift to remove the pronounced local archwire step.
+- **16** — approximately **+12°** slot/lumen-pivoted post-matrix rotation; translation 0.
+- **47** — approximately **+10°** rotation and approximately **+2.68 units gingival**; distal direction is known but distance remains unresolved.
+- **17** — approximately **+4°** rotation and approximately **+0.84 units gingival**; distal distance unresolved.
+- **27** — approximately **+4°** rotation and approximately **+1.02 units gingival**; distal distance unresolved.
+- **37** — approximately **-5°** rotation and approximately **+1.69 units gingival**; distal distance unresolved.
+- **36** — approximately **-7°** rotation; distal direction known but distance unresolved.
+- **26** — approximately **-6°** rotation only.
+
+All rotations are to be applied around the existing slot/lumen pivot. Translation moves the complete appliance pose so the wire anchor follows automatically.
+
+Because molar mesiodistal distances are not geometry-supported yet, do not implement those translations blindly.
+
+### Next allowed implementation
+
+**D6C-3 Wave 1 — tooth 25 only**
+
+Implement only the case-1 gingival translation for 25, approximately **+2.04 model units**, with:
+
+- no rotation;
+- no mesiodistal translation;
+- no changes to 24, 26 or any other tooth;
+- no changes to 33/43, 22, approved matrices, frozen meshes, scale, materials, wire appearance, slot/lumen anchors or viewer architecture.
+
+Create an isolated task branch, run validation/build, commit locally, then stop for preview publication and founder/lead-assistant visual review before proceeding to Wave 2.
+
+## Remaining planned gates
+
+**9 planned gates remain after accepted D6C-2R2:**
+
+1. D6C-3 whole-arch final visual calibration review.
+2. Natural tooth material/color presentation.
+3. Archwire material/size/cross-section controls.
+4. O-ties.
+5. Steel ligatures.
+6. Power chains.
+7. Coil springs.
+8. Interarch elastics.
+9. Final mechanics integration/regression.
+
+## Blocked until D6C calibration approval
+
+Do not advance to auxiliaries or final mechanics integration until D6C-1 through D6C-3 are accepted.
+
+## Active repository layout
+
+The active branch has been cleaned so takeover does not require reading historical debris.
+
+- `BRACKETMOTION-START-HERE.md` — first takeover file.
+- `BracketMotion-Product-Identity.md` — stable identity and permanent boundaries.
+- `BracketMotion-Current-State.md` — this living execution state.
+- `BracketMotion-Decision-History.md` — concise reasoned history.
+- `frozen-assets/` — canonical final appliance sources only.
+- `public/appliances/` — served viewer copies.
+- `bracketmotion-archive-v135` — exact pre-cleanup historical snapshot.
+
+Repository cleanup completed on 10 December 2026:
+
+- 129 legacy master trackers and obsolete handoff/report documents were removed from the active branch;
+- the old `bracketmotion-site/folder/` research tree was removed from the active branch;
+- only canonical final appliance inputs remain under `frozen-assets/`;
+- the real viewer and validator paths were updated in place;
+- GitHub Actions run `48364776335` passed the active viewer V1 validation + TypeScript job on the cleaned layout.
+
+Old v7–v135 trackers, obsolete handoffs, rejected Blender iterations, proof screenshots and diagnostics are intentionally absent from the active branch.
+
 ## Existing viewer architecture that should be preserved
 
 `src/ClinicalViewer.tsx` remains the real viewer foundation.
@@ -256,6 +536,30 @@ Preserve:
 - existing clinical controls and responsive layout.
 
 Do not resurrect old procedural box-style appliance geometry.
+
+## D6C-P3 outcome - landmark-driven placement accepted
+
+D6C-P3-0 through P3-3 completed the 28-tooth canonical annotation, offline frame export, viewer integration, surface seating and handedness correction. The landmark-driven architecture is accepted for the research preview. It uses transferred clinical frames, preserves frozen appliance families/scales/materials, keeps tooth-relative parenting and retains the generic PCA fallback only for models without a frame manifest.
+
+The earlier case-specific calibration waves and temporary legacy preview comparison are superseded and removed from production viewer code. The committed case-0 and case-1 preview pairs remain research assets; reconstruction accuracy is independently unverified, units remain unverified and `clinical_approval` remains false.
+
+Known limitation: the case-0 lower 43-44 wire segment still intersects a crown in the independent placement report. This is documented for review and does not authorize wire redesign. Molar O-landmark review remains deferred.
+
+## D6C-P3-5 final integration preparation — validation complete, merge approval pending
+
+The feature branch was reconciled with `origin/main` on 24 December 2026. P3-0 through P3-4 remain complete and reviewed; this record covers final local validation only. No subsequent appliance stage was started.
+
+- `python -m unittest discover -s reconstruction -p "test_*.py" -v` — **PASS**, 22 tests;
+- placement contract coverage is included in that suite — **PASS**;
+- `npx tsc -b` — **PASS**;
+- `npx vite build` — **PASS**; Vite emitted only its existing large-chunk advisory;
+- `npm run validate:v1` — **PASS** after normalizing CRLF/LF in the validator read helper.
+
+The validator failure was compatibility-only: `src/styles.css` used Windows CRLF line endings while the validator searched for exact LF-delimited CSS declarations. The declarations and clinical UI were already correct. The validator now normalizes line endings before matching and retains the same required strings and rejection checks.
+
+Both committed research preview pairs remain available for case 0 and case 1. Generic `/app` behavior remains covered by the viewer placement contract and the generic PCA fallback. No obsolete case-specific placement overrides remain. This task changed no approved landmark data, appliance assets, placement mathematics or wire mathematics.
+
+Final merge approval is still pending. Keep the case-0 43–44 wire intersection documented, and keep physical units and reconstruction accuracy explicitly unverified. Do not begin the nine broader appliance gates: strap-up, natural tooth material/color, archwire controls, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression.
 
 ## Clinical/product truth
 
