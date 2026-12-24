@@ -11,7 +11,7 @@ Before changing code, 3D assets, Blender files, deployment settings, or document
 3. `BracketMotion-Product-Identity.md`
 4. `BracketMotion-Decision-History.md`
 
-Treat `BracketMotion-Current-State.md` as the authoritative execution state.
+Use the latest `BracketMotion-Current-State.md` on `main` for the execution mandate. Research branches may carry older handoffs. Check the assigned branch and base SHA before editing. Keep read-only reviews and planning separate from implementation.
 
 ## Working method
 
@@ -26,7 +26,8 @@ Treat `BracketMotion-Current-State.md` as the authoritative execution state.
 
 ## Parallel-worker safety
 
-- Codex and Antigravity may work in parallel only when their tasks and files do not overlap.
+- The lead assistant assigns one implementation owner. Codex is the default engineer, Claude Code handles independent planning and review, and Antigravity handles visual QA. A handoff must name the new owner and scope.
+- Workers may run in parallel only when their tasks and files do not overlap.
 - Prefer an isolated branch/worktree for each worker task.
 - Never have two workers edit the same source file, Blender source, or exported asset concurrently.
 - Do not merge or overwrite another worker's unreviewed work.

@@ -233,7 +233,7 @@ The retained lesson is:
 
 **visual evidence and engineering reasoning must agree before implementation.**
 
-For D6C-2R2, diagnosis is complete. The next step is a read-only investigation of whether the existing facial `outward` direction can isolate a facial crown-vertex subset for a more clinically meaningful long-axis estimate.
+The subsequent facial-surface investigation is recorded below.
 
 ## 18. D6C-2R2 case-1 lower-canine correction accepted
 
@@ -253,3 +253,30 @@ The case-1 lower-canine correction is now frozen. This decision is a public-case
 D6C-P3-0 through P3-3 established and visually accepted the landmark-driven research-preview path for both committed public cases: 28 canonical teeth, transferred O/G/M/D frames, facial surface seating, right-handed appliance bases and preserved tooth-relative movement. The earlier case-1 matrices, lower-canine corrections and temporary legacy comparison were calibration scaffolding and are not part of the retained production placement path. Generic models without manifests retain the conservative PCA fallback.
 
 The remaining evidence boundary is explicit: reconstruction accuracy and units are independently unverified, clinical approval remains false, molar O-landmark review is deferred and the case-0 lower 43-44 wire intersection remains a documented wire limitation rather than a reason to redesign the wire.
+The case-1 lower-canine correction was frozen on the legacy path. This decision is a public-case visual calibration, not a new universal clinical long-axis algorithm or a reason to reopen frozen appliance geometry, D6C-1 proportions, anchors, materials, wire or viewer architecture.
+
+## 19. December 2026 — why case-by-case calibration stopped
+
+D6C-3 Wave 1 was actually tried. Commit `ea6763438ad60a9d95b8732cce44ec27cb6f9d0c` moved case-1 tooth 25 by +2.04 model units gingivally. The founder rejected the preview because the bracket appeared outside the crown and off its facial axis. The remaining waves were superseded. Do not merge that experiment or move brackets solely to flatten the wire. The existing D6C-2R2 legacy correction on 33/43 is historical reference material. Its earlier acceptance did not establish general placement.
+
+The founder proposed that reconstruction should carry an invisible crown axis for each tooth. A fitted rotation of a generic canonical vertical could not explain the lower canines or establish a facial centre on 25. The fitted statistical pose describes registration, and the source does not label clinical landmarks or reliable gingival margins. The remeshed GLB loses the statistical point order. Work upstream, before remeshing.
+
+## 20. Clinician-defined canonical landmarks and the limits of the proof
+
+The team selected a one-time clinician annotation of each canonical statistical tooth. Reuse small indexed patches on each fitted point cloud. This preserves a patient-specific geometric estimate without asking each doctor to label the whole template on each upload. The ability to transfer an index alone says nothing about whether the correct point was chosen.
+
+| Evidence | Result |
+| --- | --- |
+| `b1922c0` canonical frame proof | Generic +Y and radial facial support were inadequate. This investigation was completed. |
+| `2a685ce` correspondence proof | 20 fixed indices per tooth on 11, 13, 25, 33 and 16 stayed in similar regions on two public fits. AG inspected 15 views. Evidence supports testing indexed patches. |
+| `e18d03e` picker and `2530e52` QA fixes | Initial point offset, drag conflict and stale BG state were fixed. AG passed targeted picking, orbit, BG and export checks for the original 11-tooth tool. |
+| `776480a` P2 | Ten-point patch centres transferred for 11 teeth. AG found promising 33/43 and 34 inclination and improved 25 attachment. Verdict B due to inverted O/G on 11, 21, 24, 25 and an inward tube on 16. |
+| `bd694ec` P2 R1 | Research-only O/G swaps and revised 16 support. AG's targeted board recheck gave A on cases 1 and 0 with no observed regression. Codex reported 11/11 reconstruction tests and TypeScript passing. |
+
+Case 0 was initially held out and subsequently informed review. Both public demos are now regression cases. A fresh fit is needed for an independent generalisation check. These results do not establish clinical accuracy or founder approval of a production viewer. A later review found that the tube's wire lumen had been treated as the contact point in the proof. Verify the actual pad after placement and scaling. See Current State for the outstanding landmark checks.
+
+## 21. Controlled team and the P3 architecture decision
+
+The founder added Claude Pro for independent architectural review and difficult debugging. ChatGPT remains manager, Codex owns ordinary engineering, Claude Code reviews assumptions and AG inspects the resulting visuals. This extends the controlled workflow in section 17. One named owner writes a given change, with explicit handoffs when quota or expertise warrants switching. See START HERE for operating modes.
+
+Claude's read-only review exposed mismatched lower-jaw transforms, an unproven pairing between the old preview GLB and the demo H5, the risk of the legacy case detector matching another fit, and the tube pad/lumen distinction. The selected direction is full template coverage before integration, a separate frame manifest generated with its own GLB, bonding-pad contact and continued generic reference support. The lead accepted that direction with landmark checks and broader BG picker support. The founder paused before authorising any Claude edits or sending the picker assignment. No production changes are implied by this decision.

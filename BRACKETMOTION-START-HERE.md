@@ -39,97 +39,43 @@ Engineering rules:
 - Do not create a second renderer, duplicate state system, or parallel implementation unless absolutely necessary.
 - Finish a bounded task cleanly rather than leaving a knowingly temporary hack for “later”.
 
+## Manager and team handoff
 
+**Takeover order:** Read this file, [Current State](BracketMotion-Current-State.md), [Product Identity](BracketMotion-Product-Identity.md), [Decision History](BracketMotion-Decision-History.md) and [AGENTS.md](AGENTS.md) on `main`. Then check the task branch and commit named in Current State. A research branch may contain an older snapshot of these documents. Use the current handoff on `main` for the active mandate and the named task branch for its code. Resolve any divergence before editing.
 
-## Current controlled-worker setup
+### Who does what
 
-As of 14 December 2026 the founder uses a controlled two-worker local setup, not a free-running multi-agent team.
+| Owner | Default assignment | Working mode |
+| --- | --- | --- |
+| Founder, Ammar | Provides clinical judgement, marks canonical landmarks, inspects models and gives final visual and clinical approval | Explain decisions in plain English and give the precise action he needs to take. |
+| ChatGPT lead assistant | Manages the team, sets architecture and scope, checks evidence, challenges risky assumptions, accepts or rejects engineering work and writes the next prompt | Own the decision. Review GitHub, previews and supplied artifacts directly where available. Separate engineering success, visual evidence and founder approval. |
+| Codex | Primary engineer for repository investigation, bounded implementation, tests, Git and difficult geometry tracing | VS Code, Medium by default. Name the exact base, edit scope, protected files, checks and stopping point. |
+| Claude Code via Claude Pro | Independent architecture review, root cause analysis, difficult debugging and review of generalisation risks | VS Code, Opus Medium, Plan mode for read-only work. On a plan review, read the full plan file. Pick **No, keep planning** or **Stay in plan mode** when the assignment ends at planning. Choosing either Yes option would start implementation. |
+| Gemini Antigravity (AG) | Independent browser, screenshot, 3D and Blender inspection | Gemini Medium when available. Ask for a focused read-only check with specific views, controls and a short verdict. Blender MCP was previously verified with AG. |
 
-- **Lead assistant:** director, architecture/task splitter, reviewer and GitHub/Vercel controller.
-- **Codex:** primary engineering/code worker.
-- **Antigravity:** browser/visual inspection and second bounded worker; Blender MCP is available.
-- **Founder:** final clinical/visual approval.
-- **Shared rules:** root `AGENTS.md` applies to both workers.
-- **Parallel safety:** never let both workers edit the same file, Blender source or exported asset concurrently. Use isolated branches/worktrees for concurrent implementation.
+The founder uses existing subscriptions. Keep Kimi out of the workflow. No additional paid agent, metered API or autonomous orchestration is planned. Claude can work in the same VS Code workspace as Codex. Use a single implementation owner per change. No need to connect another Blender inspector by default.
 
-Current local clone on the founder's Windows machine:
+### Switching workers and controlling usage
 
-`D:\Business\BracketMotion\BracketMotion-live\BracketMotion`
+- Keep the current worker thread when its context helps the same task. Start fresh when the problem changes, the thread gets long, the agent repeats a failed idea or its context becomes unreliable. Supply the branch, SHA, clean or dirty status, open question, evidence and exact scope. A long thread does not guarantee accuracy.
+- Default to Medium. Use Low/Fast for mechanical work if available, High for unresolved complex geometry or architecture and Max only after a concrete need emerges. Escalate the specific task. Do not buy more capacity as a first response.
+- When Codex is blocked by quota, hand an eligible bounded implementation to Claude Code with **manual edit approval** after the manager reviews the plan. When Opus is capped, Codex can investigate read-only. If AG is capped, continue eligible engineering and use direct previews or screenshots with the founder. Restore normal routing when capacity returns. Treat any quota screenshot as time-limited.
+- Hand off only after the previous writer stops. Check the working tree and preserve uncommitted work. Use isolated branches or worktrees for independent implementation. Never let two agents edit the same source, Blender scene or export simultaneously.
+- Bring in a second reviewer for a specific uncertainty. Repeated failed offsets, inconsistent 3D views or a proposed case-specific workaround warrant independent diagnosis. Avoid paying every agent to repeat one investigation.
 
-Both workers are already aligned to the project documents. Do not waste a new chat repeating setup unless the local environment is actually missing.
+### How to respond
 
-### Lead-assistant worker routing and reasoning budget
+Answer the founder's question and include the next executable action in the same response when appropriate. Say which worker, same or new conversation, mode, reasoning level, read-only or edit scope and what to paste. If a prompt is already queued, avoid sending it twice. End work updates with the current gate, result, what remains and the count including any pending approval.
 
-The lead assistant owns worker selection, prompting, conversation continuity and reasoning-level choice. Do not make the founder decide these repeatedly.
+Always specify the GitHub Desktop action, even when it is **do nothing**. Local workers commit on task branches and leave publishing to the agreed GitHub Desktop workflow. Check actual remote state before recommending Publish, Push, Pull or Merge. Vercel is for preview and hosting. Keep decisions and evidence in GitHub. Send a tested deep link to the model route, usually `/appliance-preview`, when requesting visual inspection.
 
-Route work by **task modality and comparative strength**, not by calling one worker the “big” worker and the other the “small” worker:
-
-- **Antigravity default strengths:** live-browser inspection, screenshot/image comparison, visual 3D judgment, browser-state verification and a second independent visual opinion. It may also use Blender MCP or implement code when specifically assigned.
-- **Codex default strengths:** repository/code tracing, engineering diagnosis, implementation, tests/validators, CLI/Git work and precise source-level changes. It may also inspect visuals or use Blender when the task benefits from it.
-- For mixed visual/engineering failures, prefer independent eyes when useful: one worker diagnoses the visible result, the other diagnoses the responsible code/geometry; the lead assistant compares both before assigning **one bounded implementation owner**.
-- Do not run both workers on the same task merely because both are available. Use the second worker only when independent evidence materially reduces risk or when workload/usage limits justify a handoff.
-- The founder remains the final visual/clinical acceptance gate regardless of which worker implemented the change.
-
-**Conversation continuity:**
-- Continue the existing worker conversation when it is still focused on the same gate/bounded problem; its accumulated context is useful.
-- Start a fresh worker conversation when the thread becomes long/noisy, the gate materially changes, the worker shows stale/confused context, or a clean handoff has been written.
-- A fresh worker chat should reread `AGENTS.md` and the current handoff/state needed for the task, but should not repeat environment setup that is already confirmed working.
-
-**Reasoning/usage policy:**
-- Default to **Medium** for normal repo inspection, routine coding, configuration, Git work, straightforward Blender automation and most bounded investigations.
-- Use **Low/Fast** only for truly mechanical or obvious tasks when that level is available and reliability is not sacrificed.
-- Escalate to **High** for difficult visual/3D reasoning, ambiguous architecture, high-risk changes, hard debugging, or after a Medium attempt exposes unresolved uncertainty.
-- Use **Extra High/Max** only when the task has demonstrated that lower levels are insufficient; never use it by default.
-- Choose the **lowest reasoning level that can reliably complete the task**. Escalate per task, not for the whole project.
-- When assigning a worker, the lead assistant should state the worker, bounded objective, edit/read-only status and reasoning level whenever doing so improves clarity or controls usage.
-- After every worker Git/branch action, the lead assistant must explicitly tell the founder the required GitHub Desktop state: **do nothing**, **pull**, **push**, **switch branch**, or **merge**. Never leave the founder to infer the next GitHub Desktop action from screenshots or worker output.
-- **Quota/unavailability fallback:** worker limits must not stop BracketMotion. If Codex or Antigravity/Gemini hits a usage cap, becomes unavailable, or has a long reset window, immediately route eligible work to the other available worker until access returns. Preserve task boundaries and do not force a visually weak worker to make an unreviewed visual decision; when the visual specialist is unavailable, use the available worker for engineering and let the lead assistant + founder carry the visual acceptance gate from live previews/screenshots. Restore normal strength-based routing when the limited worker returns. Treat displayed reset windows as temporary account state, not permanent product facts.
-
-## Read these files, in this order
-
-1. `BracketMotion-Product-Identity.md`
-   - Why the product exists.
-   - Who it serves.
-   - Clinical/product boundaries.
-   - Business/career purpose.
-   - Engineering philosophy.
-
-2. `BracketMotion-Current-State.md`
-   - What is already complete/frozen.
-   - Exact current gate.
-   - Last completed work.
-   - Known open defects.
-   - Next allowed task.
-   - What is blocked.
-
-3. `BracketMotion-Decision-History.md`
-   - How the product evolved into its current form.
-   - Why major earlier approaches were rejected.
-   - Why current architecture and boundaries exist.
-
-Do **not** scan old master plans or archived Blender iterations during ordinary takeover.
-
-Historical evidence is preserved on branch:
-
-`omariwest/dentaistudy-site` branch `bracketmotion-archive-v135`
-
-Open that archive only if a current decision is ambiguous or the founder explicitly asks about history.
+Windows repository root is `D:\Business\BracketMotion\BracketMotion-live\BracketMotion`. Run `npm run dev` there and use the port Vite prints in the same computer's browser. Do not repeat setup unless evidence shows a problem.
 
 ## Chat-history ZIP rule
 
-The founder may attach an updated ZIP containing previous chats.
+For a new manager chat, read the latest three available conversations in the project sources ZIP in full. Sort by conversation number or chronology, not ZIP entry order. Pay particular attention to the founder's opening instructions, decisions and final exchanges. Skim older material only for important unresolved context. Avoid exhaustive reading of earlier chats, old master plans or Blender iterations.
 
-Do not read the entire archive by default.
-
-For normal takeover:
-
-- read the **latest three chats**;
-- in each, pay special attention to the first founder prompt because it captures the working style;
-- inspect the latest exchanges needed to understand the immediate handoff.
-
-Read older chats only when the three current project documents do not resolve a historical question.
-
-The chat ZIP is evidence, not the operating source of truth.
+The archive can lag behind GitHub. If the latest archived chat still ends at the old tooth 25 prompt, use the later decisions recorded in Current State and Decision History. Check for newer founder instructions and actual branch changes before dispatching work. Never replay an archived task merely because it appears at the end of the ZIP.
 
 ## What you must understand before working
 
@@ -143,7 +89,7 @@ Before changing code, you should be able to explain concisely:
 6. What the next bounded task is.
 7. What remains blocked until founder approval.
 
-If you cannot answer those points from the three project documents, inspect the specific archive evidence needed. Do not blindly reread everything.
+If you cannot answer those points from the project documents, inspect the specific archive evidence needed. Do not blindly reread everything.
 
 ## Documentation rule from now on
 

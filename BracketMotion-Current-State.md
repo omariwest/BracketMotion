@@ -10,82 +10,177 @@
 >
 > **Historical snapshot:** legacy DentAIstudy branch `bracketmotion-archive-v135`.
 
-## Current gate
+## Resume here — 24 December 2026, Manila
 
-**Standalone repository migration and production domain/Vercel cutover are COMPLETE. D6C-2R1 was REJECTED by the founder on 13 December 2026. D6C-2R2 lower-canine correction is ACCEPTED and frozen.**
+**D6C-P3 implementation is complete on this feature branch. Final merge approval is pending.** P3-0 through P3-4 passed engineering review, and both research cases passed placement review. The remaining work in this handoff is final integration preparation, validation and documentation reconciliation; do not start subsequent appliance stages.
 
-On 12 December 2026, active BracketMotion source moved to `omariwest/BracketMotion` on `main`; standalone GitHub CI passed. The old DentAIstudy `bracketmotion` branch is now historical fallback only. The founder owns `bracketmotion.com`.
+| Item | Verified handoff state |
+| --- | --- |
+| Stable docs and production | `omariwest/BracketMotion` on `main`. Use these handoff files even if the worker's branch has an older copy. |
+| Active branch | `codex/d6c-p3-4-placement-cleanup`; expected starting commit `7154f244c615655d3dfbfebb72d3fac386a33ebc`. |
+| P3 status | P3-0 through P3-4 complete and reviewed. Research preview cases 0 and 1 passed placement review. |
+| GitHub Desktop | **Do nothing.** This task ends after a local commit; do not push, merge into `main`, deploy or open a pull request. |
 
-Production infrastructure cutover completed on 13 December 2026. The dedicated Vercel project, custom domains, Namecheap DNS and TLS are now configured. Visual development may resume with the planned Blender-capable worker workflow.
+### Historical queued P3-0a handoff — superseded; do not execute
 
-**D6C-2R1 — REJECTED by founder visual review on 13 December 2026. Multiple brackets remain visibly misaligned with the clinical long axis of their crowns. Do not freeze or restore this result.**
+After the requested takeover reading, give a short findings summary and the immediate action together. If nothing has changed, tell the founder to select **No, keep planning** in Claude Code and leave it idle. Open the **same Codex thread that completed R1, Medium**, and send the prompt below once. If the founder has since sent it, review the new result first. No setup rerun, new architecture review, AG task or annotation yet.
 
-D6C-1 is **PASSED** and remains frozen.
+The old P3-0a prompt below is retained only as historical evidence. It must not be sent or replayed. The canonical frame investigation, landmark picker, two-case proof, viewer integration and placement cleanup are complete. [Decision History](BracketMotion-Decision-History.md) records the architecture and review boundaries. [START HERE](BRACKETMOTION-START-HERE.md) covers team routing, modes and quota fallback.
 
-The first D6C-2 attempt was **REJECTED by the founder on 11 December 2026** after browser review. It over-rotated multiple brackets/tubes and made several appliances read less centered than the previously approved D6C-1b baseline. That rejected orientation logic must not be restored.
+## Ready-to-send Codex prompt — P3-0a only
 
-D6B remains **PASSED**.
+The following is the queued task. Read the latest handoffs from `main` without switching the working branch. This assignment supersedes the old Wave 1 instructions on R1. Preserve local changes if the observed state differs.
 
-## Last completed infrastructure task — standalone production cutover
+```text
+Continue BracketMotion D6C-P3-0a — Complete canonical landmark picker.
 
-Completed on 13 December 2026.
+The senior architecture review is complete. We have approved
+the landmark-transfer architecture for further development.
 
-- Vercel GitHub App access is installed for the standalone repository;
-- dedicated Vercel project `bracketmotion` is linked to `omariwest/BracketMotion` / `main`;
-- initial standalone production deployment from commit `15b99a67eeba774a46c34be95dff0290b468f170` reached **READY**;
-- `bracketmotion.com` is the primary custom domain;
-- `www.bracketmotion.com` is verified and configured as an HTTP 308 redirect to the apex domain;
-- Namecheap apex DNS uses Vercel A records `216.198.79.1` and `64.29.17.1`;
-- Namecheap `www` uses CNAME `b98dc2277ec4e071.vercel-dns-017.com`;
-- existing Zoho verification, SPF, DKIM and MX records were preserved;
-- Vercel reports both custom domains correctly configured and has auto-renewing TLS certificates for both hostnames.
+This task is ONLY preparation of the complete 28-tooth
+annotation tool. No production integration.
 
-Infrastructure no longer blocks clinical visual work.
+Start from the existing clean branch:
+codex/d6-landmark-transfer-r1
 
-### Deferred housekeeping — CephViT release hosting
+Expected base commit:
+bd694ecfaf320612d44fb3e9dbe0770b3da4dff9
 
-The verified CephViT ONNX browser model is still hosted as a GitHub Release asset in `omariwest/dentaistudy-site` and is fetched by `scripts/fetch-ceph-model.mjs` using fixed size/SHA verification. This is intentional for now: it is stable, it does not couple the model to the BracketMotion Supabase/Gemini clinical-reasoning function, and moving the binary adds avoidable migration work/risk while core product gates remain unfinished. Re-home the release asset into `omariwest/BracketMotion` only after the site is otherwise complete, then verify identical bytes/build behavior before retiring the legacy release.
+Create a new branch:
+codex/d6c-p3-28-tooth-annotation
 
-## Rejected clinical task — D6C-2R1
+Read AGENTS.md and required handoffs first. Read current GitHub
+main docs without switching branches (fetch origin main and use
+git show origin/main:<path> if needed). Ignore the
+obsolete Wave 1 instructions in the older R1 handoff. If the
+working tree is dirty or the base differs, report it and stop.
 
-Implemented on 11 December 2026 and visually reviewed on 13 December 2026. **REJECTED by founder.**
+TASK
 
-This is a clean repeat from the accepted D6C-1b placement baseline, not a patch on top of the rejected D6C-2 result.
+1. Add reconstruction/build_canonical_means.py.
 
-The rejected D6C-2 approach used extreme gingival/occlusal vertex-band averages. On the faceted research crowns those bands could be asymmetric and produced exaggerated rotations.
+Generate canonical SSM means for all 28 permanent teeth
+excluding third molars, using the existing pinned upstream
+commit:
 
-D6C-2R1 now:
+4754279119ae871579b31877b2b24a308c73fc6d
 
-- uses the accepted D6C-1b orientation as the default baseline;
-- leaves all molar tubes exactly on that baseline;
-- estimates bracket long-axis direction from the whole projected crown silhouette rather than extreme vertex bands;
-- applies no correction when the crown does not show a clearly dominant vertical axis;
-- clamps any accepted correction to a maximum of 10 degrees;
-- preserves the existing mesiodistal measurement axis, family handedness, D6C-1b scale map, frozen geometry and slot/lumen anchoring.
+2. Regenerate:
+public/research/canonical-ssm-means.json
 
-Code commit:
+Requirements:
+- All 28 FDI teeth.
+- Exactly 1,500 points per tooth.
+- Preserve original canonical indices 0–1499.
+- Verify existing 11 tooth point arrays remain numerically
+  identical to the previous data.
+- No mirroring or synthetic tooth generation.
 
-- `d86400a3976fdd26e7d6be2fbd66d94e7a2f0bda`
+3. Extend src/ResearchLandmarkPicker.tsx to support:
 
-Verification:
+11 12 13 14 15 16 17
+21 22 23 24 25 26 27
+31 32 33 34 35 36 37
+41 42 43 44 45 46 47
 
-- GitHub Actions run `48808374567` — **SUCCESS**;
-- Vercel preview deployment `dpl_BbXns3wf3YtAmEx25vaGC5T1TGQX` — **READY** from the exact code commit;
-- review URL: `https://bracketmotion-preview-f5skuzz7w-amarsaaliomer-6121.vercel.app/appliance-preview`.
+4. Enable O, G, M and D for every tooth.
 
-The validator rejects the earlier vertex-band D6C-2 logic, but D6C-2R1 is also visually rejected and must not be treated as an accepted orientation contract. Founder review showed that the whole-crown silhouette/PCA-style heuristic still produces clinically obvious long-axis errors on multiple crowns.
+Enable BG for every molar:
+16, 17, 26, 27, 36, 37, 46, 47.
 
-### Rejected D6C-2 attempt — do not restore
+Ensure BG cannot remain active on non-molars.
 
-Rejected code commit:
+5. Preserve current working functionality:
+- Screen-space point selection.
+- Orbit and zoom.
+- Click-versus-drag separation.
+- Original point indices.
+- Ten-point patches.
+- Undo and reset.
+- JSON export compatibility.
 
-- `21f90d806d050ca2fb43d5b0bb189e3f37dc6fcd`
+6. Add lightweight annotation persistence using localStorage,
+scoped to the canonical dataset version, so refreshing or
+accidentally closing the page does not destroy founder work.
 
-Reason for rejection:
+Provide an explicit clear-all action with confirmation.
 
-- excessive appliance rotation;
-- visually poorer centering on several crowns;
-- molar tube orientation worsened despite D6C-1b already being acceptable.
+7. Do not automatically import or modify our existing
+11-tooth landmark JSON. It remains frozen research evidence.
+The founder will annotate missing teeth and selectively
+recheck existing landmarks.
+
+Do not implement landmark transfer or production integration.
+
+Do not modify ClinicalViewer, appliance meshes, materials,
+scales, wire, approved matrices, research proof calculations
+or other production behavior.
+
+Verify:
+- 28 unique teeth × 1,500 points.
+- Existing 11 canonical arrays unchanged.
+- BG availability for all eight molars.
+- TypeScript build.
+- Reconstruction tests.
+- npm run validate:v1. Report the known unrelated
+  cephalogram failure separately if still present.
+
+Commit locally. Do not push.
+
+Report:
+1. Branch and files changed.
+2. Dataset verification.
+3. Picker functionality and persistence.
+4. Test results.
+5. Full commit SHA.
+6. Git status.
+
+Stop for founder annotation.
+```
+
+## After Codex reports completion
+
+Review the actual diff and checks before sending the founder into the tool. The old picker had a tooth-16-only BG guard. Expanding the FDI list alone is insufficient. Check 28 unique clouds of 1,500 points, preservation of indices 0–1499 and the original 11 arrays, molar-only BG, picking after orbit, undo/reset, refresh recovery, cancel/confirm clear-all, and partial JSON export. Use scratch test selections. Never clear founder work. The original picker passed AG QA, the expanded one has not been tested yet.
+
+The last R1 report had a known cephalogram SVG clipping failure at `scripts/validate-v1.mjs:217`. Report the real result. Keep this issue separate from D6C work and resolve any outstanding CI failure before final sign-off.
+
+For local founder review, run `npm run dev` in `D:\Business\BracketMotion\BracketMotion-live\BracketMotion` and use the actual Vite port with `/research-landmark-picker`. The dev gate also supports `VITE_BM_RESEARCH_PREVIEW=1`. Opening the landing page or an older deployment will not show this work. Save scarce AG usage for focused checks, especially the full 3D comparison. Its last reported 11% balance was a snapshot.
+
+## P3-0b — annotation and data review, pending
+
+The root `bracket-landmarks-proof-v1-complete-corrected.json` on R1 is frozen evidence. Keep the whole P2 script, tests, reports and comparison boards under `reconstruction/outputs/d6-landmark-transfer-proof/` intact. Read the exported data before accepting it. The word “corrected” in a filename does not guarantee landmark accuracy.
+
+- Already recorded on 11 teeth — **11, 21, 13, 23, 24, 25, 26, 33, 43, 34, 16**.
+- Founder can annotate the 17 missing teeth in one session — **12, 14, 15, 17, 22, 27, 31, 32, 35, 36, 37, 41, 42, 44, 45, 46, 47**. No need to divide them into small batches or repeat all existing teeth.
+- O is the incisal or cusp reference, G the facial cervical reference, M and D mesial and distal facial references. BG is the buccal groove. Collect BG on 17, 27, 36, 37, 46 and 47. Recheck 16 and inspect 26 for a separate BG pick. Preserve the passing 26 baseline for comparison before enabling any changed contact behavior.
+- The picker starts independently of the old JSON. Export a backup. When assembling `reconstruction/landmarks/bracket-landmarks-v2.json` later, merge explicitly by FDI and landmark, preserve provenance and ignore empty placeholders. Never let an empty export erase a previous tooth. Check the pinned source, centre index, coordinates, ten distinct patch indices including centre, and all required labels. Resolve conflicting selections with the founder.
+- R1 swapped O/G after averaging for 11, 21, 24 and 25. Correct the source labels once in v2 for retained reversed entries. Check fresh annotations before applying any change. Do not carry a hardcoded FDI swap list into production.
+- **25 M/D require review.** In the old JSON, M index 1297 is nearer 26, D index 223 nearer 24. This suggests reversed labels. Verify with the neighbouring canonical teeth before accepting or changing them.
+- **16 BG requires review.** Index 815 is near the opposite wall from O/G (canonical x approximately −18 vs −27 to −28). Inspect from multiple views and repick if confirmed. An apparently good tube on a proof board cannot establish that the selected point lies on the buccal surface.
+
+## P3 architecture agreed in principle — future work only
+
+1. Define each tooth's landmarks once on its own canonical statistical shape model (SSM). Transfer the same ten original point indices per landmark to the fitted H5 and average each patch **before remeshing**. Do not assume mirroring or recover indices from GLB vertices.
+2. In offline Python, generate `<case>.appliance-frames.json` alongside the GLB from the same fit. Proposed module `reconstruction/appliance_frames.py`, with an optional `export_emopt.py --landmarks` hook. Bind the GLB and landmark hashes, pinned upstream commit, coordinate convention and tooth IDs. The proposed schema is `bracketmotion-appliance-frames-v1` with unverified units and clinical approval false.
+3. Match the exporter's lower-jaw pose exactly. Apply `RELA_R/T` once only if applied to the GLB. Check geometry per tooth, reject mismatches and test a deliberately wrong pairing. The old `NEW-photo-fit-case1.glb` and `demo-tag=1.h5` have no proven common origin. Obtain the actual matching fit or export a paired research GLB and manifest. Never infer identity from similar centroids.
+4. Candidate frame uses O→G, M→D, an outward-facing normal and an orthogonal basis. Check direction, handedness, degeneracy and contact. The proof uses the mean of O/G/M/D as a candidate centre and blends with BG where present. Validate facial surface intersections and inspect misses. Use local buccal support when validated BG exists. The **bonding pad** seats against enamel at final scale. The tube lumen at local z = −6.8 anchors wire, while the pad is near +2.46. R1 placed the lumen on support. Do not reproduce that placement in production.
+5. Add a gated manifest path to the existing `ClinicalViewer.tsx` and research preview. Bind scene coordinates to the base tooth-local pose after model centring. Preserve movement, saved offsets, absent teeth and real slot/lumen anchors. Bypass case detection, approved matrices and ±12° canine adjustments on the new path. Keep the generic BodyParts3D `/app` reference on its existing placement. If a requested manifest is invalid, surface an error. No silent fallback or mixed placement on the fitted arch.
+6. Compare unchanged R1 frames numerically on cases 1 and 0. Document and separately test intentional corrections. Compare proposed `/appliance-preview?case=1` and `?case=0` against `&placement=legacy` on the **same geometry**, across Front, Right, Left, Upper and Lower. Those query controls are planned. Inspect all teeth, especially hook direction, 16/26 pad contact, 25 centring, 33/43 inclination, 34 and controls 13/23. Test tooth edits and generic reference regression. No wire-driven per-case nudges.
+
+## Remaining work
+
+**Strap-up is complete for P3-0 through P3-4; final merge approval is the current gate.** Do not start subsequent appliance stages.
+
+| Stage | Gate |
+| --- | --- |
+| P3-0 through P3-4 | **Complete and reviewed.** 28-tooth picker, frame export, viewer integration, research placement review and legacy placement cleanup are in the feature branch. |
+| P3-5 | **Current:** reconcile `origin/main`, validate, document results and obtain final merge approval. |
+
+**Nine broader appliance gates including strap-up.** Preserve these deferred gates: strap-up, natural tooth material/color, archwire material/size/cross-section controls, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Do not start them during P3-5.
+
+## Protected baseline
+
+D6C-2 and D6C-2R1 were visually rejected. D6C-2R2 was accepted for the legacy case-1 lower canines only. The rejected D6C-3 waves are superseded. Preserve the production viewer, existing matrices, scales, wire, materials and meshes during the picker task.
 
 ### D6C-1 passed
 
@@ -450,6 +545,22 @@ The earlier case-specific calibration waves and temporary legacy preview compari
 
 Known limitation: the case-0 lower 43-44 wire segment still intersects a crown in the independent placement report. This is documented for review and does not authorize wire redesign. Molar O-landmark review remains deferred.
 
+## D6C-P3-5 final integration preparation — validation complete, merge approval pending
+
+The feature branch was reconciled with `origin/main` on 24 December 2026. P3-0 through P3-4 remain complete and reviewed; this record covers final local validation only. No subsequent appliance stage was started.
+
+- `python -m unittest discover -s reconstruction -p "test_*.py" -v` — **PASS**, 22 tests;
+- placement contract coverage is included in that suite — **PASS**;
+- `npx tsc -b` — **PASS**;
+- `npx vite build` — **PASS**; Vite emitted only its existing large-chunk advisory;
+- `npm run validate:v1` — **PASS** after normalizing CRLF/LF in the validator read helper.
+
+The validator failure was compatibility-only: `src/styles.css` used Windows CRLF line endings while the validator searched for exact LF-delimited CSS declarations. The declarations and clinical UI were already correct. The validator now normalizes line endings before matching and retains the same required strings and rejection checks.
+
+Both committed research preview pairs remain available for case 0 and case 1. Generic `/app` behavior remains covered by the viewer placement contract and the generic PCA fallback. No obsolete case-specific placement overrides remain. This task changed no approved landmark data, appliance assets, placement mathematics or wire mathematics.
+
+Final merge approval is still pending. Keep the case-0 43–44 wire intersection documented, and keep physical units and reconstruction accuracy explicitly unverified. Do not begin the nine broader appliance gates: strap-up, natural tooth material/color, archwire controls, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression.
+
 ## Clinical/product truth
 
 BracketMotion is currently a **photo-first, clinician-reviewed visual orthodontic planning and communication tool**.
@@ -470,39 +581,22 @@ The visible product label/boundary remains:
 
 **Photo-guided approximation · clinician review required.**
 
-## Historical D6C-3 handoff - superseded by D6C-P3
+## Last completed infrastructure task — standalone production cutover
 
-If this file is current, the next assistant should continue from:
+Completed on 13 December 2026.
 
-**Active repository is `omariwest/BracketMotion` / `main`. D6C-2R2 is accepted and frozen. D6C-3 visual review and engineering mapping are complete. The next allowed action is D6C-3 Wave 1 implementation for tooth 25 only: approximately +2.04 model units along the existing gingival direction, with 0 rotation and 0 mesiodistal translation. The founder has already run GitHub Desktop Fetch origin → Pull origin on `main` and has NOT yet sent the implementation prompt to Codex. Do not repeat setup or diagnosis first. Continue the same Codex conversation on Medium, create an isolated task branch, implement tooth 25 only, run TypeScript + validator, commit locally, do not terminal-push, and stop for preview/visual review. Antigravity/Gemini is temporarily quota-limited, so Codex is the active worker; use founder + lead-assistant visual review until AG returns.**
+- Vercel GitHub App access is installed for the standalone repository;
+- dedicated Vercel project `bracketmotion` is linked to `omariwest/BracketMotion` / `main`;
+- initial standalone production deployment from commit `15b99a67eeba774a46c34be95dff0290b468f170` reached **READY**;
+- `bracketmotion.com` is the primary custom domain;
+- `www.bracketmotion.com` is verified and configured as an HTTP 308 redirect to the apex domain;
+- Namecheap apex DNS uses Vercel A records `216.198.79.1` and `64.29.17.1`;
+- Namecheap `www` uses CNAME `b98dc2277ec4e071.vercel-dns-017.com`;
+- existing Zoho verification, SPF, DKIM and MX records were preserved;
+- Vercel reports both custom domains correctly configured and has auto-renewing TLS certificates for both hostnames.
 
-### Exact next Codex task contract
+Infrastructure no longer blocks clinical visual work.
 
-The next assistant should preserve this bounded implementation contract:
+### Deferred housekeeping — CephViT release hosting
 
-- task: **D6C-3 Wave 1 — tooth 25 only**;
-- create an isolated task branch from current `main`;
-- apply approximately `+2.04` model units along existing `gingival`;
-- rotation = `0`;
-- mesiodistal translation = `0`;
-- purpose: remove the pronounced local upper-left archwire step between 24, 25 and 26;
-- protect 24, 26, 33, 43, 22 and all other accepted teeth;
-- protect approved matrices, D6C-1 scales, frozen meshes, materials, wire appearance, slot/lumen anchors, tooth-relative behavior and viewer architecture;
-- use the existing responsible case-1 placement structure; do not create a new generic heuristic or parallel placement system;
-- run `./node_modules/.bin/tsc -b`;
-- run `npm run validate:v1`; if it reaches the known unrelated cephalogram SVG clipping failure, report it accurately rather than treating it as a D6C regression;
-- commit locally on the task branch;
-- **do not push from terminal** because local Git authentication has been unreliable;
-- do not update documentation yet;
-- do not proceed to molars;
-- report exact file changed, exact correction, scope, TypeScript result, validator result, branch name, full commit SHA and git status;
-- then stop for visual review.
-
-### GitHub Desktop state at handoff
-
-At the moment of this handoff:
-
-- current local branch should be `main`;
-- latest `main` was already pulled by the founder;
-- **do nothing else in GitHub Desktop before sending the Codex Wave 1 prompt**;
-- after Codex commits locally, the lead assistant must explicitly tell the founder the next GitHub Desktop action, expected to be **Publish branch** if the implementation is clean.
+The verified CephViT ONNX browser model is still hosted as a GitHub Release asset in `omariwest/dentaistudy-site` and is fetched by `scripts/fetch-ceph-model.mjs` using fixed size/SHA verification. This is intentional for now: it is stable, it does not couple the model to the BracketMotion Supabase/Gemini clinical-reasoning function, and moving the binary adds avoidable migration work/risk while core product gates remain unfinished. Re-home the release asset into `omariwest/BracketMotion` only after the site is otherwise complete, then verify identical bytes/build behavior before retiring the legacy release.

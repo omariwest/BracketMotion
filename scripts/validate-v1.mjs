@@ -1,6 +1,8 @@
 import fs from "node:fs";
 
-const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
+const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8")
+  .replace(/\r\n/g, "\n")
+  .replace(/\r/g, "\n");
 const app = read("../src/App.tsx");
 const css = read("../src/styles.css");
 const dataLayer = read("../src/supabase.ts");
