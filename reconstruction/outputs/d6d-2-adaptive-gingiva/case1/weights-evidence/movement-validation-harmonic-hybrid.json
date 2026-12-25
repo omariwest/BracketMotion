@@ -1,0 +1,4058 @@
+{
+ "schema": "bracketmotion-d6d-2-movement-validation-v1",
+ "case": "1",
+ "targets": {
+  "crown_angle_error_deg": 0.05,
+  "crown_axis_error_deg": 0.5,
+  "crown_translation_error_OG": 0.001,
+  "crown_rigid_rms_OG": 0.0001,
+  "static_crown_drift_OG": 1e-05,
+  "visible_inverted_triangles": 0,
+  "visible_edge_strain_max": 0.6,
+  "visible_edge_strain_p99": 0.25,
+  "recovery_max_deviation_OG": 0.0001,
+  "glb_vs_blender_max_OG": 0.001,
+  "glb_vs_threejs_max_OG": 0.0001,
+  "soft_tissue_checks_at_every_measured_pose": [
+   "dome_concealment",
+   "coverage_continuity",
+   "margin_seal_and_alignment",
+   "no_tissue_on_biting_side",
+   "papilla_tips",
+   "facial_coverage"
+  ]
+ },
+ "rigged_glb": "case1.gingiva-13-23.rigged.glb",
+ "rigged_glb_sha256": "69fa9a7ab7228a55bfc7659f6a0c874f030dae9582384899a560aac1a199f7b8",
+ "mechanism": {
+  "type": "glTF 2.0 skin (JOINTS_0/WEIGHTS_0, inverseBindMatrices) with node TRS animation, LINEAR samplers",
+  "three_js_support": "native SkinnedMesh + AnimationMixer (core three.js, no custom shader or runtime code)",
+  "joints": [
+   "base",
+   "tooth_11",
+   "tooth_12",
+   "tooth_13",
+   "tooth_21",
+   "tooth_22",
+   "tooth_23"
+  ],
+  "influences_per_vertex": 4,
+  "vertex_count": 12125,
+  "triangle_count": 24250,
+  "attributes": [
+   "JOINTS_0",
+   "NORMAL",
+   "POSITION",
+   "WEIGHTS_0"
+  ],
+  "animations": {
+   "diastema_11_21": {
+    "channels": 21,
+    "time_range_s": [
+     0.0416666679084301,
+     1.7083333730697632
+    ]
+   },
+   "rotate_12": {
+    "channels": 21,
+    "time_range_s": [
+     0.0416666679084301,
+     1.7083333730697632
+    ]
+   }
+  },
+  "extensions_used": []
+ },
+ "rest": {
+  "skinned_rest_vs_static_glb_max": 1.9835198743479108e-06,
+  "crowns": {
+   "13": {
+    "max_distance_to_own_case_crown": 6.205238010961335e-06,
+    "median_distance_to_other_case_crown": 0.4755399346829478,
+    "vertices": 17668,
+    "own_case_vertices": 2948
+   },
+   "12": {
+    "max_distance_to_own_case_crown": 4.789321120972635e-06,
+    "median_distance_to_other_case_crown": 0.24158902732651583,
+    "vertices": 18488,
+    "own_case_vertices": 3084
+   },
+   "11": {
+    "max_distance_to_own_case_crown": 3.4290868289255283e-06,
+    "median_distance_to_other_case_crown": 0.6661169180990886,
+    "vertices": 19092,
+    "own_case_vertices": 3186
+   },
+   "21": {
+    "max_distance_to_own_case_crown": 2.2423938759942983e-06,
+    "median_distance_to_other_case_crown": 0.2809381166589299,
+    "vertices": 18498,
+    "own_case_vertices": 3086
+   },
+   "22": {
+    "max_distance_to_own_case_crown": 6.8342063715996545e-06,
+    "median_distance_to_other_case_crown": 0.49091907896517983,
+    "vertices": 18294,
+    "own_case_vertices": 3054
+   },
+   "23": {
+    "max_distance_to_own_case_crown": 2.5295068258346275e-06,
+    "median_distance_to_other_case_crown": 0.23799201574135406,
+    "vertices": 17462,
+    "own_case_vertices": 2914
+   }
+  },
+  "crowns_are_own_case": true,
+  "blender_vertex_match_max": 2.202580930050047e-06
+ },
+ "tests": {
+  "rotate_12": {
+   "description": "FDI 12 rotated 15.0 deg about its own long axis (right-handed about the gingivally pointing axis), pivot at the cervical centroid",
+   "verdict": {
+    "crowns_moved_as_specified": true,
+    "crown_shapes_preserved": true,
+    "other_crowns_static": true,
+    "no_visible_inverted_triangles": false,
+    "visible_stretch_within_limits": false,
+    "soft_tissue_checks_hold_at_every_measured_pose": {
+     "dome_concealment": true,
+     "coverage_continuity": false,
+     "margin_seal_and_alignment": true,
+     "no_tissue_on_biting_side": true,
+     "papilla_tips": true,
+     "facial_coverage": true
+    },
+    "recovered_at_return": true,
+    "deformation_survives_export": true,
+    "matches_threejs": true,
+    "recovery": {
+     "gingiva_max_deviation_OG": 0.0,
+     "crown_max_deviation_OG": 2.4192404737566483e-07
+    },
+    "passed": false
+   },
+   "samples": [
+    {
+     "phase": 0.0,
+     "time_s": 0.0417,
+     "fraction_of_full_move": 0.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.0959612739442474e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0,
+      "displaced_vertices": 0,
+      "visible_edge_strain_max": 0.0,
+      "visible_edge_strain_p99": 0.0,
+      "all_edge_strain_max": 0.0,
+      "visible_triangle_area_ratio_min_max": [
+       1.0,
+       1.0
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 0
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.018,
+      "12-11": 0.0301
+     },
+     "glb_vs_blender_max_OG": 3.8021777717940177e-07,
+     "glb_vs_threejs_max_OG": 2.050299660842695e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0122
+        },
+        "12": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.013
+        },
+        "11": {
+         "median_OG": 0.0066,
+         "p95_OG": 0.0128
+        },
+        "21": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "22": {
+         "median_OG": 0.0083,
+         "p95_OG": 0.0162
+        },
+        "23": {
+         "median_OG": 0.0078,
+         "p95_OG": 0.0142
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0069,
+         "contact_gap_OG": 0.0009,
+         "tip_above_contact_OG": 0.1948,
+         "cervical_line_above_contact_OG": 0.584,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.125,
+     "time_s": 0.25,
+     "fraction_of_full_move": 0.25,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 3.746,
+       "expected_angle_deg": 3.75,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.0959612776870974e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.03219,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 2.3759,
+      "visible_edge_strain_p99": 0.0635,
+      "all_edge_strain_max": 2.3759,
+      "visible_triangle_area_ratio_min_max": [
+       0.2616,
+       2.6358
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 3
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0156,
+      "12-11": 0.0318
+     },
+     "glb_vs_blender_max_OG": 5.075622830399953e-06,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 1,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0072,
+         "p95_OG": 0.0129
+        },
+        "12": {
+         "median_OG": 0.0074,
+         "p95_OG": 0.0123
+        },
+        "11": {
+         "median_OG": 0.0066,
+         "p95_OG": 0.0126
+        },
+        "21": {
+         "median_OG": 0.0079,
+         "p95_OG": 0.0137
+        },
+        "22": {
+         "median_OG": 0.008,
+         "p95_OG": 0.0145
+        },
+        "23": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.0138
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0185,
+         "contact_gap_OG": 0.0023,
+         "tip_above_contact_OG": 0.0954,
+         "cervical_line_above_contact_OG": 0.5463,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0048,
+         "contact_gap_OG": 0.0006,
+         "tip_above_contact_OG": 0.1936,
+         "cervical_line_above_contact_OG": 0.5829,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_13": [
+       {
+        "angle_from_facial_deg": 95.2,
+        "t_OG": 0.592,
+        "bin_margin_t_OG": 0.568,
+        "local_margin_t_OG": 0.602,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.25,
+     "time_s": 0.4583,
+     "fraction_of_full_move": 0.5,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 7.5,
+       "expected_angle_deg": 7.5,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.095961262660969e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.06441,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 4.8717,
+      "visible_edge_strain_p99": 0.1271,
+      "all_edge_strain_max": 4.8717,
+      "visible_triangle_area_ratio_min_max": [
+       0.548,
+       4.4236
+      ],
+      "inverted_triangles_visible": 3,
+      "inverted_triangles_hidden_inside_crowns": 5
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0139,
+      "12-11": 0.0331
+     },
+     "glb_vs_blender_max_OG": 1.0360958811504147e-05,
+     "glb_vs_threejs_max_OG": 1.9423839602224965e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0003,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 1,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 3,
+        "12": 1,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": false
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0068,
+         "p95_OG": 0.0118
+        },
+        "12": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0132
+        },
+        "11": {
+         "median_OG": 0.0072,
+         "p95_OG": 0.0127
+        },
+        "21": {
+         "median_OG": 0.0067,
+         "p95_OG": 0.0131
+        },
+        "22": {
+         "median_OG": 0.0085,
+         "p95_OG": 0.0125
+        },
+        "23": {
+         "median_OG": 0.0074,
+         "p95_OG": 0.0139
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0081,
+         "contact_gap_OG": 0.001,
+         "tip_above_contact_OG": 0.0885,
+         "cervical_line_above_contact_OG": 0.5378,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0161,
+         "contact_gap_OG": 0.002,
+         "tip_above_contact_OG": 0.1931,
+         "cervical_line_above_contact_OG": 0.5824,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_13": [
+       {
+        "angle_from_facial_deg": 119.6,
+        "t_OG": 0.609,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.611,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 95.2,
+        "t_OG": 0.592,
+        "bin_margin_t_OG": 0.568,
+        "local_margin_t_OG": 0.598,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 117.4,
+        "t_OG": 0.605,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.582,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_12": [
+       {
+        "angle_from_facial_deg": -119.9,
+        "t_OG": 0.648,
+        "bin_margin_t_OG": 0.623,
+        "local_margin_t_OG": 0.665,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.375,
+     "time_s": 0.6667,
+     "fraction_of_full_move": 0.75,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 11.254,
+       "expected_angle_deg": 11.25,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.095961268616718e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.09657,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 7.7939,
+      "visible_edge_strain_p99": 0.1873,
+      "all_edge_strain_max": 7.7939,
+      "visible_triangle_area_ratio_min_max": [
+       0.3981,
+       6.3181
+      ],
+      "inverted_triangles_visible": 4,
+      "inverted_triangles_hidden_inside_crowns": 8
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0132,
+      "12-11": 0.034
+     },
+     "glb_vs_blender_max_OG": 1.565098885024602e-05
+    },
+    {
+     "phase": 0.5,
+     "time_s": 0.875,
+     "fraction_of_full_move": 1.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 15.0,
+       "expected_angle_deg": 15.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.095961279618238e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.12855,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 6.1076,
+      "visible_edge_strain_p99": 0.2455,
+      "all_edge_strain_max": 10.8783,
+      "visible_triangle_area_ratio_min_max": [
+       0.3003,
+       6.083
+      ],
+      "inverted_triangles_visible": 3,
+      "inverted_triangles_hidden_inside_crowns": 9
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0129,
+      "12-11": 0.0335
+     },
+     "glb_vs_blender_max_OG": 2.084291495422955e-05,
+     "glb_vs_threejs_max_OG": 2.1141293028275897e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.00149,
+        "12": 0.00266,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 5,
+        "12": 9,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 7,
+        "12": 10,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": false
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.007,
+         "p95_OG": 0.0131
+        },
+        "12": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0133
+        },
+        "11": {
+         "median_OG": 0.0067,
+         "p95_OG": 0.0134
+        },
+        "21": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0124
+        },
+        "22": {
+         "median_OG": 0.0079,
+         "p95_OG": 0.0152
+        },
+        "23": {
+         "median_OG": 0.0082,
+         "p95_OG": 0.0139
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0112,
+         "contact_gap_OG": 0.0014,
+         "tip_above_contact_OG": 0.0734,
+         "cervical_line_above_contact_OG": 0.5193,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0065,
+         "contact_gap_OG": 0.0008,
+         "tip_above_contact_OG": 0.1921,
+         "cervical_line_above_contact_OG": 0.5815,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_13": [
+       {
+        "angle_from_facial_deg": 119.6,
+        "t_OG": 0.609,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.627,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 116.3,
+        "t_OG": 0.603,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.582,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 102.8,
+        "t_OG": 0.573,
+        "bin_margin_t_OG": 0.55,
+        "local_margin_t_OG": 0.55,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 118.5,
+        "t_OG": 0.611,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.637,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 105.0,
+        "t_OG": 0.572,
+        "bin_margin_t_OG": 0.55,
+        "local_margin_t_OG": 0.55,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_12": [
+       {
+        "angle_from_facial_deg": -117.6,
+        "t_OG": 0.638,
+        "bin_margin_t_OG": 0.609,
+        "local_margin_t_OG": 0.66,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": -120.9,
+        "t_OG": 0.647,
+        "bin_margin_t_OG": 0.616,
+        "local_margin_t_OG": 0.619,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": -121.5,
+        "t_OG": 0.638,
+        "bin_margin_t_OG": 0.616,
+        "local_margin_t_OG": 0.619,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": -107.5,
+        "t_OG": 0.591,
+        "bin_margin_t_OG": 0.566,
+        "local_margin_t_OG": 0.566,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": -120.5,
+        "t_OG": 0.657,
+        "bin_margin_t_OG": 0.616,
+        "local_margin_t_OG": 0.617,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.625,
+     "time_s": 1.0833,
+     "fraction_of_full_move": 0.75,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 11.254,
+       "expected_angle_deg": 11.25,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.0959612839815045e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.09657,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 7.7939,
+      "visible_edge_strain_p99": 0.1873,
+      "all_edge_strain_max": 7.7939,
+      "visible_triangle_area_ratio_min_max": [
+       0.3981,
+       6.3181
+      ],
+      "inverted_triangles_visible": 4,
+      "inverted_triangles_hidden_inside_crowns": 8
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0132,
+      "12-11": 0.034
+     },
+     "glb_vs_blender_max_OG": 1.565098885024602e-05
+    },
+    {
+     "phase": 0.75,
+     "time_s": 1.2917,
+     "fraction_of_full_move": 0.5,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 7.5,
+       "expected_angle_deg": 7.5,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.0959612661819396e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.06441,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 4.8717,
+      "visible_edge_strain_p99": 0.1271,
+      "all_edge_strain_max": 4.8717,
+      "visible_triangle_area_ratio_min_max": [
+       0.548,
+       4.4236
+      ],
+      "inverted_triangles_visible": 3,
+      "inverted_triangles_hidden_inside_crowns": 5
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0139,
+      "12-11": 0.0331
+     },
+     "glb_vs_blender_max_OG": 1.0360958811504147e-05,
+     "glb_vs_threejs_max_OG": 1.9423839602224965e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0003,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 1,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 3,
+        "12": 1,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": false
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0068,
+         "p95_OG": 0.0118
+        },
+        "12": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0132
+        },
+        "11": {
+         "median_OG": 0.0072,
+         "p95_OG": 0.0127
+        },
+        "21": {
+         "median_OG": 0.0067,
+         "p95_OG": 0.0131
+        },
+        "22": {
+         "median_OG": 0.0085,
+         "p95_OG": 0.0125
+        },
+        "23": {
+         "median_OG": 0.0074,
+         "p95_OG": 0.0139
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0081,
+         "contact_gap_OG": 0.001,
+         "tip_above_contact_OG": 0.0885,
+         "cervical_line_above_contact_OG": 0.5378,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0161,
+         "contact_gap_OG": 0.002,
+         "tip_above_contact_OG": 0.1931,
+         "cervical_line_above_contact_OG": 0.5824,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_13": [
+       {
+        "angle_from_facial_deg": 119.6,
+        "t_OG": 0.609,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.611,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 95.2,
+        "t_OG": 0.592,
+        "bin_margin_t_OG": 0.568,
+        "local_margin_t_OG": 0.598,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 117.4,
+        "t_OG": 0.605,
+        "bin_margin_t_OG": 0.582,
+        "local_margin_t_OG": 0.582,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_12": [
+       {
+        "angle_from_facial_deg": -119.9,
+        "t_OG": 0.648,
+        "bin_margin_t_OG": 0.623,
+        "local_margin_t_OG": 0.665,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ],
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.875,
+     "time_s": 1.5,
+     "fraction_of_full_move": 0.25,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 3.746,
+       "expected_angle_deg": 3.75,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.095961282025258e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.03219,
+      "displaced_vertices": 3201,
+      "visible_edge_strain_max": 2.3759,
+      "visible_edge_strain_p99": 0.0635,
+      "all_edge_strain_max": 2.3759,
+      "visible_triangle_area_ratio_min_max": [
+       0.2616,
+       2.6358
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 3
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.0156,
+      "12-11": 0.0318
+     },
+     "glb_vs_blender_max_OG": 5.075622830399953e-06
+    },
+    {
+     "phase": 1.0,
+     "time_s": 1.7083,
+     "fraction_of_full_move": 0.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.0959612739442474e-08
+      },
+      "11": {
+       "drift_OG": 6.45369696901013e-08
+      },
+      "21": {
+       "drift_OG": 3.472980097062117e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0,
+      "displaced_vertices": 0,
+      "visible_edge_strain_max": 0.0,
+      "visible_edge_strain_p99": 0.0,
+      "all_edge_strain_max": 0.0,
+      "visible_triangle_area_ratio_min_max": [
+       1.0,
+       1.0
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 0
+     },
+     "crown_overlap_depth_OG_informative": {
+      "13-12": 0.018,
+      "12-11": 0.0301
+     },
+     "glb_vs_blender_max_OG": 3.8021777717940177e-07,
+     "glb_vs_threejs_max_OG": 2.062286857358258e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0122
+        },
+        "12": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.013
+        },
+        "11": {
+         "median_OG": 0.0066,
+         "p95_OG": 0.0128
+        },
+        "21": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "22": {
+         "median_OG": 0.0083,
+         "p95_OG": 0.0162
+        },
+        "23": {
+         "median_OG": 0.0078,
+         "p95_OG": 0.0142
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0069,
+         "contact_gap_OG": 0.0009,
+         "tip_above_contact_OG": 0.1948,
+         "cervical_line_above_contact_OG": 0.584,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "diastema_11_21": {
+   "description": "FDI 11 and 21 translated distally by 0.15 of their own O->G",
+   "verdict": {
+    "crowns_moved_as_specified": true,
+    "crown_shapes_preserved": true,
+    "other_crowns_static": true,
+    "no_visible_inverted_triangles": false,
+    "visible_stretch_within_limits": false,
+    "soft_tissue_checks_hold_at_every_measured_pose": {
+     "dome_concealment": true,
+     "coverage_continuity": false,
+     "margin_seal_and_alignment": true,
+     "no_tissue_on_biting_side": true,
+     "papilla_tips": true,
+     "facial_coverage": true
+    },
+    "recovered_at_return": true,
+    "deformation_survives_export": true,
+    "matches_threejs": true,
+    "recovery": {
+     "gingiva_max_deviation_OG": 0.0,
+     "crown_max_deviation_OG": 2.4192404737566483e-07
+    },
+    "passed": false
+   },
+   "samples": [
+    {
+     "phase": 0.0,
+     "time_s": 0.0417,
+     "fraction_of_full_move": 0.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.5146532147262554e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924446514756e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0,
+      "displaced_vertices": 0,
+      "visible_edge_strain_max": 0.0,
+      "visible_edge_strain_p99": 0.0,
+      "all_edge_strain_max": 0.0,
+      "visible_triangle_area_ratio_min_max": [
+       1.0,
+       1.0
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 0
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.0301,
+      "11-21": 0.0,
+      "21-22": 0.0589
+     },
+     "glb_vs_blender_max_OG": 3.8021777717940177e-07,
+     "glb_vs_threejs_max_OG": 2.067755596785929e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0122
+        },
+        "12": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.013
+        },
+        "11": {
+         "median_OG": 0.0066,
+         "p95_OG": 0.0128
+        },
+        "21": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "22": {
+         "median_OG": 0.0083,
+         "p95_OG": 0.0162
+        },
+        "23": {
+         "median_OG": 0.0078,
+         "p95_OG": 0.0142
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0069,
+         "contact_gap_OG": 0.0009,
+         "tip_above_contact_OG": 0.1948,
+         "cervical_line_above_contact_OG": 0.584,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.125,
+     "time_s": 0.25,
+     "fraction_of_full_move": 0.25,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0375,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653241940112e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0375,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.196492426181292e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.03985,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 1.1965,
+      "visible_edge_strain_p99": 0.1799,
+      "all_edge_strain_max": 1.1965,
+      "visible_triangle_area_ratio_min_max": [
+       0.1607,
+       2.1959
+      ],
+      "inverted_triangles_visible": 12,
+      "inverted_triangles_hidden_inside_crowns": 3
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.0674,
+      "11-21": 0.0,
+      "21-22": 0.0956
+     },
+     "glb_vs_blender_max_OG": 4.234879392068253e-06,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0069,
+         "p95_OG": 0.0117
+        },
+        "12": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0143
+        },
+        "11": {
+         "median_OG": 0.0069,
+         "p95_OG": 0.013
+        },
+        "21": {
+         "median_OG": 0.0067,
+         "p95_OG": 0.0118
+        },
+        "22": {
+         "median_OG": 0.0078,
+         "p95_OG": 0.0143
+        },
+        "23": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0134
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0092,
+         "contact_gap_OG": 0.0011,
+         "tip_above_contact_OG": 0.1745,
+         "cervical_line_above_contact_OG": 0.5616,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 1.1683,
+         "contact_gap_OG": 0.1372,
+         "tip_above_contact_OG": 0.1803,
+         "cervical_line_above_contact_OG": 0.6563,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0016,
+         "contact_gap_OG": 0.0002,
+         "tip_above_contact_OG": 0.2489,
+         "cervical_line_above_contact_OG": 0.5717,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.25,
+     "time_s": 0.4583,
+     "fraction_of_full_move": 0.5,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.075,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653233434808e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.075,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924323290256e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0797,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 2.3985,
+      "visible_edge_strain_p99": 0.3312,
+      "all_edge_strain_max": 3.5614,
+      "visible_triangle_area_ratio_min_max": [
+       0.0398,
+       3.3963
+      ],
+      "inverted_triangles_visible": 17,
+      "inverted_triangles_hidden_inside_crowns": 26
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.1045,
+      "11-21": 0.0,
+      "21-22": 0.1311
+     },
+     "glb_vs_blender_max_OG": 8.004012823861137e-06,
+     "glb_vs_threejs_max_OG": 2.0985020854376138e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.007,
+         "p95_OG": 0.0119
+        },
+        "12": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "11": {
+         "median_OG": 0.007,
+         "p95_OG": 0.013
+        },
+        "21": {
+         "median_OG": 0.0069,
+         "p95_OG": 0.0132
+        },
+        "22": {
+         "median_OG": 0.0079,
+         "p95_OG": 0.0137
+        },
+        "23": {
+         "median_OG": 0.007,
+         "p95_OG": 0.0132
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0106,
+         "contact_gap_OG": 0.0013,
+         "tip_above_contact_OG": 0.187,
+         "cervical_line_above_contact_OG": 0.5564,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 1.7996,
+         "contact_gap_OG": 0.2113,
+         "tip_above_contact_OG": 0.1824,
+         "cervical_line_above_contact_OG": 0.6583,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0077,
+         "contact_gap_OG": 0.001,
+         "tip_above_contact_OG": 0.2469,
+         "cervical_line_above_contact_OG": 0.5683,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.375,
+     "time_s": 0.6667,
+     "fraction_of_full_move": 0.75,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.1125,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653243599256e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.1125,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924486996856e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.11954,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 3.6016,
+      "visible_edge_strain_p99": 0.445,
+      "all_edge_strain_max": 6.2048,
+      "visible_triangle_area_ratio_min_max": [
+       0.0257,
+       4.5977
+      ],
+      "inverted_triangles_visible": 82,
+      "inverted_triangles_hidden_inside_crowns": 55
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.1416,
+      "11-21": 0.0,
+      "21-22": 0.1627
+     },
+     "glb_vs_blender_max_OG": 1.1998581543688933e-05
+    },
+    {
+     "phase": 0.5,
+     "time_s": 0.875,
+     "fraction_of_full_move": 1.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.15,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653230722971e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.15,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924410453546e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.15939,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 4.8053,
+      "visible_edge_strain_p99": 0.5409,
+      "all_edge_strain_max": 8.8562,
+      "visible_triangle_area_ratio_min_max": [
+       0.0396,
+       5.7994
+      ],
+      "inverted_triangles_visible": 93,
+      "inverted_triangles_hidden_inside_crowns": 88
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.1741,
+      "11-21": 0.0,
+      "21-22": 0.1869
+     },
+     "glb_vs_blender_max_OG": 1.5767786053468704e-05,
+     "glb_vs_threejs_max_OG": 2.1536128626543257e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.00034,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 3,
+        "23": 0
+       },
+       "passed": false
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0069,
+         "p95_OG": 0.0116
+        },
+        "12": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.015
+        },
+        "11": {
+         "median_OG": 0.0062,
+         "p95_OG": 0.0124
+        },
+        "21": {
+         "median_OG": 0.0076,
+         "p95_OG": 0.0128
+        },
+        "22": {
+         "median_OG": 0.0084,
+         "p95_OG": 0.0143
+        },
+        "23": {
+         "median_OG": 0.008,
+         "p95_OG": 0.0143
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0083,
+         "contact_gap_OG": 0.001,
+         "tip_above_contact_OG": 0.2105,
+         "cervical_line_above_contact_OG": 0.544,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 3.0636,
+         "contact_gap_OG": 0.3598,
+         "tip_above_contact_OG": 0.1848,
+         "cervical_line_above_contact_OG": 0.6598,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0113,
+         "contact_gap_OG": 0.0014,
+         "tip_above_contact_OG": 0.3142,
+         "cervical_line_above_contact_OG": 0.593,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": -97.6,
+        "t_OG": 0.727,
+        "bin_margin_t_OG": 0.704,
+        "local_margin_t_OG": 0.704,
+        "hole_local": true,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       },
+       {
+        "angle_from_facial_deg": -91.0,
+        "t_OG": 0.746,
+        "bin_margin_t_OG": 0.724,
+        "local_margin_t_OG": 0.737,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.625,
+     "time_s": 1.0833,
+     "fraction_of_full_move": 0.75,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.1125,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.5146532430359944e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.1125,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924459641537e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.11954,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 3.6016,
+      "visible_edge_strain_p99": 0.445,
+      "all_edge_strain_max": 6.2048,
+      "visible_triangle_area_ratio_min_max": [
+       0.0257,
+       4.5977
+      ],
+      "inverted_triangles_visible": 82,
+      "inverted_triangles_hidden_inside_crowns": 55
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.1416,
+      "11-21": 0.0,
+      "21-22": 0.1627
+     },
+     "glb_vs_blender_max_OG": 1.1998581543688933e-05
+    },
+    {
+     "phase": 0.75,
+     "time_s": 1.2917,
+     "fraction_of_full_move": 0.5,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.075,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653224531833e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.075,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.196492439679604e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0797,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 2.3985,
+      "visible_edge_strain_p99": 0.3312,
+      "all_edge_strain_max": 3.5614,
+      "visible_triangle_area_ratio_min_max": [
+       0.0398,
+       3.3963
+      ],
+      "inverted_triangles_visible": 17,
+      "inverted_triangles_hidden_inside_crowns": 26
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.1045,
+      "11-21": 0.0,
+      "21-22": 0.1311
+     },
+     "glb_vs_blender_max_OG": 8.004012823861137e-06,
+     "glb_vs_threejs_max_OG": 2.0986329421170285e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.007,
+         "p95_OG": 0.0119
+        },
+        "12": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "11": {
+         "median_OG": 0.007,
+         "p95_OG": 0.013
+        },
+        "21": {
+         "median_OG": 0.0069,
+         "p95_OG": 0.0132
+        },
+        "22": {
+         "median_OG": 0.0079,
+         "p95_OG": 0.0137
+        },
+        "23": {
+         "median_OG": 0.007,
+         "p95_OG": 0.0132
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0106,
+         "contact_gap_OG": 0.0013,
+         "tip_above_contact_OG": 0.187,
+         "cervical_line_above_contact_OG": 0.5564,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 1.7996,
+         "contact_gap_OG": 0.2113,
+         "tip_above_contact_OG": 0.1824,
+         "cervical_line_above_contact_OG": 0.6583,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0077,
+         "contact_gap_OG": 0.001,
+         "tip_above_contact_OG": 0.2469,
+         "cervical_line_above_contact_OG": 0.5683,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    },
+    {
+     "phase": 0.875,
+     "time_s": 1.5,
+     "fraction_of_full_move": 0.25,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0375,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.514653237761173e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0375,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.196492450937838e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.03985,
+      "displaced_vertices": 6738,
+      "visible_edge_strain_max": 1.1965,
+      "visible_edge_strain_p99": 0.1799,
+      "all_edge_strain_max": 1.1965,
+      "visible_triangle_area_ratio_min_max": [
+       0.1607,
+       2.1959
+      ],
+      "inverted_triangles_visible": 12,
+      "inverted_triangles_hidden_inside_crowns": 3
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.0674,
+      "11-21": 0.0,
+      "21-22": 0.0956
+     },
+     "glb_vs_blender_max_OG": 4.234879392068253e-06
+    },
+    {
+     "phase": 1.0,
+     "time_s": 1.7083,
+     "fraction_of_full_move": 0.0,
+     "crowns": {
+      "13": {
+       "drift_OG": 2.4192404737566483e-07
+      },
+      "12": {
+       "drift_OG": 2.588201530452826e-08
+      },
+      "11": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 3.5146532147262554e-08
+      },
+      "21": {
+       "angle_deg": 0.0,
+       "expected_angle_deg": 0.0,
+       "axis_error_deg": 0.0,
+       "pivot_displacement_OG": 0.0,
+       "translation_error_OG": 0.0,
+       "rigid_rms_OG": 4.1964924446514756e-08
+      },
+      "22": {
+       "drift_OG": 1.7898511091849197e-07
+      },
+      "23": {
+       "drift_OG": 3.1255204385114776e-08
+      }
+     },
+     "gingiva": {
+      "max_displacement_OG": 0.0,
+      "displaced_vertices": 0,
+      "visible_edge_strain_max": 0.0,
+      "visible_edge_strain_p99": 0.0,
+      "all_edge_strain_max": 0.0,
+      "visible_triangle_area_ratio_min_max": [
+       1.0,
+       1.0
+      ],
+      "inverted_triangles_visible": 0,
+      "inverted_triangles_hidden_inside_crowns": 0
+     },
+     "crown_overlap_depth_OG_informative": {
+      "12-11": 0.0301,
+      "11-21": 0.0,
+      "21-22": 0.0589
+     },
+     "glb_vs_blender_max_OG": 3.8021777717940177e-07,
+     "glb_vs_threejs_max_OG": 2.067755596785929e-07,
+     "crown_matrix_vs_threejs_max": 9.107230098948094e-07,
+     "soft_tissue_checks": {
+      "dome_concealment": {
+       "per_tooth": {
+        "13": {
+         "dome_points": 526,
+         "uncovered": 0
+        },
+        "12": {
+         "dome_points": 684,
+         "uncovered": 0
+        },
+        "11": {
+         "dome_points": 634,
+         "uncovered": 0
+        },
+        "21": {
+         "dome_points": 781,
+         "uncovered": 0
+        },
+        "22": {
+         "dome_points": 726,
+         "uncovered": 0
+        },
+        "23": {
+         "dome_points": 465,
+         "uncovered": 0
+        }
+       },
+       "passed": true
+      },
+      "coverage_continuity": {
+       "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+       "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+       "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+       },
+       "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+       },
+       "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+       },
+       "passed": true
+      },
+      "margin_seal_and_alignment": {
+       "description": "distance from the measured crown margin ring to the gingiva surface",
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.0071,
+         "p95_OG": 0.0122
+        },
+        "12": {
+         "median_OG": 0.0075,
+         "p95_OG": 0.013
+        },
+        "11": {
+         "median_OG": 0.0066,
+         "p95_OG": 0.0128
+        },
+        "21": {
+         "median_OG": 0.0073,
+         "p95_OG": 0.0129
+        },
+        "22": {
+         "median_OG": 0.0083,
+         "p95_OG": 0.0162
+        },
+        "23": {
+         "median_OG": 0.0078,
+         "p95_OG": 0.0142
+        }
+       },
+       "passed": true
+      },
+      "facial_coverage": {
+       "per_tooth": {
+        "13": {
+         "median_OG": 0.1063,
+         "min_max_OG": [
+          0.0939,
+          0.1223
+         ]
+        },
+        "12": {
+         "median_OG": 0.1379,
+         "min_max_OG": [
+          0.1132,
+          0.1556
+         ]
+        },
+        "11": {
+         "median_OG": 0.1098,
+         "min_max_OG": [
+          0.1052,
+          0.1476
+         ]
+        },
+        "21": {
+         "median_OG": 0.1273,
+         "min_max_OG": [
+          0.1216,
+          0.1672
+         ]
+        },
+        "22": {
+         "median_OG": 0.148,
+         "min_max_OG": [
+          0.1368,
+          0.1714
+         ]
+        },
+        "23": {
+         "median_OG": 0.109,
+         "min_max_OG": [
+          0.1016,
+          0.139
+         ]
+        }
+       },
+       "passed": true
+      },
+      "no_tissue_on_biting_side": {
+       "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+       "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+       "per_tooth": {
+        "13": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+         "vertices": 0,
+         "interproximal": 0,
+         "worst_incisal_of_margin_OG": 0.0
+        }
+       },
+       "total": 0,
+       "passed": true
+      },
+      "papilla_tips": {
+       "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+       "per_embrasure": {
+        "13-12": {
+         "contact_gap": 0.0141,
+         "contact_gap_OG": 0.0018,
+         "tip_above_contact_OG": 0.1002,
+         "cervical_line_above_contact_OG": 0.5526,
+         "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+         "contact_gap": 0.0069,
+         "contact_gap_OG": 0.0009,
+         "tip_above_contact_OG": 0.1948,
+         "cervical_line_above_contact_OG": 0.584,
+         "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+         "contact_gap": 0.5411,
+         "contact_gap_OG": 0.0635,
+         "tip_above_contact_OG": 0.1766,
+         "cervical_line_above_contact_OG": 0.653,
+         "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+         "contact_gap": 0.0167,
+         "contact_gap_OG": 0.0021,
+         "tip_above_contact_OG": 0.2546,
+         "cervical_line_above_contact_OG": 0.5775,
+         "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+         "contact_gap": 0.0127,
+         "contact_gap_OG": 0.0016,
+         "tip_above_contact_OG": 0.082,
+         "cervical_line_above_contact_OG": 0.5561,
+         "between_contact_and_cervical_line": true
+        }
+       },
+       "passed": true
+      }
+     },
+     "soft_tissue_diagnostics": {
+      "uncovered_22": [
+       {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "overall_passed": false,
+ "note": "Illustrative geometric adaptation, not biological tissue prediction. Thresholds are engineering targets; passing them is not visual or clinical approval."
+}

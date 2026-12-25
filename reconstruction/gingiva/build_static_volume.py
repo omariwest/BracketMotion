@@ -1,4 +1,7 @@
-"""D6D-1R: crown-conforming static gingiva volume for case 1, FDI 13-23.
+"""D6D-2 (from D6D-1R): crown-conforming static gingiva volume, FDI 13-23,
+generated directly from any case's crowns and frames (``--case 0|1``).
+D6D-2 additions: margin cone, recessed alveolus taper, rounded papilla wedge
+and tapered tip, blended mucogingival line, deterministic mucosal relief.
 
 Offline generator (reconstruction virtualenv; requires numpy, scipy, trimesh,
 scikit-image). It writes an intermediate marching-cubes surface in the shared

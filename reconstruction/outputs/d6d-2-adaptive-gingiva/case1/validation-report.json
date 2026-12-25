@@ -1,0 +1,332 @@
+{
+  "schema": "bracketmotion-d6d-2-static-validation-v1",
+  "case": "1",
+  "validated_file": "reconstruction\\outputs\\d6d-2-adaptive-gingiva\\case1\\case1.gingiva-13-23.glb",
+  "targets": {
+    "dome_uncovered_points": 0,
+    "coverage_hole_fraction_max": 0.0,
+    "margin_seal_p95_fraction_OG": 0.02,
+    "facial_coverage_range_fraction_OG": [
+      0.05,
+      0.15
+    ],
+    "biting_side_tissue_vertices": 0,
+    "triangles_max": 25000
+  },
+  "checks": {
+    "export_topology": {
+      "triangles": 24250,
+      "watertight": true,
+      "bodies": 1,
+      "boundary_edges": 0,
+      "non_manifold_edges": 0,
+      "positive_volume": true,
+      "passed": true,
+      "generator_fragments_discarded": 1
+    },
+    "anatomical_orientation": {
+      "per_tooth": {
+        "13": {
+          "long_axis_dot_blender_up": 0.9982,
+          "facial_dot_blender_front": 0.63,
+          "G_to_crown_surface": 0.0646
+        },
+        "12": {
+          "long_axis_dot_blender_up": 0.9928,
+          "facial_dot_blender_front": 0.9315,
+          "G_to_crown_surface": 0.0714
+        },
+        "11": {
+          "long_axis_dot_blender_up": 0.9851,
+          "facial_dot_blender_front": 0.9806,
+          "G_to_crown_surface": 0.0328
+        },
+        "21": {
+          "long_axis_dot_blender_up": 0.9898,
+          "facial_dot_blender_front": 0.9899,
+          "G_to_crown_surface": 0.0896
+        },
+        "22": {
+          "long_axis_dot_blender_up": 0.9917,
+          "facial_dot_blender_front": 0.8127,
+          "G_to_crown_surface": 0.0606
+        },
+        "23": {
+          "long_axis_dot_blender_up": 0.9988,
+          "facial_dot_blender_front": 0.5418,
+          "G_to_crown_surface": 0.0673
+        }
+      },
+      "passed": true
+    },
+    "binding": {
+      "glb_extras_case": "1",
+      "glb_extras_crown_sha256_matches": true,
+      "glb_extras_frames_sha256_matches": true,
+      "illustrative_flag": true,
+      "clinical_approval_false": true,
+      "units": "unverified model units",
+      "passed": true
+    },
+    "dome_concealment": {
+      "per_tooth": {
+        "13": {
+          "dome_points": 526,
+          "uncovered": 0
+        },
+        "12": {
+          "dome_points": 684,
+          "uncovered": 0
+        },
+        "11": {
+          "dome_points": 634,
+          "uncovered": 0
+        },
+        "21": {
+          "dome_points": 781,
+          "uncovered": 0
+        },
+        "22": {
+          "dome_points": 726,
+          "uncovered": 0
+        },
+        "23": {
+          "dome_points": 465,
+          "uncovered": 0
+        }
+      },
+      "passed": true
+    },
+    "coverage_continuity": {
+      "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+      "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+      "per_tooth": {
+        "13": 0.0,
+        "12": 0.0,
+        "11": 0.0,
+        "21": 0.0,
+        "22": 0.0,
+        "23": 0.0
+      },
+      "hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 0,
+        "23": 0
+      },
+      "binned_5deg_hole_samples_per_tooth": {
+        "13": 0,
+        "12": 0,
+        "11": 0,
+        "21": 0,
+        "22": 1,
+        "23": 0
+      },
+      "passed": true
+    },
+    "margin_seal_and_alignment": {
+      "description": "distance from the measured crown margin ring to the gingiva surface",
+      "per_tooth": {
+        "13": {
+          "median_OG": 0.0057,
+          "p95_OG": 0.0106
+        },
+        "12": {
+          "median_OG": 0.0063,
+          "p95_OG": 0.0112
+        },
+        "11": {
+          "median_OG": 0.0053,
+          "p95_OG": 0.0114
+        },
+        "21": {
+          "median_OG": 0.0061,
+          "p95_OG": 0.0117
+        },
+        "22": {
+          "median_OG": 0.0069,
+          "p95_OG": 0.0133
+        },
+        "23": {
+          "median_OG": 0.0062,
+          "p95_OG": 0.0129
+        }
+      },
+      "passed": true
+    },
+    "facial_coverage": {
+      "per_tooth": {
+        "13": {
+          "median_OG": 0.1063,
+          "min_max_OG": [
+            0.0939,
+            0.1223
+          ]
+        },
+        "12": {
+          "median_OG": 0.1379,
+          "min_max_OG": [
+            0.1132,
+            0.1556
+          ]
+        },
+        "11": {
+          "median_OG": 0.1098,
+          "min_max_OG": [
+            0.1052,
+            0.1476
+          ]
+        },
+        "21": {
+          "median_OG": 0.1273,
+          "min_max_OG": [
+            0.1216,
+            0.1672
+          ]
+        },
+        "22": {
+          "median_OG": 0.148,
+          "min_max_OG": [
+            0.1368,
+            0.1714
+          ]
+        },
+        "23": {
+          "median_OG": 0.109,
+          "min_max_OG": [
+            0.1016,
+            0.139
+          ]
+        }
+      },
+      "passed": true
+    },
+    "margin_vs_design": {
+      "informative": true,
+      "per_tooth": {
+        "13": {
+          "median_OG": 0.0199,
+          "p95_OG": 0.0348
+        },
+        "12": {
+          "median_OG": 0.0277,
+          "p95_OG": 0.0603
+        },
+        "11": {
+          "median_OG": 0.0154,
+          "p95_OG": 0.039
+        },
+        "21": {
+          "median_OG": 0.0134,
+          "p95_OG": 0.0344
+        },
+        "22": {
+          "median_OG": 0.0321,
+          "p95_OG": 0.0719
+        },
+        "23": {
+          "median_OG": 0.0216,
+          "p95_OG": 0.0546
+        }
+      }
+    },
+    "no_tissue_on_biting_side": {
+      "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+      "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+      "per_tooth": {
+        "13": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        },
+        "12": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        },
+        "11": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        },
+        "21": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        },
+        "22": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        },
+        "23": {
+          "vertices": 0,
+          "interproximal": 0,
+          "worst_incisal_of_margin_OG": 0.0
+        }
+      },
+      "total": 0,
+      "passed": true
+    },
+    "papilla_tips": {
+      "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+      "per_embrasure": {
+        "13-12": {
+          "contact_gap": 0.0141,
+          "contact_gap_OG": 0.0018,
+          "tip_above_contact_OG": 0.1002,
+          "cervical_line_above_contact_OG": 0.5526,
+          "between_contact_and_cervical_line": true
+        },
+        "12-11": {
+          "contact_gap": 0.0069,
+          "contact_gap_OG": 0.0009,
+          "tip_above_contact_OG": 0.1948,
+          "cervical_line_above_contact_OG": 0.584,
+          "between_contact_and_cervical_line": true
+        },
+        "11-21": {
+          "contact_gap": 0.5411,
+          "contact_gap_OG": 0.0635,
+          "tip_above_contact_OG": 0.1766,
+          "cervical_line_above_contact_OG": 0.653,
+          "between_contact_and_cervical_line": true
+        },
+        "21-22": {
+          "contact_gap": 0.0167,
+          "contact_gap_OG": 0.0021,
+          "tip_above_contact_OG": 0.2553,
+          "cervical_line_above_contact_OG": 0.5781,
+          "between_contact_and_cervical_line": true
+        },
+        "22-23": {
+          "contact_gap": 0.0127,
+          "contact_gap_OG": 0.0016,
+          "tip_above_contact_OG": 0.082,
+          "cervical_line_above_contact_OG": 0.5561,
+          "between_contact_and_cervical_line": true
+        }
+      },
+      "passed": true
+    }
+  },
+  "inside_test": "exact generalised winding number (libigl; hierarchical evaluation with exact recomputation of every query within 0.35 of the threshold)",
+  "crown_samples_per_tooth": 15000,
+  "diagnostics": {
+    "uncovered_22": [
+      {
+        "angle_from_facial_deg": 40.9,
+        "t_OG": 0.714,
+        "bin_margin_t_OG": 0.694,
+        "local_margin_t_OG": 0.723,
+        "hole_local": false,
+        "hole_binned_5deg": true,
+        "dome": false
+      }
+    ]
+  },
+  "overall_passed": true,
+  "note": "Engineering targets for an illustrative prototype; passing them is not visual or clinical approval. Units are unverified; tolerances are fractions of each tooth's O->G length."
+}
