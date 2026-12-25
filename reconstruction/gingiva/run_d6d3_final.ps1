@@ -15,7 +15,8 @@ foreach ($c in $Cases) {
         & $py build_full_arch.py --case $c --arch $a --keep-volume
         if ($LASTEXITCODE) { throw "generation failed: case $c $a" }
     }
-    $r = "$out\case$c\renders"
+    # absolute: Blender does not resolve a relative --outdir against this working directory
+    $r = Join-Path (Resolve-Path $out).Path "case$c\renders"
     & $blender -b --factory-startup -P arch_scene.py -- --case $c --arches upper,lower --stage final --tag rest --prefix final --outdir $r --views $views
     if ($LASTEXITCODE) { throw "blender final failed: case $c" }
     & $blender -b --factory-startup -P arch_scene.py -- --case $c --arches upper,lower --tag rest --appliances --prefix appliances --outdir $r --views $views

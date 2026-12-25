@@ -1,0 +1,555 @@
+﻿[    0.0s] case 1 upper
+powershell : D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:259: 
+RuntimeWarning: Mean of empty slice
+At line:1 char:624
++ ... on\gingiva; powershell -ExecutionPolicy Bypass -File run_d6d3_final.p ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Business\Bra... of empty slice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+[   59.0s] context: H=8.158, base level 11.48, palate rise 0.63 H (capped=True)
+   17-16: contact gap 0.25, tip above contact 0.52 h, cervical above contact 0.85 h
+   16-15: contact gap 0.00, tip above contact 0.53 h, cervical above contact 0.90 h
+   15-14: contact gap 0.01, tip above contact 0.39 h, cervical above contact 0.79 h
+   14-13: contact gap 0.07, tip above contact 0.16 h, cervical above contact 0.59 h
+   13-12: contact gap 0.00, tip above contact 0.18 h, cervical above contact 0.65 h
+   12-11: contact gap 0.01, tip above contact 0.07 h, cervical above contact 0.48 h
+   11-21: contact gap 0.54, tip above contact 0.19 h, cervical above contact 0.69 h
+   21-22: contact gap 0.01, tip above contact 0.07 h, cervical above contact 0.41 h
+   22-23: contact gap 0.00, tip above contact 0.13 h, cervical above contact 0.61 h
+   23-24: contact gap 0.00, tip above contact 0.19 h, cervical above contact 0.62 h
+   24-25: contact gap 0.01, tip above contact 0.28 h, cervical above contact 0.68 h
+   25-26: contact gap 0.00, tip above contact 0.52 h, cervical above contact 0.88 h
+   26-27: contact gap 0.56, tip above contact 0.57 h, cervical above contact 0.90 h
+[   59.1s] grid (604, 124, 457) = 34.2M voxels, voxel 0.1224
+[  105.6s] coarse field (202, 42, 153) (1.30M points)
+[  512.2s] fine band: 11.74M exact evaluations of 34.2M voxels
+[  519.4s] marching cubes: 1118840 faces, components 8 (dropped areas: [0.015, 0.0, 0.0, 0.0, 0.0])
+[  549.5s] dense surface {'triangles': 1118802, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  600.5s] budgeted surface {'triangles': 78400, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  600.6s] done
+[    0.0s] case 1 lower
+D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:259: 
+RuntimeWarning: Mean of empty slice
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+[   59.6s] context: H=7.664, base level 17.71
+   47-46: contact gap 0.33, tip above contact 0.44 h, cervical above contact 0.77 h
+   46-45: contact gap 0.04, tip above contact 0.31 h, cervical above contact 0.68 h
+   45-44: contact gap 0.00, tip above contact 0.15 h, cervical above contact 0.55 h
+   44-43: contact gap 0.01, tip above contact 0.07 h, cervical above contact 0.47 h
+   43-42: contact gap 0.00, tip above contact 0.29 h, cervical above contact 0.76 h
+   42-41: contact gap 0.00, tip above contact 0.36 h, cervical above contact 0.86 h
+   41-31: contact gap 0.00, tip above contact 0.07 h, cervical above contact 0.52 h
+   31-32: contact gap 0.01, tip above contact 0.30 h, cervical above contact 0.80 h
+   32-33: contact gap 0.01, tip above contact 0.12 h, cervical above contact 0.59 h
+   33-34: contact gap 0.01, tip above contact 0.24 h, cervical above contact 0.67 h
+   34-35: contact gap 0.01, tip above contact 0.31 h, cervical above contact 0.71 h
+   35-36: contact gap 0.01, tip above contact 0.66 h, cervical above contact 1.02 h
+   36-37: contact gap 0.05, tip above contact 0.58 h, cervical above contact 0.91 h
+[   59.8s] grid (624, 152, 439) = 41.6M voxels, voxel 0.1150
+[  114.3s] coarse field (209, 52, 147) (1.60M points)
+[  439.7s] fine band: 7.80M exact evaluations of 41.6M voxels
+[  445.9s] marching cubes: 738984 faces, components 9 (dropped areas: [0.021, 0.011, 0.005, 0.002, 0.002])
+[  467.4s] dense surface {'triangles': 738912, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  498.7s] budgeted surface {'triangles': 62720, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  498.8s] done
+03:40:49 | INFO: Data are loaded, start creating Blender stuff
+03:40:49 | INFO: Blender create Mesh node upper-right-central-incisor
+03:40:49 | INFO: Blender create Mesh node upper-right-lateral-incisor
+03:40:49 | INFO: Blender create Mesh node upper-right-canine
+03:40:49 | INFO: Blender create Mesh node upper-right-first-premolar
+03:40:49 | INFO: Blender create Mesh node upper-right-second-premolar
+03:40:49 | INFO: Blender create Mesh node upper-right-first-molar
+03:40:49 | INFO: Blender create Mesh node upper-right-second-molar
+03:40:49 | INFO: Blender create Mesh node upper-left-central-incisor
+03:40:49 | INFO: Blender create Mesh node upper-left-lateral-incisor
+03:40:49 | INFO: Blender create Mesh node upper-left-canine
+03:40:49 | INFO: Blender create Mesh node upper-left-first-premolar
+03:40:49 | INFO: Blender create Mesh node upper-left-second-premolar
+03:40:49 | INFO: Blender create Mesh node upper-left-first-molar
+03:40:49 | INFO: Blender create Mesh node upper-left-second-molar
+03:40:49 | INFO: Blender create Mesh node lower-left-central-incisor
+03:40:49 | INFO: Blender create Mesh node lower-left-lateral-incisor
+03:40:49 | INFO: Blender create Mesh node lower-left-canine
+03:40:49 | INFO: Blender create Mesh node lower-left-first-premolar
+03:40:49 | INFO: Blender create Mesh node lower-left-second-premolar
+03:40:49 | INFO: Blender create Mesh node lower-left-first-molar
+03:40:49 | INFO: Blender create Mesh node lower-left-second-molar
+03:40:49 | INFO: Blender create Mesh node lower-right-central-incisor
+03:40:49 | INFO: Blender create Mesh node lower-right-lateral-incisor
+03:40:49 | INFO: Blender create Mesh node lower-right-canine
+03:40:49 | INFO: Blender create Mesh node lower-right-first-premolar
+03:40:49 | INFO: Blender create Mesh node lower-right-second-premolar
+03:40:49 | INFO: Blender create Mesh node lower-right-first-molar
+03:40:49 | INFO: Blender create Mesh node lower-right-second-molar
+03:40:49 | INFO: glTF import finished in 0.33s
+03:40:50 | INFO: Data are loaded, start creating Blender stuff
+03:40:50 | INFO: Blender create Mesh node geometry_0
+03:40:50 | INFO: glTF import finished in 0.08s
+03:40:50 | INFO: Data are loaded, start creating Blender stuff
+03:40:50 | INFO: Blender create Mesh node geometry_0
+03:40:51 | INFO: glTF import finished in 0.06s
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+03:40:53 | INFO: Starting glTF 2.0 export
+03:40:53 | INFO: Extracting primitive: Gingiva_upper_case1
+03:40:53 | INFO: Primitives created: 1
+03:40:53 | INFO: Finished glTF 2.0 export in 0.1775345802307129 s
+
+03:40:54 | INFO: Starting glTF 2.0 export
+03:40:54 | INFO: Extracting primitive: Gingiva_lower_case1
+03:40:54 | INFO: Primitives created: 1
+03:40:54 | INFO: Finished glTF 2.0 export in 0.12425804138183594 s
+00:24.937  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-frontal.png'
+00:31.890  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-frontal-gingiva-off.png'
+00:45.156  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-right.png'
+00:52.531  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-right-gingiva-off.png'
+01:06.156  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-left.png'
+01:20.047  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-oblique.png'
+01:26.672  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-oblique-gingiva-off.png'
+01:37.765  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-upper-occlusal.png'
+01:44.718  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-lower-occlusal.png'
+01:59.953  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\final-detail-12.png'
+
+Info: Saved as "D6D-3_Case1_Full_Arch_Gingiva_Master.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+03:42:50 | INFO: Data are loaded, start creating Blender stuff
+03:42:50 | INFO: Blender create Mesh node upper-right-central-incisor
+03:42:50 | INFO: Blender create Mesh node upper-right-lateral-incisor
+03:42:50 | INFO: Blender create Mesh node upper-right-canine
+03:42:50 | INFO: Blender create Mesh node upper-right-first-premolar
+03:42:50 | INFO: Blender create Mesh node upper-right-second-premolar
+03:42:50 | INFO: Blender create Mesh node upper-right-first-molar
+03:42:50 | INFO: Blender create Mesh node upper-right-second-molar
+03:42:50 | INFO: Blender create Mesh node upper-left-central-incisor
+03:42:50 | INFO: Blender create Mesh node upper-left-lateral-incisor
+03:42:51 | INFO: Blender create Mesh node upper-left-canine
+03:42:51 | INFO: Blender create Mesh node upper-left-first-premolar
+03:42:51 | INFO: Blender create Mesh node upper-left-second-premolar
+03:42:51 | INFO: Blender create Mesh node upper-left-first-molar
+03:42:51 | INFO: Blender create Mesh node upper-left-second-molar
+03:42:51 | INFO: Blender create Mesh node lower-left-central-incisor
+03:42:51 | INFO: Blender create Mesh node lower-left-lateral-incisor
+03:42:51 | INFO: Blender create Mesh node lower-left-canine
+03:42:51 | INFO: Blender create Mesh node lower-left-first-premolar
+03:42:51 | INFO: Blender create Mesh node lower-left-second-premolar
+03:42:51 | INFO: Blender create Mesh node lower-left-first-molar
+03:42:51 | INFO: Blender create Mesh node lower-left-second-molar
+03:42:51 | INFO: Blender create Mesh node lower-right-central-incisor
+03:42:51 | INFO: Blender create Mesh node lower-right-lateral-incisor
+03:42:51 | INFO: Blender create Mesh node lower-right-canine
+03:42:51 | INFO: Blender create Mesh node lower-right-first-premolar
+03:42:51 | INFO: Blender create Mesh node lower-right-second-premolar
+03:42:51 | INFO: Blender create Mesh node lower-right-first-molar
+03:42:51 | INFO: Blender create Mesh node lower-right-second-molar
+03:42:51 | INFO: glTF import finished in 0.26s
+03:42:52 | INFO: Data are loaded, start creating Blender stuff
+03:42:52 | INFO: Blender create Mesh node geometry_0
+03:42:52 | INFO: glTF import finished in 0.05s
+03:42:52 | INFO: Data are loaded, start creating Blender stuff
+03:42:52 | INFO: Blender create Mesh node geometry_0
+03:42:52 | INFO: glTF import finished in 0.06s
+03:42:52 | INFO: Data are loaded, start creating Blender stuff
+03:42:52 | INFO: Blender create Mesh node appliance_11_standard
+03:42:52 | INFO: Blender create Mesh node appliance_12_standard
+03:42:52 | INFO: Blender create Mesh node appliance_13_canineRight
+03:42:52 | INFO: Blender create Mesh node appliance_14_premolarRight
+03:42:52 | INFO: Blender create Mesh node appliance_15_premolarRight
+03:42:52 | INFO: Blender create Mesh node appliance_16_molarRight
+03:42:52 | INFO: Blender create Mesh node appliance_17_molarRight
+03:42:52 | INFO: Blender create Mesh node appliance_21_standard
+03:42:52 | INFO: Blender create Mesh node appliance_22_standard
+03:42:52 | INFO: Blender create Mesh node appliance_23_canineLeft
+03:42:53 | INFO: Blender create Mesh node appliance_24_premolarLeft
+03:42:53 | INFO: Blender create Mesh node appliance_25_premolarLeft
+03:42:53 | INFO: Blender create Mesh node appliance_26_molarLeft
+03:42:53 | INFO: Blender create Mesh node appliance_27_molarLeft
+03:42:53 | INFO: Blender create Mesh node archwire_upper
+03:42:53 | INFO: glTF import finished in 0.22s
+03:42:54 | INFO: Data are loaded, start creating Blender stuff
+03:42:54 | INFO: Blender create Mesh node appliance_31_standard
+03:42:54 | INFO: Blender create Mesh node appliance_32_standard
+03:42:54 | INFO: Blender create Mesh node appliance_33_canineRight
+03:42:54 | INFO: Blender create Mesh node appliance_34_premolarRight
+03:42:54 | INFO: Blender create Mesh node appliance_35_premolarRight
+03:42:54 | INFO: Blender create Mesh node appliance_36_molarRight
+03:42:54 | INFO: Blender create Mesh node appliance_37_molarRight
+03:42:54 | INFO: Blender create Mesh node appliance_41_standard
+03:42:54 | INFO: Blender create Mesh node appliance_42_standard
+03:42:54 | INFO: Blender create Mesh node appliance_43_canineLeft
+03:42:54 | INFO: Blender create Mesh node appliance_44_premolarLeft
+03:42:54 | INFO: Blender create Mesh node appliance_45_premolarLeft
+03:42:54 | INFO: Blender create Mesh node appliance_46_molarLeft
+03:42:54 | INFO: Blender create Mesh node appliance_47_molarLeft
+03:42:54 | INFO: Blender create Mesh node archwire_lower
+03:42:54 | INFO: glTF import finished in 0.26s
+00:26.578  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-frontal.png'
+00:41.297  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-right.png'
+00:56.843  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-left.png'
+01:12.328  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-oblique.png'
+01:26.062  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-upper-occlusal.png'
+01:35.234  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-lower-occlusal.png'
+01:51.031  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case1\renders\appliances-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+{
+ "overall_passed": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": true,
+ "coverage_continuity": true,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": false,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": true,
+ "opposing_arch": true,
+ "appliance_clearance": true
+}
+uncovered_11 1 [{'angle_from_facial_deg': 80.1, 't_OG': 0.562, 'bin_margin_t_OG': 0.534, 'local_margin_t_OG': 0.555, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_22 3 [{'angle_from_facial_deg': 35.3, 't_OG': 0.823, 'bin_margin_t_OG': 0.796, 'local_margin_t_OG': 0.841, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 55.1, 't_OG': 0.673, 'bin_margin_t_OG': 0.638, 'local_margin_t_OG': 0.679, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 74.6, 't_OG': 0.655, 'bin_margin_t_OG': 0.634, 'local_margin_t_OG': 0.655, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_23 3 [{'angle_from_facial_deg': 134.4, 't_OG': 0.638, 'bin_margin_t_OG': 0.61, 'local_margin_t_OG': 0.644, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -119.0, 't_OG': 0.598, 'bin_margin_t_OG': 0.574, 'local_margin_t_OG': 0.6, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 134.7, 't_OG': 0.632, 'bin_margin_t_OG': 0.61, 'local_margin_t_OG': 0.644, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_24 1 [{'angle_from_facial_deg': -149.9, 't_OG': 0.7, 'bin_margin_t_OG': 0.673, 'local_margin_t_OG': 0.703, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_27 1 [{'angle_from_facial_deg': -144.3, 't_OG': 0.62, 'bin_margin_t_OG': 0.594, 'local_margin_t_OG': 0.635, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+biting_side_13 1 [{'angle_from_facial_deg': -79.8, 't_OG': 0.671, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.127}]
+biting_side_12 2 [{'angle_from_facial_deg': -69.5, 't_OG': 0.739, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.091}, {'angle_from_facial_deg': -69.1, 't_OG': 0.743, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.047}]
+biting_side_23 3 [{'angle_from_facial_deg': -146.3, 't_OG': 0.726, 'below_margin_OG': 0.038, 'dist_to_crown_OG': 0.142}, {'angle_from_facial_deg': -143.8, 't_OG': 0.707, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.123}, {'angle_from_facial_deg': -141.1, 't_OG': 0.7, 'below_margin_OG': 0.038, 'dist_to_crown_OG': 0.109}]
+margin_seal_and_alignment {"17": {"median_OG": 0.0157, "p95_OG": 0.0288}, "16": {"median_OG": 0.0163, "p95_OG": 0.033}, "15": {"median_OG": 0.0139, "p95_OG": 0.0265}, "14": {"median_OG": 0.0137, "p95_OG": 0.0287}, "13": {"median_OG": 0.0091, "p95_OG": 0.0192}, "12": {"median_OG": 0.0114, "p95_OG": 0.0188}, "11": {"median_OG": 0.0107, "p95_OG": 0.0177}, "21": {"median_OG": 0.0106, "p95_OG": 0.0177}, "22": {"median_OG": 0.0101, "p95_OG": 0.0172}, "23": {"median_OG": 0.01, "p95_OG": 0.0181}, "24": {"median_OG": 0.0109, "p95_OG": 0.0208}, "25": {"median_OG": 0.0147, "p95_OG": 0.0268}, "26": {"median_OG": 0.02, "p95_OG": 0.034}, "27": {"median_OG": 0.0201, "p95_OG": 0.0335}}
+facial_coverage {"17": {"median_OG": 0.0793, "min_max_OG": [0.0677, 0.0837]}, "16": {"median_OG": 0.0582, "min_max_OG": [0.0323, 0.077]}, "15": {"median_OG": 0.0786, "min_max_OG": [0.0659, 0.101]}, "14": {"median_OG": 0.0942, "min_max_OG": [0.0874, 0.1003]}, "13": {"median_OG": 0.0699, "min_max_OG": [0.0441, 0.087]}, "12": {"median_OG": 0.0727, "min_max_OG": [0.0467, 0.0832]}, "11": {"median_OG": 0.0696, "min_max_OG": [0.0557, 0.1044]}, "21": {"median_OG": 0.0884, "min_max_OG": [0.0694, 0.1212]}, "22": {"median_OG": 0.0804, "min_max_OG": [0.0665, 0.0922]}, "23": {"median_OG": 0.0741, "min_max_OG": [0.0521, 0.1004]}, "24": {"median_OG": 0.0596, "min_max_OG": [0.0522, 0.0711]}, "25": {"median_OG": 0.0612, "min_max_OG": [0.0549, 0.0705]}, "26": {"median_OG": 0.0869, "min_max_OG": [0.0653, 0.0973]}, "27": {"median_OG": 0.0483, "min_max_OG": [0.0274, 0.0613]}}
+no_tissue_on_biting_side {"17": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "16": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "15": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "14": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "13": {"vertices": 1, "interproximal": 1, "worst_incisal_of_margin_OG": 0.035}, "12": {"vertices": 2, "interproximal": 2, "worst_incisal_of_margin_OG": 0.0346}, "11": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "21": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "22": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "23": {"vertices": 3, "interproximal": 3, "worst_incisal_of_margin_OG": 0.0385}, "24": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "25": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "26": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "27": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}}
+== validation-upper.json case 1 upper: overall False
+  FAIL margin_seal_and_alignment: {"17": 0.0288, "16": 0.033, "15": 0.0265, "14": 0.0287, "24": 0.0208, "25": 0.0268, "26": 0.034, "27": 0.0335}
+  FAIL facial_coverage: {"27": 0.0483}
+  FAIL no_tissue_on_biting_side: {"13": [1, 0.035], "12": [2, 0.0346], "23": [3, 0.0385]}
+{
+ "overall_passed": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": false,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": true,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": true,
+ "opposing_arch": true,
+ "appliance_clearance": true
+}
+uncovered_47 2 [{'angle_from_facial_deg': 117.4, 't_OG': 0.902, 'bin_margin_t_OG': 0.929, 'local_margin_t_OG': 0.929, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': 161.8, 't_OG': 0.883, 'bin_margin_t_OG': 0.892, 'local_margin_t_OG': 0.892, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}]
+uncovered_45 4 [{'angle_from_facial_deg': -139.6, 't_OG': 0.602, 'bin_margin_t_OG': 0.569, 'local_margin_t_OG': 0.611, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -144.0, 't_OG': 0.642, 'bin_margin_t_OG': 0.613, 'local_margin_t_OG': 0.656, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -138.9, 't_OG': 0.59, 'bin_margin_t_OG': 0.569, 'local_margin_t_OG': 0.595, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -142.8, 't_OG': 0.636, 'bin_margin_t_OG': 0.613, 'local_margin_t_OG': 0.646, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_44 1 [{'angle_from_facial_deg': -149.9, 't_OG': 0.724, 'bin_margin_t_OG': 0.7, 'local_margin_t_OG': 0.733, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_42 1 [{'angle_from_facial_deg': -60.4, 't_OG': 0.647, 'bin_margin_t_OG': 0.625, 'local_margin_t_OG': 0.663, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_41 1 [{'angle_from_facial_deg': 60.1, 't_OG': 0.661, 'bin_margin_t_OG': 0.635, 'local_margin_t_OG': 0.661, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_31 11 [{'angle_from_facial_deg': -36.1, 't_OG': 0.76, 'bin_margin_t_OG': 0.735, 'local_margin_t_OG': 0.762, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -41.3, 't_OG': 0.705, 'bin_margin_t_OG': 0.668, 'local_margin_t_OG': 0.712, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -40.4, 't_OG': 0.713, 'bin_margin_t_OG': 0.668, 'local_margin_t_OG': 0.712, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -46.3, 't_OG': 0.638, 'bin_margin_t_OG': 0.599, 'local_margin_t_OG': 0.629, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_32 2 [{'angle_from_facial_deg': -40.7, 't_OG': 0.773, 'bin_margin_t_OG': 0.753, 'local_margin_t_OG': 0.784, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 50.3, 't_OG': 0.653, 'bin_margin_t_OG': 0.626, 'local_margin_t_OG': 0.667, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_33 1 [{'angle_from_facial_deg': 100.0, 't_OG': 0.551, 'bin_margin_t_OG': 0.531, 'local_margin_t_OG': 0.559, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_35 1 [{'angle_from_facial_deg': 76.1, 't_OG': 0.583, 'bin_margin_t_OG': 0.553, 'local_margin_t_OG': 0.594, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_37 3 [{'angle_from_facial_deg': -135.4, 't_OG': 0.858, 'bin_margin_t_OG': 0.887, 'local_margin_t_OG': 0.894, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': -112.2, 't_OG': 0.867, 'bin_margin_t_OG': 0.877, 'local_margin_t_OG': 0.877, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': -140.8, 't_OG': 0.853, 'bin_margin_t_OG': 0.867, 'local_margin_t_OG': 0.867, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}]
+biting_side_47 10 [{'angle_from_facial_deg': -10.5, 't_OG': 0.986, 'below_margin_OG': 0.052, 'dist_to_crown_OG': 0.124}, {'angle_from_facial_deg': 22.0, 't_OG': 0.955, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.051}, {'angle_from_facial_deg': -14.7, 't_OG': 0.956, 'below_margin_OG': 0.082, 'dist_to_crown_OG': 0.065}, {'angle_from_facial_deg': 23.3, 't_OG': 0.949, 'below_margin_OG': 0.043, 'dist_to_crown_OG': 0.027}]
+biting_side_46 3 [{'angle_from_facial_deg': 87.6, 't_OG': 0.619, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.233}, {'angle_from_facial_deg': 88.9, 't_OG': 0.623, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.225}, {'angle_from_facial_deg': 98.8, 't_OG': 0.567, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.179}]
+biting_side_45 3 [{'angle_from_facial_deg': 31.6, 't_OG': 0.924, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.177}, {'angle_from_facial_deg': -89.6, 't_OG': 0.662, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.136}, {'angle_from_facial_deg': -119.1, 't_OG': 0.513, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.052}]
+biting_side_44 1 [{'angle_from_facial_deg': -131.5, 't_OG': 0.57, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.089}]
+biting_side_43 5 [{'angle_from_facial_deg': 86.1, 't_OG': 0.678, 'below_margin_OG': 0.032, 'dist_to_crown_OG': 0.034}, {'angle_from_facial_deg': -148.0, 't_OG': 0.69, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.119}, {'angle_from_facial_deg': -155.2, 't_OG': 0.725, 'below_margin_OG': 0.046, 'dist_to_crown_OG': 0.153}, {'angle_from_facial_deg': -160.4, 't_OG': 0.718, 'below_margin_OG': 0.074, 'dist_to_crown_OG': 0.16}]
+biting_side_32 2 [{'angle_from_facial_deg': 101.3, 't_OG': 0.629, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.04}, {'angle_from_facial_deg': -54.7, 't_OG': 0.65, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.096}]
+biting_side_33 5 [{'angle_from_facial_deg': 145.9, 't_OG': 0.748, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.175}, {'angle_from_facial_deg': 141.6, 't_OG': 0.731, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.155}, {'angle_from_facial_deg': 135.5, 't_OG': 0.719, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.139}, {'angle_from_facial_deg': 110.3, 't_OG': 0.6, 'below_margin_OG': 0.032, 'dist_to_crown_OG': 0.048}]
+biting_side_34 1 [{'angle_from_facial_deg': 120.1, 't_OG': 0.633, 'below_margin_OG': 0.032, 'dist_to_crown_OG': 0.081}]
+biting_side_35 5 [{'angle_from_facial_deg': 88.6, 't_OG': 0.48, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.047}, {'angle_from_facial_deg': 88.9, 't_OG': 0.48, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.016}, {'angle_from_facial_deg': 87.9, 't_OG': 0.483, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.024}, {'angle_from_facial_deg': 74.9, 't_OG': 0.579, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.156}]
+biting_side_36 3 [{'angle_from_facial_deg': -104.4, 't_OG': 0.434, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.23}, {'angle_from_facial_deg': -30.3, 't_OG': 0.893, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.023}, {'angle_from_facial_deg': -31.7, 't_OG': 0.89, 'below_margin_OG': 0.034, 'dist_to_crown_OG': 0.03}]
+biting_side_37 2 [{'angle_from_facial_deg': 28.9, 't_OG': 0.938, 'below_margin_OG': 0.039, 'dist_to_crown_OG': 0.023}, {'angle_from_facial_deg': -8.0, 't_OG': 0.953, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.029}]
+coverage_continuity {"47": 0.0, "46": 0.0, "45": 0.0, "44": 0.0, "43": 0.0, "42": 0.0, "41": 0.0, "31": 0.0006, "32": 0.0, "33": 0.0, "34": 0.0, "35": 0.0, "36": 0.0, "37": 0.0}
+margin_seal_and_alignment {"47": {"median_OG": 0.0149, "p95_OG": 0.0502}, "46": {"median_OG": 0.0104, "p95_OG": 0.0222}, "45": {"median_OG": 0.0103, "p95_OG": 0.0201}, "44": {"median_OG": 0.0094, "p95_OG": 0.0204}, "43": {"median_OG": 0.0079, "p95_OG": 0.0179}, "42": {"median_OG": 0.0087, "p95_OG": 0.0167}, "41": {"median_OG": 0.0091, "p95_OG": 0.0164}, "31": {"median_OG": 0.0087, "p95_OG": 0.0132}, "32": {"median_OG": 0.0073, "p95_OG": 0.0157}, "33": {"median_OG": 0.0076, "p95_OG": 0.0134}, "34": {"median_OG": 0.0094, "p95_OG": 0.0158}, "35": {"median_OG": 0.0121, "p95_OG": 0.0212}, "36": {"median_OG": 0.0147, "p95_OG": 0.0282}, "37": {"median_OG": 0.0134, "p95_OG": 0.0351}}
+no_tissue_on_biting_side {"47": {"vertices": 10, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0818}, "46": {"vertices": 3, "interproximal": 1, "worst_incisal_of_margin_OG": 0.035}, "45": {"vertices": 3, "interproximal": 2, "worst_incisal_of_margin_OG": 0.0361}, "44": {"vertices": 1, "interproximal": 1, "worst_incisal_of_margin_OG": 0.0308}, "43": {"vertices": 5, "interproximal": 4, "worst_incisal_of_margin_OG": 0.0735}, "42": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "41": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "31": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "32": {"vertices": 2, "interproximal": 1, "worst_incisal_of_margin_OG": 0.0304}, "33": {"vertices": 5, "interproximal": 4, "worst_incisal_of_margin_OG": 0.0374}, "34": {"vertices": 1, "interproximal": 1, "worst_incisal_of_margin_OG": 0.032}, "35": {"vertices": 5, "interproximal": 4, "worst_incisal_of_margin_OG": 0.0372}, "36": {"vertices": 3, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0339}, "37": {"vertices": 2, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0394}}
+== validation-lower.json case 1 lower: overall False
+  FAIL dome_concealment: {"47": 2, "37": 3}
+  FAIL coverage_continuity: {"31": 2}
+  FAIL margin_seal_and_alignment: {"47": 0.0502, "46": 0.0222, "45": 0.0201, "44": 0.0204, "35": 0.0212, "36": 0.0282, "37": 0.0351}
+  FAIL no_tissue_on_biting_side: {"47": [10, 0.0818], "46": [3, 0.035], "45": [3, 0.0361], "44": [1, 0.0308], "43": [5, 0.0735], "32": [2, 0.0304], "33": [5, 0.0374], "34": [1, 0.032], "35": [5, 0.0372], "36": [3, 0.0339], "37": [2, 0.0394]}
+[    0.0s] case 0 upper
+D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:259: 
+RuntimeWarning: Mean of empty slice
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+[   58.8s] context: H=8.106, base level 11.66, palate rise 0.58 H (capped=True)
+   17-16: contact gap 0.11, tip above contact 0.59 h, cervical above contact 0.92 h
+   16-15: contact gap 0.42, tip above contact 0.38 h, cervical above contact 0.75 h
+   15-14: contact gap 0.29, tip above contact 0.30 h, cervical above contact 0.70 h
+   14-13: contact gap 0.00, tip above contact 0.07 h, cervical above contact 0.49 h
+   13-12: contact gap 0.82, tip above contact 0.09 h, cervical above contact 0.56 h
+   12-11: contact gap 0.00, tip above contact 0.09 h, cervical above contact 0.59 h
+   11-21: contact gap 0.01, tip above contact 0.42 h, cervical above contact 0.92 h
+   21-22: contact gap 0.00, tip above contact 0.07 h, cervical above contact 0.53 h
+   22-23: contact gap 0.00, tip above contact 0.19 h, cervical above contact 0.67 h
+   23-24: contact gap 0.17, tip above contact 0.12 h, cervical above contact 0.54 h
+   24-25: contact gap 0.00, tip above contact 0.11 h, cervical above contact 0.51 h
+   25-26: contact gap 0.29, tip above contact 0.38 h, cervical above contact 0.75 h
+   26-27: contact gap 0.33, tip above contact 0.63 h, cervical above contact 0.96 h
+[   59.0s] grid (579, 130, 458) = 34.5M voxels, voxel 0.1216
+[  110.1s] coarse field (194, 44, 154) (1.31M points)
+[  551.7s] fine band: 12.08M exact evaluations of 34.5M voxels
+[  558.7s] marching cubes: 1134014 faces, components 9 (dropped areas: [0.047, 0.012, 0.001, 0.0, 0.0])
+[  588.8s] dense surface {'triangles': 1133968, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  633.3s] budgeted surface {'triangles': 78400, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  633.4s] done
+[    0.0s] case 0 lower
+D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:259: 
+RuntimeWarning: Mean of empty slice
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+[   52.8s] context: H=7.691, base level 16.34
+   47-46: contact gap 0.10, tip above contact 0.44 h, cervical above contact 0.77 h
+   46-45: contact gap 0.02, tip above contact 0.34 h, cervical above contact 0.70 h
+   45-44: contact gap 0.55, tip above contact 0.28 h, cervical above contact 0.68 h
+   44-43: contact gap 0.00, tip above contact 0.07 h, cervical above contact 0.49 h
+   43-42: contact gap 0.36, tip above contact 0.13 h, cervical above contact 0.60 h
+   42-41: contact gap 0.00, tip above contact 0.36 h, cervical above contact 0.86 h
+   41-31: contact gap 0.00, tip above contact 0.23 h, cervical above contact 0.73 h
+   31-32: contact gap 0.00, tip above contact 0.13 h, cervical above contact 0.63 h
+   32-33: contact gap 0.20, tip above contact 0.18 h, cervical above contact 0.66 h
+   33-34: contact gap 0.00, tip above contact 0.14 h, cervical above contact 0.57 h
+   34-35: contact gap 0.01, tip above contact 0.36 h, cervical above contact 0.76 h
+   35-36: contact gap 0.08, tip above contact 0.45 h, cervical above contact 0.81 h
+   36-37: contact gap 0.00, tip above contact 0.53 h, cervical above contact 0.86 h
+[   52.9s] grid (587, 152, 460) = 41.0M voxels, voxel 0.1154
+[  106.1s] coarse field (197, 52, 154) (1.58M points)
+[  444.1s] fine band: 7.82M exact evaluations of 41.0M voxels
+[  450.2s] marching cubes: 745936 faces, components 20 (dropped areas: [0.012, 0.011, 0.01, 0.007, 0.006])
+[  471.3s] dense surface {'triangles': 745772, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  508.3s] budgeted surface {'triangles': 62720, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  508.4s] done
+04:05:54 | INFO: Data are loaded, start creating Blender stuff
+04:05:54 | INFO: Blender create Mesh node upper-right-central-incisor
+04:05:54 | INFO: Blender create Mesh node upper-right-lateral-incisor
+04:05:54 | INFO: Blender create Mesh node upper-right-canine
+04:05:54 | INFO: Blender create Mesh node upper-right-first-premolar
+04:05:54 | INFO: Blender create Mesh node upper-right-second-premolar
+04:05:54 | INFO: Blender create Mesh node upper-right-first-molar
+04:05:54 | INFO: Blender create Mesh node upper-right-second-molar
+04:05:54 | INFO: Blender create Mesh node upper-left-central-incisor
+04:05:54 | INFO: Blender create Mesh node upper-left-lateral-incisor
+04:05:54 | INFO: Blender create Mesh node upper-left-canine
+04:05:54 | INFO: Blender create Mesh node upper-left-first-premolar
+04:05:54 | INFO: Blender create Mesh node upper-left-second-premolar
+04:05:54 | INFO: Blender create Mesh node upper-left-first-molar
+04:05:54 | INFO: Blender create Mesh node upper-left-second-molar
+04:05:54 | INFO: Blender create Mesh node lower-left-central-incisor
+04:05:54 | INFO: Blender create Mesh node lower-left-lateral-incisor
+04:05:54 | INFO: Blender create Mesh node lower-left-canine
+04:05:54 | INFO: Blender create Mesh node lower-left-first-premolar
+04:05:54 | INFO: Blender create Mesh node lower-left-second-premolar
+04:05:54 | INFO: Blender create Mesh node lower-left-first-molar
+04:05:54 | INFO: Blender create Mesh node lower-left-second-molar
+04:05:54 | INFO: Blender create Mesh node lower-right-central-incisor
+04:05:54 | INFO: Blender create Mesh node lower-right-lateral-incisor
+04:05:54 | INFO: Blender create Mesh node lower-right-canine
+04:05:54 | INFO: Blender create Mesh node lower-right-first-premolar
+04:05:54 | INFO: Blender create Mesh node lower-right-second-premolar
+04:05:54 | INFO: Blender create Mesh node lower-right-first-molar
+04:05:54 | INFO: Blender create Mesh node lower-right-second-molar
+04:05:54 | INFO: glTF import finished in 0.31s
+04:05:55 | INFO: Data are loaded, start creating Blender stuff
+04:05:55 | INFO: Blender create Mesh node geometry_0
+04:05:55 | INFO: glTF import finished in 0.08s
+04:05:56 | INFO: Data are loaded, start creating Blender stuff
+04:05:56 | INFO: Blender create Mesh node geometry_0
+04:05:56 | INFO: glTF import finished in 0.08s
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.3\blender.shared\bf_intern_meshopt_bridge.dll
+04:05:57 | INFO: Starting glTF 2.0 export
+04:05:57 | INFO: Extracting primitive: Gingiva_upper_case0
+04:05:57 | INFO: Primitives created: 1
+04:05:57 | INFO: Finished glTF 2.0 export in 0.19129300117492676 s
+
+04:05:57 | INFO: Starting glTF 2.0 export
+04:05:57 | INFO: Extracting primitive: Gingiva_lower_case0
+04:05:57 | INFO: Primitives created: 1
+04:05:57 | INFO: Finished glTF 2.0 export in 0.1353893280029297 s
+00:27.406  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-frontal.png'
+00:36.109  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-frontal-gingiva-off.png'
+00:54.234  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-right.png'
+01:02.953  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-right-gingiva-off.png'
+01:19.468  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-left.png'
+01:36.875  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-oblique.png'
+01:45.531  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-oblique-gingiva-off.png'
+01:59.890  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-upper-occlusal.png'
+02:08.797  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-lower-occlusal.png'
+02:29.203  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\final-detail-12.png'
+
+Info: Saved as "D6D-3_Case0_Full_Arch_Gingiva_Master.blend"
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+04:08:26 | INFO: Data are loaded, start creating Blender stuff
+04:08:26 | INFO: Blender create Mesh node upper-right-central-incisor
+04:08:26 | INFO: Blender create Mesh node upper-right-lateral-incisor
+04:08:26 | INFO: Blender create Mesh node upper-right-canine
+04:08:26 | INFO: Blender create Mesh node upper-right-first-premolar
+04:08:26 | INFO: Blender create Mesh node upper-right-second-premolar
+04:08:26 | INFO: Blender create Mesh node upper-right-first-molar
+04:08:26 | INFO: Blender create Mesh node upper-right-second-molar
+04:08:26 | INFO: Blender create Mesh node upper-left-central-incisor
+04:08:26 | INFO: Blender create Mesh node upper-left-lateral-incisor
+04:08:26 | INFO: Blender create Mesh node upper-left-canine
+04:08:26 | INFO: Blender create Mesh node upper-left-first-premolar
+04:08:26 | INFO: Blender create Mesh node upper-left-second-premolar
+04:08:26 | INFO: Blender create Mesh node upper-left-first-molar
+04:08:26 | INFO: Blender create Mesh node upper-left-second-molar
+04:08:26 | INFO: Blender create Mesh node lower-left-central-incisor
+04:08:26 | INFO: Blender create Mesh node lower-left-lateral-incisor
+04:08:26 | INFO: Blender create Mesh node lower-left-canine
+04:08:26 | INFO: Blender create Mesh node lower-left-first-premolar
+04:08:26 | INFO: Blender create Mesh node lower-left-second-premolar
+04:08:27 | INFO: Blender create Mesh node lower-left-first-molar
+04:08:27 | INFO: Blender create Mesh node lower-left-second-molar
+04:08:27 | INFO: Blender create Mesh node lower-right-central-incisor
+04:08:27 | INFO: Blender create Mesh node lower-right-lateral-incisor
+04:08:27 | INFO: Blender create Mesh node lower-right-canine
+04:08:27 | INFO: Blender create Mesh node lower-right-first-premolar
+04:08:27 | INFO: Blender create Mesh node lower-right-second-premolar
+04:08:27 | INFO: Blender create Mesh node lower-right-first-molar
+04:08:27 | INFO: Blender create Mesh node lower-right-second-molar
+04:08:27 | INFO: glTF import finished in 0.38s
+04:08:28 | INFO: Data are loaded, start creating Blender stuff
+04:08:28 | INFO: Blender create Mesh node geometry_0
+04:08:28 | INFO: glTF import finished in 0.10s
+04:08:28 | INFO: Data are loaded, start creating Blender stuff
+04:08:28 | INFO: Blender create Mesh node geometry_0
+04:08:29 | INFO: glTF import finished in 0.08s
+04:08:29 | INFO: Data are loaded, start creating Blender stuff
+04:08:29 | INFO: Blender create Mesh node appliance_11_standard
+04:08:29 | INFO: Blender create Mesh node appliance_12_standard
+04:08:29 | INFO: Blender create Mesh node appliance_13_canineRight
+04:08:29 | INFO: Blender create Mesh node appliance_14_premolarRight
+04:08:29 | INFO: Blender create Mesh node appliance_15_premolarRight
+04:08:29 | INFO: Blender create Mesh node appliance_16_molarRight
+04:08:29 | INFO: Blender create Mesh node appliance_17_molarRight
+04:08:29 | INFO: Blender create Mesh node appliance_21_standard
+04:08:29 | INFO: Blender create Mesh node appliance_22_standard
+04:08:29 | INFO: Blender create Mesh node appliance_23_canineLeft
+04:08:29 | INFO: Blender create Mesh node appliance_24_premolarLeft
+04:08:29 | INFO: Blender create Mesh node appliance_25_premolarLeft
+04:08:29 | INFO: Blender create Mesh node appliance_26_molarLeft
+04:08:29 | INFO: Blender create Mesh node appliance_27_molarLeft
+04:08:29 | INFO: Blender create Mesh node archwire_upper
+04:08:29 | INFO: glTF import finished in 0.35s
+04:08:31 | INFO: Data are loaded, start creating Blender stuff
+04:08:31 | INFO: Blender create Mesh node appliance_31_standard
+04:08:31 | INFO: Blender create Mesh node appliance_32_standard
+04:08:31 | INFO: Blender create Mesh node appliance_33_canineRight
+04:08:31 | INFO: Blender create Mesh node appliance_34_premolarRight
+04:08:31 | INFO: Blender create Mesh node appliance_35_premolarRight
+04:08:31 | INFO: Blender create Mesh node appliance_36_molarRight
+04:08:31 | INFO: Blender create Mesh node appliance_37_molarRight
+04:08:31 | INFO: Blender create Mesh node appliance_41_standard
+04:08:31 | INFO: Blender create Mesh node appliance_42_standard
+04:08:31 | INFO: Blender create Mesh node appliance_43_canineLeft
+04:08:31 | INFO: Blender create Mesh node appliance_44_premolarLeft
+04:08:31 | INFO: Blender create Mesh node appliance_45_premolarLeft
+04:08:31 | INFO: Blender create Mesh node appliance_46_molarLeft
+04:08:31 | INFO: Blender create Mesh node appliance_47_molarLeft
+04:08:31 | INFO: Blender create Mesh node archwire_lower
+04:08:31 | INFO: glTF import finished in 0.32s
+00:32.547  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-frontal.png'
+00:51.750  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-right.png'
+01:10.813  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-left.png'
+01:31.985  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-oblique.png'
+01:49.828  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-upper-occlusal.png'
+02:00.953  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-lower-occlusal.png'
+02:20.016  render           | Saved: 'C:\outputs\d6d-3-full-arch-gingiva\case0\renders\appliances-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+{
+ "overall_passed": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": true,
+ "coverage_continuity": true,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": false,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": false,
+ "opposing_arch": true,
+ "appliance_clearance": true
+}
+uncovered_14 7 [{'angle_from_facial_deg': 159.7, 't_OG': 0.722, 'bin_margin_t_OG': 0.685, 'local_margin_t_OG': 0.726, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 164.7, 't_OG': 0.781, 'bin_margin_t_OG': 0.745, 'local_margin_t_OG': 0.793, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 169.4, 't_OG': 0.82, 'bin_margin_t_OG': 0.795, 'local_margin_t_OG': 0.826, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 154.4, 't_OG': 0.671, 'bin_margin_t_OG': 0.649, 'local_margin_t_OG': 0.678, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_13 2 [{'angle_from_facial_deg': -149.9, 't_OG': 0.675, 'bin_margin_t_OG': 0.649, 'local_margin_t_OG': 0.684, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -148.7, 't_OG': 0.671, 'bin_margin_t_OG': 0.649, 'local_margin_t_OG': 0.666, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_12 1 [{'angle_from_facial_deg': 129.6, 't_OG': 0.615, 'bin_margin_t_OG': 0.59, 'local_margin_t_OG': 0.624, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_21 3 [{'angle_from_facial_deg': -84.9, 't_OG': 0.562, 'bin_margin_t_OG': 0.537, 'local_margin_t_OG': 0.568, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -60.8, 't_OG': 0.572, 'bin_margin_t_OG': 0.55, 'local_margin_t_OG': 0.579, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 80.0, 't_OG': 0.653, 'bin_margin_t_OG': 0.63, 'local_margin_t_OG': 0.655, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_25 2 [{'angle_from_facial_deg': -139.7, 't_OG': 0.641, 'bin_margin_t_OG': 0.615, 'local_margin_t_OG': 0.658, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -134.8, 't_OG': 0.606, 'bin_margin_t_OG': 0.586, 'local_margin_t_OG': 0.608, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_27 1 [{'angle_from_facial_deg': -154.0, 't_OG': 0.682, 'bin_margin_t_OG': 0.661, 'local_margin_t_OG': 0.705, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+biting_side_16 1 [{'angle_from_facial_deg': 22.5, 't_OG': 0.94, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.029}]
+biting_side_15 4 [{'angle_from_facial_deg': 96.3, 't_OG': 0.562, 'below_margin_OG': 0.032, 'dist_to_crown_OG': 0.09}, {'angle_from_facial_deg': 97.4, 't_OG': 0.558, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.095}, {'angle_from_facial_deg': 98.0, 't_OG': 0.559, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.088}, {'angle_from_facial_deg': 98.3, 't_OG': 0.56, 'below_margin_OG': 0.034, 'dist_to_crown_OG': 0.11}]
+biting_side_13 8 [{'angle_from_facial_deg': -67.9, 't_OG': 0.801, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.142}, {'angle_from_facial_deg': -74.1, 't_OG': 0.793, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.123}, {'angle_from_facial_deg': -75.0, 't_OG': 0.782, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.119}, {'angle_from_facial_deg': -77.2, 't_OG': 0.784, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.114}]
+biting_side_11 2 [{'angle_from_facial_deg': -24.6, 't_OG': 0.928, 'below_margin_OG': 0.042, 'dist_to_crown_OG': 0.023}, {'angle_from_facial_deg': -22.4, 't_OG': 0.937, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.047}]
+biting_side_22 4 [{'angle_from_facial_deg': 69.5, 't_OG': 0.643, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.064}, {'angle_from_facial_deg': 59.8, 't_OG': 0.713, 'below_margin_OG': 0.054, 'dist_to_crown_OG': 0.121}, {'angle_from_facial_deg': 57.9, 't_OG': 0.734, 'below_margin_OG': 0.032, 'dist_to_crown_OG': 0.132}, {'angle_from_facial_deg': 57.1, 't_OG': 0.729, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.142}]
+biting_side_24 5 [{'angle_from_facial_deg': -115.1, 't_OG': 0.48, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.046}, {'angle_from_facial_deg': -114.5, 't_OG': 0.48, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.035}, {'angle_from_facial_deg': -113.6, 't_OG': 0.479, 'below_margin_OG': 0.038, 'dist_to_crown_OG': 0.042}, {'angle_from_facial_deg': -112.3, 't_OG': 0.484, 'below_margin_OG': 0.034, 'dist_to_crown_OG': 0.038}]
+biting_side_26 3 [{'angle_from_facial_deg': -64.6, 't_OG': 0.87, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.125}, {'angle_from_facial_deg': -58.3, 't_OG': 0.886, 'below_margin_OG': 0.037, 'dist_to_crown_OG': 0.223}, {'angle_from_facial_deg': -9.1, 't_OG': 0.971, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.015}]
+margin_seal_and_alignment {"17": {"median_OG": 0.0165, "p95_OG": 0.0342}, "16": {"median_OG": 0.0154, "p95_OG": 0.0288}, "15": {"median_OG": 0.0144, "p95_OG": 0.0218}, "14": {"median_OG": 0.0137, "p95_OG": 0.0319}, "13": {"median_OG": 0.0108, "p95_OG": 0.0227}, "12": {"median_OG": 0.0112, "p95_OG": 0.0197}, "11": {"median_OG": 0.0093, "p95_OG": 0.0175}, "21": {"median_OG": 0.0111, "p95_OG": 0.0194}, "22": {"median_OG": 0.0102, "p95_OG": 0.019}, "23": {"median_OG": 0.0106, "p95_OG": 0.0173}, "24": {"median_OG": 0.0142, "p95_OG": 0.0228}, "25": {"median_OG": 0.0149, "p95_OG": 0.0262}, "26": {"median_OG": 0.0203, "p95_OG": 0.0372}, "27": {"median_OG": 0.0197, "p95_OG": 0.0353}}
+facial_coverage {"17": {"median_OG": 0.0739, "min_max_OG": [0.0672, 0.0898]}, "16": {"median_OG": 0.0525, "min_max_OG": [0.038, 0.0622]}, "15": {"median_OG": 0.0768, "min_max_OG": [0.0636, 0.0871]}, "14": {"median_OG": 0.0851, "min_max_OG": [0.081, 0.0904]}, "13": {"median_OG": 0.0611, "min_max_OG": [0.0439, 0.0787]}, "12": {"median_OG": 0.0745, "min_max_OG": [0.0671, 0.0863]}, "11": {"median_OG": 0.0704, "min_max_OG": [0.0589, 0.1104]}, "21": {"median_OG": 0.089, "min_max_OG": [0.0665, 0.1231]}, "22": {"median_OG": 0.0787, "min_max_OG": [0.0612, 0.0863]}, "23": {"median_OG": 0.0754, "min_max_OG": [0.0492, 0.0985]}, "24": {"median_OG": 0.0621, "min_max_OG": [0.0526, 0.0709]}, "25": {"median_OG": 0.0623, "min_max_OG": [0.0396, 0.0683]}, "26": {"median_OG": 0.0823, "min_max_OG": [0.0577, 0.0936]}, "27": {"median_OG": 0.0472, "min_max_OG": [0.0392, 0.0608]}}
+no_tissue_on_biting_side {"17": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "16": {"vertices": 1, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0325}, "15": {"vertices": 4, "interproximal": 4, "worst_incisal_of_margin_OG": 0.036}, "14": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "13": {"vertices": 8, "interproximal": 6, "worst_incisal_of_margin_OG": 0.0399}, "12": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "11": {"vertices": 2, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0418}, "21": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "22": {"vertices": 4, "interproximal": 4, "worst_incisal_of_margin_OG": 0.0535}, "23": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "24": {"vertices": 5, "interproximal": 5, "worst_incisal_of_margin_OG": 0.0384}, "25": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "26": {"vertices": 3, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0365}, "27": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}}
+papilla_tips {"17-16": {"contact_gap": 0.1176, "contact_gap_OG": 0.0247, "tip_above_contact_OG": 0.5829, "cervical_line_above_contact_OG": 0.8956, "between_contact_and_cervical_line": true}, "16-15": {"contact_gap": 0.4178, "contact_gap_OG": 0.0773, "tip_above_contact_OG": 0.4099, "cervical_line_above_contact_OG": 0.7559, "between_contact_and_cervical_line": true}, "15-14": {"contact_gap": 0.2896, "contact_gap_OG": 0.0504, "tip_above_contact_OG": 0.2911, "cervical_line_above_contact_OG": 0.6697, "between_contact_and_cervical_line": true}, "14-13": {"contact_gap": 0.0108, "contact_gap_OG": 0.0015, "tip_above_contact_OG": 0.1726, "cervical_line_above_contact_OG": 0.5736, "between_contact_and_cervical_line": true}, "13-12": {"contact_gap": 0.8229, "contact_gap_OG": 0.1044, "tip_above_contact_OG": 0.0989, "cervical_line_above_contact_OG": 0.5547, "between_contact_and_cervical_line": true}, "12-11": {"contact_gap": 0.0111, "contact_gap_OG": 0.0014, "tip_above_contact_OG": 0.1465, "cervical_line_above_contact_OG": 0.5962, "between_contact_and_cervical_line": true}, "11-21": {"contact_gap": 0.0169, "contact_gap_OG": 0.002, "tip_above_contact_OG": 0.2265, "cervical_line_above_contact_OG": 0.6255, "between_contact_and_cervical_line": true}, "21-22": {"contact_gap": 0.0135, "contact_gap_OG": 0.0017, "tip_above_contact_OG": 0.165, "cervical_line_above_contact_OG": 0.6033, "between_contact_and_cervical_line": true}, "22-23": {"contact_gap": 0.003, "contact_gap_OG": 0.0004, "tip_above_contact_OG": 0.1
+== validation-upper.json case 0 upper: overall False
+  FAIL margin_seal_and_alignment: {"17": 0.0342, "16": 0.0288, "15": 0.0218, "14": 0.0319, "13": 0.0227, "24": 0.0228, "25": 0.0262, "26": 0.0372, "27": 0.0353}
+  FAIL facial_coverage: {"27": 0.0472}
+  FAIL no_tissue_on_biting_side: {"16": [1, 0.0325], "15": [4, 0.036], "13": [8, 0.0399], "11": [2, 0.0418], "22": [4, 0.0535], "24": [5, 0.0384], "26": [3, 0.0365]}
+  FAIL papilla_tips: {"26-27": [null, 0.9749]}
+{
+ "overall_passed": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": false,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": true,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": true,
+ "opposing_arch": true,
+ "appliance_clearance": true
+}
+uncovered_47 9 [{'angle_from_facial_deg': 156.8, 't_OG': 0.824, 'bin_margin_t_OG': inf, 'local_margin_t_OG': inf, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': 123.3, 't_OG': 0.887, 'bin_margin_t_OG': inf, 'local_margin_t_OG': inf, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': -143.7, 't_OG': 0.656, 'bin_margin_t_OG': 0.633, 'local_margin_t_OG': 0.677, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 124.5, 't_OG': 0.899, 'bin_margin_t_OG': inf, 'local_margin_t_OG': 0.912, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}]
+uncovered_44 17 [{'angle_from_facial_deg': -171.5, 't_OG': 0.705, 'bin_margin_t_OG': 0.684, 'local_margin_t_OG': 0.684, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -169.8, 't_OG': 0.644, 'bin_margin_t_OG': 0.547, 'local_margin_t_OG': 0.65, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -169.2, 't_OG': 0.597, 'bin_margin_t_OG': 0.547, 'local_margin_t_OG': 0.617, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -168.8, 't_OG': 0.578, 'bin_margin_t_OG': 0.547, 'local_margin_t_OG': 0.601, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_43 3 [{'angle_from_facial_deg': -85.5, 't_OG': 0.511, 'bin_margin_t_OG': 0.488, 'local_margin_t_OG': 0.52, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -119.4, 't_OG': 0.547, 'bin_margin_t_OG': 0.522, 'local_margin_t_OG': 0.546, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -114.5, 't_OG': 0.509, 'bin_margin_t_OG': 0.487, 'local_margin_t_OG': 0.522, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_42 4 [{'angle_from_facial_deg': -55.6, 't_OG': 0.546, 'bin_margin_t_OG': 0.523, 'local_margin_t_OG': 0.557, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -41.0, 't_OG': 0.7, 'bin_margin_t_OG': 0.676, 'local_margin_t_OG': 0.696, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -26.0, 't_OG': 0.825, 'bin_margin_t_OG': 0.805, 'local_margin_t_OG': 0.821, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -40.1, 't_OG': 0.709, 'bin_margin_t_OG': 0.676, 'local_margin_t_OG': 0.721, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_41 9 [{'angle_from_facial_deg': 46.1, 't_OG': 0.655, 'bin_margin_t_OG': 0.634, 'local_margin_t_OG': 0.662, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 42.3, 't_OG': 0.712, 'bin_margin_t_OG': 0.688, 'local_margin_t_OG': 0.717, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 40.5, 't_OG': 0.714, 'bin_margin_t_OG': 0.688, 'local_margin_t_OG': 0.748, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 41.6, 't_OG': 0.72, 'bin_margin_t_OG': 0.688, 'local_margin_t_OG': 0.733, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_31 4 [{'angle_from_facial_deg': -75.2, 't_OG': 0.632, 'bin_margin_t_OG': 0.611, 'local_margin_t_OG': 0.639, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -10.7, 't_OG': 0.929, 'bin_margin_t_OG': 0.903, 'local_margin_t_OG': 0.903, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -11.3, 't_OG': 0.934, 'bin_margin_t_OG': 0.903, 'local_margin_t_OG': 0.903, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -15.0, 't_OG': 0.927, 'bin_margin_t_OG': 0.903, 'local_margin_t_OG': 0.938, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_32 4 [{'angle_from_facial_deg': 114.7, 't_OG': 0.576, 'bin_margin_t_OG': 0.552, 'local_margin_t_OG': 0.589, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 75.3, 't_OG': 0.568, 'bin_margin_t_OG': 0.535, 'local_margin_t_OG': 0.561, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 104.9, 't_OG': 0.51, 'bin_margin_t_OG': 0.487, 'local_margin_t_OG': 0.52, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 60.1, 't_OG': 0.681, 'bin_margin_t_OG': 0.66, 'local_margin_t_OG': 0.681, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_33 2 [{'angle_from_facial_deg': 75.5, 't_OG': 0.637, 'bin_margin_t_OG': 0.616, 'local_margin_t_OG': 0.647, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -75.1, 't_OG': 0.745, 'bin_margin_t_OG': 0.725, 'local_margin_t_OG': 0.759, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_34 1 [{'angle_from_facial_deg': -85.4, 't_OG': 0.655, 'bin_margin_t_OG': 0.633, 'local_margin_t_OG': 0.653, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_36 3 [{'angle_from_facial_deg': -96.6, 't_OG': 0.498, 'bin_margin_t_OG': 0.478, 'local_margin_t_OG': 0.508, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -124.6, 't_OG': 0.536, 'bin_margin_t_OG': 0.509, 'local_margin_t_OG': 0.537, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -80.6, 't_OG': 0.618, 'bin_margin_t_OG': 0.598, 'local_margin_t_OG': 0.646, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_37 2 [{'angle_from_facial_deg': -134.9, 't_OG': 0.859, 'bin_margin_t_OG': 0.874, 'local_margin_t_OG': 0.882, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}, {'angle_from_facial_deg': -134.1, 't_OG': 0.851, 'bin_margin_t_OG': 0.874, 'local_margin_t_OG': 0.882, 'hole_local': False, 'hole_binned_5deg': False, 'dome': True}]
+biting_side_47 11 [{'angle_from_facial_deg': -22.4, 't_OG': 0.933, 'below_margin_OG': 0.05, 'dist_to_crown_OG': 0.027}, {'angle_from_facial_deg': 135.4, 't_OG': 0.901, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.029}, {'angle_from_facial_deg': 146.0, 't_OG': 0.932, 'below_margin_OG': 0.048, 'dist_to_crown_OG': 0.125}, {'angle_from_facial_deg': 148.7, 't_OG': 0.906, 'below_margin_OG': 0.075, 'dist_to_crown_OG': 0.067}]
+biting_side_46 11 [{'angle_from_facial_deg': 78.1, 't_OG': 0.639, 'below_margin_OG': 0.048, 'dist_to_crown_OG': 0.231}, {'angle_from_facial_deg': 78.1, 't_OG': 0.657, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.238}, {'angle_from_facial_deg': 83.8, 't_OG': 0.609, 'below_margin_OG': 0.038, 'dist_to_crown_OG': 0.198}, {'angle_from_facial_deg': 87.4, 't_OG': 0.601, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.187}]
+biting_side_44 8 [{'angle_from_facial_deg': 114.8, 't_OG': 0.581, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.119}, {'angle_from_facial_deg': 116.6, 't_OG': 0.576, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.112}, {'angle_from_facial_deg': 118.5, 't_OG': 0.575, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.109}, {'angle_from_facial_deg': 120.3, 't_OG': 0.58, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.125}]
+biting_side_43 15 [{'angle_from_facial_deg': 27.9, 't_OG': 0.881, 'below_margin_OG': 0.04, 'dist_to_crown_OG': 0.175}, {'angle_from_facial_deg': 40.1, 't_OG': 0.852, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.137}, {'angle_from_facial_deg': 34.9, 't_OG': 0.859, 'below_margin_OG': 0.044, 'dist_to_crown_OG': 0.15}, {'angle_from_facial_deg': 44.5, 't_OG': 0.853, 'below_margin_OG': 0.034, 'dist_to_crown_OG': 0.128}]
+biting_side_33 2 [{'angle_from_facial_deg': -70.0, 't_OG': 0.759, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.135}, {'angle_from_facial_deg': -67.3, 't_OG': 0.759, 'below_margin_OG': 0.035, 'dist_to_crown_OG': 0.15}]
+biting_side_34 1 [{'angle_from_facial_deg': 135.1, 't_OG': 0.642, 'below_margin_OG': 0.045, 'dist_to_crown_OG': 0.137}]
+biting_side_35 6 [{'angle_from_facial_deg': 174.4, 't_OG': 0.864, 'below_margin_OG': 0.03, 'dist_to_crown_OG': 0.009}, {'angle_from_facial_deg': -84.2, 't_OG': 0.839, 'below_margin_OG': 0.038, 'dist_to_crown_OG': 0.02}, {'angle_from_facial_deg': -83.3, 't_OG': 0.84, 'below_margin_OG': 0.036, 'dist_to_crown_OG': 0.123}, {'angle_from_facial_deg': -48.4, 't_OG': 0.929, 'below_margin_OG': 0.042, 'dist_to_crown_OG': 0.035}]
+biting_side_36 6 [{'angle_from_facial_deg': -110.8, 't_OG': 0.401, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.22}, {'angle_from_facial_deg': -108.9, 't_OG': 0.399, 'below_margin_OG': 0.039, 'dist_to_crown_OG': 0.219}, {'angle_from_facial_deg': -109.5, 't_OG': 0.405, 'below_margin_OG': 0.033, 'dist_to_crown_OG': 0.135}, {'angle_from_facial_deg': -108.7, 't_OG': 0.407, 'below_margin_OG': 0.031, 'dist_to_crown_OG': 0.119}]
+coverage_continuity {"47": 0.0, "46": 0.0, "45": 0.0, "44": 0.00051, "43": 0.0, "42": 0.0, "41": 0.0, "31": 0.00069, "32": 0.0, "33": 0.0, "34": 0.0, "35": 0.0, "36": 0.0, "37": 0.0}
+margin_seal_and_alignment {"47": {"median_OG": 0.015, "p95_OG": 0.0545}, "46": {"median_OG": 0.011, "p95_OG": 0.0208}, "45": {"median_OG": 0.0108, "p95_OG": 0.0177}, "44": {"median_OG": 0.0094, "p95_OG": 0.0157}, "43": {"median_OG": 0.0076, "p95_OG": 0.0135}, "42": {"median_OG": 0.0082, "p95_OG": 0.0163}, "41": {"median_OG": 0.0081, "p95_OG": 0.0144}, "31": {"median_OG": 0.0069, "p95_OG": 0.0138}, "32": {"median_OG": 0.0086, "p95_OG": 0.014}, "33": {"median_OG": 0.0076, "p95_OG": 0.0135}, "34": {"median_OG": 0.0088, "p95_OG": 0.0196}, "35": {"median_OG": 0.0128, "p95_OG": 0.024}, "36": {"median_OG": 0.014, "p95_OG": 0.0259}, "37": {"median_OG": 0.0135, "p95_OG": 0.0284}}
+no_tissue_on_biting_side {"47": {"vertices": 11, "interproximal": 3, "worst_incisal_of_margin_OG": 0.0747}, "46": {"vertices": 11, "interproximal": 6, "worst_incisal_of_margin_OG": 0.0481}, "45": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "44": {"vertices": 8, "interproximal": 5, "worst_incisal_of_margin_OG": 0.0446}, "43": {"vertices": 15, "interproximal": 13, "worst_incisal_of_margin_OG": 0.0546}, "42": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "41": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "31": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "32": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}, "33": {"vertices": 2, "interproximal": 2, "worst_incisal_of_margin_OG": 0.0348}, "34": {"vertices": 1, "interproximal": 1, "worst_incisal_of_margin_OG": 0.0446}, "35": {"vertices": 6, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0424}, "36": {"vertices": 6, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0393}, "37": {"vertices": 0, "interproximal": 0, "worst_incisal_of_margin_OG": 0.0}}
+== validation-lower.json case 0 lower: overall False
+  FAIL dome_concealment: {"47": 5, "37": 2}
+  FAIL coverage_continuity: {"44": 1, "31": 2}
+  FAIL margin_seal_and_alignment: {"47": 0.0545, "46": 0.0208, "35": 0.024, "36": 0.0259, "37": 0.0284}
+  FAIL no_tissue_on_biting_side: {"47": [11, 0.0747], "46": [11, 0.0481], "44": [8, 0.0446], "43": [15, 0.0546], "33": [2, 0.0348], "34": [1, 0.0446], "35": [6, 0.0424], "36": [6, 0.0393]}
