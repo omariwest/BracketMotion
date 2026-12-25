@@ -13,3 +13,4 @@ reconstruction/.pytest_cache/
 # Blender automatic backups and generator scratch space
 *.blend1
 reconstruction/outputs/**/_work/
+reconstruction/gingiva/__pycache__/

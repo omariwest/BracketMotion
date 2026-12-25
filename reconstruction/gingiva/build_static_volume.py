@@ -38,25 +38,24 @@ from scipy.interpolate import CubicSpline
 from scipy.spatial import cKDTree
 from skimage.measure import marching_cubes
 
-HERE = Path(__file__).resolve().parent
-ROOT = HERE.parents[1]
-CROWN_GLB = ROOT / "public/appliance-preview/case1.glb"
-FRAMES = ROOT / "public/appliance-preview/case1.appliance-frames.json"
-WORK = ROOT / "reconstruction/outputs/d6d-1r-static-gingiva/_work"
+from scipy.ndimage import map_coordinates
 
-SEGMENT = ("13", "12", "11", "21", "22", "23")
-NEIGHBOURS = ("14", "24")  # distance obstacles for the distal half-papillae only
+from gingiva_common import NEIGHBOURS, SEGMENT, case_paths
+from gingiva_common import load_crowns as _load_case_crowns
+
+# Set by main() from --case; the generator is otherwise identical for every case.
+CROWN_GLB = FRAMES = WORK = None
 PAIRS = (("14", "13"), ("13", "12"), ("12", "11"), ("11", "21"), ("21", "22"), ("22", "23"), ("23", "24"))
-NODE = {
-    "11": "upper-right-central-incisor", "12": "upper-right-lateral-incisor", "13": "upper-right-canine",
-    "14": "upper-right-first-premolar", "21": "upper-left-central-incisor", "22": "upper-left-lateral-incisor",
-    "23": "upper-left-canine", "24": "upper-left-first-premolar",
-}
+CASE = None
 
 # Anatomical parameters: fractions of each tooth's O->G length unless noted.
 P = {
     "voxel_fraction_of_mean_OG": 0.0125,
     "facial_zenith_tau": 0.94,           # facial margin height measured from O along O->G
+    # D6D-2: the facial zenith also keeps the covered cervical band of each crown
+    # (dome extremity to margin) within a natural range, so long artificial domes
+    # (e.g. laterals) do not make the tissue creep incisally.
+    "facial_cover_range": [0.06, 0.10],  # design band; the measured cover runs ~0.02-0.03 higher (rounded margin, scallop)
     "zenith_distal_shift_deg": {"11": 9, "21": 9, "13": 8, "23": 8, "12": 3, "22": 3},
     "dome_clearance": 0.05,              # margin always this far incisal of the crown's dome
     "palatal_margin_drop": 0.06,         # palatal margin below the palatal dome extremity
@@ -72,14 +71,32 @@ P = {
     "papilla_facial_offset": 0.05,      # papilla face relative to the crowns' facial chord
     "papilla_palatal_offset": 0.07,
     "papilla_bulge": 0.095,              # convex fullness at the embrasure centre, mid-height
-    "papilla_tip_rounding": 0.05,
+    "papilla_tip_rounding": 0.06,
+    "papilla_tip_exponent": 1.5,         # <2: a gently pointed (not flat) papilla tip
+    "papilla_tip_halfwidth": 0.06,
     "papilla_apical_limit": 0.18,        # wedge ends this far above the cervical line
-    "root_scale": 0.92,
+    "papilla_apical_draw_in": 0.6,       # inward slope of the papilla faces apical of the cervical line
+    "papilla_edge_round": 0.06,
+    # D6D-2: tissue may exist at distance d outside a crown only gingival of the
+    # margin by slope*d, so every margin is a thin edge from which the surface
+    # rises; no flat ledges or overhanging shelves on the biting side.
+    "margin_cone_slope": 0.5,
+    "margin_cone_offset": 0.045,         # rolled free margin keeps about this thickness before the cone applies
+    # D6D-2: the alveolar volume is recessed at the margin and grows smoothly to its
+    # full eminence over this height, so the free and attached gingiva (collar)
+    # define the margin and no step or horizontal ridge appears where bone begins.
+    "alveolus_taper_depth": 0.16,
+    "alveolus_taper_height": 0.50,
+    "root_scale": {"13": 0.98, "23": 0.98, "default": 0.84},
     "root_length": {"13": 1.9, "23": 1.9, "default": 1.55},
     "root_taper": 0.5,
     "root_palatal_tilt": 0.22,           # alveolar facial plate converges palatally toward the apex
-    "root_cover_facial": 0.085,
+    "root_cover_facial": {"13": 0.05, "23": 0.05, "default": 0.05},
     "root_cover_palatal": 0.20,
+    "mucosa_relief_amplitude": 0.012,    # low, irregular relief of the alveolar mucosa (fraction of mean O->G)
+    "mucosa_relief_spacing": 0.42,
+    "mucosa_relief_start_above_margin": 0.30,
+    "mucosa_relief_seed": 20261225,
     "palate_rise": 0.95,
     "palate_lambda": 0.55,
     "palate_band": 0.30,                 # facial limit of the palatal field, buried inside crowns and collars
@@ -96,7 +113,7 @@ P = {
     "base_height_above_G": 0.75,
     "palatal_extent_behind_canines": 0.95,
     "k_collar_papilla": 0.10,
-    "k_alveolus": 0.45,
+    "k_alveolus": 0.40,
     "k_palate": 0.38,
     "margin_round": 0.05,
     "trim_round": 0.06,
@@ -114,19 +131,19 @@ def smax(a, b, k):
 
 
 def load_crowns():
-    scene = trimesh.load(CROWN_GLB, force="scene")
-    meshes = {}
-    for node in scene.graph.nodes_geometry:
-        transform, name = scene.graph[node]
-        fdi = next((f for f, n in NODE.items() if n == node), None)
-        if fdi:
-            mesh = scene.geometry[name].copy()
-            mesh.apply_transform(transform)
-            meshes[fdi] = mesh
-    missing = set(SEGMENT + NEIGHBOURS) - set(meshes)
-    if missing:
-        raise RuntimeError(f"Crowns missing from {CROWN_GLB.name}: {sorted(missing)}")
-    return meshes
+    return _load_case_crowns(CASE, SEGMENT + NEIGHBOURS)
+
+
+def value_noise(pts, spacing, seed):
+    """Deterministic smooth noise in [-1, 1]: cubic interpolation of a seeded lattice."""
+    lo = pts.min(axis=0) - 2 * spacing
+    coords = ((pts - lo) / spacing).T
+    shape = np.ceil((pts.max(axis=0) - lo) / spacing).astype(int) + 4
+    lattice = np.random.default_rng(seed).uniform(-1, 1, size=shape)
+    out = np.empty(len(pts))
+    for s in range(0, len(pts), 2_000_000):
+        out[s:s + 2_000_000] = map_coordinates(lattice, coords[:, s:s + 2_000_000], order=3, mode="nearest")
+    return out / 0.55  # cubic interpolation of uniform values has std ~0.3: rescale to ~[-1, 1]
 
 
 def tooth_frames(meshes, frames):
@@ -241,7 +258,10 @@ def margin_profile(teeth, fdi, embrasures):
         return float(np.interp(phi, np.linspace(-np.pi, np.pi, 72, endpoint=False), T["t_ext"], period=2 * np.pi))
     zen_phi = zen_dir * shift
     pal_phi = np.pi
-    zen_t = min(P["facial_zenith_tau"] * h, ext_at(zen_phi) - P["dome_clearance"] * h)
+    cov_lo, cov_hi = P["facial_cover_range"]
+    zen_ext = ext_at(zen_phi)
+    zen_t = zen_ext - float(np.clip(zen_ext - P["facial_zenith_tau"] * h, cov_lo * h, cov_hi * h))
+    zen_t = min(zen_t, zen_ext - P["dome_clearance"] * h)
     pal_t = ext_at(pal_phi) - (P["dome_clearance"] + P["palatal_margin_drop"]) * h
     nodes = sorted([(zen_phi, zen_t, "valley"), (np.pi - 1e-6, pal_t, "valley"), (-np.pi + 1e-6, pal_t, "valley")]
                    + [(a, t, "tip") for a, t, _ in tip_angles])
@@ -277,7 +297,11 @@ def main():
     ap.add_argument("--voxel", type=float, default=P["voxel_fraction_of_mean_OG"],
                     help="voxel size as a fraction of mean O->G (coarser for iteration)")
     ap.add_argument("--debug-skip", default="", help="comma list of primitives to omit (diagnostics only)")
+    ap.add_argument("--case", default="1", choices=("0", "1"))
     args = ap.parse_args()
+    global CROWN_GLB, FRAMES, WORK, CASE
+    paths = case_paths(args.case)
+    CASE, CROWN_GLB, FRAMES, WORK = args.case, paths["crown_glb"], paths["frames"], paths["work"]
     P["voxel_fraction_of_mean_OG"] = args.voxel
     skip = set(filter(None, args.debug_skip.split(",")))
     log("start")
@@ -327,8 +351,8 @@ def main():
         log(f"crown sdf {fdi}")
     # ---- per-tooth margin field, collars, roots --------------------------------
     dmin = np.min(np.stack([np.maximum(sdf[f], 0) for f in SEGMENT]), axis=0)
-    wsum = np.zeros(n, np.float32); cut = np.zeros(n, np.float32); mgj = np.zeros(n, np.float32)
-    rel_margin = {}
+    wsum = np.zeros(n, np.float32); cut = np.zeros(n, np.float32)
+    hsum = np.zeros(n, np.float32); fsum = np.zeros(n, np.float32); asum = np.zeros(n, np.float32)
     collar = np.full(n, 1e3, np.float32); alveolus = np.full(n, 1e3, np.float32)
     for fdi in SEGMENT:
         T = teeth[fdi]; h = T["h"]
@@ -338,13 +362,14 @@ def main():
         phis, prof, _ = margins[fdi]
         M = np.interp(phi, phis, prof, period=2 * np.pi)
         above = t - M  # height above this tooth's margin
-        rel_margin[fdi] = above
         w = np.exp(-(np.maximum(sdf[fdi], 0) - dmin) / (P["blend_sigma"] * h)).astype(np.float32)
         wsum += w; cut += w * (M - t).astype(np.float32)
-        # mucogingival junction: a quiet line roughly parallel to the cervical line
-        mgj_line = h + P["mgj_height_above_cervical_line"] * h
+        # blended fields: normalised height above the cervical line, facial-ness and
+        # height above the margin (for the mucogingival line and the mucosal relief)
         facial = np.clip((rel @ T["f"]) / (T["a_f"] + 0.2 * h), 0, 1)
-        mgj += w * (P["mgj_depth"] * h * facial * np.exp(-((t - mgj_line) / (P["mgj_width"] * h)) ** 2)).astype(np.float32)
+        hsum += w * ((t - h) / h).astype(np.float32)
+        fsum += w * facial.astype(np.float32)
+        asum += w * (above / h).astype(np.float32)
         ramp = np.clip(above / (P["collar_ramp"] * h), 0, 1)
         ramp = 1 - (1 - ramp) ** 3  # convex: a rolled, not wedge-shaped, free margin
         thick = (P["collar_edge_thickness"] + (P["collar_full_thickness"] - P["collar_edge_thickness"]) * ramp) * h
@@ -356,7 +381,8 @@ def main():
         fr_ = T["f"] - T["f"].dot(ur) * ur; fr_ /= np.linalg.norm(fr_)
         s = rel @ ur
         k = 1 - P["root_taper"] * np.clip(s / L, 0, 1)
-        am, af = P["root_scale"] * T["a_m"] * k, P["root_scale"] * T["a_f"] * k
+        rs = P["root_scale"].get(fdi, P["root_scale"]["default"])
+        am, af = rs * T["a_m"] * k, rs * T["a_f"] * k
         fx = rel @ fr_
         rr = np.sqrt(((rel @ T["m"]) / am) ** 2 + (fx / af) ** 2)
         root = (rr - 1) * np.minimum(am, af)
@@ -364,9 +390,29 @@ def main():
         # facial-to-palatal cover thickness changes smoothly around the root (no step)
         blend = np.clip(0.5 + fx / (2.0 * af), 0, 1)
         blend = blend * blend * (3 - 2 * blend)
-        cover = (P["root_cover_palatal"] + (P["root_cover_facial"] - P["root_cover_palatal"]) * blend) * h
-        alveolus = smin(alveolus, (root - cover).astype(np.float32), P["k_alveolus"] * h_mean)
-    cut /= np.maximum(wsum, 1e-9); mgj /= np.maximum(wsum, 1e-9)
+        cf = P["root_cover_facial"].get(fdi, P["root_cover_facial"]["default"])
+        cover = (P["root_cover_palatal"] + (cf - P["root_cover_palatal"]) * blend) * h
+        # the alveolar volume is recessed at this tooth's margin and grows smoothly apically
+        xs_ = np.clip(above / (P["alveolus_taper_height"] * h), 0, 1)
+        recess = P["alveolus_taper_depth"] * h * (1 - xs_ * xs_ * (3 - 2 * xs_))
+        root = root - cover + recess
+        alveolus = smin(alveolus, root.astype(np.float32), P["k_alveolus"] * h_mean)
+    wsafe = np.maximum(wsum, 1e-9)
+    cut /= wsafe; H = hsum / wsafe; facial_b = fsum / wsafe; above_b = asum / wsafe
+    # mucogingival junction: a quiet line at a smooth blended height above the cervical line
+    mgj = (P["mgj_depth"] * h_mean * facial_b
+           * np.exp(-((H - P["mgj_height_above_cervical_line"]) / P["mgj_width"]) ** 2)).astype(np.float32)
+    # irregular low relief of the alveolar mucosa (facial, apical of the attached gingiva)
+    s0 = P["mucosa_relief_start_above_margin"]
+    fade = np.clip((above_b - s0) / 0.25, 0, 1)
+    fade = fade * fade * (3 - 2 * fade)
+    relief_m = (P["mucosa_relief_amplitude"] * h_mean * facial_b * fade
+                * value_noise(PTS, P["mucosa_relief_spacing"] * h_mean, P["mucosa_relief_seed"])).astype(np.float32)
+    # thin-edge margin: the cut rises with distance outside the nearest crown
+    d_off = P["margin_cone_offset"] * h_mean
+    xh = dmin - d_off
+    cone = 0.5 * (xh + np.sqrt(xh * xh + (0.03 * h_mean) ** 2))  # smooth hinge: no crease where the cone starts
+    cut = (cut + P["margin_cone_slope"] * cone).astype(np.float32)
     log("margin field, collars, alveolus")
 
     # ---- papillae: interdental wedge bounded by measured facial/palatal chords ---
@@ -385,16 +431,20 @@ def main():
         s_cerv = (0.5 * (teeth[a]["G"] + teeth[b]["G"]) - e["contact"]) @ e["u"]
         v = np.clip((s - s_tip) / max(s_cerv - s_tip, 1e-6), 0, 1)
         full = (1 - x * x) * np.sin(np.pi * np.clip(0.15 + 0.85 * v, 0, 1)) ** 0.6  # fullest mid-height
-        fac = fac + (P["papilla_facial_offset"] + P["papilla_bulge"] * full) * e["h"]
-        pal = pal - (P["papilla_palatal_offset"] + P["papilla_bulge"] * full) * e["h"]
-        wedge = np.maximum(np.maximum(np.abs(lat) - 0.9 * e["E"], q - fac), pal - q)
-        # stop just above the cervical line; the alveolus takes over apically
-        wedge = smax(wedge, s - (s_cerv + P["papilla_apical_limit"] * e["h"]), 0.12 * e["h"])
+        # D6D-2: apical of the cervical line the papilla faces draw inward, so the papilla
+        # merges into the alveolar surface instead of ending in a horizontal ledge
+        draw_in = P["papilla_apical_draw_in"] * np.maximum(s - (s_cerv - 0.10 * e["h"]), 0)
+        fac = fac + (P["papilla_facial_offset"] + P["papilla_bulge"] * full) * e["h"] - draw_in
+        pal = pal - (P["papilla_palatal_offset"] + P["papilla_bulge"] * full) * e["h"] + draw_in
+        kw = P["papilla_edge_round"] * e["h"]  # D6D-2: rounded wedge edges (no vertical creases)
+        wedge = smax(smax(np.abs(lat) - 0.9 * e["E"], q - fac, kw), pal - q, kw)
+        # stop above the cervical line; the alveolus takes over apically
+        wedge = smax(wedge, s - (s_cerv + P["papilla_apical_limit"] * e["h"]), 0.22 * e["h"])
         papilla = np.minimum(papilla, wedge.astype(np.float32))
         # rounded papilla tip: within the embrasure the margin rises gently away from the midline
-        half = 0.5 * float(np.interp(s_tip, e["gap_heights"], e["gaps"])) + 0.08 * e["h"]
+        half = 0.5 * float(np.interp(s_tip, e["gap_heights"], e["gaps"])) + P["papilla_tip_halfwidth"] * e["h"]
         inside = (np.abs(lat) < half) & (s < s_tip + 0.3 * e["h"])
-        rise = P["papilla_tip_rounding"] * e["h"] * (lat / half) ** 2
+        rise = P["papilla_tip_rounding"] * e["h"] * np.abs(lat / half) ** P["papilla_tip_exponent"]
         tipcut = np.where(inside, (s_tip + rise) - s, -1e3).astype(np.float32)
         tip_cuts.append(tipcut)
 
@@ -474,7 +524,7 @@ def main():
     tissue = smax(tissue, cut, P["margin_round"] * h_mean)
     for tc in tip_cuts:
         tissue = smax(tissue, tc, 0.5 * P["margin_round"] * h_mean)
-    tissue = tissue + mgj
+    tissue = tissue + mgj + relief_m
     # cast-style trims: base, segment ends through the distal embrasures, palatal back
     r = P["trim_round"] * h_mean
     tissue = smax(tissue, (PTS[:, 1] - y_base).astype(np.float32), r)
@@ -511,6 +561,7 @@ def main():
         raise TypeError(type(x))
     params_blob = json.dumps(P, sort_keys=True).encode()
     derived = {
+        "case": CASE,
         "params": P,
         "params_sha256": hashlib.sha256(params_blob).hexdigest(),
         "crown_glb_sha256": hashlib.sha256(CROWN_GLB.read_bytes()).hexdigest(),

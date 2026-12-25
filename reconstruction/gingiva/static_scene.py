@@ -36,13 +36,19 @@ NODE = {
 }
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT = ROOT / "reconstruction/outputs/d6d-1r-static-gingiva"
-WORK = OUT / "_work"
-CROWN_GLB = ROOT / "public/appliance-preview/case1.glb"
-FRAMES = ROOT / "public/appliance-preview/case1.appliance-frames.json"
-MASTER = HERE / "D6D-1R_Static_Gingiva_Master.blend"
-GUM_GLB = OUT / "case1.gingiva-13-23.glb"
 TRI_BUDGET = 25000
+# Case-specific paths are set by configure(); the scene logic is identical for every case.
+CASE = OUT = WORK = CROWN_GLB = FRAMES = GUM_GLB = None
+
+
+def configure(case):
+    global CASE, OUT, WORK, CROWN_GLB, FRAMES, GUM_GLB
+    CASE = case
+    OUT = ROOT / f"reconstruction/outputs/d6d-2-adaptive-gingiva/case{case}"
+    WORK = OUT / "_work"
+    CROWN_GLB = ROOT / f"public/appliance-preview/case{case}.glb"
+    FRAMES = ROOT / f"public/appliance-preview/case{case}.appliance-frames.json"
+    GUM_GLB = OUT / f"case{case}.gingiva-13-23.glb"
 
 
 def data_to_blender(v) -> Vector:
@@ -53,6 +59,11 @@ def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=("preview", "final"), default="final")
+    ap.add_argument("--case", choices=("0", "1"), default="1")
+    ap.add_argument("--views", default="", help="comma list limiting rendered views (preview only)")
+    ap.add_argument("--raw", default="", help="preview this tissue mesh instead of _work/gingiva-raw.glb")
+    ap.add_argument("--prefix", default="preview", help="file name prefix for preview renders")
+    ap.add_argument("--export-only", action="store_true", help="final stage: budget and export, no renders")
     ap.add_argument("--engine", choices=("EEVEE", "CYCLES"), default="CYCLES")
     ap.add_argument("--samples", type=int, default=96)
     ap.add_argument("--scale", type=int, default=100, help="resolution percentage")
@@ -222,19 +233,59 @@ def anatomy_targets(frames):
     return mid, span, papilla_11_21
 
 
-def build_cameras(frames):
+def scene_points(objs, step=7):
+    pts = []
+    for obj in objs:
+        mw = obj.matrix_world
+        vs = obj.data.vertices
+        pts.extend(mw @ vs[i].co for i in range(0, len(vs), step))
+    return pts
+
+
+def framed_camera(name, direction, pts, lens, fill=0.84, up=Vector((0, 0, 1)), aspect=1.5):
+    """Camera looking along -direction, centred on the projected extent of pts.
+
+    The target and distance are solved iteratively in the camera's own image plane,
+    so the subject is centred and fills the same fraction of the frame from any angle.
+    """
+    direction = Vector(direction).normalized()
+    target = sum(pts, Vector()) / len(pts)
+    span = max((p - target).length for p in pts)
+    dist = 3.0 * span
+    forward = -direction
+    right = forward.cross(up).normalized()
+    true_up = right.cross(forward).normalized()
+    sensor_half_w = 36.0 / 2 / lens  # Blender default 36 mm sensor, horizontal fit
+    sensor_half_h = sensor_half_w / aspect
+    for _ in range(12):
+        loc = target + direction * dist
+        xs, ys = [], []
+        for p in pts:
+            q = p - loc
+            z = q.dot(forward)
+            xs.append(q.dot(right) / z); ys.append(q.dot(true_up) / z)
+        cx, cy = 0.5 * (max(xs) + min(xs)), 0.5 * (max(ys) + min(ys))
+        target = target + right * (cx * dist) + true_up * (cy * dist)
+        need = max((max(xs) - min(xs)) / 2 / sensor_half_w, (max(ys) - min(ys)) / 2 / sensor_half_h) / fill
+        dist *= need
+    cam = camera(name, target + direction * dist, target, lens, up)
+    return cam
+
+
+def build_cameras(frames, subject):
+    """subject: objects that define the framing (gingiva + crowns, or crowns only)."""
     mid, span, pap = anatomy_targets(frames)
-    gum_mid = mid + Vector((0, 0, span * 0.06))
-    d = span * 2.4
+    pts = scene_points(subject)
     cams = {
-        "frontal": camera("Cam_Frontal", gum_mid + Vector((0, -d, 0.05 * d)), gum_mid, 70),
-        "right-three-quarter": camera("Cam_Right_34", gum_mid + Vector((-0.72 * d, -0.72 * d, 0.06 * d)), gum_mid, 70),
-        "left-three-quarter": camera("Cam_Left_34", gum_mid + Vector((0.72 * d, -0.72 * d, 0.06 * d)), gum_mid, 70),
-        "incisal": camera("Cam_Incisal", gum_mid + Vector((0, -0.35 * d, -0.95 * d)), gum_mid, 70),
-        # Inside the arch, just below the occlusal level, looking forward and up at the palatal tissue.
-        "palatal": camera("Cam_Palatal", gum_mid + Vector((0, 0.95 * d, -0.30 * d)), gum_mid + Vector((0, 0.10 * span, 0.04 * span)), 62),
+        "frontal": framed_camera("Cam_Frontal", (0, -1, 0.05), pts, 70),
+        "right-three-quarter": framed_camera("Cam_Right_34", (-0.72, -0.72, 0.08), pts, 70),
+        "left-three-quarter": framed_camera("Cam_Left_34", (0.72, -0.72, 0.08), pts, 70),
+        "incisal": framed_camera("Cam_Incisal", (0, -0.35, -0.95), pts, 70),
+        # Inside the arch, below the occlusal level, looking forward and up at the palatal tissue.
+        "palatal": framed_camera("Cam_Palatal", (0, 0.95, -0.30), pts, 62),
         "papilla-11-21-close-up": camera("Cam_Papilla_11_21", pap + Vector((0, -0.85 * span, 0.04 * span)), pap, 100),
-        "frontal-detail": camera("Cam_Frontal_Detail", gum_mid + Vector((0, -1.25 * span, 0.02 * span)), gum_mid, 85),
+        "frontal-detail": camera("Cam_Frontal_Detail", mid + Vector((0, -1.25 * span, 0.08 * span)),
+                                 mid + Vector((0, 0, 0.06 * span)), 85),
     }
     return cams, mid, span
 
@@ -257,8 +308,8 @@ def import_gum(raw_path: Path):
     if len(new) != 1:
         raise RuntimeError(f"Expected one raw gingiva mesh, got {len(new)}")
     gum = new[0]
-    gum.name = "D6D1R_Gingiva_13_23"
-    gum.data.name = "D6D1R_Gingiva_13_23"
+    gum.name = f"Gingiva_13_23_case{CASE}"
+    gum.data.name = f"Gingiva_13_23_case{CASE}"
     for obj in list(bpy.data.objects):
         if obj.type == "EMPTY" and not obj.children:
             bpy.data.objects.remove(obj)
@@ -283,7 +334,8 @@ def export_gum(gum, raw_params):
     bpy.ops.object.select_all(action="DESELECT")
     gum.select_set(True)
     bpy.context.view_layer.objects.active = gum
-    gum["bm_schema"] = "bracketmotion-static-gingiva-v1"
+    gum["bm_schema"] = "bracketmotion-static-gingiva-v2"
+    gum["bm_case"] = CASE
     gum["bm_segment_fdi"] = ",".join(SEGMENT)
     gum["bm_crown_glb_sha256"] = sha256(CROWN_GLB)
     gum["bm_frames_sha256"] = sha256(FRAMES)
@@ -298,44 +350,59 @@ def export_gum(gum, raw_params):
     )
 
 
+def neutral_materials():
+    enamel = principled("Temporary_Neutral_Enamel", (0.86, 0.83, 0.76), 0.28, subsurface=0.08, sss_radius=(1.0, 0.9, 0.7), spec=0.55)
+    gum_mat = principled("Temporary_Neutral_Gingiva", (0.78, 0.36, 0.40), 0.42, subsurface=0.18)
+    return enamel, gum_mat
+
+
 def main():
     args = parse_args()
+    configure(args.case)
     reset()
     frames = {t["fdi"]: t for t in json.loads(FRAMES.read_text())["teeth"]}
     crowns = import_crowns(frames)
-    report = {"orientation": orientation_report(crowns, frames)}
+    report = {"case": CASE, "orientation": orientation_report(crowns, frames)}
     studio(args)
-    enamel = principled("Temporary_Neutral_Enamel", (0.86, 0.83, 0.76), 0.28, subsurface=0.08, sss_radius=(1.0, 0.9, 0.7), spec=0.55)
+    enamel, gum_mat = neutral_materials()
     for obj in crowns.values():
         obj.data.materials.clear()
         obj.data.materials.append(enamel)
         for p in obj.data.polygons:
             p.use_smooth = True
-    cams, mid, span = build_cameras(frames)
-    rig_lights(mid, span)
     OUT.mkdir(parents=True, exist_ok=True)
     WORK.mkdir(parents=True, exist_ok=True)
+    raw = WORK / "gingiva-raw.glb"
 
     if args.stage == "preview":
-        raw = WORK / "gingiva-raw.glb"
+        subject = list(crowns.values())
+        if args.raw:
+            raw = Path(args.raw)
         if raw.exists():
             gum = import_gum(raw)
-            gum.data.materials.append(principled("Temporary_Neutral_Gingiva", (0.78, 0.36, 0.40), 0.42, subsurface=0.18))
+            gum.data.materials.append(gum_mat)
             for p in gum.data.polygons:
                 p.use_smooth = True
-        for view in ("frontal", "papilla-11-21-close-up", "right-three-quarter", "palatal", "incisal"):
-            render(cams[view], WORK / f"preview-{view}.png")
+            subject.append(gum)
+        cams, mid, span = build_cameras(frames, subject)
+        rig_lights(mid, span)
+        views = [v for v in args.views.split(",") if v] or ["frontal", "papilla-11-21-close-up", "right-three-quarter", "palatal", "incisal"]
+        for view in views:
+            render(cams[view], WORK / f"{args.prefix}-{view}.png")
         (WORK / "preview-orientation.json").write_text(json.dumps(report, indent=2))
         return
 
-    raw = WORK / "gingiva-raw.glb"
     params = json.loads((WORK / "gingiva-params.json").read_text())
     gum = import_gum(raw)
     report["triangles_after_budget"] = finish_gum(gum)
     export_gum(gum, params["params_sha256"])
-    gum_mat = principled("Temporary_Neutral_Gingiva", (0.78, 0.36, 0.40), 0.42, subsurface=0.18)
+    if args.export_only:
+        (WORK / "scene-report.json").write_text(json.dumps(report, indent=2))
+        return
     gum.data.materials.clear()
     gum.data.materials.append(gum_mat)
+    cams, mid, span = build_cameras(frames, list(crowns.values()) + [gum])
+    rig_lights(mid, span)
     for view, cam in cams.items():
         gum.hide_render = False
         render(cam, OUT / f"{view}-gingiva-on.png")
@@ -352,9 +419,7 @@ def main():
         obj.hide_render = False
     bpy.context.scene.camera = cams["frontal"]
     (WORK / "scene-report.json").write_text(json.dumps(report, indent=2))
-    if MASTER.exists():
-        MASTER.unlink()
-    bpy.ops.wm.save_as_mainfile(filepath=str(MASTER), compress=True)
+    # The editable master (with the movement rig) is written by rig_scene.py.
 
 
 if __name__ == "__main__":
