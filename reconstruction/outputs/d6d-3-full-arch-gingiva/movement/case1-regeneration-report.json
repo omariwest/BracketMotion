@@ -1,0 +1,177 @@
+{
+ "schema": "bracketmotion-d6d-3-regeneration-v1",
+ "case": "1",
+ "arch": "upper",
+ "rest_field_seconds": 453.1,
+ "voxel": 0.12237469791186167,
+ "note": "posed crowns are moved in memory only; thresholds are the unchanged D6D-2/D6D-3 targets",
+ "poses": {
+  "rotate_12_15deg": {
+   "full": {
+    "seconds": 556.1,
+    "field_seconds": 406.6,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": null
+   },
+   "local": {
+    "seconds": 314.0,
+    "field_seconds": 178.9,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": {
+     "moved": [
+      "12"
+     ],
+     "recomputed_teeth_regions": [
+      "11",
+      "12",
+      "13"
+     ],
+     "region_margin_H": 1.3
+    }
+   },
+   "local_vs_full_surface_distance": {
+    "p95": 0.1316,
+    "max": 0.4591,
+    "p95_OG_of_H": 0.0161
+   },
+   "full_vs_rest_surface_distance": {
+    "p95": 0.1351,
+    "max": 0.5376
+   }
+  },
+  "diastema_11_21_0.15OG": {
+   "full": {
+    "seconds": 536.4,
+    "field_seconds": 418.9,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": null
+   },
+   "local": {
+    "seconds": 359.9,
+    "field_seconds": 222.9,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": {
+     "moved": [
+      "11",
+      "21"
+     ],
+     "recomputed_teeth_regions": [
+      "11",
+      "12",
+      "21",
+      "22"
+     ],
+     "region_margin_H": 1.3
+    }
+   },
+   "local_vs_full_surface_distance": {
+    "p95": 0.1391,
+    "max": 0.4311,
+    "p95_OG_of_H": 0.017
+   },
+   "full_vs_rest_surface_distance": {
+    "p95": 0.1843,
+    "max": 2.1189
+   }
+  },
+  "extrude_12_0.10OG": {
+   "full": {
+    "seconds": 574.5,
+    "field_seconds": 435.1,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": null
+   },
+   "local": {
+    "seconds": 289.2,
+    "field_seconds": 164.6,
+    "failed_checks": [
+     "margin_seal_and_alignment",
+     "facial_coverage",
+     "no_tissue_on_biting_side"
+    ],
+    "topology": {
+     "triangles": 78400,
+     "watertight": true,
+     "boundary_edges": 0,
+     "non_manifold_edges": 0,
+     "bodies": 1
+    },
+    "local_regeneration": {
+     "moved": [
+      "12"
+     ],
+     "recomputed_teeth_regions": [
+      "11",
+      "12",
+      "13"
+     ],
+     "region_margin_H": 1.3
+    }
+   },
+   "local_vs_full_surface_distance": {
+    "p95": 0.1311,
+    "max": 0.2663,
+    "p95_OG_of_H": 0.0161
+   },
+   "full_vs_rest_surface_distance": {
+    "p95": 0.1474,
+    "max": 0.8716
+   }
+  }
+ }
+}

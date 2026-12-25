@@ -1,0 +1,222 @@
+﻿05:04:22 | INFO: Data are loaded, start creating Blender stuff
+05:04:22 | INFO: Blender create Mesh node upper-right-central-incisor
+05:04:22 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:04:22 | INFO: Blender create Mesh node upper-right-canine
+05:04:22 | INFO: Blender create Mesh node upper-right-first-premolar
+05:04:22 | INFO: Blender create Mesh node upper-right-second-premolar
+05:04:22 | INFO: Blender create Mesh node upper-right-first-molar
+05:04:22 | INFO: Blender create Mesh node upper-right-second-molar
+05:04:22 | INFO: Blender create Mesh node upper-left-central-incisor
+05:04:22 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:04:22 | INFO: Blender create Mesh node upper-left-canine
+05:04:22 | INFO: Blender create Mesh node upper-left-first-premolar
+05:04:22 | INFO: Blender create Mesh node upper-left-second-premolar
+05:04:22 | INFO: Blender create Mesh node upper-left-first-molar
+05:04:22 | INFO: Blender create Mesh node upper-left-second-molar
+05:04:22 | INFO: Blender create Mesh node lower-left-central-incisor
+05:04:22 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:04:23 | INFO: Blender create Mesh node lower-left-canine
+05:04:23 | INFO: Blender create Mesh node lower-left-first-premolar
+05:04:23 | INFO: Blender create Mesh node lower-left-second-premolar
+05:04:23 | INFO: Blender create Mesh node lower-left-first-molar
+05:04:23 | INFO: Blender create Mesh node lower-left-second-molar
+05:04:23 | INFO: Blender create Mesh node lower-right-central-incisor
+05:04:23 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:04:23 | INFO: Blender create Mesh node lower-right-canine
+05:04:23 | INFO: Blender create Mesh node lower-right-first-premolar
+05:04:23 | INFO: Blender create Mesh node lower-right-second-premolar
+05:04:23 | INFO: Blender create Mesh node lower-right-first-molar
+05:04:23 | INFO: Blender create Mesh node lower-right-second-molar
+05:04:23 | INFO: glTF import finished in 0.29s
+05:04:24 | INFO: Data are loaded, start creating Blender stuff
+05:04:24 | INFO: Blender create Mesh node geometry_0
+05:04:24 | INFO: glTF import finished in 0.05s
+00:18.735  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-rotate_12_15deg-full-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+05:04:42 | INFO: Data are loaded, start creating Blender stuff
+05:04:42 | INFO: Blender create Mesh node upper-right-central-incisor
+05:04:42 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:04:42 | INFO: Blender create Mesh node upper-right-canine
+05:04:42 | INFO: Blender create Mesh node upper-right-first-premolar
+05:04:42 | INFO: Blender create Mesh node upper-right-second-premolar
+05:04:42 | INFO: Blender create Mesh node upper-right-first-molar
+05:04:42 | INFO: Blender create Mesh node upper-right-second-molar
+05:04:42 | INFO: Blender create Mesh node upper-left-central-incisor
+05:04:42 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:04:42 | INFO: Blender create Mesh node upper-left-canine
+05:04:42 | INFO: Blender create Mesh node upper-left-first-premolar
+05:04:42 | INFO: Blender create Mesh node upper-left-second-premolar
+05:04:42 | INFO: Blender create Mesh node upper-left-first-molar
+05:04:42 | INFO: Blender create Mesh node upper-left-second-molar
+05:04:42 | INFO: Blender create Mesh node lower-left-central-incisor
+05:04:42 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:04:42 | INFO: Blender create Mesh node lower-left-canine
+05:04:42 | INFO: Blender create Mesh node lower-left-first-premolar
+05:04:42 | INFO: Blender create Mesh node lower-left-second-premolar
+05:04:42 | INFO: Blender create Mesh node lower-left-first-molar
+05:04:42 | INFO: Blender create Mesh node lower-left-second-molar
+05:04:42 | INFO: Blender create Mesh node lower-right-central-incisor
+05:04:42 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:04:42 | INFO: Blender create Mesh node lower-right-canine
+05:04:42 | INFO: Blender create Mesh node lower-right-first-premolar
+05:04:42 | INFO: Blender create Mesh node lower-right-second-premolar
+05:04:42 | INFO: Blender create Mesh node lower-right-first-molar
+05:04:42 | INFO: Blender create Mesh node lower-right-second-molar
+05:04:42 | INFO: glTF import finished in 0.27s
+05:04:43 | INFO: Data are loaded, start creating Blender stuff
+05:04:43 | INFO: Blender create Mesh node geometry_0
+05:04:43 | INFO: glTF import finished in 0.06s
+00:18.562  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-rotate_12_15deg-local-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+05:05:02 | INFO: Data are loaded, start creating Blender stuff
+05:05:02 | INFO: Blender create Mesh node upper-right-central-incisor
+05:05:02 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:05:02 | INFO: Blender create Mesh node upper-right-canine
+05:05:02 | INFO: Blender create Mesh node upper-right-first-premolar
+05:05:02 | INFO: Blender create Mesh node upper-right-second-premolar
+05:05:02 | INFO: Blender create Mesh node upper-right-first-molar
+05:05:02 | INFO: Blender create Mesh node upper-right-second-molar
+05:05:02 | INFO: Blender create Mesh node upper-left-central-incisor
+05:05:02 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:05:02 | INFO: Blender create Mesh node upper-left-canine
+05:05:02 | INFO: Blender create Mesh node upper-left-first-premolar
+05:05:02 | INFO: Blender create Mesh node upper-left-second-premolar
+05:05:02 | INFO: Blender create Mesh node upper-left-first-molar
+05:05:02 | INFO: Blender create Mesh node upper-left-second-molar
+05:05:02 | INFO: Blender create Mesh node lower-left-central-incisor
+05:05:02 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:05:02 | INFO: Blender create Mesh node lower-left-canine
+05:05:02 | INFO: Blender create Mesh node lower-left-first-premolar
+05:05:02 | INFO: Blender create Mesh node lower-left-second-premolar
+05:05:03 | INFO: Blender create Mesh node lower-left-first-molar
+05:05:03 | INFO: Blender create Mesh node lower-left-second-molar
+05:05:03 | INFO: Blender create Mesh node lower-right-central-incisor
+05:05:03 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:05:03 | INFO: Blender create Mesh node lower-right-canine
+05:05:03 | INFO: Blender create Mesh node lower-right-first-premolar
+05:05:03 | INFO: Blender create Mesh node lower-right-second-premolar
+05:05:03 | INFO: Blender create Mesh node lower-right-first-molar
+05:05:03 | INFO: Blender create Mesh node lower-right-second-molar
+05:05:03 | INFO: glTF import finished in 0.31s
+05:05:04 | INFO: Data are loaded, start creating Blender stuff
+05:05:04 | INFO: Blender create Mesh node geometry_0
+05:05:04 | INFO: glTF import finished in 0.08s
+00:15.922  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-diastema_11_21_0.15OG-full-frontal.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+05:05:19 | INFO: Data are loaded, start creating Blender stuff
+05:05:19 | INFO: Blender create Mesh node upper-right-central-incisor
+05:05:19 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:05:19 | INFO: Blender create Mesh node upper-right-canine
+05:05:19 | INFO: Blender create Mesh node upper-right-first-premolar
+05:05:19 | INFO: Blender create Mesh node upper-right-second-premolar
+05:05:19 | INFO: Blender create Mesh node upper-right-first-molar
+05:05:19 | INFO: Blender create Mesh node upper-right-second-molar
+05:05:19 | INFO: Blender create Mesh node upper-left-central-incisor
+05:05:19 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:05:19 | INFO: Blender create Mesh node upper-left-canine
+05:05:19 | INFO: Blender create Mesh node upper-left-first-premolar
+05:05:19 | INFO: Blender create Mesh node upper-left-second-premolar
+05:05:19 | INFO: Blender create Mesh node upper-left-first-molar
+05:05:19 | INFO: Blender create Mesh node upper-left-second-molar
+05:05:19 | INFO: Blender create Mesh node lower-left-central-incisor
+05:05:19 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:05:19 | INFO: Blender create Mesh node lower-left-canine
+05:05:19 | INFO: Blender create Mesh node lower-left-first-premolar
+05:05:19 | INFO: Blender create Mesh node lower-left-second-premolar
+05:05:19 | INFO: Blender create Mesh node lower-left-first-molar
+05:05:19 | INFO: Blender create Mesh node lower-left-second-molar
+05:05:19 | INFO: Blender create Mesh node lower-right-central-incisor
+05:05:19 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:05:19 | INFO: Blender create Mesh node lower-right-canine
+05:05:19 | INFO: Blender create Mesh node lower-right-first-premolar
+05:05:19 | INFO: Blender create Mesh node lower-right-second-premolar
+05:05:19 | INFO: Blender create Mesh node lower-right-first-molar
+05:05:19 | INFO: Blender create Mesh node lower-right-second-molar
+05:05:19 | INFO: glTF import finished in 0.33s
+05:05:20 | INFO: Data are loaded, start creating Blender stuff
+05:05:20 | INFO: Blender create Mesh node geometry_0
+05:05:20 | INFO: glTF import finished in 0.08s
+00:16.000  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-diastema_11_21_0.15OG-local-frontal.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+05:05:36 | INFO: Data are loaded, start creating Blender stuff
+05:05:36 | INFO: Blender create Mesh node upper-right-central-incisor
+05:05:36 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:05:36 | INFO: Blender create Mesh node upper-right-canine
+05:05:36 | INFO: Blender create Mesh node upper-right-first-premolar
+05:05:36 | INFO: Blender create Mesh node upper-right-second-premolar
+05:05:36 | INFO: Blender create Mesh node upper-right-first-molar
+05:05:36 | INFO: Blender create Mesh node upper-right-second-molar
+05:05:36 | INFO: Blender create Mesh node upper-left-central-incisor
+05:05:36 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:05:36 | INFO: Blender create Mesh node upper-left-canine
+05:05:36 | INFO: Blender create Mesh node upper-left-first-premolar
+05:05:36 | INFO: Blender create Mesh node upper-left-second-premolar
+05:05:36 | INFO: Blender create Mesh node upper-left-first-molar
+05:05:36 | INFO: Blender create Mesh node upper-left-second-molar
+05:05:36 | INFO: Blender create Mesh node lower-left-central-incisor
+05:05:36 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:05:36 | INFO: Blender create Mesh node lower-left-canine
+05:05:36 | INFO: Blender create Mesh node lower-left-first-premolar
+05:05:36 | INFO: Blender create Mesh node lower-left-second-premolar
+05:05:36 | INFO: Blender create Mesh node lower-left-first-molar
+05:05:36 | INFO: Blender create Mesh node lower-left-second-molar
+05:05:36 | INFO: Blender create Mesh node lower-right-central-incisor
+05:05:36 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:05:36 | INFO: Blender create Mesh node lower-right-canine
+05:05:36 | INFO: Blender create Mesh node lower-right-first-premolar
+05:05:36 | INFO: Blender create Mesh node lower-right-second-premolar
+05:05:36 | INFO: Blender create Mesh node lower-right-first-molar
+05:05:36 | INFO: Blender create Mesh node lower-right-second-molar
+05:05:36 | INFO: glTF import finished in 0.31s
+05:05:37 | INFO: Data are loaded, start creating Blender stuff
+05:05:37 | INFO: Blender create Mesh node geometry_0
+05:05:37 | INFO: glTF import finished in 0.08s
+00:20.750  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-extrude_12_0.10OG-full-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit
+05:05:58 | INFO: Data are loaded, start creating Blender stuff
+05:05:58 | INFO: Blender create Mesh node upper-right-central-incisor
+05:05:58 | INFO: Blender create Mesh node upper-right-lateral-incisor
+05:05:58 | INFO: Blender create Mesh node upper-right-canine
+05:05:58 | INFO: Blender create Mesh node upper-right-first-premolar
+05:05:58 | INFO: Blender create Mesh node upper-right-second-premolar
+05:05:58 | INFO: Blender create Mesh node upper-right-first-molar
+05:05:58 | INFO: Blender create Mesh node upper-right-second-molar
+05:05:58 | INFO: Blender create Mesh node upper-left-central-incisor
+05:05:58 | INFO: Blender create Mesh node upper-left-lateral-incisor
+05:05:58 | INFO: Blender create Mesh node upper-left-canine
+05:05:58 | INFO: Blender create Mesh node upper-left-first-premolar
+05:05:58 | INFO: Blender create Mesh node upper-left-second-premolar
+05:05:58 | INFO: Blender create Mesh node upper-left-first-molar
+05:05:58 | INFO: Blender create Mesh node upper-left-second-molar
+05:05:58 | INFO: Blender create Mesh node lower-left-central-incisor
+05:05:58 | INFO: Blender create Mesh node lower-left-lateral-incisor
+05:05:58 | INFO: Blender create Mesh node lower-left-canine
+05:05:58 | INFO: Blender create Mesh node lower-left-first-premolar
+05:05:58 | INFO: Blender create Mesh node lower-left-second-premolar
+05:05:58 | INFO: Blender create Mesh node lower-left-first-molar
+05:05:58 | INFO: Blender create Mesh node lower-left-second-molar
+05:05:58 | INFO: Blender create Mesh node lower-right-central-incisor
+05:05:58 | INFO: Blender create Mesh node lower-right-lateral-incisor
+05:05:58 | INFO: Blender create Mesh node lower-right-canine
+05:05:58 | INFO: Blender create Mesh node lower-right-first-premolar
+05:05:58 | INFO: Blender create Mesh node lower-right-second-premolar
+05:05:58 | INFO: Blender create Mesh node lower-right-first-molar
+05:05:58 | INFO: Blender create Mesh node lower-right-second-molar
+05:05:58 | INFO: glTF import finished in 0.34s
+05:05:59 | INFO: Data are loaded, start creating Blender stuff
+05:05:59 | INFO: Blender create Mesh node geometry_0
+05:05:59 | INFO: glTF import finished in 0.08s
+00:21.390  render           | Saved: 'D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\outputs\d6d-3-full-arch-gingiva\movement\case1-extrude_12_0.10OG-local-detail-12.png'
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:33:43)
+
+Blender quit

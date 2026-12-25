@@ -63,8 +63,20 @@ def main():
             for mode in ("full", "local"):
                 if mode in t:
                     failed = t[mode]["failed_checks"]
+                    # which failing teeth lie in the moved region (moved teeth and neighbours), from the report itself
+                    vp = OUT / "case1" / "_work" / "upper" / f"pose-{name}-{mode}" / "diagnostic-validation.json"
+                    local = ""
+                    if vp.exists():
+                        ch = json.loads(vp.read_text())["checks"]
+                        region = {"13", "12", "11", "21", "22"}   # every moved tooth and its neighbours in these poses
+                        bad = sorted({f for f, x in ch["margin_seal_and_alignment"]["per_tooth"].items() if x["p95_OG"] > 0.02}
+                                     | {f for f, x in ch["no_tissue_on_biting_side"]["per_tooth"].items() if x["vertices"]})
+                        inreg = [f for f in bad if f in region]
+                        local = (f"; moved region 13-22: " + ("seal and biting side met" if not inreg
+                                                              else "NOT met at " + ", ".join(inreg)))
                     mst.append((f"case 1 {name} - {mode} regeneration ({t[mode]['seconds']:.0f} s): "
-                                + ("all computed checks met" if not failed else "NOT met - " + ", ".join(failed)), not failed))
+                                + ("all computed checks met" if not failed else "NOT met - " + ", ".join(failed)) + local,
+                                not failed))
     lbs = D6D2 / "movement"
     rows = [
         ("rotate 12 by 15 deg\nfrontal detail", [renders("1") / "final-detail-12.png",
