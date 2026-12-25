@@ -1,0 +1,911 @@
+"""D6D-3: full-arch crown-conforming gingiva (upper FDI 17-27, lower 37-47).
+
+Extends the accepted D6D-2 volumetric generator (build_static_volume.py) from the
+six anterior teeth to a complete arch, generated directly from each case's own
+crowns and frames (``--case 0|1 --arch upper|lower``):
+
+* collar, margin cone, rolled free margin, papilla wedge and rounded tip, recessed
+  alveolus, mucogingival line and mucosal relief: the D6D-2 constructions, now for
+  every tooth and every embrasure of the arch;
+* tooth-family rules (incisor / canine / premolar / molar) where anatomy differs:
+  zenith shift, papilla tip height, root size, eminence, tuberosity (upper) and
+  retromolar pad (lower) behind the last molar;
+* upper: palate vault over the whole horseshoe with incisive papilla, palatal rugae
+  and a faint midpalatal raphe; flat, rounded model base above the vault;
+* lower: lingual alveolar surfaces only: an open horseshoe, no mandibular "palate";
+* one transverse posterior trim behind the last molars, rounded.
+
+Scales. Heights relative to a crown use that tooth's own O->G length h (as in
+D6D-2 and the validators). Tissue thicknesses use S = (h + H)/2, where H is the
+mean O->G of the arch's six anterior teeth (D6D-2's h_mean). Molar O->G is about
+half an incisor's, so scaling tissue thickness by h alone would make posterior
+tissue implausibly thin; for anterior teeth S ~ h, which keeps the accepted D6D-2
+anterior construction. Global quantities (voxel, base, palate) use H.
+
+Field evaluation is narrow-band: the field is evaluated on a coarse lattice, then
+exactly at every fine voxel whose interpolated value lies within BAND fine voxels
+of the surface (a bound larger than the field's slope times the interpolation
+error); elsewhere only the sign is kept. This keeps memory within reach on a 16 GB
+machine and does not change the marching-cubes surface.
+
+    python build_full_arch.py --case 1 --arch upper [--voxel 0.015] [--pose pose.json --tag name]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import time
+from pathlib import Path
+
+import numpy as np
+import trimesh
+from scipy.interpolate import CubicSpline
+from scipy.ndimage import map_coordinates
+from scipy.spatial import cKDTree
+from skimage.measure import marching_cubes
+
+from arch_common import ANTERIOR_REF, ARCH_TEETH, apply_pose, case_paths, family, load_crowns, load_frames, pairs, sha256
+
+P = {
+    "voxel_fraction_of_H": 0.015,
+    "narrow_band_voxels": 14,
+    "coarse_stride": 3,
+    # ---- margin (fractions of the tooth's own h) -------------------------------------
+    "facial_zenith_tau": 0.94,
+    "facial_cover_range": [0.06, 0.10],
+    "zenith_distal_shift_deg": {"incisor_central": 9, "incisor_lateral": 3, "canine": 8, "premolar": 3, "molar": 0},
+    "dome_clearance": 0.05,
+    "palatal_margin_drop": 0.06,
+    "distal_end_margin_drop": 0.04,      # last molar: margin on its distal surface (no papilla)
+    "papilla_tip_above_contact": 0.07,
+    # interdental papilla height decreases posteriorly (broader, lower interproximal crest/col)
+    "papilla_tip_max_height": {"incisor": 0.50, "canine": 0.45, "premolar": 0.40, "molar": 0.33},
+    "scallop_exponent": 1.75,
+    # ---- collar / free margin (S) --------------------------------------------------------
+    "collar_edge_thickness": 0.035,
+    "collar_full_thickness": 0.10,
+    "collar_ramp": 0.30,                 # h
+    "free_groove_height": 0.15,          # h
+    "free_groove_depth": 0.007,
+    "free_groove_width": 0.035,
+    # ---- papilla (thickness offsets in S of the pair; heights in h of the pair) ----------------
+    "papilla_facial_offset": 0.05,
+    "papilla_palatal_offset": 0.07,
+    "papilla_bulge": 0.095,
+    "papilla_tip_rounding": 0.06,
+    "papilla_tip_exponent": 1.5,
+    "papilla_tip_halfwidth": 0.06,
+    "papilla_apical_limit": 0.18,
+    "papilla_apical_draw_in": 0.6,
+    "papilla_edge_round": 0.06,
+    "margin_cone_slope": 0.5,
+    "margin_cone_offset": 0.045,         # local h (blended tooth O->G)
+    "margin_cone_cap": 0.22,             # local h: cone height limit (reached ~0.5 h from the crown)
+    "cut_fade_start_H": 0.45,            # margin constraint fades out beyond this distance from all crowns
+    "cut_fade_width_H": 0.35,
+    # ---- alveolus (S unless noted) ------------------------------------------------------------
+    "alveolus_taper_depth": 0.16,
+    "alveolus_taper_height": 0.50,       # h
+    "root_scale": {"incisor": 0.84, "canine": 0.98, "premolar": 0.90, "molar": 0.88},
+    "root_length_H": {"incisor": 1.55, "canine": 1.9, "premolar": 1.55, "molar": 1.45},
+    "root_taper": 0.5,
+    "root_palatal_tilt": 0.22,
+    # frames are unverified and some lower molar axes lean ~40 deg; the alveolar process is
+    # modelled halfway between the tooth axis and the arch's gingival direction
+    "root_axis_to_arch_vertical": 0.5,
+    "root_cover_facial": {"incisor": 0.05, "canine": 0.05, "premolar": 0.08, "molar": 0.10},
+    "root_cover_palatal": 0.20,
+    "eminence_amplitude_H": {"incisor": 0.035, "canine": 0.065, "premolar": 0.04, "molar": 0.03},
+    "eminence_width": 0.55,              # x cervical mesiodistal half-width a_m
+    # continuous alveolar ridge: half-width = k_a * cervical facial half-width a_f + k_s * S
+    # buccal half-width narrower than the cervical width so root and canine eminences stand
+    # proud of the ridge (a ridge as wide as the crowns gave a flat buccal wall); lingual unchanged
+    "ridge_half_width": {"incisor": [0.64, 0.05], "canine": [0.56, 0.05], "premolar": [0.80, 0.10], "molar": [0.90, 0.14]},
+    "ridge_half_width_lingual": {"incisor": [0.80, 0.05], "canine": [0.78, 0.05], "premolar": [0.95, 0.10], "molar": [1.00, 0.14]},
+    "ridge_crest_below_G": 0.10,         # h, apical of the gingival landmark (recessed under the collar)
+    "ridge_round": 0.25,
+    "ridge_end_beyond_H": 0.45,          # ridge ends this far beyond the last cervical centroid
+    "tuberosity_radii_H": [0.36, 0.38, 0.45],      # distal, bucco-lingual, vertical
+    "retromolar_pad_radii_H": [0.34, 0.30, 0.34],
+    "posterior_pad_offset_H": 0.05,                 # beyond the last crown's distal extreme
+    "posterior_pad_lingual_shift_H": 0.10,
+    "posterior_trim_beyond_H": 0.55,
+    # ---- mucosa (H) ---------------------------------------------------------------------------
+    "mucosa_relief_amplitude": 0.012,
+    "mucosa_relief_spacing": 0.42,
+    "mucosa_relief_start_above_margin": 0.30,
+    "mucosa_relief_seed": 20261225,
+    "mgj_height_above_cervical_line": 0.34,
+    "mgj_depth": 0.005,
+    "mgj_width": 0.07,
+    # ---- palate (upper; H) --------------------------------------------------------------------
+    "palate_rise": 0.80,
+    "palate_lambda": 0.55,
+    "palate_band": 0.30,
+    "palate_min_base_thickness": 0.28,
+    "palate_smoothing_H": 0.30,
+    "incisive_papilla": [0.20, 0.0, 0.18],
+    "incisive_papilla_behind_margin": 0.45,
+    "incisive_papilla_proud": 0.07,
+    "rugae_radius": 0.065,
+    "rugae_proud": 0.06,
+    "rugae": [[0.58, 0.75, 0.30], [0.78, 0.90, 0.40], [0.98, 0.80, 0.45]],
+    "raphe_proud": 0.012,
+    "raphe_width": 0.10,
+    # ---- base and blending (H) -----------------------------------------------------------------
+    "base_height_above_G": 0.82,
+    # the facial alveolar mucosa curves inward toward the vestibule fold near the base, so the
+    # model ends in a rounded rim instead of a vertical wall
+    "vestibule_draw": 0.12,
+    "vestibule_start": 0.45,             # normalised height above the cervical line where it begins
+    "vestibule_width": 0.55,
+    "k_collar_papilla": 0.10,
+    "k_alveolus": 0.40,
+    "k_palate": 0.38,
+    "k_pad": 0.30,
+    "margin_round": 0.05,
+    "trim_round": 0.10,
+    "posterior_trim_round": 0.12,
+    "blend_sigma": 0.22,                 # h
+    "own_margin_gate": 0.15,             # h: a tooth's own margin applies within this of the nearest crown
+    "own_margin_softmax": 0.01,          # H
+    "bound_H": 0.9,
+    "triangle_budget": {"upper": 80000, "lower": 64000},
+    "local_region_margin_H": 1.3,        # local regeneration: box around moved teeth and their neighbours
+}
+
+
+def smin(a, b, k):
+    h = np.clip(0.5 + 0.5 * (b - a) / k, 0.0, 1.0)
+    return b * (1 - h) + a * h - k * h * (1 - h)
+
+
+def smax(a, b, k):
+    return -smin(-a, -b, k)
+
+
+def log(msg, _t0=[None]):
+    if _t0[0] is None:
+        _t0[0] = time.time()
+    print(f"[{time.time() - _t0[0]:7.1f}s] {msg}", flush=True)
+
+
+def zenith_shift(fdi):
+    fam = family(fdi)
+    if fam == "incisor":
+        fam = "incisor_central" if fdi[1] == "1" else "incisor_lateral"
+    return P["zenith_distal_shift_deg"][fam]
+
+
+# ----------------------------------------------------------------------------- context
+def tooth_data(meshes, frames, H, g_arch):
+    teeth = {}
+    for fdi, mesh in meshes.items():
+        fr = frames[fdi]
+        O, G = np.array(fr["O"], float), np.array(fr["G"], float)
+        u = np.array(fr["long_axis"], float); u /= np.linalg.norm(u)
+        f = np.array(fr["facial"], float); f -= f.dot(u) * u; f /= np.linalg.norm(f)
+        m = np.cross(u, f)
+        md = np.array(fr["mesiodistal"], float); md -= md.dot(u) * u; md /= np.linalg.norm(md)
+        h = float(np.linalg.norm(G - O))
+        V = np.asarray(mesh.vertices)
+        t = (V - O) @ u
+        band = V[(t > 0.78 * h) & (t < 0.95 * h)]
+        c = band.mean(axis=0)
+        q = band - c
+        a_m = float(np.percentile(np.abs(q @ m), 95)); a_f = float(np.percentile(np.abs(q @ f), 95))
+        samples, faces = trimesh.sample.sample_surface_even(mesh, 60000, seed=7)
+        normals = mesh.face_normals[faces]
+        # crown extent per 5 deg from dense surface samples, not vertices: where large
+        # triangles span a bin (case 1, 27 facial) the vertex maximum understated the crown's
+        # cervical extent and dragged the margin down the crown
+        Sv = np.asarray(samples)
+        ang = np.arctan2((Sv - c) @ m, (Sv - c) @ f)
+        bins = ((ang + np.pi) / (2 * np.pi) * 72).astype(int) % 72
+        ext = np.full(72, -np.inf); np.maximum.at(ext, bins, (Sv - O) @ u)
+        for _ in range(3):
+            empty = ~np.isfinite(ext)
+            if empty.any():
+                ext[empty] = np.maximum(np.roll(ext, 1), np.roll(ext, -1))[empty]
+        ext = (np.roll(ext, 1) + 2 * ext + np.roll(ext, -1)) / 4
+        S = np.asarray(samples)
+        teeth[fdi] = dict(fdi=fdi, family=family(fdi), O=O, G=G, u=u, f=f, m=m, md=md, h=h, s=0.5 * (h + H), c=c,
+                          a_m=a_m, a_f=a_f, S=S, N=np.asarray(normals), tree=cKDTree(S), t_ext=ext,
+                          lo=S.min(0), hi=S.max(0), rmax=float(np.linalg.norm(V - c, axis=1).max()))
+    return teeth
+
+
+def contact_and_tip(teeth, a, b, H):
+    A, B = teeth[a], teeth[b]
+    d, j = B["tree"].query(A["S"])
+    i = int(np.argmin(d))
+    contact = (A["S"][i] + B["S"][j[i]]) / 2
+    u = A["u"] + B["u"]; u /= np.linalg.norm(u)
+    h = (A["h"] + B["h"]) / 2
+    s = (A["s"] + B["s"]) / 2
+    cervical = (A["G"] + B["G"]) / 2
+    tip = contact + u * (P["papilla_tip_above_contact"] * h)
+    hmax = 0.5 * (P["papilla_tip_max_height"][A["family"]] + P["papilla_tip_max_height"][B["family"]])
+    max_incisal = cervical - u * (hmax * h)
+    if (tip - max_incisal) @ u < 0:
+        tip = tip + u * ((max_incisal - tip) @ u)
+    heights = np.linspace(-0.2 * h, 1.4 * h, 33)
+    sa, sb = (A["S"] - contact) @ u, (B["S"] - contact) @ u
+    gaps = []
+    for z in heights:
+        ia, ib = np.abs(sa - z) < 0.04 * h, np.abs(sb - z) < 0.04 * h
+        gaps.append(float(cKDTree(B["S"][ib]).query(A["S"][ia])[0].min()) if ia.sum() > 20 and ib.sum() > 20 else np.nan)
+    gaps = np.array(gaps); ok = np.isfinite(gaps)
+    gaps = np.interp(heights, heights[ok], gaps[ok])
+    e = B["c"] - A["c"]; e -= e.dot(u) * u
+    E = 0.5 * float(np.linalg.norm(e)); e /= np.linalg.norm(e)
+    w = np.cross(u, e)
+    if w.dot(A["f"] + B["f"]) < 0:
+        w = -w
+    fac, pal = [], []
+    for z in heights:
+        fa = pa = fb = pb = np.nan
+        for S, sign in ((A["S"], -1), (B["S"], 1)):
+            rel = S - contact
+            lat = sign * (rel @ e)
+            sel = (np.abs(rel @ u - z) < 0.05 * h) & (lat > 0.12 * E) & (lat < 0.40 * E)
+            if sel.sum() > 8:
+                qq = rel[sel] @ w
+                if sign < 0:
+                    fa, pa = qq.max(), qq.min()
+                else:
+                    fb, pb = qq.max(), qq.min()
+        fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+    fac, pal = np.array(fac), np.array(pal)
+    for arr in (fac, pal):
+        ok = np.isfinite(arr)
+        arr[:] = np.interp(heights, heights[ok], arr[ok])
+    s_cerv = float((cervical - contact) @ u)
+    return dict(a=a, b=b, contact=contact, tip=tip, u=u, h=h, s=s, gap_heights=heights, gaps=np.maximum(gaps, 0.0),
+                contact_gap=float(d[i]), e=e, w=w, E=E, facial_chord=fac, palatal_chord=pal, s_cerv=s_cerv,
+                s_tip=float((tip - contact) @ u),
+                lo=np.minimum(A["lo"], B["lo"]) - 0.6 * H, hi=np.maximum(A["hi"], B["hi"]) + 0.6 * H)
+
+
+def margin_profile(T, tips, is_end):
+    h = T["h"]
+    phis = np.linspace(-np.pi, np.pi, 360, endpoint=False)
+    def ext_at(phi):
+        return float(np.interp(phi, np.linspace(-np.pi, np.pi, 72, endpoint=False), T["t_ext"], period=2 * np.pi))
+    distal_ang = float(np.arctan2(T["md"] @ T["m"], T["md"] @ T["f"]))
+    zen_phi = np.sign(distal_ang) * np.radians(zenith_shift(T["fdi"]))
+    cov_lo, cov_hi = P["facial_cover_range"]
+    zen_ext = ext_at(zen_phi)
+    zen_t = zen_ext - float(np.clip(zen_ext - P["facial_zenith_tau"] * h, cov_lo * h, cov_hi * h))
+    zen_t = min(zen_t, zen_ext - P["dome_clearance"] * h)
+    pal_t = ext_at(np.pi) - (P["dome_clearance"] + P["palatal_margin_drop"]) * h
+    nodes = [(zen_phi, zen_t, "valley"), (np.pi - 1e-6, pal_t, "valley"), (-np.pi + 1e-6, pal_t, "valley")]
+    nodes += [(a, t, "tip") for a, t, _ in tips]
+    if is_end:
+        nodes.append((distal_ang, ext_at(distal_ang) - (P["dome_clearance"] + P["distal_end_margin_drop"]) * h, "valley"))
+    nodes = sorted(nodes)
+    out = np.empty_like(phis)
+    for k, phi in enumerate(phis):
+        val = pal_t
+        for (a0, t0, k0), (a1, t1, k1) in zip(nodes, nodes[1:]):
+            if a0 <= phi <= a1:
+                s = (phi - a0) / max(a1 - a0, 1e-9)
+                if k0 == "valley" and k1 == "tip":
+                    val = t0 + (t1 - t0) * s ** P["scallop_exponent"]
+                elif k0 == "tip" and k1 == "valley":
+                    val = t1 + (t0 - t1) * (1 - s) ** P["scallop_exponent"]
+                else:
+                    val = t0 + (t1 - t0) * (0.5 - 0.5 * np.cos(np.pi * s))
+                break
+        out[k] = min(val, ext_at(phi) - P["dome_clearance"] * h)
+    return phis, out, dict(zenith_t=zen_t, palatal_t=pal_t, distal_angle=distal_ang,
+                           tips=[(float(a), float(t), o) for a, t, o in tips])
+
+
+def build_context(case, arch, pose=None):
+    teeth_ids = ARCH_TEETH[arch]
+    frames = load_frames(case)
+    meshes = load_crowns(case, teeth_ids)
+    meshes, frames = apply_pose(meshes, frames, pose)
+    g_arch = np.array([0.0, 1.0 if arch == "upper" else -1.0, 0.0])
+    H = float(np.mean([np.linalg.norm(np.array(frames[f]["G"]) - np.array(frames[f]["O"])) for f in ANTERIOR_REF[arch]]))
+    teeth = tooth_data(meshes, frames, H, g_arch)
+    emb = {}
+    for a, b in pairs(arch):
+        emb[(a, b)] = contact_and_tip(teeth, a, b, H)
+    margins = {}
+    for k, f in enumerate(teeth_ids):
+        tips = []
+        for key, e in emb.items():
+            if f in key:
+                v = e["tip"] - teeth[f]["c"]
+                tips.append((float(np.arctan2(v @ teeth[f]["m"], v @ teeth[f]["f"])),
+                             float((e["tip"] - teeth[f]["O"]) @ teeth[f]["u"]), key[0] if key[1] == f else key[1]))
+        margins[f] = margin_profile(teeth[f], tips, is_end=(k in (0, len(teeth_ids) - 1)))
+    ctx = dict(case=case, arch=arch, teeth_ids=teeth_ids, teeth=teeth, emb=emb, margins=margins, H=H, g=g_arch,
+               sgn=float(g_arch[1]), frames=frames, meshes=meshes)
+    # posterior: one transverse trim behind the last molars, tuberosity / retromolar pads
+    last = (teeth_ids[0], teeth_ids[-1])
+    nb = sum(teeth[f]["md"] for f in last); nb[1] = 0; nb /= np.linalg.norm(nb)
+    # plane perpendicular to the line joining the two distal-most crown points, so the border
+    # lies equally far behind both last molars on an asymmetric arch
+    dp = [teeth[f]["S"][np.argmax(teeth[f]["S"] @ nb)] for f in last]
+    lat = dp[1] - dp[0]; lat[1] = 0
+    nperp = np.cross(lat, np.array([0.0, 1.0, 0.0])); nperp /= np.linalg.norm(nperp)
+    nb = nperp if nperp @ nb > 0 else -nperp
+    ctx["n_back"] = nb
+    ctx["d_back"] = max(float((teeth[f]["S"] @ nb).max()) for f in last) + P["posterior_trim_beyond_H"] * H
+    # lower (open horseshoe): each side is trimmed behind its own last molar; the upper keeps
+    # one transverse plane so the palate has a single posterior border
+    sides = []
+    for f in last:
+        n_s = teeth[f]["md"].copy(); n_s[1] = 0; n_s /= np.linalg.norm(n_s)
+        sides.append((n_s, float((teeth[f]["S"] @ n_s).max()) + P["posterior_trim_beyond_H"] * H))
+    ctx["side_trims"] = sides
+    ctx["x_mid"] = float(np.mean([teeth[f]["c"][0] for f in ANTERIOR_REF[arch]]))
+    radii = P["tuberosity_radii_H"] if arch == "upper" else P["retromolar_pad_radii_H"]
+    pads = []
+    for f in last:
+        T = teeth[f]
+        md = T["md"] - T["md"].dot(g_arch) * g_arch; md /= np.linalg.norm(md)
+        bl = np.cross(g_arch, md); bl /= np.linalg.norm(bl)
+        if bl @ T["f"] < 0:
+            bl = -bl                                   # bl points buccally
+        ext = float(((T["S"] - T["c"]) @ md).max())
+        centre = (T["c"] + md * (ext + P["posterior_pad_offset_H"] * H) + g_arch * (0.30 * T["h"])
+                  - bl * P["posterior_pad_lingual_shift_H"] * H)
+        pads.append(dict(centre=centre, axes=np.stack([md, bl, g_arch]), radii=np.array(radii) * H))
+    ctx["pads"] = pads
+    # base level along g
+    Gs = np.array([teeth[f]["G"] @ g_arch for f in teeth_ids])
+    ctx["base_level"] = float(Gs.max() + P["base_height_above_G"] * H)
+    build_ridge(ctx)
+    if arch == "upper":
+        build_palate(ctx)
+    # mucosal relief lattice: global, so chunks agree
+    ctx["noise_lo"] = np.vstack([teeth[f]["lo"] for f in teeth_ids]).min(0) - 2.0 * H
+    rng = np.random.default_rng(P["mucosa_relief_seed"])
+    span = np.vstack([teeth[f]["hi"] for f in teeth_ids]).max(0) + 2.0 * H - ctx["noise_lo"]
+    shape = np.ceil(span / (P["mucosa_relief_spacing"] * H)).astype(int) + 4
+    ctx["noise"] = rng.uniform(-1, 1, size=shape)
+    return ctx
+
+
+def build_ridge(ctx):
+    """Continuous alveolar process swept along the arch through the cervical centroids.
+
+    Root volumes alone leave separate pillars between narrow (lower) incisors and stay
+    narrower than posterior crowns. The ridge gives a continuous alveolar surface whose
+    buccal and lingual half-widths are interpolated from each tooth's own cervical
+    width; roots that are wider than the ridge (canines) add eminences on top of it.
+    """
+    teeth, H, g = ctx["teeth"], ctx["H"], ctx["g"]
+    ids = ctx["teeth_ids"]
+    cs = np.array([teeth[f]["c"] for f in ids])
+    chord = np.r_[0, np.cumsum(np.linalg.norm(np.diff(cs[:, [0, 2]], axis=0), axis=1))]
+    spl = CubicSpline(chord, cs, bc_type="natural")
+    ss = np.linspace(-0.7 * H, chord[-1] + 0.7 * H, 2500)
+    curve, tang = spl(ss), spl(ss, 1)
+    centre = cs[:, [0, 2]].mean(0)
+    mid = len(ss) // 2
+    rr = curve[mid][[0, 2]] - centre           # outward at the midline
+    oref = np.sign(tang[mid][0] * rr[1] - tang[mid][2] * rr[0])
+    rw = P["ridge_half_width"]
+    bb = np.array([rw[teeth[f]["family"]][0] * teeth[f]["a_f"] + rw[teeth[f]["family"]][1] * teeth[f]["s"] for f in ids])
+    rl = P["ridge_half_width_lingual"]
+    bl = np.array([rl[teeth[f]["family"]][0] * teeth[f]["a_f"] + rl[teeth[f]["family"]][1] * teeth[f]["s"] for f in ids])
+    crest = np.array([teeth[f]["G"] @ g + P["ridge_crest_below_G"] * teeth[f]["h"] for f in ids])
+    sc = np.clip(ss, 0, chord[-1])
+    t0 = -spl(0.0, 1)[[0, 2]]; t1 = spl(chord[-1], 1)[[0, 2]]
+    ends = [(cs[0][[0, 2]], t0 / np.linalg.norm(t0)), (cs[-1][[0, 2]], t1 / np.linalg.norm(t1))]
+    ctx["ridge"] = dict(curve=curve, tang=tang, tree=cKDTree(curve[:, [0, 2]]), oref=oref,
+                        bb=np.interp(sc, chord, bb), bl=np.interp(sc, chord, bl), crest=np.interp(sc, chord, crest), ends=ends)
+
+
+def ridge_field(ctx, PTS):
+    r, H = ctx["ridge"], ctx["H"]
+    xz = PTS[:, [0, 2]]
+    d, j = r["tree"].query(xz, workers=-1)
+    tv = r["tang"][j][:, [0, 2]]; rv = xz - r["curve"][j][:, [0, 2]]
+    qb = d * np.sign(tv[:, 0] * rv[:, 1] - tv[:, 1] * rv[:, 0]) * r["oref"]   # + buccal
+    lateral = smax(qb - r["bb"][j], -qb - r["bl"][j], P["ridge_round"] * H)
+    vertical = r["crest"][j] - PTS @ ctx["g"]
+    beyond = np.max(np.stack([(xz - e) @ t for e, t in r["ends"]]), axis=0) - P["ridge_end_beyond_H"] * H
+    return smax(smax(lateral, vertical, P["ridge_round"] * H), beyond, P["ridge_round"] * H)
+
+
+def build_palate(ctx):
+    teeth, H = ctx["teeth"], ctx["H"]
+    qs = []
+    for f in ctx["teeth_ids"]:
+        T = teeth[f]
+        pal_t = ctx["margins"][f][2]["palatal_t"]
+        q = T["c"] - T["f"] * (T["a_f"] + 0.05 * T["s"])
+        q = q + T["u"] * (pal_t + 0.10 * T["h"] - (q - T["O"]) @ T["u"])
+        qs.append(q)
+    qs = np.array(qs)
+    chord = np.r_[0, np.cumsum(np.linalg.norm(np.diff(qs[:, [0, 2]], axis=0), axis=1))]
+    spl = CubicSpline(chord, qs, bc_type="natural")
+    ss = np.linspace(-0.8 * H, chord[-1] + 0.8 * H, 3000)
+    curve, tang = spl(ss), spl(ss, 1)
+    centre = qs[:, [0, 2]].mean(axis=0)
+    mid = len(curve) // 2
+    cref_r = centre - curve[mid][[0, 2]]
+    cref = tang[mid][0] * cref_r[1] - tang[mid][2] * cref_r[0]
+    rise_cap = ctx["base_level"] - P["palate_min_base_thickness"] * H - float(qs[:, 1].max())
+    rise = min(P["palate_rise"] * H, rise_cap)
+    lam = P["palate_lambda"] * H
+    # Vault height map on a horizontal lattice. The distance to the margin curve has a
+    # gradient jump along the horseshoe's medial axis (where the nearest curve point
+    # switches sides), which would print a crease into the vault; the height map is
+    # therefore smoothed with a Gaussian before it is used.
+    from scipy.ndimage import gaussian_filter
+    tree = cKDTree(curve[:, [0, 2]])
+    sp = 0.08 * H
+    gx = np.arange(curve[:, 0].min() - 1.0 * H, curve[:, 0].max() + 1.0 * H, sp)
+    gz = np.arange(curve[:, 2].min() - 2.5 * H, curve[:, 2].max() + 1.0 * H, sp)
+    GX, GZ = np.meshgrid(gx, gz, indexing="ij")
+    gxz = np.stack([GX.ravel(), GZ.ravel()], -1)
+    d2, j2 = tree.query(gxz, workers=-1)
+    i11, i21 = ctx["teeth_ids"].index("11"), ctx["teeth_ids"].index("21")
+    mid_xz = ((qs[i11] + qs[i21]) / 2)[[0, 2]]
+    inward = centre - mid_xz; inward /= np.linalg.norm(inward)
+    # inside/outside of the open horseshoe: point-in-polygon of the curve closed far behind
+    # the arch. (The sign of the tangent cross product at the nearest curve point flips
+    # arbitrarily behind the open ends and carved a triangular notch into the posterior vault.)
+    from skimage.measure import points_in_poly
+    c2 = curve[:, [0, 2]]
+    poly = np.vstack([c2, c2[-1] + inward * 6 * H, c2[0] + inward * 6 * H])
+    inside = points_in_poly(gxz, poly)
+    din = np.where(inside, d2, -d2)
+    ypal = curve[j2][:, 1] + np.where(din > 0, rise * (1 - np.exp(-np.maximum(din, 0) / lam)), rise / lam * din)
+    ypal = gaussian_filter(ypal.reshape(GX.shape), P["palate_smoothing_H"] * H / sp, mode="nearest")
+    dYx, dYz = np.gradient(ypal, sp)
+    ridge_xz, ridge_v = [], []
+    lateral = np.array([-inward[1], inward[0]])
+    for k_r, (start, length, back_off) in enumerate(P["rugae"]):
+        for side in (-1, 1):
+            for v in np.linspace(0, 1, 120):
+                wave = 0.06 * np.sin(v * 2.2 * np.pi + 1.3 * k_r + (0.7 if side > 0 else 0.0))
+                ridge_xz.append(mid_xz + inward * (start + back_off * v + wave) * H + side * lateral * (0.16 + length * v) * H)
+                ridge_v.append(v)
+    ctx["palate"] = dict(qs=qs, curve=curve, tang=tang, tree=tree, cref=cref, rise=rise, lam=lam,
+                         grid_lo=np.array([gx[0], gz[0]]), grid_sp=sp, ypal=ypal, din=din.reshape(GX.shape),
+                         slope=np.sqrt(dYx ** 2 + dYz ** 2), mid_xz=mid_xz, inward=inward, lateral=lateral,
+                         ridge_tree=cKDTree(np.array(ridge_xz)), ridge_v=np.array(ridge_v), rise_capped=bool(rise < P["palate_rise"] * H))
+
+
+def noise(ctx, pts):
+    spacing = P["mucosa_relief_spacing"] * ctx["H"]
+    coords = ((pts - ctx["noise_lo"]) / spacing).T
+    return map_coordinates(ctx["noise"], coords, order=3, mode="nearest") / 0.55
+
+
+# ----------------------------------------------------------------------------- field
+def field(ctx, PTS, components=None):
+    """Tissue signed field (negative inside) at points PTS (n x 3).
+
+    components: optional dict, filled with the intermediate fields (diagnostics only).
+    """
+    teeth, H, n = ctx["teeth"], ctx["H"], len(PTS)
+    BOUND = P["bound_H"] * H
+    plo, phi_ = PTS.min(0), PTS.max(0)
+    sdf = {}
+    for fdi in ctx["teeth_ids"]:
+        T = teeth[fdi]
+        # D6D-3: beyond the query bound, use a true lower bound of the distance (centroid
+        # distance minus the crown's radius) rather than the constant BOUND. With a constant,
+        # every far tooth of the arch kept the same non-negligible blend weight and its margin
+        # term, measured along its own (unrelated) axis, leaked into the cut everywhere.
+        out = np.maximum(BOUND, np.linalg.norm(PTS - T["c"], axis=1) - T["rmax"])
+        if np.all(plo < T["hi"] + BOUND) and np.all(phi_ > T["lo"] - BOUND):
+            box = np.all((PTS > T["lo"] - BOUND) & (PTS < T["hi"] + BOUND), axis=1)
+            idx = np.nonzero(box)[0]
+            if len(idx):
+                d, j = T["tree"].query(PTS[idx], distance_upper_bound=BOUND, workers=-1)
+                near = np.isfinite(d)
+                sel = idx[near]
+                sign = np.sign(np.einsum("ij,ij->i", PTS[sel] - T["S"][j[near]], T["N"][j[near]]))
+                out[sel] = d[near] * sign
+        sdf[fdi] = out
+    dmin = np.min(np.stack([np.maximum(sdf[f], 0) for f in ctx["teeth_ids"]]), axis=0)
+    wsum = np.zeros(n); cut = np.zeros(n); hsum = np.zeros(n); fsum = np.zeros(n); asum = np.zeros(n); hl = np.zeros(n)
+    own = []
+    collar = np.full(n, 1e3); alveolus = np.full(n, 1e3); eminence = np.zeros(n)
+    g = ctx["g"]
+    for fdi in ctx["teeth_ids"]:
+        T = teeth[fdi]; h = T["h"]; s_ = T["s"]; fam = T["family"]
+        rel = PTS - T["c"]
+        t = (PTS - T["O"]) @ T["u"]
+        phi = np.arctan2(rel @ T["m"], rel @ T["f"])
+        phis, prof, _ = ctx["margins"][fdi]
+        M = np.interp(phi, phis, prof, period=2 * np.pi)
+        above = t - M
+        w = np.exp(-(np.maximum(sdf[fdi], 0) - dmin) / (P["blend_sigma"] * h))
+        wsum += w; cut += w * (M - t); hl += w * h
+        # own-margin constraint of the teeth nearest to the point (gated, combined by soft max below)
+        gate = np.clip(1 - (np.maximum(sdf[fdi], 0) - dmin) / (P["own_margin_gate"] * h), 0, 1)
+        own.append((M - t) - (1 - gate * gate) * 1e3)
+        facial = np.clip((rel @ T["f"]) / (T["a_f"] + 0.2 * s_), 0, 1)
+        hsum += w * ((t - h) / h); fsum += w * facial; asum += w * (above / h)
+        near = sdf[fdi] < BOUND
+        if near.any():
+            ramp = np.clip(above[near] / (P["collar_ramp"] * h), 0, 1)
+            ramp = 1 - (1 - ramp) ** 3
+            thick = (P["collar_edge_thickness"] + (P["collar_full_thickness"] - P["collar_edge_thickness"]) * ramp) * s_
+            groove = P["free_groove_depth"] * s_ * np.exp(-((above[near] - P["free_groove_height"] * h) / (P["free_groove_width"] * h)) ** 2)
+            collar[near] = np.minimum(collar[near], sdf[fdi][near] - thick + groove)
+        # alveolar root volume
+        L = P["root_length_H"][fam] * H
+        ua = T["u"] + P["root_axis_to_arch_vertical"] * (g - T["u"]); ua /= np.linalg.norm(ua)
+        ur = ua - P["root_palatal_tilt"] * T["f"]; ur /= np.linalg.norm(ur)
+        fr_ = T["f"] - T["f"].dot(ur) * ur; fr_ /= np.linalg.norm(fr_)
+        mr_ = np.cross(ur, fr_)
+        sax = rel @ ur
+        k = 1 - P["root_taper"] * np.clip(sax / L, 0, 1)
+        rs = P["root_scale"][fam]
+        am, af = rs * T["a_m"] * k, rs * T["a_f"] * k
+        fx = rel @ fr_
+        rr = np.sqrt(((rel @ mr_) / am) ** 2 + (fx / af) ** 2)
+        root = (rr - 1) * np.minimum(am, af)
+        root = np.maximum(root, sax - L)
+        blend = np.clip(0.5 + fx / (2.0 * af), 0, 1); blend = blend * blend * (3 - 2 * blend)
+        cf = P["root_cover_facial"][fam]
+        cover = (P["root_cover_palatal"] + (cf - P["root_cover_palatal"]) * blend) * s_
+        xs_ = np.clip(above / (P["alveolus_taper_height"] * h), 0, 1)
+        recess = P["alveolus_taper_depth"] * s_ * (1 - xs_ * xs_ * (3 - 2 * xs_))
+        alveolus = smin(alveolus, root - cover + recess, P["k_alveolus"] * H)
+        # alveolar eminence over the facial root (juga): smooth bulge along the root axis,
+        # fading in above the margin and out towards the base; depressions between roots follow
+        amp = P["eminence_amplitude_H"][fam] * H
+        lat = (rel @ mr_) / (P["eminence_width"] * T["a_m"])
+        up = np.clip((sax - 0.15 * h) / (0.35 * h), 0, 1) * np.clip(1 - (sax - 0.6 * L) / (0.5 * L), 0, 1)
+        side = np.clip(fx / (0.5 * T["a_f"]), 0, 1)
+        eminence = np.maximum(eminence, amp * np.exp(-lat * lat) * up * up * (3 - 2 * up) * side)
+    alveolus = smin(alveolus, ridge_field(ctx, PTS), P["k_alveolus"] * H)
+    for pad in ctx["pads"]:
+        q = (PTS - pad["centre"]) @ pad["axes"].T / pad["radii"]
+        e = (np.linalg.norm(q, axis=1) - 1) * pad["radii"].min()
+        alveolus = smin(alveolus, e, P["k_pad"] * H)
+    wsafe = np.maximum(wsum, 1e-12)
+    cut /= wsafe; Hn = hsum / wsafe; facial_b = fsum / wsafe; above_b = asum / wsafe
+    # margin-scale quantities follow the local tooth's own O->G (D6D-2 used the anterior mean,
+    # which equals h there; at molars, whose O->G is ~0.55 H, it would thicken the margin)
+    h_local = hl / wsafe
+    mgj = P["mgj_depth"] * H * facial_b * np.exp(-((Hn - P["mgj_height_above_cervical_line"]) / P["mgj_width"]) ** 2)
+    fade = np.clip((above_b - P["mucosa_relief_start_above_margin"]) / 0.25, 0, 1); fade = fade * fade * (3 - 2 * fade)
+    relief_m = P["mucosa_relief_amplitude"] * H * facial_b * fade * noise(ctx, PTS)
+    xv = np.clip((Hn - P["vestibule_start"]) / P["vestibule_width"], 0, 1)
+    relief_m = relief_m + P["vestibule_draw"] * H * facial_b * xv * xv * (3 - 2 * xv)
+    xh = dmin - P["margin_cone_offset"] * h_local
+    cone = P["margin_cone_slope"] * 0.5 * (xh + np.sqrt(xh * xh + (0.03 * h_local) ** 2))
+    # D6D-3: the cone shapes the tissue edge near a crown. Uncapped it grows with the distance
+    # to the nearest crown and, across a wide posterior space (case 1, 46-47), forbade even the
+    # alveolar ridge, leaving the end molar's tissue as a detached island. Capped smoothly.
+    cap = P["margin_cone_cap"] * h_local
+    cone = smin(cone, cap, 0.25 * cap)
+    cut = cut + cone
+    # D6D-3: the blended cut averages neighbouring margins. Between posterior teeth of very
+    # different O->G and axis it can let tissue climb past the nearest crown's own margin
+    # (where the generous smooth unions inflate the tissue). Tissue must also respect the
+    # own margin of the tooth (or teeth) it is nearest to; soft max, so no crease forms.
+    O = np.stack(own); kk = P["own_margin_softmax"] * H
+    mx = O.max(axis=0)
+    own_cut = mx + kk * np.log(np.exp((O - mx) / kk).sum(axis=0))
+    cut = smax(cut, own_cut + cone, 0.02 * H)
+    # the margin constraint is a crown-local one: far from every crown (palate vault, posterior
+    # alveolus) the margin terms are measured along unrelated axes and switch abruptly where
+    # the nearest tooth changes side (a crease on the palatal midline). Faded out smoothly.
+    # Only gingival of the margins (above_b > 0): occlusal of the crowns the cut must stay,
+    # it is what removes the occlusal continuation of the root volumes.
+    xf = np.clip((dmin - P["cut_fade_start_H"] * H) / (P["cut_fade_width_H"] * H), 0, 1)
+    xg = np.clip(above_b / 0.25, 0, 1)
+    cut = cut - xf * xf * (3 - 2 * xf) * xg * xg * (3 - 2 * xg) * 10.0 * H
+
+    papilla = np.full(n, 1e3)
+    tip_cuts = []
+    for (a, b), e in ctx["emb"].items():
+        sel = np.all((PTS > e["lo"]) & (PTS < e["hi"]), axis=1)
+        if not sel.any():
+            continue
+        idx = np.nonzero(sel)[0]
+        rel = PTS[idx] - e["contact"]
+        s = rel @ e["u"]; lat = rel @ e["e"]; q = rel @ e["w"]
+        fac = np.interp(s, e["gap_heights"], e["facial_chord"])
+        pal = np.interp(s, e["gap_heights"], e["palatal_chord"])
+        x = np.clip(lat / (0.9 * e["E"]), -1, 1)
+        v = np.clip((s - e["s_tip"]) / max(e["s_cerv"] - e["s_tip"], 1e-6), 0, 1)
+        full = (1 - x * x) * np.sin(np.pi * np.clip(0.15 + 0.85 * v, 0, 1)) ** 0.6
+        draw_in = P["papilla_apical_draw_in"] * np.maximum(s - (e["s_cerv"] - 0.10 * e["h"]), 0)
+        fac = fac + (P["papilla_facial_offset"] + P["papilla_bulge"] * full) * e["s"] - draw_in
+        pal = pal - (P["papilla_palatal_offset"] + P["papilla_bulge"] * full) * e["s"] + draw_in
+        kw = P["papilla_edge_round"] * e["s"]
+        wedge = smax(smax(np.abs(lat) - 0.9 * e["E"], q - fac, kw), pal - q, kw)
+        wedge = smax(wedge, s - (e["s_cerv"] + P["papilla_apical_limit"] * e["h"]), 0.22 * e["h"])
+        papilla[idx] = np.minimum(papilla[idx], wedge)
+        half = 0.5 * float(np.interp(e["s_tip"], e["gap_heights"], e["gaps"])) + P["papilla_tip_halfwidth"] * e["h"]
+        inside = (np.abs(lat) < half) & (s < e["s_tip"] + 0.3 * e["h"])
+        rise = P["papilla_tip_rounding"] * e["h"] * np.abs(lat / half) ** P["papilla_tip_exponent"]
+        tc = np.full(n, -1e3)
+        tc[idx] = np.where(inside, (e["s_tip"] + rise) - s, -1e3)
+        tip_cuts.append(tc)
+
+    # Inside a papilla wedge the tip cut (and the margin nodes through the tip) bound the
+    # tissue height; the distance cone would remove the papilla of an open embrasure whose
+    # crowns diverge (case 1: 17-16, 26-27, 36-37, tip ~1.3 units from both crowns).
+    pin = np.clip(-papilla / (0.10 * h_local), 0, 1)
+    cut = cut - cone * pin * pin * (3 - 2 * pin)
+    tissue = smin(collar, papilla, P["k_collar_papilla"] * H)
+    tissue = smin(tissue, alveolus, P["k_alveolus"] * H)
+    if "palate" in ctx:
+        tissue = smin(tissue, palate_field(ctx, PTS), P["k_palate"] * H)
+    if components is not None:
+        components.update(collar=collar, papilla=papilla, alveolus=alveolus, cut=cut, dmin=dmin,
+                          union=tissue.copy(), h_local=h_local)
+    tissue = smax(tissue, cut, P["margin_round"] * h_local)
+    for tc in tip_cuts:
+        tissue = smax(tissue, tc, 0.5 * P["margin_round"] * h_local)
+    tissue = tissue + mgj + relief_m - eminence
+    r = P["trim_round"] * H
+    tissue = smax(tissue, ctx["sgn"] * PTS[:, 1] - ctx["base_level"], r)
+    if ctx["arch"] == "upper":
+        tissue = smax(tissue, PTS @ ctx["n_back"] - ctx["d_back"], P["posterior_trim_round"] * H)
+    else:
+        (nr, dr), (nl, dl) = ctx["side_trims"]          # first = right distal tooth (47), second = left (37)
+        right = PTS[:, 0] < ctx["x_mid"]
+        plane = np.where(right, PTS @ nr - dr, PTS @ nl - dl)
+        tissue = smax(tissue, plane, P["posterior_trim_round"] * H)
+    return tissue.astype(np.float32)
+
+
+def palate_field(ctx, PTS):
+    pal, H = ctx["palate"], ctx["H"]
+    xz = PTS[:, [0, 2]]
+    gc = ((xz - pal["grid_lo"]) / pal["grid_sp"]).T
+    d_in = map_coordinates(pal["din"], gc, order=1, mode="nearest")
+    y_pal = map_coordinates(pal["ypal"], gc, order=1, mode="nearest")
+    slope = map_coordinates(pal["slope"], gc, order=1, mode="nearest")
+    f = smax((y_pal - PTS[:, 1]) / np.sqrt(1 + slope ** 2), -(d_in + P["palate_band"] * H), 0.1 * H)
+    # relief: incisive papilla, rugae, midpalatal raphe (smooth displacement of the vault)
+    ip = pal["mid_xz"] + pal["inward"] * P["incisive_papilla_behind_margin"] * H
+    rx, _ry, rz = np.array(P["incisive_papilla"]) * H
+    along = (xz - ip) @ pal["inward"]; across = (xz - ip) @ pal["lateral"]
+    width = rx * (1 - 0.3 * np.clip(along / rz, -1, 1))
+    relief = P["incisive_papilla_proud"] * H * np.exp(-(across / width) ** 2 - (along / rz) ** 2)
+    rd, ri = pal["ridge_tree"].query(xz, distance_upper_bound=0.5 * H, workers=-1)
+    rd = np.where(np.isfinite(rd), rd, 0.5 * H)
+    v_near = pal["ridge_v"][np.minimum(ri, len(pal["ridge_v"]) - 1)]
+    radius = P["rugae_radius"] * H * (1.0 - 0.45 * v_near)
+    relief = relief + P["rugae_proud"] * H * (1.0 - 0.7 * v_near) * np.exp(-(rd / radius) ** 2)
+    a_mid = (xz - pal["mid_xz"]) @ pal["inward"]
+    x_mid = (xz - pal["mid_xz"]) @ pal["lateral"]
+    raphe_on = np.clip((a_mid - 0.6 * H) / (0.4 * H), 0, 1) * np.clip((ctx["d_back"] - 0.6 * H - PTS @ ctx["n_back"]) / H, 0, 1)
+    relief = relief + P["raphe_proud"] * H * raphe_on * np.exp(-(x_mid / (P["raphe_width"] * H)) ** 2)
+    return f - relief * np.clip(d_in / (0.1 * H), 0, 1)
+
+
+# ----------------------------------------------------------------------------- grid + surface
+def grid_spec(ctx):
+    teeth, H = ctx["teeth"], ctx["H"]
+    vox = P["voxel_fraction_of_H"] * H
+    allS = np.vstack([teeth[f]["S"] for f in ctx["teeth_ids"]])
+    tips_y = [e["tip"][1] for e in ctx["emb"].values()]
+    lo = allS.min(0) - 0.55 * H; hi = allS.max(0) + 0.55 * H
+    # the occlusal grid limit must clear every tooth's margin zone, not only the papilla tips:
+    # leaning end molars (case 1: 47, 37) carry margins far occlusal of the tips, and a limit at
+    # the tips clipped their collars (the grid boundary is forced to "outside")
+    mz = []
+    for f in ctx["teeth_ids"]:
+        T = teeth[f]
+        tt = (T["S"] - T["O"]) @ T["u"]
+        mz.append(T["S"][tt > min(ctx["margins"][f][1]) - 0.1 * T["h"]][:, 1])
+    mz = np.concatenate(mz)
+    if ctx["sgn"] > 0:
+        lo[1] = min(min(tips_y), float(mz.min())) - 0.15 * H; hi[1] = ctx["base_level"] + 0.1 * H
+    else:
+        lo[1] = -ctx["base_level"] - 0.1 * H; hi[1] = max(max(tips_y), float(mz.max())) + 0.15 * H
+    hi = np.minimum(hi, hi)  # keep
+    back = ctx["n_back"]
+    # extend behind the arch to the posterior trim plane
+    for k in (0, 2):
+        if back[k] > 0.3:
+            hi[k] = max(hi[k], ctx["d_back"] / back[k] + 0.2 * H)
+        if back[k] < -0.3:
+            lo[k] = min(lo[k], ctx["d_back"] / back[k] - 0.2 * H)
+    lo -= 0.371 * vox
+    shape = np.ceil((hi - lo) / vox).astype(int) + 1
+    return lo, vox, shape
+
+
+def eval_points(ctx, pts, chunk=350_000):
+    out = np.empty(len(pts), np.float32)
+    for s in range(0, len(pts), chunk):
+        out[s:s + chunk] = field(ctx, pts[s:s + chunk])
+    return out
+
+
+def narrow_band_volume(ctx, lo, vox, shape, region=None, rest_vol=None, region_depth=None):
+    """Fine volume: exact field within the narrow band, sign elsewhere.
+
+    region (optional, local regeneration): boolean function on fine index boxes; voxels
+    outside it keep rest_vol, voxels inside are recomputed; a 4-voxel ramp at the region
+    boundary blends new into rest values so the surface is continuous.
+    """
+    c = P["coarse_stride"]
+    ci = [np.arange(0, shape[k] + c - 1, c) for k in range(3)]
+    ci = [np.minimum(a, shape[k] - 1) for k, a in enumerate(ci)]
+    CX, CY, CZ = np.meshgrid(*[lo[k] + vox * ci[k] for k in range(3)], indexing="ij")
+    cpts = np.stack([CX, CY, CZ], -1).reshape(-1, 3)
+    if region is not None:
+        ins = region(cpts)
+        cf = np.full(len(cpts), np.nan, np.float32)
+        cf[ins] = eval_points(ctx, cpts[ins])
+    else:
+        cf = eval_points(ctx, cpts)
+    Fc = cf.reshape(CX.shape)
+    log(f"coarse field {Fc.shape} ({len(cpts)/1e6:.2f}M points)")
+    vol = np.ones(tuple(shape), np.float32) if rest_vol is None else rest_vol.copy()
+    band_thr = P["narrow_band_voxels"] * vox
+    ys, zs = lo[1] + vox * np.arange(shape[1]), lo[2] + vox * np.arange(shape[2])
+    YY, ZZ = np.meshgrid(ys, zs, indexing="ij")
+    jy, jz = np.meshgrid(np.arange(shape[1]) / c, np.arange(shape[2]) / c, indexing="ij")
+    nband = 0
+    slab = max(1, int(4_000_000 // (shape[1] * shape[2])))
+    for x0 in range(0, shape[0], slab):
+        xs_i = np.arange(x0, min(shape[0], x0 + slab))
+        nx = len(xs_i)
+        coords = np.stack([np.repeat(xs_i / c, shape[1] * shape[2]),
+                           np.tile(jy.ravel(), nx), np.tile(jz.ravel(), nx)])
+        Fi = map_coordinates(np.nan_to_num(Fc, nan=0.0), coords, order=1, mode="nearest").reshape(nx, shape[1], shape[2])
+        pts = np.stack([np.repeat(lo[0] + vox * xs_i, shape[1] * shape[2]),
+                        np.tile(YY.ravel(), nx), np.tile(ZZ.ravel(), nx)], -1)
+        if region is not None:
+            reg = region(pts).reshape(nx, shape[1], shape[2])
+        else:
+            reg = np.ones((nx, shape[1], shape[2]), bool)
+        band = (np.abs(Fi) < band_thr) & reg
+        sub = vol[x0:x0 + nx]
+        flat = band.ravel()
+        newv = np.where(Fi > 0, band_thr, -band_thr).astype(np.float32)
+        if flat.any():
+            newv.ravel()[flat] = eval_points(ctx, pts[flat])
+        if region is None:
+            sub[:] = newv
+        else:
+            # blend new into rest over a 4-voxel ramp inside the region boundary (continuous seam)
+            ramp = np.clip(region_depth(pts).reshape(nx, shape[1], shape[2]) / (4 * vox), 0, 1)
+            sub[reg] = (ramp * newv + (1 - ramp) * sub)[reg]
+        nband += int(flat.sum())
+    log(f"fine band: {nband/1e6:.2f}M exact evaluations of {np.prod(shape)/1e6:.1f}M voxels")
+    return vol
+
+
+def surface_from_volume(vol, lo, vox):
+    v = vol.copy()
+    v[0], v[-1], v[:, 0], v[:, -1], v[:, :, 0], v[:, :, -1] = 1, 1, 1, 1, 1, 1
+    verts, faces, _n, _v = marching_cubes(v, level=0.0, spacing=(vox, vox, vox))
+    del v
+    verts += lo
+    mesh = trimesh.Trimesh(verts, faces[:, ::-1], process=True)
+    parts = mesh.split(only_watertight=False)
+    main = max(parts, key=lambda m: m.area)
+    dropped = [p for p in parts if p is not main]
+    log(f"marching cubes: {len(mesh.faces)} faces, components {len(parts)} (dropped areas: "
+        f"{[round(p.area, 3) for p in sorted(dropped, key=lambda m: -m.area)[:5]]})")
+    trimesh.smoothing.filter_taubin(main, lamb=0.5, nu=-0.53, iterations=8)
+    if main.volume < 0:
+        main.invert()
+    return main, len(parts) - 1
+
+
+def decimate(mesh, budget):
+    import open3d as o3d
+    m = o3d.geometry.TriangleMesh(o3d.utility.Vector3dVector(mesh.vertices), o3d.utility.Vector3iVector(mesh.faces))
+    m = m.simplify_quadric_decimation(target_number_of_triangles=int(budget * 0.98))
+    m.remove_degenerate_triangles(); m.remove_duplicated_triangles(); m.remove_duplicated_vertices()
+    m.remove_non_manifold_edges(); m.remove_unreferenced_vertices()
+    out = trimesh.Trimesh(np.asarray(m.vertices), np.asarray(m.triangles), process=True)
+    out.fix_normals()
+    return out
+
+
+def topology(mesh):
+    _, counts = np.unique(mesh.edges_sorted, axis=0, return_counts=True)
+    return {"triangles": int(len(mesh.faces)), "watertight": bool(mesh.is_watertight),
+            "boundary_edges": int((counts == 1).sum()), "non_manifold_edges": int((counts > 2).sum()),
+            "bodies": int(len(mesh.split(only_watertight=False)))}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--case", default="1", choices=("0", "1"))
+    ap.add_argument("--arch", default="upper", choices=("upper", "lower"))
+    ap.add_argument("--voxel", type=float, default=P["voxel_fraction_of_H"])
+    ap.add_argument("--pose", default="", help="json: fdi -> 4x4 rigid matrix (data frame); regeneration at a moved pose")
+    ap.add_argument("--tag", default="", help="output tag for posed / experimental runs")
+    ap.add_argument("--local-from", default="", help="local regeneration: rest volume npz of the same case/arch")
+    ap.add_argument("--keep-volume", action="store_true", help="store the fine volume (for local regeneration)")
+    ap.add_argument("--grid-from", default="", help="use the lattice of this stored volume (full posed regeneration)")
+    a = ap.parse_args()
+    P["voxel_fraction_of_H"] = a.voxel
+    paths = case_paths(a.case, a.arch)
+    work = paths["work_arch"] / (a.tag or "rest")
+    work.mkdir(parents=True, exist_ok=True)
+    pose = {k: np.array(v) for k, v in json.loads(Path(a.pose).read_text()).items()} if a.pose else None
+    log(f"case {a.case} {a.arch}{' pose ' + a.pose if pose else ''}")
+    ctx = build_context(a.case, a.arch, pose)
+    log(f"context: H={ctx['H']:.3f}, base level {ctx['base_level']:.2f}"
+        + (f", palate rise {ctx['palate']['rise']/ctx['H']:.2f} H (capped={ctx['palate']['rise_capped']})" if "palate" in ctx else ""))
+    for (x, y), e in ctx["emb"].items():
+        print(f"   {x}-{y}: contact gap {e['contact_gap']:.2f}, tip above contact {e['s_tip']/e['h']:.2f} h, "
+              f"cervical above contact {e['s_cerv']/e['h']:.2f} h", flush=True)
+    grid_src = a.local_from or a.grid_from
+    if grid_src:
+        g0 = np.load(grid_src)
+        lo, vox, shape = g0["lo"], float(g0["vox"]), tuple(int(s) for s in g0["shape"])   # same lattice as rest
+    else:
+        lo, vox, shape = grid_spec(ctx)
+    log(f"grid {tuple(shape)} = {np.prod(shape)/1e6:.1f}M voxels, voxel {vox:.4f}")
+    t_field = time.time()
+    if a.local_from:
+        rest = g0
+        moved = sorted(pose)
+        ids = ctx["teeth_ids"]
+        affected = set()
+        for f in moved:
+            k = ids.index(f)
+            affected.update(ids[max(0, k - 1):k + 2])
+        boxes = [(ctx["teeth"][f]["lo"] - P["local_region_margin_H"] * ctx["H"],
+                  ctx["teeth"][f]["hi"] + P["local_region_margin_H"] * ctx["H"]) for f in affected]
+        def region(p):
+            r = np.zeros(len(p), bool)
+            for blo, bhi in boxes:
+                r |= np.all((p > blo) & (p < bhi), axis=1)
+            return r
+        def region_depth(p):
+            d = np.zeros(len(p))
+            for blo, bhi in boxes:
+                d = np.maximum(d, np.minimum((p - blo).min(axis=1), (bhi - p).min(axis=1)))
+            return d
+        vol = narrow_band_volume(ctx, lo, vox, shape, region=region, rest_vol=rest["vol"], region_depth=region_depth)
+        local_info = {"moved": moved, "recomputed_teeth_regions": sorted(affected),
+                      "region_margin_H": P["local_region_margin_H"]}
+    else:
+        vol = narrow_band_volume(ctx, lo, vox, shape)
+        local_info = None
+    field_s = time.time() - t_field
+    if a.keep_volume:
+        np.savez(work / "volume.npz", vol=vol, lo=lo, vox=vox, shape=shape)
+    mesh, dropped = surface_from_volume(vol, lo, vox)
+    del vol
+    dense = topology(mesh)
+    log(f"dense surface {dense}")
+    budget = P["triangle_budget"][a.arch]
+    gum = decimate(mesh, budget)
+    topo = topology(gum)
+    log(f"budgeted surface {topo}")
+    gum.export(work / "gingiva-budget.glb")
+    def ser(x):
+        if isinstance(x, np.ndarray): return x.tolist()
+        if isinstance(x, (np.floating, np.integer)): return x.item()
+        raise TypeError(type(x))
+    derived = {
+        "case": a.case, "arch": a.arch, "teeth": ctx["teeth_ids"], "params": P,
+        "params_sha256": hashlib.sha256(json.dumps(P, sort_keys=True).encode()).hexdigest(),
+        "crown_glb_sha256": sha256(paths["crown_glb"]), "frames_sha256": sha256(paths["frames"]),
+        "H": ctx["H"], "voxel": vox, "grid": list(map(int, shape)), "base_level": ctx["base_level"],
+        "palate_rise_H": (ctx["palate"]["rise"] / ctx["H"]) if "palate" in ctx else None,
+        "embrasures": {f"{x}-{y}": {"contact": e["contact"], "tip": e["tip"], "contact_gap": e["contact_gap"]}
+                       for (x, y), e in ctx["emb"].items()},
+        "margins": {f: {"phis": ctx["margins"][f][0], "t": ctx["margins"][f][1], **ctx["margins"][f][2]} for f in ctx["teeth_ids"]},
+        "removed_components": dropped, "dense_topology": dense, "budget_topology": topo,
+        "field_seconds": round(field_s, 1), "pose": {k: v.tolist() for k, v in pose.items()} if pose else None,
+        "local_regeneration": local_info,
+    }
+    (work / "gingiva-params.json").write_text(json.dumps(derived, default=ser, indent=1))
+    log("done")
+
+
+if __name__ == "__main__":
+    main()
