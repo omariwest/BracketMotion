@@ -198,6 +198,9 @@ P = {
     # their own axis, so the accepted anterior construction is unchanged.
     "tissue_axis_tilt_deg": [10.0, 30.0],   # smoothstep range of the crown axis tilt from vertical
     "tissue_axis_to_vertical": 0.85,        # fraction of the way to the arch vertical at full tilt
+    # molars only: on lingually tipped premolars (case 0 45, 28 deg) the near-vertical tissue axis let
+    # the lingual tissue cover the crown far past its designed margin (self-review of the final run)
+    "tissue_frame_families": ["molar"],
     # alveolar body under posterior crowns widens apically (buccal shelf / lingual alveolus):
     # half-width grows by flare x depth below the crest (a vertical wall made crowns look perched)
     "ridge_flare_buccal": {"incisor": 0.0, "canine": 0.0, "premolar": 0.12, "molar": 0.22},
@@ -455,6 +458,8 @@ def tissue_frame(T, emb_tips, is_end, g_arch):
     lo, hi = P["tissue_axis_tilt_deg"]
     x = float(np.clip((tilt - lo) / (hi - lo), 0, 1))
     beta = P["tissue_axis_to_vertical"] * x * x * (3 - 2 * x)
+    if T["family"] not in P["tissue_frame_families"]:
+        beta = 0.0
     T["tilt_deg"], T["tissue_beta"] = tilt, beta
     if beta <= 1e-6:
         T["uc"], T["fc"], T["mc"] = u, f, T["m"]
