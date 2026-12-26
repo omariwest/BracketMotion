@@ -22,7 +22,7 @@ from mathutils.bvhtree import BVHTree
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import static_scene as ss  # noqa: E402  (studio, lights, cameras, materials: unchanged D6D-2 helpers)
-from arch_common import ARCH_TEETH, NODE, OUT_ROOT, case_paths  # noqa: E402
+from arch_common import ARCH_TEETH, MASTER_PREFIX, NODE, OUT_ROOT, case_paths  # noqa: E402
 
 VIEWS = {
     # name: (direction from target to camera (Blender), up vector, lens, subject arches or None = shown)
@@ -138,6 +138,39 @@ def export_gum(gum, arch, params):
     return paths["gum_glb"]
 
 
+def tooth_camera(view, frames, crowns, gums):
+    """tooth-<fdi>-<facial|lingual|distal|occlusal>: close-up of one tooth's cervical region with its
+    neighbours, the tooth's own arch only. Directions come from the tooth's frame (data frame mapped
+    to Blender); distal is the frame's mesiodistal axis signed away from the arch midline."""
+    _, fdi, direction = view.split("-")
+    fr = frames[fdi]
+    arch = "upper" if fdi[0] in "12" else "lower"
+    ids = ARCH_TEETH[arch]
+    k = ids.index(fdi)
+    G, O = ss.data_to_blender(fr["G"]), ss.data_to_blender(fr["O"])
+    u = (G - O).normalized()
+    f = ss.data_to_blender(fr["facial"]).normalized()
+    md = ss.data_to_blender(fr["mesiodistal"]).normalized()   # signed distal (as the generator's posterior pads use it)
+    world_up = Vector((0, 0, 1))
+    d = {"facial": f + 0.25 * u, "lingual": -f + 0.35 * u, "distal": md + 0.3 * u - 0.15 * f,
+         "occlusal": -u + 0.25 * f}[direction].normalized()
+    up = f if direction == "occlusal" else world_up
+    near = [crowns[x] for x in ids[max(0, k - 1):k + 2]]
+    target = G * 0.75 + O * 0.25
+    pts = [p for p in ss.scene_points(near, step=3)]
+    gum = gums.get(arch)
+    if gum is not None:
+        span = max((p - target).length for p in ss.scene_points([crowns[fdi]], step=3))
+        pts += [p for p in ss.scene_points([gum], step=4) if (p - target).length < 1.6 * span]
+    return ss.framed_camera(f"Cam_{view}", d, pts, 60, fill=0.9, up=up), arch
+
+
+def anterior_camera(frames, crowns):
+    ids = ["13", "12", "11", "21", "22", "23", "33", "32", "31", "41", "42", "43"]
+    pts = ss.scene_points([crowns[x] for x in ids], step=3)
+    return ss.framed_camera("Cam_anterior", (0, -1, 0.06), pts, 85, fill=0.80)
+
+
 def detail_camera(frames):
     import mathutils
     g = {f: ss.data_to_blender(frames[f]["G"]) for f in ("13", "12", "11")}
@@ -146,6 +179,31 @@ def detail_camera(frames):
     fac = ss.data_to_blender(frames["12"]["facial"]).normalized()
     span = (g["13"] - g["11"]).length
     return ss.camera("Cam_Detail_12", target + (fac * 1.0 + Vector((0, 0, 0.08))).normalized() * 4.6 * span, target, 95)
+
+
+def visibility_record(crowns, gums, appliances, only):
+    """What a render actually contains, by explicit arch membership (crown FDI, gum key, bm_arch tag).
+    For an isolated (occlusal) view, ok requires every visible object to belong to `only` and the
+    full per-arch set to be present (14 crowns, 1 gingiva, 14 appliances, 1 archwire when imported)."""
+    def arch_of_fdi(f):
+        return "upper" if f[0] in "12" else "lower"
+    rec = {a: {"crowns": 0, "gingiva": 0, "appliances": 0, "archwire": 0} for a in ("upper", "lower")}
+    for f, o in crowns.items():
+        if not o.hide_render:
+            rec[arch_of_fdi(f)]["crowns"] += 1
+    for a, g in gums.items():
+        if not g.hide_render:
+            rec[a]["gingiva"] += 1
+    for o in appliances:
+        if not o.hide_render:
+            rec[o["bm_arch"]]["archwire" if o["bm_kind"] == "archwire" else "appliances"] += 1
+    ok = True
+    if only:
+        other = "lower" if only == "upper" else "upper"
+        ok = sum(rec[other].values()) == 0 and rec[only]["crowns"] == 14 and rec[only]["gingiva"] == 1
+        if appliances:
+            ok = ok and rec[only]["appliances"] == 14 and rec[only]["archwire"] == 1
+    return {"isolated_arch": only, "visible": rec, "ok": ok}
 
 
 CASE = CROWN_GLB = FRAMES = None
@@ -199,6 +257,10 @@ def main():
         for arch in arches:
             ap = OUT_ROOT / f"case{CASE}" / "_work" / f"appliances-{arch}.glb"
             for obj in import_mesh(ap, f"Appliances_{arch}"):
+                # explicit arch membership: node names are appliance_<id>_<sourceKey> (no arch word),
+                # so visibility must never be inferred from obj.name (D6D-3 floating-appliance defect)
+                obj["bm_arch"] = arch
+                obj["bm_kind"] = "archwire" if obj.name.startswith("archwire") else "appliance"
                 obj.data.materials.clear(); obj.data.materials.append(steel)
                 for p in obj.data.polygons:
                     p.use_smooth = True
@@ -223,23 +285,33 @@ def main():
     span = max((p - mid).length for p in pts) * 1.2
     ss.rig_lights(mid, span)
     views = [v for v in args.views.split(",") if v] or ["frontal", "right", "left", "oblique", "upper-occlusal", "lower-occlusal"]
+    visibility = {}
     for view in views:
         if view == "upper-occlusal" and "upper" not in arches or view == "lower-occlusal" and "lower" not in arches:
             continue
-        # occlusal views show one arch only
-        hide = set()
-        if view == "upper-occlusal":
-            hide = {f for f in ARCH_TEETH["lower"]}
-        if view == "lower-occlusal":
-            hide = {f for f in ARCH_TEETH["upper"]}
+        # occlusal and tooth close-up views show one arch only (explicit membership for every object)
+        cam = None
+        only = {"upper-occlusal": "upper", "lower-occlusal": "lower"}.get(view)
+        if view.startswith("tooth-"):
+            fdi = view.split("-")[1]
+            only = "upper" if fdi[0] in "12" else "lower"
+            if only not in arches:
+                continue
+        def arch_of(f):
+            return "upper" if f[0] in "12" else "lower"
         for f, obj in crowns.items():
-            obj.hide_render = f not in shown or f in hide
+            obj.hide_render = f not in shown or (only is not None and arch_of(f) != only)
         for arch, gum in gums.items():
-            gum.hide_render = (view == "upper-occlusal" and arch == "lower") or (view == "lower-occlusal" and arch == "upper")
+            gum.hide_render = only is not None and arch != only
         for obj in appliances:
-            obj.hide_render = (view == "upper-occlusal" and "lower" in obj.name) or (view == "lower-occlusal" and "upper" in obj.name)
+            obj.hide_render = only is not None and obj["bm_arch"] != only
         vis = [o for o in subject if not o.hide_render] + [o for o in appliances if not o.hide_render]
-        if view == "detail-12":
+        visibility[f"{args.prefix}-{view}"] = visibility_record(crowns, gums, appliances, only)
+        if view.startswith("tooth-"):
+            cam, _ = tooth_camera(view, frames, crowns, gums)
+        elif view == "anterior":
+            cam = anterior_camera(frames, crowns)
+        elif view == "detail-12":
             cam = detail_camera(frames)
         else:
             d, up, lens = VIEWS[view]
@@ -249,10 +321,14 @@ def main():
             for gum in gums.values():
                 gum.hide_render = True
             ss.render(cam, outdir / f"{args.prefix}-{view}-gingiva-off.png")
+    (outdir / f"{args.prefix}-visibility.json").write_text(json.dumps(visibility, indent=1))
+    bad = [k for k, v in visibility.items() if not v["ok"]]
+    if bad:
+        raise RuntimeError(f"isolated-view visibility contract failed: {bad}")
     for obj in list(crowns.values()) + list(gums.values()) + appliances:
         obj.hide_render = False
     if args.stage == "final" and not args.tag.startswith("pose"):
-        master = HERE / f"D6D-3_Case{CASE}_Full_Arch_Gingiva_Master.blend"
+        master = HERE / f"{MASTER_PREFIX}_Case{CASE}_Full_Arch_Gingiva_Master.blend"
         for f, obj in crowns.items():
             obj.hide_viewport = False
         if master.exists():

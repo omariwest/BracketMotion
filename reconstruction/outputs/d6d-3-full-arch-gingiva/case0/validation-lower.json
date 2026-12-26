@@ -855,8 +855,8 @@
    {
     "angle_from_facial_deg": 156.8,
     "t_OG": 0.824,
-    "bin_margin_t_OG": Infinity,
-    "local_margin_t_OG": Infinity,
+    "bin_margin_t_OG": null,
+    "local_margin_t_OG": null,
     "hole_local": false,
     "hole_binned_5deg": false,
     "dome": true
@@ -864,8 +864,8 @@
    {
     "angle_from_facial_deg": 123.3,
     "t_OG": 0.887,
-    "bin_margin_t_OG": Infinity,
-    "local_margin_t_OG": Infinity,
+    "bin_margin_t_OG": null,
+    "local_margin_t_OG": null,
     "hole_local": false,
     "hole_binned_5deg": false,
     "dome": true
@@ -882,7 +882,7 @@
    {
     "angle_from_facial_deg": 124.5,
     "t_OG": 0.899,
-    "bin_margin_t_OG": Infinity,
+    "bin_margin_t_OG": null,
     "local_margin_t_OG": 0.912,
     "hole_local": false,
     "hole_binned_5deg": false,
@@ -909,8 +909,8 @@
    {
     "angle_from_facial_deg": 122.9,
     "t_OG": 0.873,
-    "bin_margin_t_OG": Infinity,
-    "local_margin_t_OG": Infinity,
+    "bin_margin_t_OG": null,
+    "local_margin_t_OG": null,
     "hole_local": false,
     "hole_binned_5deg": false,
     "dome": true
@@ -927,8 +927,8 @@
    {
     "angle_from_facial_deg": 156.7,
     "t_OG": 0.843,
-    "bin_margin_t_OG": Infinity,
-    "local_margin_t_OG": Infinity,
+    "bin_margin_t_OG": null,
+    "local_margin_t_OG": null,
     "hole_local": false,
     "hole_binned_5deg": false,
     "dome": true
@@ -1773,5 +1773,19 @@
   ]
  },
  "overall_passed": false,
- "note": "Engineering targets for an illustrative prototype; passing them is not visual or clinical approval. Units are unverified; tolerances are fractions of each tooth's O->G length."
+ "note": "Engineering targets for an illustrative prototype; passing them is not visual or clinical approval. Units are unverified; tolerances are fractions of each tooth's O->G length.",
+ "unavailable_measurements": {
+  "paths": [
+   "/diagnostics/uncovered_47/0/bin_margin_t_OG",
+   "/diagnostics/uncovered_47/0/local_margin_t_OG",
+   "/diagnostics/uncovered_47/1/bin_margin_t_OG",
+   "/diagnostics/uncovered_47/1/local_margin_t_OG",
+   "/diagnostics/uncovered_47/3/bin_margin_t_OG",
+   "/diagnostics/uncovered_47/6/bin_margin_t_OG",
+   "/diagnostics/uncovered_47/6/local_margin_t_OG",
+   "/diagnostics/uncovered_47/8/bin_margin_t_OG",
+   "/diagnostics/uncovered_47/8/local_margin_t_OG"
+  ],
+  "meaning": "null = not measurable (written as Infinity before D6D-3R1; e.g. a 5-degree bin of a crown with no covered sample has no margin height). Converted by strictify_reports.py; no other value changed."
+ }
 }

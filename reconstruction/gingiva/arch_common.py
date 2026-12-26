@@ -7,13 +7,19 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 from pathlib import Path
 
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-OUT_ROOT = ROOT / "reconstruction/outputs/d6d-3-full-arch-gingiva"
+# D6D-3R1: outputs go to their own folder so the D6D-3 evidence stays intact. BM_GINGIVA_OUT selects
+# another output folder name under reconstruction/outputs (e.g. d6d-3-full-arch-gingiva to re-read
+# the D6D-3 deliverables for the baseline re-validation).
+OUT_NAME = os.environ.get("BM_GINGIVA_OUT", "d6d-3r1-gingiva-refinement")
+OUT_ROOT = ROOT / "reconstruction/outputs" / OUT_NAME
+MASTER_PREFIX = {"d6d-3-full-arch-gingiva": "D6D-3"}.get(OUT_NAME, "D6D-3R1")
 
 ARCH_TEETH = {
     # anatomical order along the arch, right distal -> left distal (patient's view)

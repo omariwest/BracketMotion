@@ -1,0 +1,118 @@
+{
+ "case0": {
+  "objects_per_arch": {
+   "upper": 15,
+   "lower": 15
+  },
+  "sample_names": [
+   "appliance_11_standard",
+   "appliance_12_standard",
+   "appliance_13_canineRight",
+   "appliance_14_premolarRight",
+   "appliance_15_premolarRight",
+   "appliance_16_molarRight"
+  ],
+  "views": {
+   "upper-occlusal": {
+    "old_rule_visible_total": 29,
+    "old_rule_visible_from_other_arch": [
+     "appliance_31_standard",
+     "appliance_32_standard",
+     "appliance_33_canineRight",
+     "appliance_34_premolarRight",
+     "appliance_35_premolarRight",
+     "appliance_36_molarRight",
+     "appliance_37_molarRight",
+     "appliance_41_standard",
+     "appliance_42_standard",
+     "appliance_43_canineLeft",
+     "appliance_44_premolarLeft",
+     "appliance_45_premolarLeft",
+     "appliance_46_molarLeft",
+     "appliance_47_molarLeft"
+    ],
+    "new_rule_visible_total": 15,
+    "new_rule_visible_from_other_arch": []
+   },
+   "lower-occlusal": {
+    "old_rule_visible_total": 29,
+    "old_rule_visible_from_other_arch": [
+     "appliance_11_standard",
+     "appliance_12_standard",
+     "appliance_13_canineRight",
+     "appliance_14_premolarRight",
+     "appliance_15_premolarRight",
+     "appliance_16_molarRight",
+     "appliance_17_molarRight",
+     "appliance_21_standard",
+     "appliance_22_standard",
+     "appliance_23_canineLeft",
+     "appliance_24_premolarLeft",
+     "appliance_25_premolarLeft",
+     "appliance_26_molarLeft",
+     "appliance_27_molarLeft"
+    ],
+    "new_rule_visible_total": 15,
+    "new_rule_visible_from_other_arch": []
+   }
+  }
+ },
+ "case1": {
+  "objects_per_arch": {
+   "upper": 15,
+   "lower": 15
+  },
+  "sample_names": [
+   "appliance_11_standard",
+   "appliance_12_standard",
+   "appliance_13_canineRight",
+   "appliance_14_premolarRight",
+   "appliance_15_premolarRight",
+   "appliance_16_molarRight"
+  ],
+  "views": {
+   "upper-occlusal": {
+    "old_rule_visible_total": 29,
+    "old_rule_visible_from_other_arch": [
+     "appliance_31_standard",
+     "appliance_32_standard",
+     "appliance_33_canineRight",
+     "appliance_34_premolarRight",
+     "appliance_35_premolarRight",
+     "appliance_36_molarRight",
+     "appliance_37_molarRight",
+     "appliance_41_standard",
+     "appliance_42_standard",
+     "appliance_43_canineLeft",
+     "appliance_44_premolarLeft",
+     "appliance_45_premolarLeft",
+     "appliance_46_molarLeft",
+     "appliance_47_molarLeft"
+    ],
+    "new_rule_visible_total": 15,
+    "new_rule_visible_from_other_arch": []
+   },
+   "lower-occlusal": {
+    "old_rule_visible_total": 29,
+    "old_rule_visible_from_other_arch": [
+     "appliance_11_standard",
+     "appliance_12_standard",
+     "appliance_13_canineRight",
+     "appliance_14_premolarRight",
+     "appliance_15_premolarRight",
+     "appliance_16_molarRight",
+     "appliance_17_molarRight",
+     "appliance_21_standard",
+     "appliance_22_standard",
+     "appliance_23_canineLeft",
+     "appliance_24_premolarLeft",
+     "appliance_25_premolarLeft",
+     "appliance_26_molarLeft",
+     "appliance_27_molarLeft"
+    ],
+    "new_rule_visible_total": 15,
+    "new_rule_visible_from_other_arch": []
+   }
+  }
+ }
+}
