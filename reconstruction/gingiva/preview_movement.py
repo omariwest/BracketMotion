@@ -50,6 +50,8 @@ def update_context(ctx, pose):
             T[k] = R @ T[k] + t
         for k in ("u", "f", "m", "md"):
             T[k] = R @ T[k]
+        if T.get("n_cap") is not None:          # D6D-3R2: the crown's cap normal moves with the crown
+            T["n_cap"] = R @ T["n_cap"]
         T["S"] = T["S"] @ R.T + t
         T["N"] = T["N"] @ R.T
         T["tree"] = cKDTree(T["S"])

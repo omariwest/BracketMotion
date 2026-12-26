@@ -14,12 +14,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-# D6D-3R1: outputs go to their own folder so the D6D-3 evidence stays intact. BM_GINGIVA_OUT selects
-# another output folder name under reconstruction/outputs (e.g. d6d-3-full-arch-gingiva to re-read
-# the D6D-3 deliverables for the baseline re-validation).
-OUT_NAME = os.environ.get("BM_GINGIVA_OUT", "d6d-3r1-gingiva-refinement")
+# Each refinement writes to its own folder so earlier evidence stays intact (D6D-3R2: d6d-3r2-posterior-fit).
+# BM_GINGIVA_OUT selects another output folder name under reconstruction/outputs (e.g.
+# d6d-3r1-gingiva-refinement to re-read the R1 deliverables for the baseline comparison).
+OUT_NAME = os.environ.get("BM_GINGIVA_OUT", "d6d-3r2-posterior-fit")
 OUT_ROOT = ROOT / "reconstruction/outputs" / OUT_NAME
-MASTER_PREFIX = {"d6d-3-full-arch-gingiva": "D6D-3"}.get(OUT_NAME, "D6D-3R1")
+MASTER_PREFIX = {"d6d-3-full-arch-gingiva": "D6D-3", "d6d-3r1-gingiva-refinement": "D6D-3R1"}.get(OUT_NAME, "D6D-3R2")
 
 ARCH_TEETH = {
     # anatomical order along the arch, right distal -> left distal (patient's view)

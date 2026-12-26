@@ -127,7 +127,9 @@ P = {
     "ridge_round": 0.25,
     "ridge_end_beyond_H": 0.45,          # ridge ends this far beyond the last cervical centroid
     "tuberosity_radii_H": [0.40, 0.40, 0.36],      # distal, bucco-lingual, vertical
-    "retromolar_pad_radii_H": [0.42, 0.32, 0.30],
+    # D6D-3R2: smaller, more central retromolar pad (R1 0.42/0.32/0.30 with a 0.10 H lingual shift stood
+    # lingually of the end molar as part of a tall lingual column)
+    "retromolar_pad_radii_H": [0.36, 0.28, 0.26],
     # D6D-3R1: the alveolar ridge ends in a rounded heel (quarter ellipsoid in plan and elevation)
     # instead of a vertical end face: beyond end_start past the last cervical centroid the
     # cross-section narrows and the crest descends towards the base over end_length
@@ -135,18 +137,27 @@ P = {
     "pad_column_flare": 0.25,
     "pad_column_flare_distal": 1.50,     # distal side of the pad column: a long slope the heel envelope then rounds
     "heel_envelope_start_H": -0.05,      # lower: from the end tooth's distal extreme (no flat shelf)
-    "heel_envelope_length_H": {"upper": 0.75, "lower": 1.15},
-    "heel_envelope_exponent": 2.2,
+    # D6D-3R2 lower: R1 (1.15 H, exponent 2.2: a long flat-topped block) shortened and rounder, so the
+    # retromolar region descends from the end molar's distal margin as a gradual mound; upper unchanged
+    "heel_envelope_length_H": {"upper": 0.75, "lower": 0.85},
+    "heel_envelope_exponent": {"upper": 2.2, "lower": 1.6},
+    # profile: superellipse (R1; vertical tangent at its end, i.e. a vertical end wall down to the base) or
+    # D6D-3R2 power: top x (1 - (1 - floor) x^p), flat at the crown, a finite end slope down to floor x top
+    # at the envelope end, then the gentle continuation; the trim leaves a short edge
+    "heel_envelope_profile": {"upper": "superellipse", "lower": "power"},
+    "heel_envelope_floor": 0.30,
     "heel_envelope_top_above_G_h": 0.0,  # envelope top (at its start) relative to the end tooth's distal margin
-    "ridge_end_start_H": 0.25,           # beyond the end tooth's distal extreme
-    "ridge_end_length_H": 2.00,
-    "ridge_end_drop_H": 0.20,           # small: the ridge stays full behind the teeth; the heel envelope shapes it
-    "ridge_end_narrow": 0.45,
+    # ridge end per arch (D6D-3R2 lower: narrows and descends from the distal extreme over 1.1 H instead of
+    # from 0.25 H beyond it over 2.0 H, which carried the full molar width far behind the crown)
+    "ridge_end_start_H": {"upper": 0.25, "lower": 0.0},           # beyond the end tooth's distal extreme
+    "ridge_end_length_H": {"upper": 2.00, "lower": 1.10},
+    "ridge_end_drop_H": {"upper": 0.20, "lower": 0.30},
+    "ridge_end_narrow": {"upper": 0.45, "lower": 0.45},
     "posterior_pad_offset_H": 0.05,                 # beyond the last crown's distal extreme
-    "posterior_pad_lingual_shift_H": 0.10,
+    "posterior_pad_lingual_shift_H": {"upper": 0.10, "lower": 0.03},
     # D6D-3R1: per arch. Upper: one transverse border behind the tuberosities (model trimming).
     # Lower: the side trims lie behind the rounded heel, so they no longer cut a vertical face.
-    "posterior_trim_beyond_H": {"upper": 0.62, "lower": 1.20},
+    "posterior_trim_beyond_H": {"upper": 0.62, "lower": 1.00},
     # ---- mucosa (H) ---------------------------------------------------------------------------
     "mucosa_relief_amplitude": 0.012,
     "mucosa_relief_spacing": 0.42,
@@ -222,6 +233,44 @@ P = {
     "footprint_family_scale": {"premolar": 0.7, "molar": 1.0},
     "footprint_skirt_lambda_H": 0.30,
     "k_footprint": 0.30,                    # H, smooth union with the alveolus (fills open-embrasure pits)
+    # ---- D6D-3R2: cervical (cap) frame for posterior teeth ------------------------------------------
+    # The reconstructed crowns are closed meshes whose cervical end is a synthetic, nearly planar cap.
+    # On premolars and molars the cap lies within 0-16 deg of the arch vertical while the (protected,
+    # unchanged) frame axes lean 10-43 deg, so a margin designed along the frame axis is inclined to the
+    # crown's own cervical end: it exposes one side of the cap (case 0 45 lingual) and its plane disagrees
+    # with the neighbours' (lingual steps / nicks where the cut changes owner). For these families the
+    # margin and cut are designed along the cap normal measured from the crown itself; the cervical line
+    # is the cap rim (outermost cap sample per sector). Root / alveolar bodies keep the R1 axes.
+    "cap_frame_families": ["premolar", "molar"],
+    "cap_detect_dot": 0.5,                  # cap normal: mean normal of samples with n.g > this ...
+    "cap_detect_band_h": 0.30,              # ... within this of the crown's apical-most extent along g
+    "cap_rim_dot": 0.6,                     # rim: outermost sample per sector with n.n_cap > this
+    "cap_max_tilt_deg": 25.0,               # cap normal beyond this from the arch vertical: not a cap (R1 rule)
+    # cover above the rim (h) on the lingual / palatal side and at the distal end of the arch. The D6D
+    # rule (dome 0.05 + palatal 0.06 above the apical-most extent) measured from the rim of a flaring
+    # posterior crown raised tall lingual tissue on the short reconstructed lingual crowns.
+    "cap_frame_palatal_cover": {"premolar": 0.04, "molar": 0.05},
+    "cap_frame_distal_cover": 0.03,
+    "cap_distal_flat_dot": 0.90,            # end tooth distal node: flat cap only (n.n_cap > 0.90, ~26 deg)
+    # ---- D6D-3R2: ridge medial-axis smoothing ----------------------------------------------------------
+    # The ridge's lateral coordinate is the distance to the arch curve. On the concave side of a tight bend,
+    # once the offset exceeds the local radius of curvature, that distance (and the curve parameter that
+    # carries crest height and half-widths) has a corner: a vertical crease in the lingual tissue (case 0
+    # 43-44). Evaluated from a 2D lattice smoothed with a Gaussian; a Gaussian leaves a linear distance
+    # field unchanged, so the straight and gently curved ridge is unaltered.
+    "ridge_smooth_H": 0.15,
+    "ridge_grid_H": 0.03,
+    # ---- D6D-3R2: lingual fall-away at posterior teeth ------------------------------------------------
+    # With the margin level on the cap rim, the posterior alveolar body (ridge, neck support, root cover)
+    # stood up to the rim as a flat lingual ledge 0.15-0.25 H wide (in R1 the tilted margin plane cut it
+    # away, and with it the lingual cap of 45). Lingually of cap-frame teeth the margin cone is steeper,
+    # so the tissue falls away from the rim over a bounded depth (the cone cap); facial side unchanged.
+    "cone_slope_lingual_extra": 0.9,     # added to margin_cone_slope, lingual side of cap-frame teeth
+    "cone_cap_lingual_extra": 0.10,      # added to margin_cone_cap (h), same weighting
+    "cone_free_between": [0.15, 0.40],   # posterior embrasures: distance ratio range over which the zone fades in
+    # posterior embrasures (gated to between the crowns, above): palatal extension as the facial one; at 0.20 h
+    # the cone returned just lingual of the papilla and carved a notch (dark lingual nicks at 45-46, 46-47)
+    "cone_free_palatal_h_posterior": 0.35,
 }
 
 
@@ -301,8 +350,26 @@ def tooth_data(meshes, frames, H, g_arch):
         S = np.asarray(samples)
         teeth[fdi] = dict(fdi=fdi, family=family(fdi), O=O, G=G, u=u, f=f, m=m, md=md, h=h, s=0.5 * (h + H), c=c,
                           a_m=a_m, a_f=a_f, S=S, N=np.asarray(normals), tree=cKDTree(S), t_ext=ext,
-                          lo=S.min(0), hi=S.max(0), rmax=float(np.linalg.norm(V - c, axis=1).max()))
+                          lo=S.min(0), hi=S.max(0), rmax=float(np.linalg.norm(V - c, axis=1).max()),
+                          n_cap=cap_normal(S, np.asarray(normals), g_arch, h))
     return teeth
+
+
+def cap_normal(S, N, g_arch, h):
+    """D6D-3R2: normal of the crown's synthetic cervical cap (pointing apically), from dense samples.
+
+    Mean normal of the samples facing apically (n.g > cap_detect_dot) within cap_detect_band_h of the
+    crown's apical-most extent along the arch vertical (uniform area samples, so area-weighted). None when
+    no cap is found or it leans more than cap_max_tilt_deg from the arch vertical.
+    """
+    tg = S @ g_arch
+    sel = (N @ g_arch > P["cap_detect_dot"]) & (tg > tg.max() - P["cap_detect_band_h"] * h)
+    if sel.sum() < 50:
+        return None
+    n = N[sel].mean(0); n /= np.linalg.norm(n)
+    if np.degrees(np.arccos(np.clip(n @ g_arch, -1, 1))) > P["cap_max_tilt_deg"]:
+        return None
+    return n
 
 
 def contact_and_tip(teeth, a, b, H):
@@ -369,8 +436,16 @@ def contact_and_tip(teeth, a, b, H):
                 lo=np.minimum(A["lo"], B["lo"]) - 0.6 * H, hi=np.maximum(A["hi"], B["hi"]) + 0.6 * H)
 
 
-def margin_profile(T, tips, is_end):
+def margin_profile(T, tips, is_end, palatal_cover=None, distal_cover=None, distal_ext=None):
+    """Margin t(phi) around (c, u). palatal_cover / distal_cover (D6D-3R2, cap frame): cover above the
+    crown's extent on the palatal side / at the arch's distal end, in h (default: the D6D rule,
+    dome_clearance + palatal_margin_drop / + distal_end_margin_drop). distal_ext (D6D-3R2): the extent used
+    for the end tooth's distal node (default: the same extent as elsewhere)."""
     h = T["h"]
+    if palatal_cover is None:
+        palatal_cover = P["dome_clearance"] + P["palatal_margin_drop"]
+    if distal_cover is None:
+        distal_cover = P["dome_clearance"] + P["distal_end_margin_drop"]
     phis = np.linspace(-np.pi, np.pi, 360, endpoint=False)
     def ext_at(phi):
         return float(np.interp(phi, np.linspace(-np.pi, np.pi, 72, endpoint=False), T["t_ext"], period=2 * np.pi))
@@ -380,11 +455,13 @@ def margin_profile(T, tips, is_end):
     zen_ext = ext_at(zen_phi)
     zen_t = zen_ext - float(np.clip(zen_ext - P["facial_zenith_tau"] * h, cov_lo * h, cov_hi * h))
     zen_t = min(zen_t, zen_ext - P["dome_clearance"] * h)
-    pal_t = ext_at(np.pi) - (P["dome_clearance"] + P["palatal_margin_drop"]) * h
+    pal_t = ext_at(np.pi) - palatal_cover * h
     nodes = [(zen_phi, zen_t, "valley"), (np.pi - 1e-6, pal_t, "valley"), (-np.pi + 1e-6, pal_t, "valley")]
     nodes += [(a, t, "tip") for a, t, _ in tips]
     if is_end:
-        nodes.append((distal_ang, ext_at(distal_ang) - (P["dome_clearance"] + P["distal_end_margin_drop"]) * h, "valley"))
+        d_ext = ext_at(distal_ang) if distal_ext is None else float(
+            np.interp(distal_ang, np.linspace(-np.pi, np.pi, 72, endpoint=False), distal_ext, period=2 * np.pi))
+        nodes.append((distal_ang, d_ext - distal_cover * h, "valley"))
     nodes = sorted(nodes)
     out = np.empty_like(phis)
     for k, phi in enumerate(phis):
@@ -404,7 +481,7 @@ def margin_profile(T, tips, is_end):
                            tips=[(float(a), float(t), o) for a, t, o in tips])
 
 
-def crown_extent(S, c, O, u, f, m, N=None, u_crown=None):
+def crown_extent(S, c, O, u, f, m, N=None, u_crown=None, cap_dot=0.6):
     """Gingival-most crown extent per 5 deg around (c, u) from dense surface samples (as tooth_data).
 
     N given (D6D-3R1, tissue frame): the extent at the outer rim of the crown's closed cervical
@@ -429,7 +506,7 @@ def crown_extent(S, c, O, u, f, m, N=None, u_crown=None):
         h_est = float(t.max() - t.min())
         rel = S - c
         r = np.linalg.norm(rel - np.outer(rel @ u, u), axis=1)
-        cap = (N @ u > 0.6) & (t > ext[bins] - 0.4 * h_est)
+        cap = (N @ u > cap_dot) & (t > ext[bins] - 0.4 * h_est)
         if u_crown is not None:
             cap &= N @ u_crown > 0.5
         idx = np.nonzero(cap)[0]
@@ -461,24 +538,87 @@ def tissue_frame(T, emb_tips, is_end, g_arch):
     if T["family"] not in P["tissue_frame_families"]:
         beta = 0.0
     T["tilt_deg"], T["tissue_beta"] = tilt, beta
-    if beta <= 1e-6:
+    # root / alveolar body axis: the R1 tissue axis, unchanged by D6D-3R2
+    ur = u + beta * (g_arch - u); T["uroot"] = ur / np.linalg.norm(ur)
+    # D6D-3R2: cervical (cap) frame for premolars and molars: the margin axis is the crown's own cap normal
+    n_cap = T.get("n_cap")
+    cap_frame = T["family"] in P["cap_frame_families"] and n_cap is not None
+    T["cap_frame"] = cap_frame
+    T["cap_vs_u_deg"] = float(np.degrees(np.arccos(np.clip(u @ n_cap, -1, 1)))) if n_cap is not None else None
+    if cap_frame:
+        uc = n_cap
+    elif beta > 1e-6:
+        uc = u + beta * (g_arch - u); uc /= np.linalg.norm(uc)
+    else:
         T["uc"], T["fc"], T["mc"] = u, f, T["m"]
         return None
-    uc = u + beta * (g_arch - u); uc /= np.linalg.norm(uc)
     fc = f - (f @ uc) * uc; fc /= np.linalg.norm(fc)
     mc = np.cross(uc, fc)
     mdc = T["md"] - (T["md"] @ uc) * uc; mdc /= np.linalg.norm(mdc)
-    # cap-rim extent (dome concealment) on molars only: the reconstructed premolars (case 1 34/35/45)
-    # end lingually in a large oblique cap whose rim lies at half crown height; a margin on that rim
-    # raised the lingual tissue as tall tabs over the premolar crowns
-    capN = T["N"] if T["family"] == "molar" else None
-    Tc = dict(T, u=uc, f=fc, m=mc, md=mdc, t_ext=crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=capN, u_crown=u))
+    if cap_frame:
+        # cap rim, with the cap identified against its own normal (a lingual wall overhanging along a
+        # tilted axis is not cap); D6D-3R2 lingual / distal cover above that rim
+        ext = crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=T["N"], cap_dot=P["cap_rim_dot"])
+        covers = dict(palatal_cover=P["cap_frame_palatal_cover"][T["family"]], distal_cover=P["cap_frame_distal_cover"])
+        if is_end:
+            # end tooth's distal surface: seal at the edge of the flat cap, below the rounded distal fillet of the
+            # truncated reconstructed end molars (R1: tissue covered ~half the distal crown height)
+            covers["distal_ext"] = crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=T["N"], cap_dot=P["cap_distal_flat_dot"])
+    else:
+        # R1 (molars without a detected cap): cap-rim extent along the tissue axis
+        ext = crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=T["N"] if T["family"] == "molar" else None, u_crown=u)
+        covers = {}
+    Tc = dict(T, u=uc, f=fc, m=mc, md=mdc, t_ext=ext)
     tips_c = []
     for tip, other in emb_tips:
         v = tip - T["c"]
         tips_c.append((float(np.arctan2(v @ mc, v @ fc)), float((tip - T["O"]) @ uc), other))
-    T["uc"], T["fc"], T["mc"] = uc, fc, mc
-    return margin_profile(Tc, tips_c, is_end)
+    prof = margin_profile(Tc, tips_c, is_end, **covers)
+    if not cap_frame:
+        T["uc"], T["fc"], T["mc"] = uc, fc, mc
+        return prof
+    return vertical_margin(T, prof, uc, fc, mc, g_arch)
+
+
+def vertical_margin(T, prof, uc, fc, mc, g_arch):
+    """D6D-3R2: the cap-frame margin ring re-expressed as heights along the arch vertical.
+
+    The ring (designed around the cap normal, on the crown's rim) is placed on the crown: per 5 deg the
+    crown's outer radius at the designed margin height. Its points are then parametrised by angle and
+    height in the arch-vertical frame. The cut extrapolates the margin level outward (the margin cone
+    then slopes the tissue down) instead of along an oblique cap plane, and every posterior tooth shares
+    one cut axis, so neighbouring margins do not disagree where the nearest crown changes.
+    """
+    phis, M, info = prof
+    S, c, O, h = T["S"], T["c"], T["O"], T["h"]
+    rel = S - c
+    t = (S - O) @ uc
+    ang = np.arctan2(rel @ mc, rel @ fc)
+    r = np.linalg.norm(rel - np.outer(rel @ uc, uc), axis=1)
+    b = ((ang + np.pi) / (2 * np.pi) * 72).astype(int) % 72
+    cen = -np.pi + (np.arange(72) + 0.5) * 2 * np.pi / 72
+    Mb = np.interp(cen, phis, M, period=2 * np.pi)
+    near = np.abs(t - Mb[b]) < 0.04 * h
+    rad = np.full(72, -np.inf); np.maximum.at(rad, b[near], r[near])
+    for _ in range(4):
+        empty = ~np.isfinite(rad)
+        if empty.any():
+            rad[empty] = np.maximum(np.roll(rad, 1), np.roll(rad, -1))[empty]
+    rad[~np.isfinite(rad)] = float(np.median(r))
+    rad_phi = np.interp(phis, cen, rad, period=2 * np.pi)
+    a0 = (O - c) @ uc
+    Q = c + np.outer(a0 + M, uc) + rad_phi[:, None] * (np.outer(np.cos(phis), fc) + np.outer(np.sin(phis), mc))
+    fg = T["f"] - (T["f"] @ g_arch) * g_arch; fg /= np.linalg.norm(fg)
+    mg = np.cross(g_arch, fg)
+    qr = Q - c
+    psi = np.arctan2(qr @ mg, qr @ fg)
+    tg = (Q - O) @ g_arch
+    o = np.argsort(psi)
+    psi_u = np.linspace(-np.pi, np.pi, len(phis), endpoint=False)
+    Mg = np.interp(psi_u, psi[o], tg[o], period=2 * np.pi)
+    T["uc"], T["fc"], T["mc"] = g_arch.copy(), fg, mg
+    T["margin_ring"] = Q
+    return psi_u, Mg, info
 
 
 def footprint(T, g_arch, H):
@@ -516,8 +656,8 @@ def context_key(case, arch, pose=None):
                       sort_keys=True)
     import inspect
     src = hashlib.sha256("".join(inspect.getsource(fn) for fn in (
-        tooth_data, contact_and_tip, margin_profile, crown_extent, tissue_frame, footprint, build_context,
-        build_ridge, place_pads, build_palate)).encode()
+        tooth_data, cap_normal, contact_and_tip, margin_profile, crown_extent, tissue_frame, vertical_margin, footprint, build_context,
+        build_ridge, ridge_raw, ridge_grid, place_pads, build_palate)).encode()
     ).hexdigest()[:16]
     return hashlib.sha256((blob + src).encode()).hexdigest()[:24]
 
@@ -631,7 +771,7 @@ def place_pads(ctx):
         bl = np.cross(g_arch, md); bl /= np.linalg.norm(bl)
         if bl @ T["f"] < 0:
             bl = -bl                                   # bl points buccally
-        centre = np.array([e_xz[0], 0.0, e_xz[1]]) + md * P["posterior_pad_offset_H"] * H - bl * P["posterior_pad_lingual_shift_H"] * H
+        centre = np.array([e_xz[0], 0.0, e_xz[1]]) + md * P["posterior_pad_offset_H"] * H - bl * P["posterior_pad_lingual_shift_H"][arch] * H
         centre = centre + g_arch * ((T["G"] @ g_arch + P["pad_centre_beyond_G_H"] * H) - centre @ g_arch)
         pads.append(dict(centre=centre, axes=np.stack([md, bl, g_arch]), radii=np.array(radii) * H))
     ctx["pads"] = pads
@@ -678,31 +818,70 @@ def build_ridge(ctx):
     ctx["ridge"] = dict(curve=curve, tang=tang, tree=cKDTree(curve[:, [0, 2]]), oref=oref,
                         bb=np.interp(sc, chord, bb), bl=np.interp(sc, chord, bl), crest=np.interp(sc, chord, crest),
                         fb=np.interp(sc, chord, fb), fl=np.interp(sc, chord, fl), dome=np.interp(sc, chord, dm), ends=ends)
+    ridge_grid(ctx)
+
+
+RIDGE_KEYS = ("qb", "bb", "bl", "crest", "fb", "fl", "dome")
+
+
+def ridge_raw(r, xz):
+    """Nearest-curve-point ridge quantities at horizontal points xz (the D6D-3 / R1 evaluation)."""
+    d, j = r["tree"].query(xz, workers=-1)
+    tv = r["tang"][j][:, [0, 2]]; rv = xz - r["curve"][j][:, [0, 2]]
+    qb = d * np.sign(tv[:, 0] * rv[:, 1] - tv[:, 1] * rv[:, 0]) * r["oref"]   # + buccal
+    return dict(qb=qb, bb=r["bb"][j], bl=r["bl"][j], crest=r["crest"][j], fb=r["fb"][j], fl=r["fl"][j], dome=r["dome"][j])
+
+
+def ridge_grid(ctx):
+    """D6D-3R2: the ridge quantities on a horizontal lattice, Gaussian-smoothed (see ridge_smooth_H)."""
+    from scipy.ndimage import gaussian_filter
+    r, H = ctx["ridge"], ctx["H"]
+    sp = P["ridge_grid_H"] * H
+    lo = r["curve"][:, [0, 2]].min(0) - 3.0 * H
+    hi = r["curve"][:, [0, 2]].max(0) + 3.0 * H
+    n = np.ceil((hi - lo) / sp).astype(int) + 1
+    GX, GZ = np.meshgrid(lo[0] + sp * np.arange(n[0]), lo[1] + sp * np.arange(n[1]), indexing="ij")
+    raw = ridge_raw(r, np.stack([GX.ravel(), GZ.ravel()], -1))
+    sig = P["ridge_smooth_H"] * H / sp
+    r["grid"] = dict(lo=lo, sp=sp, shape=n, **{k: gaussian_filter(raw[k].reshape(GX.shape), sig, mode="nearest")
+                                              for k in RIDGE_KEYS})
 
 
 def ridge_field(ctx, PTS):
     r, H = ctx["ridge"], ctx["H"]
     xz = PTS[:, [0, 2]]
-    d, j = r["tree"].query(xz, workers=-1)
-    tv = r["tang"][j][:, [0, 2]]; rv = xz - r["curve"][j][:, [0, 2]]
-    qb = d * np.sign(tv[:, 0] * rv[:, 1] - tv[:, 1] * rv[:, 0]) * r["oref"]   # + buccal
-    depth = PTS @ ctx["g"] - r["crest"][j]
+    # D6D-3R2: smoothed lattice inside its extent, the raw nearest-point evaluation outside (far from the arch)
+    gr = r["grid"]
+    q = (xz - gr["lo"]) / gr["sp"]
+    ins = np.all((q >= 0) & (q <= gr["shape"] - 1), axis=1)
+    vals = {k: np.empty(len(xz)) for k in RIDGE_KEYS}
+    if ins.any():
+        for k in RIDGE_KEYS:
+            vals[k][ins] = map_coordinates(gr[k], q[ins].T, order=1, mode="nearest")
+    if (~ins).any():
+        raw = ridge_raw(r, xz[~ins])
+        for k in RIDGE_KEYS:
+            vals[k][~ins] = raw[k]
+    qb = vals["qb"]
+    depth = PTS @ ctx["g"] - vals["crest"]
     # D6D-3R1: apical flare of the posterior alveolar body (smooth, saturating)
     fd = P["ridge_flare_depth_H"] * H
     xd = np.clip(depth / fd, 0, 1)
     grow = fd * (xd - xd * xd * xd / 3.0) * 1.5          # ~depth near the crest, constant beyond fd
     # D6D-3R1: rounded heel behind the last teeth
+    arch = ctx["arch"]
+    e0, el = P["ridge_end_start_H"][arch], P["ridge_end_length_H"][arch]
     s_end = np.max(np.stack([(xz - e) @ t for e, t in r["ends"]]), axis=0)
-    e_ = np.clip((s_end - P["ridge_end_start_H"] * H) / (P["ridge_end_length_H"] * H), 0, 1)
+    e_ = np.clip((s_end - e0 * H) / (el * H), 0, 1)
     se = e_ * e_ * (3 - 2 * e_)                           # smooth descent (max slope 1.5 drop/length)
-    wsc = 1 - P["ridge_end_narrow"] * se
-    bb = (r["bb"][j] + r["fb"][j] * grow) * wsc
-    bl = (r["bl"][j] + r["fl"][j] * grow) * wsc
+    wsc = 1 - P["ridge_end_narrow"][arch] * se
+    bb = (vals["bb"] + vals["fb"] * grow) * wsc
+    bl = (vals["bl"] + vals["fl"] * grow) * wsc
     lateral = smax(qb - bb, -qb - bl, P["ridge_round"] * H)
     side = np.where(qb > 0, np.maximum(bb, 1e-6), np.maximum(bl, 1e-6))
-    dome = r["dome"][j] * np.minimum(qb * qb / side, side)
-    vertical = r["crest"][j] + dome + P["ridge_end_drop_H"] * H * se - PTS @ ctx["g"]
-    beyond = s_end - (P["ridge_end_start_H"] + P["ridge_end_length_H"] + 0.3) * H
+    dome = vals["dome"] * np.minimum(qb * qb / side, side)
+    vertical = vals["crest"] + dome + P["ridge_end_drop_H"][arch] * H * se - PTS @ ctx["g"]
+    beyond = s_end - (e0 + el + 0.3) * H
     return smax(smax(lateral, vertical, P["ridge_round"] * H), beyond, P["ridge_round"] * H)
 
 
@@ -802,6 +981,7 @@ def field(ctx, PTS, components=None):
         sdf[fdi] = out
     dmin = np.min(np.stack([np.maximum(sdf[f], 0) for f in ctx["teeth_ids"]]), axis=0)
     wsum = np.zeros(n); cut = np.zeros(n); hsum = np.zeros(n); fsum = np.zeros(n); asum = np.zeros(n); hl = np.zeros(n)
+    lsum = np.zeros(n)                       # D6D-3R2: lingual side of cap-frame teeth (blend weight)
     own = []
     collar = np.full(n, 1e3); alveolus = np.full(n, 1e3); eminence = np.zeros(n)
     g = ctx["g"]
@@ -821,6 +1001,8 @@ def field(ctx, PTS, components=None):
         own.append((M - t) - (1 - gate * gate) * 1e3)
         facial = np.clip((rel @ T["f"]) / (T["a_f"] + 0.2 * s_), 0, 1)
         hsum += w * ((t - h) / h); fsum += w * facial; asum += w * (above / h)
+        if T.get("cap_frame"):
+            lsum += w * np.clip(-(rel @ T["f"]) / (0.3 * T["a_f"]), 0, 1)
         near = sdf[fdi] < BOUND
         if near.any():
             ramp = np.clip(above[near] / (P["collar_ramp"] * h), 0, 1)
@@ -830,7 +1012,7 @@ def field(ctx, PTS, components=None):
             collar[near] = np.minimum(collar[near], sdf[fdi][near] - thick + groove)
         # alveolar root volume
         L = P["root_length_H"][fam] * H
-        ua = T["uc"] + P["root_axis_to_arch_vertical"] * (g - T["uc"]); ua /= np.linalg.norm(ua)
+        ua = T["uroot"] + P["root_axis_to_arch_vertical"] * (g - T["uroot"]); ua /= np.linalg.norm(ua)
         ur = ua - P["root_palatal_tilt"] * T["f"]; ur /= np.linalg.norm(ur)
         fr_ = T["f"] - T["f"].dot(ur) * ur; fr_ /= np.linalg.norm(fr_)
         mr_ = np.cross(ur, fr_)
@@ -908,11 +1090,13 @@ def field(ctx, PTS, components=None):
     xv = np.clip((Hn - P["vestibule_start"]) / P["vestibule_width"], 0, 1)
     relief_m = relief_m + P["vestibule_draw"] * H * facial_b * xv * xv * (3 - 2 * xv)
     xh = dmin - P["margin_cone_offset"] * h_local
-    cone = P["margin_cone_slope"] * 0.5 * (xh + np.sqrt(xh * xh + (0.03 * h_local) ** 2))
+    ling = lsum / wsafe
+    slope = P["margin_cone_slope"] + P["cone_slope_lingual_extra"] * ling
+    cone = slope * 0.5 * (xh + np.sqrt(xh * xh + (0.03 * h_local) ** 2))
     # D6D-3: the cone shapes the tissue edge near a crown. Uncapped it grows with the distance
     # to the nearest crown and, across a wide posterior space (case 1, 46-47), forbade even the
     # alveolar ridge, leaving the end molar's tissue as a detached island. Capped smoothly.
-    cap = P["margin_cone_cap"] * h_local
+    cap = (P["margin_cone_cap"] + P["cone_cap_lingual_extra"] * ling) * h_local
     cone = smin(cone, cap, 0.25 * cap)
     cut = cut + cone
     # D6D-3: the blended cut averages neighbouring margins. Between posterior teeth of very
@@ -969,9 +1153,21 @@ def field(ctx, PTS, components=None):
         # D6D-3R1: cone-free zone = the wedge widened facially / palatally. With the cone suppressed only
         # inside the wedge, the facial side of a wide open embrasure (case 0, 26-27) kept the distance cone
         # and the facial margin dipped into a V notch below the neighbours' margins.
+        post = bool(teeth[a].get("cap_frame") or teeth[b].get("cap_frame"))
+        pal_h = P["cone_free_palatal_h_posterior"] if post else P["cone_free_palatal_h"]
         wl = smax(smax(np.abs(lat) - 0.9 * e["E"], q - (fac + P["cone_free_facial_h"] * e["h"]), kw),
-                  (pal - P["cone_free_palatal_h"] * e["h"]) - q, kw)
+                  (pal - pal_h * e["h"]) - q, kw)
         wl = smax(wl, s - (e["s_cerv"] + P["papilla_apical_limit"] * e["h"]), 0.22 * e["h"])
+        # D6D-3R2: at embrasures of posterior (cap-frame) teeth, only between the two crowns: the zone spans
+        # +-0.9 E and so reached over the teeth's own lingual faces, where the suppressed cone left a flat
+        # lingual ledge at margin height (case 0 45). A point counts as between the crowns when its distances
+        # to them are comparable (ratio of the nearer to the farther above cone_free_between).
+        if post:
+            dA = np.maximum(sdf[a][idx], 0); dB = np.maximum(sdf[b][idx], 0)
+            eps = 0.02 * e["h"]
+            ratio = (np.minimum(dA, dB) + eps) / (np.maximum(dA, dB) + eps)
+            xb = np.clip((ratio - P["cone_free_between"][0]) / (P["cone_free_between"][1] - P["cone_free_between"][0]), 0, 1)
+            wl = wl + (1 - xb * xb * (3 - 2 * xb)) * 0.3 * e["h"]
         cone_free[idx] = np.minimum(cone_free[idx], wl)
         # D6D-3R1: interdental septum. Apical of the cervical line the wedge ends; where the roots of
         # the two teeth diverge (case 0, 47-46: axes 32 deg apart) neither root body nor ridge reached
@@ -989,10 +1185,18 @@ def field(ctx, PTS, components=None):
         sep = smax(sep, s - (e["s_cerv"] + P["septum_depth_h"] * e["h"]), 0.5 * e["h"])
         septum[idx] = np.minimum(septum[idx], sep)
         half = 0.5 * float(np.interp(e["s_tip"], e["gap_heights"], e["gaps"])) + P["papilla_tip_halfwidth"] * e["h"]
-        inside = (np.abs(lat) < half) & (s < e["s_tip"] + 0.3 * e["h"])
+        # D6D-3R2: posterior embrasures measure the tip height along the arch vertical (the cervical frame). Along
+        # the pair's mean frame axis (46-47: ~27 deg from vertical) lingual tissue at ordinary height counted as
+        # occlusal of the tip, and the band (unbounded facio-lingually) cut a vertical-walled slot into the
+        # lingual tissue (dark lingual nicks at 45-46, 46-47)
+        if post:
+            s_t, s_tip_t = rel @ ctx["g"], float((e["tip"] - e["contact"]) @ ctx["g"])
+        else:
+            s_t, s_tip_t = s, e["s_tip"]
+        inside = (np.abs(lat) < half) & (s_t < s_tip_t + 0.3 * e["h"])
         rise = P["papilla_tip_rounding"] * e["h"] * np.abs(lat / half) ** P["papilla_tip_exponent"]
         tc = np.full(n, -1e3)
-        tc[idx] = np.where(inside, (e["s_tip"] + rise) - s, -1e3)
+        tc[idx] = np.where(inside, (s_tip_t + rise) - s_t, -1e3)
         tip_cuts.append(tc)
 
     # Inside a papilla wedge the tip cut (and the margin nodes through the tip) bound the
@@ -1007,7 +1211,7 @@ def field(ctx, PTS, components=None):
         tissue = smin(tissue, palate_field(ctx, PTS), P["k_palate"] * H)
     if components is not None:
         components.update(collar=collar, papilla=papilla, alveolus=alveolus, cut=cut, dmin=dmin,
-                          union=tissue.copy(), h_local=h_local)
+                          union=tissue.copy(), h_local=h_local, cone=cone, ling=ling, pin=pin, own_cut=own_cut)
     tissue = smax(tissue, cut, P["margin_round"] * h_local)
     for tc in tip_cuts:
         tissue = smax(tissue, tc, 0.5 * P["margin_round"] * h_local)
@@ -1044,8 +1248,12 @@ def field(ctx, PTS, components=None):
         top = ctx["base_d"] - (shoulder - P["heel_envelope_top_above_G_h"] * T_end["h"])
         x = np.clip(s / L, 0, 1)
         # quarter superellipse: flat at the crown, rounding down to the trimmed base edge (a convex mound)
-        pe = P["heel_envelope_exponent"]
-        hmax = top * (1 - x ** pe) ** (1 / pe) - 0.25 * H * np.maximum(s / L - 1, 0)
+        pe = P["heel_envelope_exponent"][arch]
+        if P["heel_envelope_profile"][arch] == "power":
+            fl_ = P["heel_envelope_floor"]
+            hmax = top * (1 - (1 - fl_) * x ** pe) - 0.25 * H * np.maximum(s / L - 1, 0)
+        else:
+            hmax = top * (1 - x ** pe) ** (1 / pe) - 0.25 * H * np.maximum(s / L - 1, 0)
         side = (PTS[:, 0] < ctx["x_mid"]) if f_end == end_ids[0] else (PTS[:, 0] >= ctx["x_mid"])
         env = (above_base - hmax) * 0.6
         if arch == "upper":
@@ -1246,8 +1454,10 @@ def main():
     ctx, cached = build_context_cached(a.case, a.arch, pose)
     log(f"context{' (cached)' if cached else ''}: H={ctx['H']:.3f}, base level {ctx['base_level']:.2f}"
         + (f", palate rise {ctx['palate']['rise']/ctx['H']:.2f} H (capped={ctx['palate']['rise_capped']})" if "palate" in ctx else ""))
-    print("   tissue frames: " + ", ".join(f"{f} tilt {ctx['teeth'][f]['tilt_deg']:.0f} beta {ctx['teeth'][f]['tissue_beta']:.2f}"
-                                       for f in ctx["teeth_ids"] if ctx["teeth"][f]["tissue_beta"] > 0.01), flush=True)
+    print("   root axes (R1 tissue frame): " + ", ".join(f"{f} tilt {ctx['teeth'][f]['tilt_deg']:.0f} beta {ctx['teeth'][f]['tissue_beta']:.2f}"
+                                                   for f in ctx["teeth_ids"] if ctx["teeth"][f]["tissue_beta"] > 0.01), flush=True)
+    print("   cap frames (margin axis = cap normal; angle to frame axis): " + ", ".join(
+        f"{f} {ctx['teeth'][f]['cap_vs_u_deg']:.0f}" for f in ctx["teeth_ids"] if ctx["teeth"][f]["cap_frame"]), flush=True)
     for (x, y), e in ctx["emb"].items():
         print(f"   {x}-{y}: contact gap {e['contact_gap']:.2f}, tip above contact {e['s_tip']/e['h']:.2f} h, "
               f"cervical above contact {e['s_cerv']/e['h']:.2f} h", flush=True)
@@ -1327,7 +1537,11 @@ def main():
         "field_seconds": round(field_s, 1), "pose": {k: v.tolist() for k, v in pose.items()} if pose else None,
         "local_regeneration": local_info,
         "tissue_frames": {f: {"crown_axis_tilt_deg": round(ctx["teeth"][f]["tilt_deg"], 2),
-                              "tissue_axis_beta": round(ctx["teeth"][f]["tissue_beta"], 4)} for f in ctx["teeth_ids"]},
+                              "root_axis_beta": round(ctx["teeth"][f]["tissue_beta"], 4),
+                              "cap_frame": bool(ctx["teeth"][f]["cap_frame"]),
+                              "cap_normal_vs_frame_axis_deg": (round(ctx["teeth"][f]["cap_vs_u_deg"], 2)
+                                                               if ctx["teeth"][f]["cap_vs_u_deg"] is not None else None)}
+                          for f in ctx["teeth_ids"]},
         "crop": a.crop or None,
     }
     (work / "gingiva-params.json").write_text(json.dumps(derived, default=ser, indent=1))
