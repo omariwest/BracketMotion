@@ -84,20 +84,50 @@ def update_context(ctx, pose):
     return ctx, sorted(affected)
 
 
-def project(ctx, V, sel, w, iters, H):
-    """Newton projection of V[sel] onto the zero level of the field (forward differences)."""
+def sub_context(ctx, moved, reach=2):
+    """Field evaluation restricted to the moved teeth and `reach` neighbours on each side (the far teeth
+    have negligible blend weight there); end teeth stay those of the full arch (heel envelope)."""
+    ids = ctx["teeth_ids"]
+    keep = set()
+    for f in moved:
+        k = ids.index(f)
+        keep.update(ids[max(0, k - reach):k + reach + 1])
+    sub = dict(ctx)
+    sub["teeth_ids"] = tuple(f for f in ids if f in keep)
+    sub["emb"] = {k: v for k, v in ctx["emb"].items() if k[0] in keep and k[1] in keep}
+    sub["end_ids"] = (ids[0], ids[-1])
+    return sub
+
+
+def step_newton(ctx, P_, w, H):
     eps = 0.01 * H
+    F = B.eval_points(ctx, P_).astype(float)
+    G = np.stack([(B.eval_points(ctx, P_ + eps * np.eye(3)[i]).astype(float) - F) / eps for i in range(3)], -1)
+    gn = np.maximum((G * G).sum(1), 1e-12)
+    step = -(F / gn)[:, None] * G
+    nrm = np.linalg.norm(step, axis=1)
+    step *= (np.minimum(nrm, 0.15 * H) / np.maximum(nrm, 1e-12))[:, None]
+    return P_ + w[:, None] * step, 4 * len(P_)
+
+
+def project(ctx, mesh, sel, w, iters, H, smooth=2):
+    """Newton projection of the selected vertices onto the zero level of the field (forward differences),
+    then `smooth` passes of 1-ring averaging of the displacement (folds) and one more Newton step."""
+    V = np.asarray(mesh.vertices, float)
     P_ = V[sel].copy()
     evals = 0
     for _ in range(iters):
-        F = B.eval_points(ctx, P_).astype(float)
-        G = np.stack([(B.eval_points(ctx, P_ + eps * np.eye(3)[i]).astype(float) - F) / eps for i in range(3)], -1)
-        evals += 4 * len(P_)
-        gn = np.maximum((G * G).sum(1), 1e-12)
-        step = -(F / gn)[:, None] * G
-        nrm = np.linalg.norm(step, axis=1)
-        step *= (np.minimum(nrm, 0.15 * H) / np.maximum(nrm, 1e-12))[:, None]
-        P_ += w[:, None] * step
+        P_, n = step_newton(ctx, P_, w, H); evals += n
+    if smooth:
+        import scipy.sparse as sp
+        D = np.zeros_like(V); D[sel] = P_ - V[sel]
+        e = mesh.edges_unique
+        A = sp.coo_matrix((np.ones(2 * len(e)), (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(V),) * 2).tocsr()
+        deg = np.maximum(np.asarray(A.sum(1)).ravel(), 1)
+        for _ in range(smooth):
+            D = 0.5 * D + 0.5 * (A @ D) / deg[:, None]
+        P_ = V[sel] + D[sel]
+        P_, n = step_newton(ctx, P_, w, H); evals += n
     F = B.eval_points(ctx, P_).astype(float); evals += len(P_)
     V = V.copy(); V[sel] = P_
     return V, F, evals
@@ -123,6 +153,8 @@ def main():
     ap.add_argument("--reference", default="", help="offline full regeneration GLB of the same pose")
     ap.add_argument("--radius", type=float, default=1.0, help="region radius around the moved crowns (H)")
     ap.add_argument("--iters", type=int, default=3)
+    ap.add_argument("--smooth", type=int, default=2, help="displacement smoothing passes before a last Newton step")
+    ap.add_argument("--all-teeth", action="store_true", help="evaluate the field with every tooth (no sub-context)")
     ap.add_argument("--out", required=True, help="report json")
     ap.add_argument("--render-tag", default="", help="write the preview mesh as _work/<arch>/<tag> for arch_scene")
     a = ap.parse_args()
@@ -142,11 +174,18 @@ def main():
     R = a.radius * H
     sel = np.nonzero(d < R)[0]
     x = np.clip((R - d[sel]) / (0.4 * R), 0, 1); w = x * x * (3 - 2 * x)
-    F0 = B.eval_points(ctx, V[sel]).astype(float)
+    sub = sub_context(ctx, sorted(pose)) if not a.all_teeth else ctx
+    F0 = B.eval_points(sub, V[sel]).astype(float)
     tm["region_select_s"] = time.time() - t
     t = time.time()
-    V2, F, evals = project(ctx, V, sel, w, a.iters, H)
+    V2, F, evals = project(sub, rest, sel, w, a.iters, H, smooth=a.smooth)
     tm["projection_s"] = time.time() - t
+    if not a.all_teeth:
+        # accuracy of the restricted field: full-context residual at the projected vertices
+        Ff = B.eval_points(ctx, V2[sel]).astype(float)
+        tm_sub = float(np.percentile(np.abs(Ff - F), 95)) / H
+    else:
+        tm_sub = 0.0
     mesh = trimesh.Trimesh(V2, rest.faces, process=False)
     n0 = rest.face_normals; n1 = mesh.face_normals
     flips = int(((n0 * n1).sum(1) < 0).sum())
@@ -162,6 +201,8 @@ def main():
                                       "max": round(float(np.abs(F[full_inner]).max()) / H, 4)},
            "max_vertex_displacement_H": round(float(np.linalg.norm(V2[sel] - V[sel], axis=1).max()) / H, 4),
            "flipped_faces": flips,
+           "field_teeth": list(sub["teeth_ids"]), "displacement_smoothing_passes": a.smooth,
+           "restricted_vs_full_field_p95_H": round(tm_sub, 5),
            "limitations": ["topology fixed (no new holes / no papilla split or merge)", "palate kept from rest",
                            "mesh density fixed (rest budget mesh)", "posterior trims, base and noise lattice from rest"]}
     if a.reference:

@@ -1005,13 +1005,16 @@ def field(ctx, PTS, components=None):
         plane = np.where(right, PTS @ nr - dr, PTS @ nl - dl)
         tissue = smax(tissue, plane, P["posterior_trim_round"] * H)
     # D6D-3R1: rounded heel envelope behind the last molars. Beyond the end tooth's distal extreme the
-    # allowed height above the model base falls along a cosine (shoulder at the crown, steepest mid-way,
-    # gentle toe), so the retromolar region / tuberosity descends as a rounded mound instead of ending in
-    # a vertical block. Upper: only over the alveolar ridge (the palate keeps its own posterior border).
+    # allowed height above the model base falls along a quarter superellipse (flat at the crown, rounding
+    # down to a short trimmed edge), so the retromolar region / tuberosity descends as a rounded mound
+    # instead of ending in a vertical block. Upper: only over the alveolar ridge (the palate keeps its own
+    # posterior border).
     arch = ctx["arch"]
     L = P["heel_envelope_length_H"][arch] * H
     above_base = ctx["base_d"] - PTS @ ctx["base_n"]
-    for (e_xz, t_xz), f_end in zip(ctx["ridge"]["ends"], (ctx["teeth_ids"][0], ctx["teeth_ids"][-1])):
+    # end teeth of the full arch (a movement-preview sub-context lists fewer teeth in teeth_ids)
+    end_ids = ctx.get("end_ids", (ctx["teeth_ids"][0], ctx["teeth_ids"][-1]))
+    for (e_xz, t_xz), f_end in zip(ctx["ridge"]["ends"], end_ids):
         rel = PTS[:, [0, 2]] - e_xz
         s = rel @ t_xz - P["heel_envelope_start_H"] * H
         T_end = teeth[f_end]
@@ -1026,7 +1029,7 @@ def field(ctx, PTS, components=None):
         # quarter superellipse: flat at the crown, rounding down to the trimmed base edge (a convex mound)
         pe = P["heel_envelope_exponent"]
         hmax = top * (1 - x ** pe) ** (1 / pe) - 0.25 * H * np.maximum(s / L - 1, 0)
-        side = (PTS[:, 0] < ctx["x_mid"]) if f_end == ctx["teeth_ids"][0] else (PTS[:, 0] >= ctx["x_mid"])
+        side = (PTS[:, 0] < ctx["x_mid"]) if f_end == end_ids[0] else (PTS[:, 0] >= ctx["x_mid"])
         env = (above_base - hmax) * 0.6
         if arch == "upper":
             lat = np.abs(rel[:, 0] * t_xz[1] - rel[:, 1] * t_xz[0])      # distance from the end tangent line
