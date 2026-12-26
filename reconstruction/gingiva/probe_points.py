@@ -19,21 +19,22 @@ from validate_static_gingiva import load_gum
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--case", default="0"); ap.add_argument("--arch", default="lower")
-ap.add_argument("--appliance", default="43"); ap.add_argument("--inside-of", required=True)
+ap.add_argument("--appliance", default="43"); ap.add_argument("--inside-of", default="",
+                                                                help="gum mesh; omitted: all samples of the appliance")
 ap.add_argument("--set", action="append", default=[])
 a = ap.parse_args()
 for kv in a.set:
     k, v = kv.split("=", 1)
     B.P[k] = json.loads(v)
 scene = trimesh.load(case_paths(a.case)["work"] / f"appliances-{a.arch}.glb", force="scene", process=False)
-gum = load_gum(a.inside_of)
+gum = load_gum(a.inside_of) if a.inside_of else None
 for node in scene.graph.nodes_geometry:
     if node.split("_")[1] != a.appliance:
         continue
     T, g = scene.graph[node]
     m = scene.geometry[g].copy(); m.apply_transform(T)
     S, _ = trimesh.sample.sample_surface_even(m, 4000, seed=1); S = np.asarray(S)
-    pts = S[winding_inside(gum.vertices, gum.faces, S)]
+    pts = S[winding_inside(gum.vertices, gum.faces, S)] if gum is not None else S
 ctx, _ = B.build_context_cached(a.case, a.arch)
 comp = {}
 F = B.field(ctx, pts, comp)

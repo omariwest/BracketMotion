@@ -283,6 +283,8 @@ P = {
     # same families: the cap-frame margin alone only in the lingual core (beyond the second angle from facial);
     # up to the first, the stricter of R1 and cap frame
     "cap_frame_lingual_core_deg": [110.0, 150.0],
+    # ... and only away from the crown: no effect within the first distance (H), full beyond the second
+    "cap_frame_strict_dist_H": [0.06, 0.12],
 }
 
 
@@ -1038,6 +1040,10 @@ def field(ctx, PTS, components=None):
             # the vertical let the 43-44 papilla onto the bracket); facially exactly R1
             lo_s, hi_s = np.cos(np.radians(P["cap_frame_lingual_core_deg"]))
             ws = np.clip((cps - hi_s) / (lo_s - hi_s), 0, 1); ws = ws * ws * (3 - 2 * ws)
+            # only away from the crown: at the crown the cap-frame margin closes the cap rim (case 0 45 mesial)
+            d0, d1 = P["cap_frame_strict_dist_H"]
+            wd = np.clip((np.maximum(sdf[fdi], 0) - d0 * H) / ((d1 - d0) * H), 0, 1)
+            ws = ws * wd * wd * (3 - 2 * wd)
             above = above + ws * (np.minimum(above, a1) - above)     # smaller t - M = less tissue
             lo_c, hi_c = np.cos(np.radians(P["cap_frame_facial_r1_deg"]))
             wf = np.clip((cps - hi_c) / (lo_c - hi_c), 0, 1); wf = wf * wf * (3 - 2 * wf)
