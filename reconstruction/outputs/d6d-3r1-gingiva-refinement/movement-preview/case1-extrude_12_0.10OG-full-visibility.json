@@ -1,0 +1,20 @@
+{
+ "case1-extrude_12_0.10OG-full-detail-12": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ }
+}

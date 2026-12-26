@@ -1,0 +1,290 @@
+{
+ "appliances-frontal": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-right": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-left": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-oblique": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-upper-occlusal": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "appliances-lower-occlusal": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-anterior": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-detail-12": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-17-post": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-27-post": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-37-post": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-47-post": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-37-linguh": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-47-linguh": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-34-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ },
+ "appliances-tooth-44-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 14,
+    "archwire": 1
+   }
+  },
+  "ok": true
+ }
+}

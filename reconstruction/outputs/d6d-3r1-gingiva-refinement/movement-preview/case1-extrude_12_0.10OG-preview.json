@@ -1,0 +1,61 @@
+{
+ "schema": "bracketmotion-d6d-3r1-movement-preview-v1",
+ "case": "1",
+ "arch": "upper",
+ "pose": "extrude_12_0.10OG",
+ "moved": [
+  "12"
+ ],
+ "recomputed_teeth": [
+  "11",
+  "12",
+  "13"
+ ],
+ "region_radius_H": 1.0,
+ "newton_iters": 3,
+ "timings_s": {
+  "load_rest_context_s": 0.18,
+  "load_rest_mesh_s": 0.11,
+  "incremental_context_s": 8.1,
+  "region_select_s": 1.13,
+  "projection_s": 4.89,
+  "total_preview_s": 14.12
+ },
+ "vertices_total": 39200,
+ "vertices_projected": 5436,
+ "field_evaluations": 92412,
+ "residual_before_OG_of_H": {
+  "p95": 0.1047,
+  "max": 0.2652
+ },
+ "residual_after_OG_of_H": {
+  "p95": 0.0036,
+  "max": 0.1449
+ },
+ "max_vertex_displacement_H": 0.1217,
+ "flipped_faces": 173,
+ "field_teeth": [
+  "14",
+  "13",
+  "12",
+  "11",
+  "21"
+ ],
+ "displacement_smoothing_passes": 2,
+ "restricted_vs_full_field_p95_H": 0.00036,
+ "limitations": [
+  "topology fixed (no new holes / no papilla split or merge)",
+  "palate kept from rest",
+  "mesh density fixed (rest budget mesh)",
+  "posterior trims, base and noise lattice from rest"
+ ],
+ "preview_vs_offline_full": {
+  "p95_H": 0.0319,
+  "max_H": 0.0736,
+  "region": "moved crowns +- 1.2 H"
+ },
+ "rest_vs_offline_full": {
+  "p95_H": 0.0502,
+  "max_H": 0.1083
+ }
+}

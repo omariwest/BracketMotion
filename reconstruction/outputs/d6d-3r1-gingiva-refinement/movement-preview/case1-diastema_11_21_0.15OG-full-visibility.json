@@ -1,0 +1,20 @@
+{
+ "case1-diastema_11_21_0.15OG-full-frontal": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ }
+}

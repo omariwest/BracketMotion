@@ -1,0 +1,118 @@
+{
+ "case1-upper": {
+  "dense_triangles": 1202412,
+  "teeth": {
+   "17": {
+    "seal_budget": 0.0337,
+    "seal_dense": 0.0315,
+    "exact_budget": 0.0239,
+    "exact_dense": 0.0239
+   },
+   "16": {
+    "seal_budget": 0.0441,
+    "seal_dense": 0.0438,
+    "exact_budget": 0.0403,
+    "exact_dense": 0.0406
+   },
+   "15": {
+    "seal_budget": 0.024,
+    "seal_dense": 0.0254,
+    "exact_budget": 0.0163,
+    "exact_dense": 0.0162
+   },
+   "14": {
+    "seal_budget": 0.0243,
+    "seal_dense": 0.021,
+    "exact_budget": 0.0153,
+    "exact_dense": 0.0152
+   },
+   "13": {
+    "seal_budget": 0.0205,
+    "seal_dense": 0.0202,
+    "exact_budget": 0.016,
+    "exact_dense": 0.0158
+   },
+   "12": {
+    "seal_budget": 0.0206,
+    "seal_dense": 0.0209,
+    "exact_budget": 0.0123,
+    "exact_dense": 0.0132
+   },
+   "24": {
+    "seal_budget": 0.0189,
+    "seal_dense": 0.0215,
+    "exact_budget": 0.0144,
+    "exact_dense": 0.0146
+   },
+   "25": {
+    "seal_budget": 0.0233,
+    "seal_dense": 0.0235,
+    "exact_budget": 0.0151,
+    "exact_dense": 0.0152
+   },
+   "26": {
+    "seal_budget": 0.0357,
+    "seal_dense": 0.0391,
+    "exact_budget": 0.0255,
+    "exact_dense": 0.0248
+   },
+   "27": {
+    "seal_budget": 0.0374,
+    "seal_dense": 0.0337,
+    "exact_budget": 0.0256,
+    "exact_dense": 0.0256
+   }
+  },
+  "biting_total_budget": 71,
+  "biting_total_dense": 379
+ },
+ "case0-lower": {
+  "dense_triangles": 960754,
+  "teeth": {
+   "47": {
+    "seal_budget": 0.0376,
+    "seal_dense": 0.0427,
+    "exact_budget": 0.0351,
+    "exact_dense": 0.0382
+   },
+   "46": {
+    "seal_budget": 0.0268,
+    "seal_dense": 0.0279,
+    "exact_budget": 0.0193,
+    "exact_dense": 0.0197
+   },
+   "45": {
+    "seal_budget": 0.022,
+    "seal_dense": 0.0185,
+    "exact_budget": 0.0113,
+    "exact_dense": 0.0111
+   },
+   "41": {
+    "seal_budget": 0.0201,
+    "seal_dense": 0.0151,
+    "exact_budget": 0.0095,
+    "exact_dense": 0.0098
+   },
+   "35": {
+    "seal_budget": 0.0229,
+    "seal_dense": 0.0244,
+    "exact_budget": 0.0181,
+    "exact_dense": 0.0183
+   },
+   "36": {
+    "seal_budget": 0.0291,
+    "seal_dense": 0.0293,
+    "exact_budget": 0.0251,
+    "exact_dense": 0.0274
+   },
+   "37": {
+    "seal_budget": 0.0323,
+    "seal_dense": 0.0342,
+    "exact_budget": 0.0284,
+    "exact_dense": 0.0284
+   }
+  },
+  "biting_total_budget": 256,
+  "biting_total_dense": 2593
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "0.04H": {
+  "grid_shape": [
+   67,
+   70,
+   67
+  ],
+  "grid_MB": 1.25692,
+  "precompute_s": 2.75,
+  "kd_200k_s": 1.208,
+  "grid_200k_s": 0.06,
+  "speedup": 20.1,
+  "err_p50_H": 0.00040569703913266185,
+  "err_p95_H": 0.0018179202124922697,
+  "err_max_H": 0.01712221082812971
+ },
+ "0.02H": {
+  "grid_shape": [
+   133,
+   138,
+   132
+  ],
+  "grid_MB": 9.690912,
+  "precompute_s": 23.81,
+  "kd_200k_s": 1.125,
+  "grid_200k_s": 0.088,
+  "speedup": 12.7,
+  "err_p50_H": 0.0001135567216328903,
+  "err_p95_H": 0.0007234885003325573,
+  "err_max_H": 0.007324275933619956
+ },
+ "note": "wall-clock seconds on this machine, no other job running; the KD-tree / grid ratio is the transferable figure"
+}

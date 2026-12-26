@@ -1,4 +1,4 @@
-"""D6D-3R1 review boards (Pillow): per case D6D-3 vs D6D-3R1 (same cameras, lighting and neutral
+﻿"""D6D-3R1 review boards (Pillow): per case D6D-3 vs D6D-3R1 (same cameras, lighting and neutral
 temporary materials) and D6D-3R1 with the established appliances; plus a movement-preview board.
 
 Run after run_d6d3r1_final.ps1 and render_d6d3_reference.ps1. Status lines are read from the computed
@@ -17,7 +17,9 @@ VIEWS = [("frontal", "front"), ("right", "right lateral"), ("left", "left latera
          ("upper-occlusal", "upper occlusal\nupper arch only"), ("lower-occlusal", "lower occlusal\nlower arch only"),
          ("anterior", "anterior close-up"), ("tooth-47-post", "47 posterior\nretromolar"),
          ("tooth-37-post", "37 posterior\nretromolar"), ("tooth-17-post", "17 posterior\ntuberosity"),
-         ("tooth-27-post", "27 posterior\ntuberosity")]
+         ("tooth-27-post", "27 posterior\ntuberosity"), ("detail-12", "13-12-11\nclose-up"),
+         ("tooth-47-linguh", "47 lingual\n(horizontal)"), ("tooth-37-linguh", "37 lingual\n(horizontal)"),
+         ("tooth-44-lingual", "44-45 lingual"), ("tooth-34-lingual", "34-35 lingual")]
 
 
 def status(case):
@@ -31,9 +33,9 @@ def status(case):
         failed = [k for k, v in rep["checks"].items() if v.get("passed") is False]
         rfail = [k for k, v in (rep.get("replacement_evidence") or {}).items() if v.get("passed") is False]
         out.append((f"case {case} {arch} original checks: "
-                    + ("all met" if not failed else "NOT met - " + ", ".join(failed))
-                    + "   |   replacement evidence: " + ("met" if not rfail else "NOT met - " + ", ".join(rfail)),
-                    not failed))
+                    + ("all met" if not failed else "NOT met - " + ", ".join(failed)), not failed))
+        out.append((f"case {case} {arch} replacement evidence: "
+                    + ("met" if not rfail else "NOT met - " + ", ".join(rfail)), not rfail))
     return out
 
 
@@ -47,7 +49,7 @@ def main():
              "Same cameras, lighting and neutral temporary materials in every column · appliance placement unchanged · "
              "occlusal views show one arch only (explicit arch membership) · not approved",
              ["D6D-3 (previous)", "D6D-3R1 generated gingiva", "D6D-3R1 with appliances"], rows, status(case),
-             tile=(780, 520))
+             tile=(660, 440))
     mv = OUT / "movement-preview"
     rows, st = [], []
     for name, view in (("rotate_12_15deg", "detail-12"), ("diastema_11_21_0.15OG", "frontal"), ("extrude_12_0.10OG", "detail-12")):
@@ -60,7 +62,7 @@ def main():
             if "preview_vs_offline_full" in m:
                 line += f", vs offline regeneration p95 {m['preview_vs_offline_full']['p95_H']} H"
             st.append((line, True))
-        rows.append((name.replace("_", " "), [OUT / "case1" / "renders" / f"final-{view}.png",
+        rows.append((name.replace("_", " "), [mv / f"case1-rest-{view}.png",
                                                mv / f"case1-{name}-preview-{view}.png",
                                                mv / f"case1-{name}-full-{view}.png"]))
     grid(OUT / "d6d-3r1-movement-preview-board.jpg",

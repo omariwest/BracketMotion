@@ -42,5 +42,5 @@ for sp_H in (0.04, 0.02):
 from arch_common import OUT_ROOT
 out = OUT_ROOT / "movement-preview" / f"case{CASE}-{ARCH}-{TOOTH}-rigid-sdf-probe.json"
 out.parent.mkdir(parents=True, exist_ok=True)
-res["note"] = "timings measured while other generation jobs shared the CPU; ratio is the meaningful figure"
+res["note"] = "wall-clock seconds on this machine; the KD-tree / grid ratio is the transferable figure"
 json.dump(res, open(out, "w"), indent=1); print(out)
