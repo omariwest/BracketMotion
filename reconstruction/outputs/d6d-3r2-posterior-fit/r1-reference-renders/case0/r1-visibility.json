@@ -1,0 +1,506 @@
+{
+ "r1-frontal": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-right": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-left": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-oblique": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-upper-occlusal": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-lower-occlusal": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-anterior": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-detail-12": {
+  "isolated_arch": null,
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-17-post": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-27-post": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-37-post": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-47-post": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-37-linguh": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-47-linguh": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-34-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-44-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-37-distal": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-47-distal": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-37-facial": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-47-facial": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-37-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-47-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-43-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-45-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-45-facial": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-46-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-26-facial": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "r1-tooth-16-facial": {
+  "isolated_arch": "upper",
+  "visible": {
+   "upper": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ }
+}

@@ -1,0 +1,626 @@
+{
+ "case": "1",
+ "arch": "upper",
+ "results": {
+  "R1": {
+   "17": {
+    "cap_samples": 4816,
+    "cap_exposed": 0.0015,
+    "climb_facial": [
+     0.112,
+     0.132
+    ],
+    "climb_lingual": [
+     0.101,
+     0.139
+    ],
+    "climb_distal": [
+     0.039,
+     0.068
+    ],
+    "climb_mesial": [
+     0.048,
+     0.099
+    ],
+    "cover_distal": 0.1271,
+    "cover_lingual": 0.5015,
+    "cover_mesial": 0.2955,
+    "cover_facial": 0.1117,
+    "covered_crown_area": 0.3156
+   },
+   "16": {
+    "cap_samples": 5211,
+    "cap_exposed": 0.0869,
+    "climb_facial": [
+     0.089,
+     0.167
+    ],
+    "climb_lingual": [
+     0.049,
+     0.09
+    ],
+    "climb_distal": [
+     -0.09,
+     -0.048
+    ],
+    "climb_mesial": [
+     0.17,
+     0.241
+    ],
+    "cover_distal": 0.2042,
+    "cover_lingual": 0.3005,
+    "cover_mesial": 0.3564,
+    "cover_facial": 0.1398,
+    "covered_crown_area": 0.2964
+   },
+   "15": {
+    "cap_samples": 3869,
+    "cap_exposed": 0.6033,
+    "climb_facial": [
+     0.103,
+     0.141
+    ],
+    "climb_lingual": null,
+    "climb_distal": [
+     -0.017,
+     0.002
+    ],
+    "climb_mesial": [
+     0.155,
+     0.165
+    ],
+    "cover_distal": 0.1342,
+    "cover_lingual": 0.0787,
+    "cover_mesial": 0.1336,
+    "cover_facial": 0.1185,
+    "covered_crown_area": 0.1092
+   },
+   "14": {
+    "cap_samples": 3496,
+    "cap_exposed": 0.5415,
+    "climb_facial": [
+     0.126,
+     0.165
+    ],
+    "climb_lingual": null,
+    "climb_distal": [
+     0.19,
+     0.232
+    ],
+    "climb_mesial": [
+     0.114,
+     0.137
+    ],
+    "cover_distal": 0.2773,
+    "cover_lingual": 0.1435,
+    "cover_mesial": 0.2557,
+    "cover_facial": 0.1322,
+    "covered_crown_area": 0.1432
+   },
+   "13": {
+    "cap_samples": 3733,
+    "cap_exposed": 0.4508,
+    "climb_facial": [
+     0.121,
+     0.157
+    ],
+    "climb_lingual": null,
+    "climb_distal": [
+     0.132,
+     0.162
+    ],
+    "climb_mesial": [
+     0.185,
+     0.2
+    ],
+    "cover_distal": 0.3239,
+    "cover_lingual": 0.1906,
+    "cover_mesial": 0.3316,
+    "cover_facial": 0.0996,
+    "covered_crown_area": 0.2012
+   },
+   "12": {
+    "cap_samples": 2932,
+    "cap_exposed": 0.249,
+    "climb_facial": [
+     0.075,
+     0.13
+    ],
+    "climb_lingual": [
+     -0.049,
+     -0.03
+    ],
+    "climb_distal": [
+     0.206,
+     0.302
+    ],
+    "climb_mesial": [
+     0.075,
+     0.091
+    ],
+    "cover_distal": 0.3526,
+    "cover_lingual": 0.2423,
+    "cover_mesial": 0.3137,
+    "cover_facial": 0.0819,
+    "covered_crown_area": 0.2049
+   },
+   "11": {
+    "cap_samples": 0,
+    "cap_exposed": null,
+    "cover_distal": 0.2667,
+    "cover_lingual": 0.2975,
+    "cover_mesial": 0.4017,
+    "cover_facial": 0.0698,
+    "covered_crown_area": 0.2081
+   },
+   "21": {
+    "cap_samples": 2618,
+    "cap_exposed": 0.1306,
+    "climb_facial": [
+     0.107,
+     0.151
+    ],
+    "climb_lingual": [
+     -0.026,
+     -0.006
+    ],
+    "climb_distal": [
+     0.125,
+     0.158
+    ],
+    "climb_mesial": [
+     0.154,
+     0.238
+    ],
+    "cover_distal": 0.2224,
+    "cover_lingual": 0.2788,
+    "cover_mesial": 0.3791,
+    "cover_facial": 0.0816,
+    "covered_crown_area": 0.2148
+   },
+   "22": {
+    "cap_samples": 2678,
+    "cap_exposed": 0.2427,
+    "climb_facial": [
+     0.088,
+     0.174
+    ],
+    "climb_lingual": [
+     -0.044,
+     -0.031
+    ],
+    "climb_distal": [
+     0.1,
+     0.311
+    ],
+    "climb_mesial": [
+     0.054,
+     0.062
+    ],
+    "cover_distal": 0.3241,
+    "cover_lingual": 0.2472,
+    "cover_mesial": 0.2093,
+    "cover_facial": 0.0825,
+    "covered_crown_area": 0.186
+   },
+   "23": {
+    "cap_samples": 0,
+    "cap_exposed": null,
+    "cover_distal": 0.2895,
+    "cover_lingual": 0.2033,
+    "cover_mesial": 0.3527,
+    "cover_facial": 0.1022,
+    "covered_crown_area": 0.1944
+   },
+   "24": {
+    "cap_samples": 3603,
+    "cap_exposed": 0.5043,
+    "climb_facial": [
+     0.073,
+     0.097
+    ],
+    "climb_lingual": null,
+    "climb_distal": [
+     0.152,
+     0.165
+    ],
+    "climb_mesial": [
+     0.017,
+     0.027
+    ],
+    "cover_distal": 0.2947,
+    "cover_lingual": 0.1871,
+    "cover_mesial": 0.2076,
+    "cover_facial": 0.0864,
+    "covered_crown_area": 0.1366
+   },
+   "25": {
+    "cap_samples": 3856,
+    "cap_exposed": 0.4992,
+    "climb_facial": [
+     0.046,
+     0.063
+    ],
+    "climb_lingual": [
+     -0.095,
+     -0.034
+    ],
+    "climb_distal": [
+     -0.036,
+     0.064
+    ],
+    "climb_mesial": [
+     -0.108,
+     0.045
+    ],
+    "cover_distal": 0.1361,
+    "cover_lingual": 0.0747,
+    "cover_mesial": 0.1886,
+    "cover_facial": 0.1128,
+    "covered_crown_area": 0.1198
+   },
+   "26": {
+    "cap_samples": 5351,
+    "cap_exposed": 0.0688,
+    "climb_facial": [
+     0.113,
+     0.149
+    ],
+    "climb_lingual": [
+     0.086,
+     0.134
+    ],
+    "climb_distal": [
+     -0.095,
+     -0.077
+    ],
+    "climb_mesial": [
+     0.083,
+     0.189
+    ],
+    "cover_distal": 0.1547,
+    "cover_lingual": 0.1746,
+    "cover_mesial": 0.2804,
+    "cover_facial": 0.147,
+    "covered_crown_area": 0.2942
+   },
+   "27": {
+    "cap_samples": 5723,
+    "cap_exposed": 0.723,
+    "climb_facial": [
+     0.095,
+     0.143
+    ],
+    "climb_lingual": null,
+    "climb_distal": null,
+    "climb_mesial": [
+     -0.045,
+     0.014
+    ],
+    "cover_distal": 0.0,
+    "cover_lingual": 0.0,
+    "cover_mesial": 0.1991,
+    "cover_facial": 0.0856,
+    "covered_crown_area": 0.0941
+   }
+  },
+  "R2": {
+   "17": {
+    "cap_samples": 4816,
+    "cap_exposed": 0.0004,
+    "climb_facial": [
+     0.036,
+     0.083
+    ],
+    "climb_lingual": [
+     0.14,
+     0.172
+    ],
+    "climb_distal": [
+     0.049,
+     0.08
+    ],
+    "climb_mesial": [
+     0.043,
+     0.089
+    ],
+    "cover_distal": 0.1391,
+    "cover_lingual": 0.5236,
+    "cover_mesial": 0.2849,
+    "cover_facial": 0.0625,
+    "covered_crown_area": 0.3187
+   },
+   "16": {
+    "cap_samples": 5211,
+    "cap_exposed": 0.0864,
+    "climb_facial": [
+     0.076,
+     0.092
+    ],
+    "climb_lingual": [
+     0.049,
+     0.084
+    ],
+    "climb_distal": [
+     -0.09,
+     -0.045
+    ],
+    "climb_mesial": [
+     0.143,
+     0.183
+    ],
+    "cover_distal": 0.2042,
+    "cover_lingual": 0.3094,
+    "cover_mesial": 0.3415,
+    "cover_facial": 0.0993,
+    "covered_crown_area": 0.2885
+   },
+   "15": {
+    "cap_samples": 3869,
+    "cap_exposed": 0.0008,
+    "climb_facial": [
+     0.099,
+     0.141
+    ],
+    "climb_lingual": [
+     0.047,
+     0.072
+    ],
+    "climb_distal": [
+     0.05,
+     0.067
+    ],
+    "climb_mesial": [
+     0.122,
+     0.153
+    ],
+    "cover_distal": 0.1976,
+    "cover_lingual": 0.3092,
+    "cover_mesial": 0.3592,
+    "cover_facial": 0.1161,
+    "covered_crown_area": 0.269
+   },
+   "14": {
+    "cap_samples": 3496,
+    "cap_exposed": 0.002,
+    "climb_facial": [
+     0.122,
+     0.165
+    ],
+    "climb_lingual": [
+     0.021,
+     0.079
+    ],
+    "climb_distal": [
+     0.149,
+     0.226
+    ],
+    "climb_mesial": [
+     0.122,
+     0.142
+    ],
+    "cover_distal": 0.3587,
+    "cover_lingual": 0.3513,
+    "cover_mesial": 0.3265,
+    "cover_facial": 0.131,
+    "covered_crown_area": 0.2833
+   },
+   "13": {
+    "cap_samples": 3733,
+    "cap_exposed": 0.4525,
+    "climb_facial": [
+     0.121,
+     0.157
+    ],
+    "climb_lingual": null,
+    "climb_distal": [
+     0.13,
+     0.162
+    ],
+    "climb_mesial": [
+     0.185,
+     0.2
+    ],
+    "cover_distal": 0.3239,
+    "cover_lingual": 0.1906,
+    "cover_mesial": 0.3316,
+    "cover_facial": 0.0996,
+    "covered_crown_area": 0.2006
+   },
+   "12": {
+    "cap_samples": 2932,
+    "cap_exposed": 0.2486,
+    "climb_facial": [
+     0.075,
+     0.13
+    ],
+    "climb_lingual": [
+     -0.049,
+     -0.03
+    ],
+    "climb_distal": [
+     0.206,
+     0.302
+    ],
+    "climb_mesial": [
+     0.075,
+     0.091
+    ],
+    "cover_distal": 0.3526,
+    "cover_lingual": 0.2423,
+    "cover_mesial": 0.3137,
+    "cover_facial": 0.0819,
+    "covered_crown_area": 0.2049
+   },
+   "11": {
+    "cap_samples": 0,
+    "cap_exposed": null,
+    "cover_distal": 0.2667,
+    "cover_lingual": 0.2975,
+    "cover_mesial": 0.4017,
+    "cover_facial": 0.0698,
+    "covered_crown_area": 0.208
+   },
+   "21": {
+    "cap_samples": 2618,
+    "cap_exposed": 0.1306,
+    "climb_facial": [
+     0.107,
+     0.151
+    ],
+    "climb_lingual": [
+     -0.026,
+     -0.006
+    ],
+    "climb_distal": [
+     0.125,
+     0.158
+    ],
+    "climb_mesial": [
+     0.154,
+     0.238
+    ],
+    "cover_distal": 0.2224,
+    "cover_lingual": 0.2788,
+    "cover_mesial": 0.3791,
+    "cover_facial": 0.0816,
+    "covered_crown_area": 0.2148
+   },
+   "22": {
+    "cap_samples": 2678,
+    "cap_exposed": 0.2416,
+    "climb_facial": [
+     0.088,
+     0.174
+    ],
+    "climb_lingual": [
+     -0.043,
+     -0.031
+    ],
+    "climb_distal": [
+     0.1,
+     0.311
+    ],
+    "climb_mesial": [
+     0.054,
+     0.062
+    ],
+    "cover_distal": 0.3241,
+    "cover_lingual": 0.2472,
+    "cover_mesial": 0.2093,
+    "cover_facial": 0.0825,
+    "covered_crown_area": 0.1861
+   },
+   "23": {
+    "cap_samples": 0,
+    "cap_exposed": null,
+    "cover_distal": 0.2895,
+    "cover_lingual": 0.2033,
+    "cover_mesial": 0.3527,
+    "cover_facial": 0.1002,
+    "covered_crown_area": 0.1935
+   },
+   "24": {
+    "cap_samples": 3603,
+    "cap_exposed": 0.0014,
+    "climb_facial": [
+     0.073,
+     0.095
+    ],
+    "climb_lingual": [
+     0.027,
+     0.038
+    ],
+    "climb_distal": [
+     0.139,
+     0.168
+    ],
+    "climb_mesial": [
+     0.058,
+     0.071
+    ],
+    "cover_distal": 0.3435,
+    "cover_lingual": 0.4041,
+    "cover_mesial": 0.2596,
+    "cover_facial": 0.0864,
+    "covered_crown_area": 0.2676
+   },
+   "25": {
+    "cap_samples": 3856,
+    "cap_exposed": 0.0,
+    "climb_facial": [
+     0.053,
+     0.066
+    ],
+    "climb_lingual": [
+     0.054,
+     0.08
+    ],
+    "climb_distal": [
+     0.08,
+     0.101
+    ],
+    "climb_mesial": [
+     0.033,
+     0.071
+    ],
+    "cover_distal": 0.2167,
+    "cover_lingual": 0.2403,
+    "cover_mesial": 0.2795,
+    "cover_facial": 0.1096,
+    "covered_crown_area": 0.2555
+   },
+   "26": {
+    "cap_samples": 5351,
+    "cap_exposed": 0.0673,
+    "climb_facial": [
+     0.085,
+     0.105
+    ],
+    "climb_lingual": [
+     0.116,
+     0.14
+    ],
+    "climb_distal": [
+     -0.095,
+     -0.077
+    ],
+    "climb_mesial": [
+     0.115,
+     0.146
+    ],
+    "cover_distal": 0.1554,
+    "cover_lingual": 0.1982,
+    "cover_mesial": 0.3017,
+    "cover_facial": 0.1189,
+    "covered_crown_area": 0.2975
+   },
+   "27": {
+    "cap_samples": 5723,
+    "cap_exposed": 0.0211,
+    "climb_facial": [
+     0.072,
+     0.098
+    ],
+    "climb_lingual": [
+     0.056,
+     0.089
+    ],
+    "climb_distal": [
+     0.036,
+     0.106
+    ],
+    "climb_mesial": [
+     -0.039,
+     0.052
+    ],
+    "cover_distal": 0.2554,
+    "cover_lingual": 0.3638,
+    "cover_mesial": 0.2482,
+    "cover_facial": 0.0831,
+    "covered_crown_area": 0.3159
+   }
+  }
+ },
+ "definitions": "D6D-3R2 independent cervical measurements (frame-independent; informative, not a validator check).\n\n    python measure_cervical.py --case 0 --arch lower --mesh a.glb [--mesh b.glb ...] [--teeth 43,44,45] [--json out]\n\nPer tooth, measured in the arch-vertical frame and against the crown's own geometry, so the result does not\ndepend on the (unverified, protected) frame axes:\n\n* cap_exposed: fraction of the crown's synthetic cervical cap that is not covered by tissue. The cap is the\n  set of dense crown samples facing apically along the cap normal (n.n_cap > 0.8) within 0.30 h of the\n  apical-most extent (build_full_arch.cap_normal). A visible cap = an artificial crown closure.\n* cover_<sector>: per 90-deg sector around the cervical centroid (facial, mesial, lingual, distal), the\n  fraction of the crown's vertical height (occlusal-most to apical-most along the arch vertical) that the\n  tissue covers, from the apical end up to the highest covered sample in that sector (tissue climbing the\n  crown); median over the sector's 5-deg bins.\n* climb_<sector>: [median, p90] over the sector's 5-deg bins around the cap normal of (highest tissue-covered\n  crown sample - cap rim), in the tooth's own O->G (h), measured along the cap normal. 0 = tissue ends at the\n  cervical closure; positive = tissue covers the crown wall above it (natural cuff ~0.1-0.2 h; climbing well\n  beyond); negative = the rim is exposed. Teeth without a detected cap (incisors, canines) report none.\n* covered_crown_area: fraction of crown surface samples covered by tissue.\n"
+}

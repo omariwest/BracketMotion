@@ -1,0 +1,202 @@
+{
+ "case": "1",
+ "arch": "upper",
+ "teeth": {
+  "17": {
+   "family": "molar",
+   "h": 4.613,
+   "u_vs_g_deg": 12.7,
+   "cap_vs_g_deg": 12.7,
+   "u_vs_cap_deg": 13.4,
+   "cap_area_fraction": 0.086,
+   "cap_flat_fraction": 0.703,
+   "cap_normal": [
+    0.2198,
+    0.9754,
+    0.017
+   ]
+  },
+  "16": {
+   "family": "molar",
+   "h": 5.141,
+   "u_vs_g_deg": 11.7,
+   "cap_vs_g_deg": 5.2,
+   "u_vs_cap_deg": 16.1,
+   "cap_area_fraction": 0.163,
+   "cap_flat_fraction": 0.667,
+   "cap_normal": [
+    0.0876,
+    0.9958,
+    -0.0256
+   ]
+  },
+  "15": {
+   "family": "premolar",
+   "h": 5.768,
+   "u_vs_g_deg": 10.2,
+   "cap_vs_g_deg": 6.6,
+   "u_vs_cap_deg": 16.8,
+   "cap_area_fraction": 0.079,
+   "cap_flat_fraction": 0.312,
+   "cap_normal": [
+    0.11,
+    0.9933,
+    -0.0356
+   ]
+  },
+  "14": {
+   "family": "premolar",
+   "h": 6.189,
+   "u_vs_g_deg": 6.9,
+   "cap_vs_g_deg": 11.7,
+   "u_vs_cap_deg": 18.2,
+   "cap_area_fraction": 0.057,
+   "cap_flat_fraction": 0.335,
+   "cap_normal": [
+    0.1771,
+    0.9793,
+    -0.0978
+   ]
+  },
+  "13": {
+   "family": "canine",
+   "h": 8.51,
+   "u_vs_g_deg": 3.4,
+   "cap_vs_g_deg": 24.2,
+   "u_vs_cap_deg": 27.2,
+   "cap_area_fraction": 0.063,
+   "cap_flat_fraction": 0.365,
+   "cap_normal": [
+    0.3044,
+    0.9121,
+    -0.2744
+   ]
+  },
+  "12": {
+   "family": "incisor",
+   "h": 7.448,
+   "u_vs_g_deg": 6.9,
+   "cap_vs_g_deg": 21.4,
+   "u_vs_cap_deg": 19.2,
+   "cap_area_fraction": 0.054,
+   "cap_flat_fraction": 0.303,
+   "cap_normal": [
+    0.1943,
+    0.931,
+    -0.309
+   ]
+  },
+  "11": {
+   "family": "incisor",
+   "h": 8.669,
+   "u_vs_g_deg": 9.9,
+   "cap_vs_g_deg": 25.0,
+   "u_vs_cap_deg": 16.9,
+   "cap_area_fraction": 0.044,
+   "cap_flat_fraction": 0.276,
+   "cap_normal": [
+    0.1151,
+    0.9061,
+    -0.4072
+   ]
+  },
+  "21": {
+   "family": "incisor",
+   "h": 8.361,
+   "u_vs_g_deg": 8.2,
+   "cap_vs_g_deg": 22.9,
+   "u_vs_cap_deg": 15.7,
+   "cap_area_fraction": 0.05,
+   "cap_flat_fraction": 0.299,
+   "cap_normal": [
+    -0.1059,
+    0.9209,
+    -0.3752
+   ]
+  },
+  "22": {
+   "family": "incisor",
+   "h": 7.461,
+   "u_vs_g_deg": 7.4,
+   "cap_vs_g_deg": 22.1,
+   "u_vs_cap_deg": 17.7,
+   "cap_area_fraction": 0.049,
+   "cap_flat_fraction": 0.285,
+   "cap_normal": [
+    -0.2085,
+    0.9262,
+    -0.314
+   ]
+  },
+  "23": {
+   "family": "canine",
+   "h": 8.5,
+   "u_vs_g_deg": 2.8,
+   "cap_vs_g_deg": 25.6,
+   "u_vs_cap_deg": 28.4,
+   "cap_area_fraction": 0.054,
+   "cap_flat_fraction": 0.344,
+   "cap_normal": [
+    -0.3222,
+    0.9022,
+    -0.2869
+   ]
+  },
+  "24": {
+   "family": "premolar",
+   "h": 7.102,
+   "u_vs_g_deg": 6.1,
+   "cap_vs_g_deg": 13.4,
+   "u_vs_cap_deg": 16.9,
+   "cap_area_fraction": 0.057,
+   "cap_flat_fraction": 0.309,
+   "cap_normal": [
+    -0.209,
+    0.9726,
+    -0.1012
+   ]
+  },
+  "25": {
+   "family": "premolar",
+   "h": 5.78,
+   "u_vs_g_deg": 10.6,
+   "cap_vs_g_deg": 4.7,
+   "u_vs_cap_deg": 15.0,
+   "cap_area_fraction": 0.076,
+   "cap_flat_fraction": 0.282,
+   "cap_normal": [
+    -0.0802,
+    0.9966,
+    -0.0185
+   ]
+  },
+  "26": {
+   "family": "molar",
+   "h": 3.981,
+   "u_vs_g_deg": 15.3,
+   "cap_vs_g_deg": 1.7,
+   "u_vs_cap_deg": 16.5,
+   "cap_area_fraction": 0.177,
+   "cap_flat_fraction": 0.629,
+   "cap_normal": [
+    -0.0296,
+    0.9996,
+    -0.0026
+   ]
+  },
+  "27": {
+   "family": "molar",
+   "h": 4.405,
+   "u_vs_g_deg": 9.5,
+   "cap_vs_g_deg": 7.3,
+   "u_vs_cap_deg": 16.7,
+   "cap_area_fraction": 0.151,
+   "cap_flat_fraction": 0.751,
+   "cap_normal": [
+    -0.1259,
+    0.9919,
+    0.0141
+   ]
+  }
+ }
+}

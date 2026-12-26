@@ -1,0 +1,17 @@
+﻿rotate_45_10deg [-0.562, 0.392, 2.991]
+powershell : D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:429: 
+RuntimeWarning: Mean of empty slice
+At line:1 char:587
++ ... tch {} } }; powershell -ExecutionPolicy Bypass -File run_d6d3r2_movem ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (D:\Business\Bra... of empty slice:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+[  883.5s] done
+D:\Business\BracketMotion\BracketMotion-live\BracketMotion\reconstruction\gingiva\build_full_arch.py:429: 
+RuntimeWarning: Mean of empty slice
+  fac.append(np.nanmean([fa, fb])); pal.append(np.nanmean([pa, pb]))
+  "total_preview_s": 15.19
+  "p95_H": 0.0215,
+  "p95_H": 0.0471,

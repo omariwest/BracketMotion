@@ -1,0 +1,529 @@
+{
+ "mesh": "D:\\Business\\BracketMotion\\BracketMotion-live\\BracketMotion\\reconstruction\\outputs\\d6d-3r2-posterior-fit\\case0\\case0.gingiva-upper.glb",
+ "pairs": {
+  "17-16": {
+   "validator_tip": {
+    "s_along_u_OG": 0.5053,
+    "s_along_g_OG": 0.5619,
+    "facial_offset_OG": -0.4108
+   },
+   "tip_column_0.15h": {
+    "s_along_u_OG": 0.5572,
+    "s_along_g_OG": 0.5589,
+    "facial_offset_OG": -0.0506
+   },
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  },
+  "16-15": {
+   "validator_tip": {
+    "s_along_u_OG": 0.2332,
+    "s_along_g_OG": 0.399,
+    "facial_offset_OG": -0.8123
+   },
+   "tip_column_0.15h": {
+    "s_along_u_OG": 0.3725,
+    "s_along_g_OG": 0.4068,
+    "facial_offset_OG": -0.1323
+   },
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  },
+  "15-14": {
+   "validator_tip": {
+    "s_along_u_OG": 0.1081,
+    "s_along_g_OG": 0.2739,
+    "facial_offset_OG": -0.9212
+   },
+   "tip_column_0.15h": {
+    "s_along_u_OG": 0.2544,
+    "s_along_g_OG": 0.2779,
+    "facial_offset_OG": -0.1143
+   },
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  },
+  "24-25": {
+   "validator_tip": {
+    "s_along_u_OG": 0.0897,
+    "s_along_g_OG": 0.2009,
+    "facial_offset_OG": -0.5615
+   },
+   "tip_column_0.15h": {
+    "s_along_u_OG": 0.2557,
+    "s_along_g_OG": 0.2692,
+    "facial_offset_OG": -0.0892
+   },
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  },
+  "25-26": {
+   "validator_tip": {
+    "s_along_u_OG": 0.2293,
+    "s_along_g_OG": 0.3985,
+    "facial_offset_OG": -0.7536
+   },
+   "tip_column_0.15h": {
+    "s_along_u_OG": 0.3652,
+    "s_along_g_OG": 0.3992,
+    "facial_offset_OG": -0.1169
+   },
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  },
+  "26-27": {
+   "validator_tip": {
+    "s_along_u_OG": 0.6921,
+    "s_along_g_OG": 0.6332,
+    "facial_offset_OG": 0.432
+   },
+   "tip_column_0.15h": null,
+   "note": "+ = gingival of the contact; facial_offset + = facial, - = lingual"
+  }
+ },
+ "seal": {
+  "17": {
+   "bins_over_0.02": 15,
+   "rows": [
+    {
+     "angle_from_facial_deg": -171.3,
+     "dist_OG": 0.0237,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.307
+    },
+    {
+     "angle_from_facial_deg": -135.0,
+     "dist_OG": 0.0205,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.312
+    },
+    {
+     "angle_from_facial_deg": -109.0,
+     "dist_OG": 0.0347,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.222
+    },
+    {
+     "angle_from_facial_deg": -103.8,
+     "dist_OG": 0.0223,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.212
+    },
+    {
+     "angle_from_facial_deg": -84.7,
+     "dist_OG": 0.0268,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.112
+    },
+    {
+     "angle_from_facial_deg": -39.1,
+     "dist_OG": 0.0224,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.13
+    },
+    {
+     "angle_from_facial_deg": -14.5,
+     "dist_OG": 0.0231,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.172
+    },
+    {
+     "angle_from_facial_deg": 37.6,
+     "dist_OG": 0.0237,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.202
+    },
+    {
+     "angle_from_facial_deg": 44.1,
+     "dist_OG": 0.0319,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.213
+    },
+    {
+     "angle_from_facial_deg": 54.3,
+     "dist_OG": 0.0208,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.274
+    },
+    {
+     "angle_from_facial_deg": 69.7,
+     "dist_OG": 0.0277,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.277
+    },
+    {
+     "angle_from_facial_deg": 99.4,
+     "dist_OG": 0.0296,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.263
+    },
+    {
+     "angle_from_facial_deg": 104.0,
+     "dist_OG": 0.0218,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.272
+    },
+    {
+     "angle_from_facial_deg": 149.6,
+     "dist_OG": 0.0319,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.346
+    },
+    {
+     "angle_from_facial_deg": 169.0,
+     "dist_OG": 0.0236,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.284
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0198,
+    "median_OG": 0.0054,
+    "max_OG": 0.0243
+   }
+  },
+  "16": {
+   "bins_over_0.02": 11,
+   "rows": [
+    {
+     "angle_from_facial_deg": -59.6,
+     "dist_OG": 0.0273,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.132
+    },
+    {
+     "angle_from_facial_deg": -36.4,
+     "dist_OG": 0.0202,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.133
+    },
+    {
+     "angle_from_facial_deg": -23.3,
+     "dist_OG": 0.0548,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.111
+    },
+    {
+     "angle_from_facial_deg": -2.0,
+     "dist_OG": 0.0354,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.14
+    },
+    {
+     "angle_from_facial_deg": 7.8,
+     "dist_OG": 0.0211,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.156
+    },
+    {
+     "angle_from_facial_deg": 10.8,
+     "dist_OG": 0.0247,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.153
+    },
+    {
+     "angle_from_facial_deg": 36.4,
+     "dist_OG": 0.022,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.166
+    },
+    {
+     "angle_from_facial_deg": 79.6,
+     "dist_OG": 0.0389,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.229
+    },
+    {
+     "angle_from_facial_deg": 84.5,
+     "dist_OG": 0.0301,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.275
+    },
+    {
+     "angle_from_facial_deg": 89.2,
+     "dist_OG": 0.0201,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.318
+    },
+    {
+     "angle_from_facial_deg": 117.2,
+     "dist_OG": 0.023,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.302
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0205,
+    "median_OG": 0.0063,
+    "max_OG": 0.0316
+   }
+  },
+  "15": {
+   "bins_over_0.02": 1,
+   "rows": [
+    {
+     "angle_from_facial_deg": -24.8,
+     "dist_OG": 0.0441,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.004
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0125,
+    "median_OG": 0.0041,
+    "max_OG": 0.0199
+   }
+  },
+  "14": {
+   "bins_over_0.02": 1,
+   "rows": [
+    {
+     "angle_from_facial_deg": 94.1,
+     "dist_OG": 0.025,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.214
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0162,
+    "median_OG": 0.0042,
+    "max_OG": 0.0203
+   }
+  },
+  "24": {
+   "bins_over_0.02": 3,
+   "rows": [
+    {
+     "angle_from_facial_deg": 1.5,
+     "dist_OG": 0.0201,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.096
+    },
+    {
+     "angle_from_facial_deg": 43.3,
+     "dist_OG": 0.0274,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.133
+    },
+    {
+     "angle_from_facial_deg": 69.8,
+     "dist_OG": 0.0291,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.153
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0153,
+    "median_OG": 0.0039,
+    "max_OG": 0.0179
+   }
+  },
+  "25": {
+   "bins_over_0.02": 1,
+   "rows": [
+    {
+     "angle_from_facial_deg": 16.7,
+     "dist_OG": 0.0381,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.01
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0116,
+    "median_OG": 0.003,
+    "max_OG": 0.0193
+   }
+  },
+  "26": {
+   "bins_over_0.02": 17,
+   "rows": [
+    {
+     "angle_from_facial_deg": -129.5,
+     "dist_OG": 0.0236,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.478
+    },
+    {
+     "angle_from_facial_deg": -96.1,
+     "dist_OG": 0.0339,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.332
+    },
+    {
+     "angle_from_facial_deg": -87.6,
+     "dist_OG": 0.0239,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.334
+    },
+    {
+     "angle_from_facial_deg": -80.5,
+     "dist_OG": 0.0338,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.327
+    },
+    {
+     "angle_from_facial_deg": -77.6,
+     "dist_OG": 0.0417,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.317
+    },
+    {
+     "angle_from_facial_deg": -60.9,
+     "dist_OG": 0.026,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.254
+    },
+    {
+     "angle_from_facial_deg": -58.9,
+     "dist_OG": 0.0354,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.236
+    },
+    {
+     "angle_from_facial_deg": -53.6,
+     "dist_OG": 0.0365,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.2
+    },
+    {
+     "angle_from_facial_deg": -48.0,
+     "dist_OG": 0.0295,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.172
+    },
+    {
+     "angle_from_facial_deg": -41.6,
+     "dist_OG": 0.1211,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.025
+    },
+    {
+     "angle_from_facial_deg": -35.7,
+     "dist_OG": 0.1173,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.025
+    },
+    {
+     "angle_from_facial_deg": -18.0,
+     "dist_OG": 0.1102,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.024
+    },
+    {
+     "angle_from_facial_deg": -12.4,
+     "dist_OG": 0.1084,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.022
+    },
+    {
+     "angle_from_facial_deg": 49.9,
+     "dist_OG": 0.0225,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.163
+    },
+    {
+     "angle_from_facial_deg": 79.0,
+     "dist_OG": 0.0249,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.162
+    },
+    {
+     "angle_from_facial_deg": 99.4,
+     "dist_OG": 0.0235,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.171
+    },
+    {
+     "angle_from_facial_deg": 104.1,
+     "dist_OG": 0.0242,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.175
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.0249,
+    "median_OG": 0.0084,
+    "max_OG": 0.0357
+   }
+  },
+  "27": {
+   "bins_over_0.02": 11,
+   "rows": [
+    {
+     "angle_from_facial_deg": -174.9,
+     "dist_OG": 0.0288,
+     "on_cap": true,
+     "height_above_apical_along_cap_normal_OG": 0.324
+    },
+    {
+     "angle_from_facial_deg": -103.6,
+     "dist_OG": 0.0208,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.361
+    },
+    {
+     "angle_from_facial_deg": -94.0,
+     "dist_OG": 0.0246,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.382
+    },
+    {
+     "angle_from_facial_deg": -89.9,
+     "dist_OG": 0.026,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.331
+    },
+    {
+     "angle_from_facial_deg": -83.2,
+     "dist_OG": 0.0202,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.243
+    },
+    {
+     "angle_from_facial_deg": -29.5,
+     "dist_OG": 0.023,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.09
+    },
+    {
+     "angle_from_facial_deg": 14.4,
+     "dist_OG": 0.0362,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.072
+    },
+    {
+     "angle_from_facial_deg": 35.4,
+     "dist_OG": 0.0291,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.09
+    },
+    {
+     "angle_from_facial_deg": 41.1,
+     "dist_OG": 0.0318,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.09
+    },
+    {
+     "angle_from_facial_deg": 54.1,
+     "dist_OG": 0.0314,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.097
+    },
+    {
+     "angle_from_facial_deg": 76.1,
+     "dist_OG": 0.0209,
+     "on_cap": false,
+     "height_above_apical_along_cap_normal_OG": 0.148
+    }
+   ],
+   "cap_frame_ring": {
+    "bins": 72,
+    "p95_OG": 0.2722,
+    "median_OG": 0.0069,
+    "max_OG": 0.5897
+   }
+  }
+ }
+}

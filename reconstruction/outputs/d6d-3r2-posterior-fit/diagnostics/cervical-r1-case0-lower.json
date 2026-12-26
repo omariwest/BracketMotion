@@ -1,0 +1,135 @@
+{
+ "case": "0",
+ "arch": "lower",
+ "results": {
+  "R1": {
+   "47": {
+    "cap_samples": 4941,
+    "cap_exposed": 0.0336,
+    "cover_distal": 0.48,
+    "cover_lingual": 0.0871,
+    "cover_mesial": 0.1556,
+    "cover_facial": 0.4026,
+    "covered_crown_area": 0.3594
+   },
+   "46": {
+    "cap_samples": 5028,
+    "cap_exposed": 0.0,
+    "cover_distal": 0.3542,
+    "cover_lingual": 0.1343,
+    "cover_mesial": 0.2167,
+    "cover_facial": 0.2273,
+    "covered_crown_area": 0.3268
+   },
+   "45": {
+    "cap_samples": 4526,
+    "cap_exposed": 0.5327,
+    "cover_distal": 0.1326,
+    "cover_lingual": 0.0111,
+    "cover_mesial": 0.1091,
+    "cover_facial": 0.1348,
+    "covered_crown_area": 0.1298
+   },
+   "44": {
+    "cap_samples": 4246,
+    "cap_exposed": 0.4925,
+    "cover_distal": 0.255,
+    "cover_lingual": 0.0,
+    "cover_mesial": 0.1686,
+    "cover_facial": 0.1423,
+    "covered_crown_area": 0.1517
+   },
+   "43": {
+    "cap_samples": 2881,
+    "cap_exposed": 0.438,
+    "cover_distal": 0.2607,
+    "cover_lingual": 0.1235,
+    "cover_mesial": 0.3739,
+    "cover_facial": 0.1461,
+    "covered_crown_area": 0.2017
+   },
+   "42": {
+    "cap_samples": 2371,
+    "cap_exposed": 0.1194,
+    "cover_distal": 0.2518,
+    "cover_lingual": 0.1082,
+    "cover_mesial": 0.3421,
+    "cover_facial": 0.1417,
+    "covered_crown_area": 0.2276
+   },
+   "41": {
+    "cap_samples": 2033,
+    "cap_exposed": 0.0,
+    "cover_distal": 0.3318,
+    "cover_lingual": 0.1688,
+    "cover_mesial": 0.3392,
+    "cover_facial": 0.1402,
+    "covered_crown_area": 0.263
+   },
+   "31": {
+    "cap_samples": 1984,
+    "cap_exposed": 0.006,
+    "cover_distal": 0.251,
+    "cover_lingual": 0.1411,
+    "cover_mesial": 0.3167,
+    "cover_facial": 0.1098,
+    "covered_crown_area": 0.2242
+   },
+   "32": {
+    "cap_samples": 2138,
+    "cap_exposed": 0.2909,
+    "cover_distal": 0.311,
+    "cover_lingual": 0.1652,
+    "cover_mesial": 0.4093,
+    "cover_facial": 0.1387,
+    "covered_crown_area": 0.2207
+   },
+   "33": {
+    "cap_samples": 2711,
+    "cap_exposed": 0.3714,
+    "cover_distal": 0.2727,
+    "cover_lingual": 0.1302,
+    "cover_mesial": 0.3401,
+    "cover_facial": 0.1254,
+    "covered_crown_area": 0.2057
+   },
+   "34": {
+    "cap_samples": 4288,
+    "cap_exposed": 0.6168,
+    "cover_distal": 0.24,
+    "cover_lingual": 0.0,
+    "cover_mesial": 0.2672,
+    "cover_facial": 0.1732,
+    "covered_crown_area": 0.1497
+   },
+   "35": {
+    "cap_samples": 4151,
+    "cap_exposed": 0.6736,
+    "cover_distal": 0.2169,
+    "cover_lingual": 0.0,
+    "cover_mesial": 0.1298,
+    "cover_facial": 0.1821,
+    "covered_crown_area": 0.1253
+   },
+   "36": {
+    "cap_samples": 4685,
+    "cap_exposed": 0.0681,
+    "cover_distal": 0.2673,
+    "cover_lingual": 0.126,
+    "cover_mesial": 0.1733,
+    "cover_facial": 0.1604,
+    "covered_crown_area": 0.2702
+   },
+   "37": {
+    "cap_samples": 5010,
+    "cap_exposed": 0.0329,
+    "cover_distal": 0.496,
+    "cover_lingual": 0.1196,
+    "cover_mesial": 0.161,
+    "cover_facial": 0.2632,
+    "covered_crown_area": 0.3411
+   }
+  }
+ },
+ "definitions": "D6D-3R2 independent cervical measurements (frame-independent; informative, not a validator check).\n\n    python measure_cervical.py --case 0 --arch lower --mesh a.glb [--mesh b.glb ...] [--teeth 43,44,45] [--json out]\n\nPer tooth, measured in the arch-vertical frame and against the crown's own geometry, so the result does not\ndepend on the (unverified, protected) frame axes:\n\n* cap_exposed: fraction of the crown's synthetic cervical cap that is not covered by tissue. The cap is the\n  set of dense crown samples facing apically along the cap normal (n.n_cap > 0.8) within 0.30 h of the\n  apical-most extent (build_full_arch.cap_normal). A visible cap = an artificial crown closure.\n* cover_<sector>: per 90-deg sector around the cervical centroid (facial, mesial, lingual, distal), the\n  fraction of the crown's vertical height (occlusal-most to apical-most along the arch vertical) that the\n  tissue covers, from the apical end up to the highest covered sample in that sector (tissue climbing the\n  crown); median over the sector's 5-deg bins.\n* edge_crown_area: crown surface area covered by tissue, as a fraction of total crown area.\n"
+}

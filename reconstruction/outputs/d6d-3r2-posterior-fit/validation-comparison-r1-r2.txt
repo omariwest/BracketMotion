@@ -1,0 +1,84 @@
+﻿
+== case0-lower
+  R:biting_side_classified     R1: FAIL [47:74, 46:14, 45:40, 44:2, 43:15, 42:1, 32:1, 33:7 ...] | R2: FAIL [47:61, 46:66, 45:93, 44:3, 43:23, 32:1, 33:10, 34:39 ...]
+  R:seal_exact                 R1: FAIL [47:0.0351, 36:0.0251, 37:0.0284] | R2: FAIL [47:0.0337, 36:0.022, 37:0.0317]
+  anatomical_orientation       R1: PASS | R2: PASS
+  appliance_clearance          R1: PASS | R2: PASS
+  asset_size                   R1: PASS | R2: PASS
+  binding                      R1: PASS | R2: PASS
+  coverage_continuity          R1: FAIL [47:0.06949, 45:0.15061, 44:0.0005, 31:0.00104, 37:0.01686] | R2: FAIL [47:0.06419, 45:0.07614, 31:0.00069, 35:0.00022, 37:0.0207]
+  dome_concealment             R1: FAIL [45:41] | R2: FAIL [45:45]
+  export_topology              R1: PASS | R2: PASS
+  facial_coverage              R1: FAIL [47:0.0311, 46:0.1521, 37:0.0428] | R2: FAIL [47:0.0311, 37:0.0365]
+  glb_orientation              R1: PASS | R2: PASS
+  margin_seal_and_alignment    R1: FAIL [47:0.0376, 46:0.0268, 45:0.022, 41:0.0201, 35:0.0229, 36:0.0291, 37:0.0323] | R2: FAIL [47:0.0371, 46:0.0265, 45:0.021, 35:0.0229, 36:0.0294, 37:0.0369]
+  margin_vs_design             R1: n/a | R2: n/a
+  no_tissue_on_biting_side     R1: FAIL [47:74, 46:14, 45:77, 44:2, 43:15, 42:1, 32:1, 33:7 ...] | R2: FAIL [47:61, 46:66, 45:134, 44:31, 43:23, 32:1, 33:10, 34:39 ...]
+  opposing_arch                R1: PASS | R2: PASS
+  papilla_tips                 R1: PASS | R2: FAIL [47-46:tip=-0.0728, 34-35:tip=-0.0433]
+  tissue_presence              R1: PASS | R2: PASS
+  overall (original checks)    R1: False | R2: False
+  overall (with replacements)  R1: False | R2: False
+
+== case0-upper
+  R:biting_side_classified     R1: FAIL [17:7, 16:7, 13:14, 11:6, 22:4, 23:1, 24:3, 26:4 ...] | R2: FAIL [17:3, 16:6, 15:20, 13:21, 11:4, 22:4, 23:7, 24:7 ...]
+  R:seal_exact                 R1: FAIL [17:0.0262, 16:0.0315, 26:0.0277, 27:0.026] | R2: FAIL [17:0.0285, 16:0.0286, 26:0.0717, 27:0.0289]
+  anatomical_orientation       R1: PASS | R2: PASS
+  appliance_clearance          R1: PASS | R2: PASS
+  asset_size                   R1: PASS | R2: PASS
+  binding                      R1: PASS | R2: PASS
+  coverage_continuity          R1: PASS | R2: FAIL [16:0.00025, 15:0.00054, 26:0.00025, 27:0.00046]
+  dome_concealment             R1: PASS | R2: PASS
+  export_topology              R1: PASS | R2: PASS
+  facial_coverage              R1: FAIL [26:0.1728] | R2: PASS
+  glb_orientation              R1: PASS | R2: PASS
+  margin_seal_and_alignment    R1: FAIL [17:0.0322, 16:0.0359, 15:0.0239, 14:0.0254, 13:0.0223, 12:0.0209, 21:0.0202, 22:0.021 ...] | R2: FAIL [17:0.0335, 16:0.0327, 15:0.0237, 14:0.0246, 24:0.0247, 25:0.0275, 26:0.0742, 27:0.0362]
+  margin_vs_design             R1: n/a | R2: n/a
+  no_tissue_on_biting_side     R1: FAIL [17:7, 16:7, 15:9, 13:16, 11:6, 22:4, 23:1, 24:3 ...] | R2: FAIL [17:3, 16:6, 15:46, 14:3, 13:23, 11:4, 22:4, 23:7 ...]
+  opposing_arch                R1: PASS | R2: PASS
+  papilla_tips                 R1: PASS | R2: PASS
+  tissue_presence              R1: PASS | R2: PASS
+  overall (original checks)    R1: False | R2: False
+  overall (with replacements)  R1: False | R2: False
+
+== case1-lower
+  R:biting_side_classified     R1: FAIL [47:47, 46:2, 45:1, 43:5, 32:1, 33:1, 34:3, 35:4 ...] | R2: FAIL [47:33, 46:27, 45:17, 44:32, 43:11, 33:13, 34:23, 35:59 ...]
+  R:seal_exact                 R1: FAIL [47:0.0483, 36:0.0235, 37:0.038] | R2: FAIL [47:0.0648, 36:0.0262, 37:0.041]
+  anatomical_orientation       R1: PASS | R2: PASS
+  appliance_clearance          R1: PASS | R2: PASS
+  asset_size                   R1: PASS | R2: PASS
+  binding                      R1: PASS | R2: PASS
+  coverage_continuity          R1: FAIL [31:0.0006, 36:0.00025, 37:0.00064] | R2: FAIL [31:0.0009, 36:0.00025, 37:0.00021]
+  dome_concealment             R1: FAIL [47:1] | R2: FAIL [47:1]
+  export_topology              R1: PASS | R2: PASS
+  facial_coverage              R1: FAIL [47:0.0207] | R2: FAIL [47:0.0095, 37:0.041]
+  glb_orientation              R1: PASS | R2: PASS
+  margin_seal_and_alignment    R1: FAIL [47:0.0511, 46:0.0249, 45:0.0202, 35:0.0213, 36:0.0262, 37:0.0398] | R2: FAIL [47:0.0688, 46:0.0244, 35:0.0216, 36:0.0303, 37:0.0414]
+  margin_vs_design             R1: n/a | R2: n/a
+  no_tissue_on_biting_side     R1: FAIL [47:71, 46:4, 45:1, 43:5, 32:1, 33:1, 34:3, 35:4 ...] | R2: FAIL [47:33, 46:33, 45:17, 44:32, 43:11, 33:13, 34:23, 35:59 ...]
+  opposing_arch                R1: PASS | R2: PASS
+  papilla_tips                 R1: PASS | R2: FAIL [45-44:tip=-0.0214]
+  tissue_presence              R1: PASS | R2: PASS
+  overall (original checks)    R1: False | R2: False
+  overall (with replacements)  R1: False | R2: False
+
+== case1-upper
+  R:biting_side_classified     R1: FAIL [17:17, 16:18, 15:7, 13:6, 23:6, 26:9, 27:4] | R2: FAIL [17:4, 16:1, 15:40, 13:11, 23:15, 24:1, 25:7, 26:40 ...]
+  R:seal_exact                 R1: FAIL [17:0.0239, 16:0.0403, 26:0.0255, 27:0.0256] | R2: FAIL [17:0.0273, 16:0.0263, 26:0.0241, 27:0.0339]
+  anatomical_orientation       R1: PASS | R2: PASS
+  appliance_clearance          R1: PASS | R2: PASS
+  asset_size                   R1: PASS | R2: PASS
+  binding                      R1: PASS | R2: PASS
+  coverage_continuity          R1: PASS | R2: FAIL [16:0.00025, 26:0.00024, 27:0.00022]
+  dome_concealment             R1: PASS | R2: PASS
+  export_topology              R1: PASS | R2: PASS
+  facial_coverage              R1: PASS | R2: PASS
+  glb_orientation              R1: PASS | R2: PASS
+  margin_seal_and_alignment    R1: FAIL [17:0.0337, 16:0.0441, 15:0.024, 14:0.0243, 13:0.0205, 12:0.0206, 25:0.0233, 26:0.0357 ...] | R2: FAIL [17:0.0381, 16:0.0334, 15:0.0261, 14:0.0244, 12:0.0221, 24:0.0219, 25:0.0277, 26:0.0418 ...]
+  margin_vs_design             R1: n/a | R2: n/a
+  no_tissue_on_biting_side     R1: FAIL [17:21, 16:18, 15:7, 13:6, 23:6, 26:9, 27:4] | R2: FAIL [17:4, 16:1, 15:40, 13:11, 23:15, 24:1, 25:7, 26:40 ...]
+  opposing_arch                R1: PASS | R2: PASS
+  papilla_tips                 R1: PASS | R2: PASS
+  tissue_presence              R1: PASS | R2: PASS
+  overall (original checks)    R1: False | R2: False
+  overall (with replacements)  R1: False | R2: False

@@ -1,0 +1,24 @@
+[    0.0s] case 0 lower
+[    0.2s] context (cached): H=7.691, base level 16.34
+   root axes (R1 tissue frame): 47 tilt 43 beta 0.85, 36 tilt 17 beta 0.22, 37 tilt 32 beta 0.85
+   cap frames (margin axis = cap normal; angle to frame axis): 47 37, 46 10, 45 28, 44 31, 34 36, 35 26, 36 18, 37 28
+   47-46: contact gap 0.10, tip above contact 0.44 h, cervical above contact 0.77 h
+   46-45: contact gap 0.02, tip above contact 0.34 h, cervical above contact 0.70 h
+   45-44: contact gap 0.55, tip above contact 0.28 h, cervical above contact 0.68 h
+   44-43: contact gap 0.00, tip above contact 0.07 h, cervical above contact 0.49 h
+   43-42: contact gap 0.36, tip above contact 0.13 h, cervical above contact 0.60 h
+   42-41: contact gap 0.00, tip above contact 0.36 h, cervical above contact 0.86 h
+   41-31: contact gap 0.00, tip above contact 0.23 h, cervical above contact 0.73 h
+   31-32: contact gap 0.00, tip above contact 0.13 h, cervical above contact 0.63 h
+   32-33: contact gap 0.20, tip above contact 0.18 h, cervical above contact 0.66 h
+   33-34: contact gap 0.00, tip above contact 0.14 h, cervical above contact 0.57 h
+   34-35: contact gap 0.01, tip above contact 0.36 h, cervical above contact 0.76 h
+   35-36: contact gap 0.08, tip above contact 0.45 h, cervical above contact 0.81 h
+   36-37: contact gap 0.00, tip above contact 0.53 h, cervical above contact 0.86 h
+[    0.4s] grid (587, 172, 490) = 49.5M voxels, voxel 0.1154
+[   93.6s] coarse field (197, 58, 164) (1.87M points)
+[  771.8s] fine band: 11.21M exact evaluations of 49.5M voxels
+[  781.6s] marching cubes: 985004 faces, components 18 (dropped areas: [4.543, 0.056, 0.013, 0.011, 0.008])
+[  817.4s] dense surface {'triangles': 983766, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  926.6s] budgeted surface {'triangles': 62720, 'watertight': True, 'boundary_edges': 0, 'non_manifold_edges': 0, 'bodies': 1}
+[  926.7s] done

@@ -1,0 +1,38 @@
+{
+ "case0-rest-tooth-45-lingual": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ },
+ "case0-rest-tooth-45-facial": {
+  "isolated_arch": "lower",
+  "visible": {
+   "upper": {
+    "crowns": 0,
+    "gingiva": 0,
+    "appliances": 0,
+    "archwire": 0
+   },
+   "lower": {
+    "crowns": 14,
+    "gingiva": 1,
+    "appliances": 0,
+    "archwire": 0
+   }
+  },
+  "ok": true
+ }
+}

@@ -1,0 +1,2382 @@
+{
+ "schema": "bracketmotion-d6d-3-full-arch-validation-v1",
+ "case": "1",
+ "arch": "upper",
+ "validated_file": "case1.gingiva-upper.glb",
+ "glb_bytes": 1412408,
+ "targets": {
+  "dome_uncovered_points": 0,
+  "coverage_hole_fraction_max": 0.0,
+  "margin_seal_p95_fraction_OG": 0.02,
+  "facial_coverage_range_fraction_OG": [
+   0.05,
+   0.15
+  ],
+  "biting_side_tissue_vertices": 0,
+  "triangles_max": {
+   "upper": 80000,
+   "lower": 64000
+  },
+  "opposing_crown_penetration_vertices": 0,
+  "inter_arch_tissue_overlap_samples": 0,
+  "appliance_samples_inside_tissue": 0,
+  "archwire_samples_inside_tissue": 0,
+  "glb_bytes_max": 4000000
+ },
+ "checks": {
+  "export_topology": {
+   "triangles": 78400,
+   "vertices": 39188,
+   "watertight": true,
+   "bodies": 1,
+   "boundary_edges": 0,
+   "non_manifold_edges": 0,
+   "positive_volume": true,
+   "triangle_budget": 80000,
+   "passed": true,
+   "generator_fragments_discarded": 24
+  },
+  "asset_size": {
+   "glb_bytes": 1412408,
+   "passed": true
+  },
+  "binding": {
+   "case": "1",
+   "arch": "upper",
+   "arch_fdi": "17,16,15,14,13,12,11,21,22,23,24,25,26,27",
+   "crown_sha256_matches": true,
+   "frames_sha256_matches": true,
+   "generator_params_sha256_matches": true,
+   "illustrative_flag": true,
+   "not_biological_prediction": true,
+   "clinical_approval_false": true,
+   "passed": true
+  },
+  "anatomical_orientation": {
+   "per_tooth": {
+    "17": {
+     "long_axis_dot_arch_gingival": 0.9756,
+     "facial_dot_radial_outward": 0.651,
+     "facial_dot_front": 0.2586,
+     "G_to_crown_surface": 0.0458
+    },
+    "16": {
+     "long_axis_dot_arch_gingival": 0.9794,
+     "facial_dot_radial_outward": 0.8582,
+     "facial_dot_front": 0.1658,
+     "G_to_crown_surface": 0.0503
+    },
+    "15": {
+     "long_axis_dot_arch_gingival": 0.9843,
+     "facial_dot_radial_outward": 0.8445,
+     "facial_dot_front": 0.3507,
+     "G_to_crown_surface": 0.0463
+    },
+    "14": {
+     "long_axis_dot_arch_gingival": 0.9929,
+     "facial_dot_radial_outward": 0.9322,
+     "facial_dot_front": 0.4393,
+     "G_to_crown_surface": 0.0407
+    },
+    "13": {
+     "long_axis_dot_arch_gingival": 0.9982,
+     "facial_dot_radial_outward": 0.9726,
+     "facial_dot_front": 0.63,
+     "G_to_crown_surface": 0.0646
+    },
+    "12": {
+     "long_axis_dot_arch_gingival": 0.9928,
+     "facial_dot_radial_outward": 0.9253,
+     "facial_dot_front": 0.9315,
+     "G_to_crown_surface": 0.0714
+    },
+    "11": {
+     "long_axis_dot_arch_gingival": 0.9851,
+     "facial_dot_radial_outward": 0.9671,
+     "facial_dot_front": 0.9806,
+     "G_to_crown_surface": 0.0328
+    },
+    "21": {
+     "long_axis_dot_arch_gingival": 0.9898,
+     "facial_dot_radial_outward": 0.9493,
+     "facial_dot_front": 0.9899,
+     "G_to_crown_surface": 0.0896
+    },
+    "22": {
+     "long_axis_dot_arch_gingival": 0.9917,
+     "facial_dot_radial_outward": 0.9867,
+     "facial_dot_front": 0.8127,
+     "G_to_crown_surface": 0.0606
+    },
+    "23": {
+     "long_axis_dot_arch_gingival": 0.9988,
+     "facial_dot_radial_outward": 0.9919,
+     "facial_dot_front": 0.5418,
+     "G_to_crown_surface": 0.0673
+    },
+    "24": {
+     "long_axis_dot_arch_gingival": 0.9944,
+     "facial_dot_radial_outward": 0.9422,
+     "facial_dot_front": 0.4249,
+     "G_to_crown_surface": 0.0445
+    },
+    "25": {
+     "long_axis_dot_arch_gingival": 0.9828,
+     "facial_dot_radial_outward": 0.7394,
+     "facial_dot_front": 0.5321,
+     "G_to_crown_surface": 0.0284
+    },
+    "26": {
+     "long_axis_dot_arch_gingival": 0.9643,
+     "facial_dot_radial_outward": 0.8798,
+     "facial_dot_front": 0.0968,
+     "G_to_crown_surface": 0.0757
+    },
+    "27": {
+     "long_axis_dot_arch_gingival": 0.9862,
+     "facial_dot_radial_outward": 0.8352,
+     "facial_dot_front": -0.0699,
+     "G_to_crown_surface": 0.0407
+    }
+   },
+   "passed": true,
+   "note": "upper axes point up and lower axes down in Blender after import; facial points away from the arch centre. 0.6 rather than D6D-2's 0.9 because some posterior frame axes lean up to ~42 deg (frames unverified); the import mapping itself is the same as D6D-2."
+  },
+  "glb_orientation": {
+   "tissue_median_y": 3.199,
+   "cervical_centroid_mean_y": 2.613,
+   "passed": true
+  },
+  "tissue_presence": {
+   "covered_crown_samples_of_3000": {
+    "17": 980,
+    "16": 879,
+    "15": 829,
+    "14": 869,
+    "13": 603,
+    "12": 602,
+    "11": 617,
+    "21": 642,
+    "22": 552,
+    "23": 597,
+    "24": 802,
+    "25": 748,
+    "26": 881,
+    "27": 933
+   },
+   "teeth_without_tissue": [],
+   "passed": true
+  },
+  "dome_concealment": {
+   "per_tooth": {
+    "17": {
+     "dome_points": 601,
+     "uncovered": 0
+    },
+    "16": {
+     "dome_points": 417,
+     "uncovered": 0
+    },
+    "15": {
+     "dome_points": 493,
+     "uncovered": 0
+    },
+    "14": {
+     "dome_points": 555,
+     "uncovered": 0
+    },
+    "13": {
+     "dome_points": 526,
+     "uncovered": 0
+    },
+    "12": {
+     "dome_points": 684,
+     "uncovered": 0
+    },
+    "11": {
+     "dome_points": 634,
+     "uncovered": 0
+    },
+    "21": {
+     "dome_points": 781,
+     "uncovered": 0
+    },
+    "22": {
+     "dome_points": 726,
+     "uncovered": 0
+    },
+    "23": {
+     "dome_points": 465,
+     "uncovered": 0
+    },
+    "24": {
+     "dome_points": 518,
+     "uncovered": 0
+    },
+    "25": {
+     "dome_points": 614,
+     "uncovered": 0
+    },
+    "26": {
+     "dome_points": 410,
+     "uncovered": 0
+    },
+    "27": {
+     "dome_points": 427,
+     "uncovered": 0
+    }
+   },
+   "passed": true
+  },
+  "coverage_continuity": {
+   "description": "crown surface more than 0.02 O->G gingival of the local measured margin (lowest covered sample within +/-1.25 deg) that is not covered (gaps or holes); target 0",
+   "method_change_from_d6d_1r": "D6D-1R took the margin per 5-degree bin, which counts samples just below a steep papilla-flank margin as holes; that value is still reported as binned_5deg for comparison. Tolerance and target are unchanged.",
+   "per_tooth": {
+    "17": 0.0,
+    "16": 0.00025,
+    "15": 0.0,
+    "14": 0.0,
+    "13": 0.0,
+    "12": 0.0,
+    "11": 0.0,
+    "21": 0.0,
+    "22": 0.0,
+    "23": 0.0,
+    "24": 0.0,
+    "25": 0.0,
+    "26": 0.00024,
+    "27": 0.00022
+   },
+   "hole_samples_per_tooth": {
+    "17": 0,
+    "16": 1,
+    "15": 0,
+    "14": 0,
+    "13": 0,
+    "12": 0,
+    "11": 0,
+    "21": 0,
+    "22": 0,
+    "23": 0,
+    "24": 0,
+    "25": 0,
+    "26": 1,
+    "27": 1
+   },
+   "binned_5deg_hole_samples_per_tooth": {
+    "17": 11,
+    "16": 12,
+    "15": 6,
+    "14": 0,
+    "13": 0,
+    "12": 0,
+    "11": 1,
+    "21": 0,
+    "22": 3,
+    "23": 1,
+    "24": 0,
+    "25": 1,
+    "26": 20,
+    "27": 17
+   },
+   "passed": false
+  },
+  "margin_seal_and_alignment": {
+   "description": "distance from the measured crown margin ring to the gingiva surface",
+   "per_tooth": {
+    "17": {
+     "median_OG": 0.0174,
+     "p95_OG": 0.0381
+    },
+    "16": {
+     "median_OG": 0.017,
+     "p95_OG": 0.0334
+    },
+    "15": {
+     "median_OG": 0.0133,
+     "p95_OG": 0.0261
+    },
+    "14": {
+     "median_OG": 0.013,
+     "p95_OG": 0.0244
+    },
+    "13": {
+     "median_OG": 0.0108,
+     "p95_OG": 0.0177
+    },
+    "12": {
+     "median_OG": 0.0119,
+     "p95_OG": 0.0221
+    },
+    "11": {
+     "median_OG": 0.0113,
+     "p95_OG": 0.0172
+    },
+    "21": {
+     "median_OG": 0.0097,
+     "p95_OG": 0.0192
+    },
+    "22": {
+     "median_OG": 0.011,
+     "p95_OG": 0.019
+    },
+    "23": {
+     "median_OG": 0.0097,
+     "p95_OG": 0.0165
+    },
+    "24": {
+     "median_OG": 0.0102,
+     "p95_OG": 0.0219
+    },
+    "25": {
+     "median_OG": 0.0154,
+     "p95_OG": 0.0277
+    },
+    "26": {
+     "median_OG": 0.0237,
+     "p95_OG": 0.0418
+    },
+    "27": {
+     "median_OG": 0.0205,
+     "p95_OG": 0.0396
+    }
+   },
+   "passed": false
+  },
+  "facial_coverage": {
+   "per_tooth": {
+    "17": {
+     "median_OG": 0.0943,
+     "min_max_OG": [
+      0.0677,
+      0.1042
+     ]
+    },
+    "16": {
+     "median_OG": 0.0823,
+     "min_max_OG": [
+      0.0572,
+      0.0972
+     ]
+    },
+    "15": {
+     "median_OG": 0.0786,
+     "min_max_OG": [
+      0.0659,
+      0.101
+     ]
+    },
+    "14": {
+     "median_OG": 0.1147,
+     "min_max_OG": [
+      0.0955,
+      0.1202
+     ]
+    },
+    "13": {
+     "median_OG": 0.0683,
+     "min_max_OG": [
+      0.0441,
+      0.087
+     ]
+    },
+    "12": {
+     "median_OG": 0.0727,
+     "min_max_OG": [
+      0.0467,
+      0.0832
+     ]
+    },
+    "11": {
+     "median_OG": 0.0696,
+     "min_max_OG": [
+      0.0557,
+      0.1044
+     ]
+    },
+    "21": {
+     "median_OG": 0.0912,
+     "min_max_OG": [
+      0.0694,
+      0.1212
+     ]
+    },
+    "22": {
+     "median_OG": 0.0804,
+     "min_max_OG": [
+      0.0665,
+      0.1031
+     ]
+    },
+    "23": {
+     "median_OG": 0.0741,
+     "min_max_OG": [
+      0.0521,
+      0.1004
+     ]
+    },
+    "24": {
+     "median_OG": 0.0722,
+     "min_max_OG": [
+      0.0596,
+      0.084
+     ]
+    },
+    "25": {
+     "median_OG": 0.062,
+     "min_max_OG": [
+      0.0555,
+      0.075
+     ]
+    },
+    "26": {
+     "median_OG": 0.0861,
+     "min_max_OG": [
+      0.0719,
+      0.1044
+     ]
+    },
+    "27": {
+     "median_OG": 0.0785,
+     "min_max_OG": [
+      0.0373,
+      0.0817
+     ]
+    }
+   },
+   "passed": true
+  },
+  "margin_vs_design": {
+   "informative": true,
+   "per_tooth": {
+    "17": {
+     "median_OG": 0.0915,
+     "p95_OG": 0.6323
+    },
+    "16": {
+     "median_OG": 0.1096,
+     "p95_OG": 0.5149
+    },
+    "15": {
+     "median_OG": 0.0187,
+     "p95_OG": 0.3476
+    },
+    "14": {
+     "median_OG": 0.0262,
+     "p95_OG": 0.357
+    },
+    "13": {
+     "median_OG": 0.0045,
+     "p95_OG": 0.0162
+    },
+    "12": {
+     "median_OG": 0.0036,
+     "p95_OG": 0.0187
+    },
+    "11": {
+     "median_OG": 0.0038,
+     "p95_OG": 0.017
+    },
+    "21": {
+     "median_OG": 0.0044,
+     "p95_OG": 0.0196
+    },
+    "22": {
+     "median_OG": 0.0071,
+     "p95_OG": 0.0441
+    },
+    "23": {
+     "median_OG": 0.0039,
+     "p95_OG": 0.0185
+    },
+    "24": {
+     "median_OG": 0.02,
+     "p95_OG": 0.2728
+    },
+    "25": {
+     "median_OG": 0.0235,
+     "p95_OG": 0.2954
+    },
+    "26": {
+     "median_OG": 0.0983,
+     "p95_OG": 0.6068
+    },
+    "27": {
+     "median_OG": 0.0672,
+     "p95_OG": 0.7024
+    }
+   }
+  },
+  "no_tissue_on_biting_side": {
+   "description": "gingiva vertices outside all crowns, within 0.25 O->G of a crown, lying more than 0.03 O->G incisal of that crown's measured margin",
+   "method_change_from_d6d_1r": "containment is now tested against every segment crown, not only the nearest one; thresholds unchanged",
+   "per_tooth": {
+    "17": {
+     "vertices": 4,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0486
+    },
+    "16": {
+     "vertices": 1,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0415
+    },
+    "15": {
+     "vertices": 40,
+     "interproximal": 25,
+     "worst_incisal_of_margin_OG": 0.054
+    },
+    "14": {
+     "vertices": 0,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0
+    },
+    "13": {
+     "vertices": 11,
+     "interproximal": 7,
+     "worst_incisal_of_margin_OG": 0.0579
+    },
+    "12": {
+     "vertices": 0,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0
+    },
+    "11": {
+     "vertices": 0,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0
+    },
+    "21": {
+     "vertices": 0,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0
+    },
+    "22": {
+     "vertices": 0,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0
+    },
+    "23": {
+     "vertices": 15,
+     "interproximal": 12,
+     "worst_incisal_of_margin_OG": 0.0831
+    },
+    "24": {
+     "vertices": 1,
+     "interproximal": 1,
+     "worst_incisal_of_margin_OG": 0.033
+    },
+    "25": {
+     "vertices": 7,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0391
+    },
+    "26": {
+     "vertices": 40,
+     "interproximal": 22,
+     "worst_incisal_of_margin_OG": 0.0764
+    },
+    "27": {
+     "vertices": 6,
+     "interproximal": 0,
+     "worst_incisal_of_margin_OG": 0.0409
+    }
+   },
+   "total": 125,
+   "passed": false
+  },
+  "papilla_tips": {
+   "description": "incisal-most papilla vertex lies between the contact point (tolerance 0.02 O->G) and the cervical line",
+   "per_embrasure": {
+    "17-16": {
+     "contact_gap": 0.247,
+     "contact_gap_OG": 0.0506,
+     "tip_above_contact_OG": 0.512,
+     "cervical_line_above_contact_OG": 0.8676,
+     "between_contact_and_cervical_line": true
+    },
+    "16-15": {
+     "contact_gap": 0.0048,
+     "contact_gap_OG": 0.0009,
+     "tip_above_contact_OG": 0.0589,
+     "cervical_line_above_contact_OG": 0.7413,
+     "between_contact_and_cervical_line": true
+    },
+    "15-14": {
+     "contact_gap": 0.0197,
+     "contact_gap_OG": 0.0033,
+     "tip_above_contact_OG": 0.06,
+     "cervical_line_above_contact_OG": 0.6317,
+     "between_contact_and_cervical_line": true
+    },
+    "14-13": {
+     "contact_gap": 0.0703,
+     "contact_gap_OG": 0.0096,
+     "tip_above_contact_OG": 0.1407,
+     "cervical_line_above_contact_OG": 0.5829,
+     "between_contact_and_cervical_line": true
+    },
+    "13-12": {
+     "contact_gap": 0.0141,
+     "contact_gap_OG": 0.0018,
+     "tip_above_contact_OG": 0.1039,
+     "cervical_line_above_contact_OG": 0.5526,
+     "between_contact_and_cervical_line": true
+    },
+    "12-11": {
+     "contact_gap": 0.0069,
+     "contact_gap_OG": 0.0009,
+     "tip_above_contact_OG": 0.195,
+     "cervical_line_above_contact_OG": 0.584,
+     "between_contact_and_cervical_line": true
+    },
+    "11-21": {
+     "contact_gap": 0.5411,
+     "contact_gap_OG": 0.0635,
+     "tip_above_contact_OG": 0.1752,
+     "cervical_line_above_contact_OG": 0.653,
+     "between_contact_and_cervical_line": true
+    },
+    "21-22": {
+     "contact_gap": 0.0167,
+     "contact_gap_OG": 0.0021,
+     "tip_above_contact_OG": 0.2559,
+     "cervical_line_above_contact_OG": 0.5781,
+     "between_contact_and_cervical_line": true
+    },
+    "22-23": {
+     "contact_gap": 0.0127,
+     "contact_gap_OG": 0.0016,
+     "tip_above_contact_OG": 0.1035,
+     "cervical_line_above_contact_OG": 0.5561,
+     "between_contact_and_cervical_line": true
+    },
+    "23-24": {
+     "contact_gap": 0.0109,
+     "contact_gap_OG": 0.0014,
+     "tip_above_contact_OG": 0.1043,
+     "cervical_line_above_contact_OG": 0.5628,
+     "between_contact_and_cervical_line": true
+    },
+    "24-25": {
+     "contact_gap": 0.0137,
+     "contact_gap_OG": 0.0021,
+     "tip_above_contact_OG": 0.1866,
+     "cervical_line_above_contact_OG": 0.662,
+     "between_contact_and_cervical_line": true
+    },
+    "25-26": {
+     "contact_gap": 0.0133,
+     "contact_gap_OG": 0.0027,
+     "tip_above_contact_OG": 0.1068,
+     "cervical_line_above_contact_OG": 0.7518,
+     "between_contact_and_cervical_line": true
+    },
+    "26-27": {
+     "contact_gap": 0.5649,
+     "contact_gap_OG": 0.1347,
+     "tip_above_contact_OG": 0.4787,
+     "cervical_line_above_contact_OG": 0.9103,
+     "between_contact_and_cervical_line": true
+    }
+   },
+   "passed": true
+  },
+  "opposing_arch": {
+   "tissue_vertices_inside_opposing_crowns": {},
+   "total": 0,
+   "tissue_surface_samples_inside_opposing_gingiva": 0,
+   "passed": true
+  },
+  "appliance_clearance": {
+   "placement_source": "appliance_placement.mjs (read-only mirror of src/ClinicalViewer.tsx)",
+   "clinical_viewer_sha256": "8cedcda01df78f7a2797d85e8e7f6d65a0b5ef3eb6a716bb63c9034d3c7c3939",
+   "appliances": {
+    "27": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.1771
+    },
+    "26": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 0.7929
+    },
+    "25": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.6395
+    },
+    "24": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.9363
+    },
+    "23": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.8229
+    },
+    "22": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.6015
+    },
+    "21": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.5955
+    },
+    "17": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 0.9909
+    },
+    "16": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.2465
+    },
+    "15": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.2496
+    },
+    "14": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.6371
+    },
+    "13": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.7822
+    },
+    "12": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.8681
+    },
+    "11": {
+     "samples": 4000,
+     "inside_tissue": 0,
+     "min_distance_to_tissue_surface": 1.8365
+    }
+   },
+   "appliance_samples_inside_tissue": 0,
+   "archwire": {
+    "samples": 20000,
+    "inside_tissue": 0,
+    "min_distance_to_tissue_surface": 1.6272
+   },
+   "passed": true
+  }
+ },
+ "inside_test": "exact generalised winding number (libigl)",
+ "pose": null,
+ "family_summary": {
+  "molar": {
+   "teeth": [
+    "17",
+    "16",
+    "26",
+    "27"
+   ],
+   "facial_coverage_median_OG": [
+    0.0943,
+    0.0823,
+    0.0861,
+    0.0785
+   ],
+   "margin_seal_p95_OG": [
+    0.0381,
+    0.0334,
+    0.0418,
+    0.0396
+   ]
+  },
+  "premolar": {
+   "teeth": [
+    "15",
+    "14",
+    "24",
+    "25"
+   ],
+   "facial_coverage_median_OG": [
+    0.0786,
+    0.1147,
+    0.0722,
+    0.062
+   ],
+   "margin_seal_p95_OG": [
+    0.0261,
+    0.0244,
+    0.0219,
+    0.0277
+   ]
+  },
+  "canine": {
+   "teeth": [
+    "13",
+    "23"
+   ],
+   "facial_coverage_median_OG": [
+    0.0683,
+    0.0741
+   ],
+   "margin_seal_p95_OG": [
+    0.0177,
+    0.0165
+   ]
+  },
+  "incisor": {
+   "teeth": [
+    "12",
+    "11",
+    "21",
+    "22"
+   ],
+   "facial_coverage_median_OG": [
+    0.0727,
+    0.0696,
+    0.0912,
+    0.0804
+   ],
+   "margin_seal_p95_OG": [
+    0.0221,
+    0.0172,
+    0.0192,
+    0.019
+   ]
+  }
+ },
+ "diagnostics": {
+  "uncovered_17": [
+   {
+    "angle_from_facial_deg": 145.3,
+    "t_OG": 0.536,
+    "bin_margin_t_OG": 0.496,
+    "local_margin_t_OG": 0.545,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 151.3,
+    "t_OG": 0.451,
+    "bin_margin_t_OG": 0.414,
+    "local_margin_t_OG": 0.452,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 150.7,
+    "t_OG": 0.467,
+    "bin_margin_t_OG": 0.414,
+    "local_margin_t_OG": 0.478,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 150.4,
+    "t_OG": 0.48,
+    "bin_margin_t_OG": 0.414,
+    "local_margin_t_OG": 0.478,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 150.6,
+    "t_OG": 0.456,
+    "bin_margin_t_OG": 0.414,
+    "local_margin_t_OG": 0.478,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 150.1,
+    "t_OG": 0.441,
+    "bin_margin_t_OG": 0.414,
+    "local_margin_t_OG": 0.496,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -135.2,
+    "t_OG": 0.301,
+    "bin_margin_t_OG": 0.276,
+    "local_margin_t_OG": 0.321,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -100.3,
+    "t_OG": 0.583,
+    "bin_margin_t_OG": 0.556,
+    "local_margin_t_OG": 0.616,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -145.1,
+    "t_OG": 0.156,
+    "bin_margin_t_OG": 0.128,
+    "local_margin_t_OG": 0.153,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 145.9,
+    "t_OG": 0.521,
+    "bin_margin_t_OG": 0.496,
+    "local_margin_t_OG": 0.526,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -110.0,
+    "t_OG": 0.49,
+    "bin_margin_t_OG": 0.463,
+    "local_margin_t_OG": 0.484,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_16": [
+   {
+    "angle_from_facial_deg": -140.2,
+    "t_OG": 0.3,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -142.2,
+    "t_OG": 0.232,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.25,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -140.4,
+    "t_OG": 0.263,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -141.5,
+    "t_OG": 0.269,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.272,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -140.6,
+    "t_OG": 0.204,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -140.7,
+    "t_OG": 0.292,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -140.8,
+    "t_OG": 0.23,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -141.1,
+    "t_OG": 0.203,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -141.9,
+    "t_OG": 0.249,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.25,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -141.9,
+    "t_OG": 0.207,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.25,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -142.4,
+    "t_OG": 0.254,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.231,
+    "hole_local": true,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -140.9,
+    "t_OG": 0.277,
+    "bin_margin_t_OG": 0.179,
+    "local_margin_t_OG": 0.307,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_15": [
+   {
+    "angle_from_facial_deg": -145.4,
+    "t_OG": 0.565,
+    "bin_margin_t_OG": 0.525,
+    "local_margin_t_OG": 0.561,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -145.9,
+    "t_OG": 0.551,
+    "bin_margin_t_OG": 0.525,
+    "local_margin_t_OG": 0.538,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -135.5,
+    "t_OG": 0.68,
+    "bin_margin_t_OG": 0.658,
+    "local_margin_t_OG": 0.696,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 70.7,
+    "t_OG": 0.661,
+    "bin_margin_t_OG": 0.638,
+    "local_margin_t_OG": 0.675,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -141.9,
+    "t_OG": 0.618,
+    "bin_margin_t_OG": 0.589,
+    "local_margin_t_OG": 0.615,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -126.0,
+    "t_OG": 0.754,
+    "bin_margin_t_OG": 0.732,
+    "local_margin_t_OG": 0.782,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_11": [
+   {
+    "angle_from_facial_deg": 80.1,
+    "t_OG": 0.562,
+    "bin_margin_t_OG": 0.534,
+    "local_margin_t_OG": 0.555,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_22": [
+   {
+    "angle_from_facial_deg": 35.3,
+    "t_OG": 0.823,
+    "bin_margin_t_OG": 0.796,
+    "local_margin_t_OG": 0.841,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 55.1,
+    "t_OG": 0.673,
+    "bin_margin_t_OG": 0.638,
+    "local_margin_t_OG": 0.679,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 74.6,
+    "t_OG": 0.655,
+    "bin_margin_t_OG": 0.634,
+    "local_margin_t_OG": 0.655,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_23": [
+   {
+    "angle_from_facial_deg": -119.0,
+    "t_OG": 0.598,
+    "bin_margin_t_OG": 0.574,
+    "local_margin_t_OG": 0.6,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_25": [
+   {
+    "angle_from_facial_deg": -135.3,
+    "t_OG": 0.452,
+    "bin_margin_t_OG": 0.416,
+    "local_margin_t_OG": 0.477,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_26": [
+   {
+    "angle_from_facial_deg": 136.6,
+    "t_OG": 0.137,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.171,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 121.4,
+    "t_OG": 0.346,
+    "bin_margin_t_OG": 0.321,
+    "local_margin_t_OG": 0.355,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 136.9,
+    "t_OG": 0.154,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.171,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 148.7,
+    "t_OG": 0.145,
+    "bin_margin_t_OG": 0.123,
+    "local_margin_t_OG": 0.162,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 137.3,
+    "t_OG": 0.179,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.163,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -75.7,
+    "t_OG": 0.786,
+    "bin_margin_t_OG": 0.766,
+    "local_margin_t_OG": 0.808,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -155.5,
+    "t_OG": 0.41,
+    "bin_margin_t_OG": 0.39,
+    "local_margin_t_OG": 0.429,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 137.7,
+    "t_OG": 0.153,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.163,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 144.5,
+    "t_OG": 0.095,
+    "bin_margin_t_OG": 0.074,
+    "local_margin_t_OG": 0.093,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 135.9,
+    "t_OG": 0.149,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.21,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 135.4,
+    "t_OG": 0.14,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.21,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 135.3,
+    "t_OG": 0.157,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.21,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 135.3,
+    "t_OG": 0.18,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.21,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 56.0,
+    "t_OG": 0.712,
+    "bin_margin_t_OG": 0.667,
+    "local_margin_t_OG": 0.779,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 136.5,
+    "t_OG": 0.196,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.171,
+    "hole_local": true,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 136.4,
+    "t_OG": 0.167,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.205,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 137.5,
+    "t_OG": 0.135,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.163,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 135.9,
+    "t_OG": 0.183,
+    "bin_margin_t_OG": 0.113,
+    "local_margin_t_OG": 0.21,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -150.6,
+    "t_OG": 0.454,
+    "bin_margin_t_OG": 0.429,
+    "local_margin_t_OG": 0.464,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 56.2,
+    "t_OG": 0.697,
+    "bin_margin_t_OG": 0.667,
+    "local_margin_t_OG": 0.779,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "uncovered_27": [
+   {
+    "angle_from_facial_deg": 121.1,
+    "t_OG": 0.367,
+    "bin_margin_t_OG": 0.325,
+    "local_margin_t_OG": 0.41,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 76.1,
+    "t_OG": 0.778,
+    "bin_margin_t_OG": 0.746,
+    "local_margin_t_OG": 0.773,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -166.9,
+    "t_OG": 0.228,
+    "bin_margin_t_OG": 0.191,
+    "local_margin_t_OG": 0.236,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 125.2,
+    "t_OG": 0.288,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.319,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 125.4,
+    "t_OG": 0.235,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.319,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -166.0,
+    "t_OG": 0.212,
+    "bin_margin_t_OG": 0.191,
+    "local_margin_t_OG": 0.248,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 125.3,
+    "t_OG": 0.25,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.319,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 126.2,
+    "t_OG": 0.253,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.319,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -165.5,
+    "t_OG": 0.222,
+    "bin_margin_t_OG": 0.191,
+    "local_margin_t_OG": 0.257,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 126.8,
+    "t_OG": 0.251,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.243,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 120.7,
+    "t_OG": 0.389,
+    "bin_margin_t_OG": 0.325,
+    "local_margin_t_OG": 0.41,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 120.3,
+    "t_OG": 0.398,
+    "bin_margin_t_OG": 0.325,
+    "local_margin_t_OG": 0.41,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -170.8,
+    "t_OG": 0.131,
+    "bin_margin_t_OG": 0.095,
+    "local_margin_t_OG": 0.109,
+    "hole_local": true,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 120.4,
+    "t_OG": 0.351,
+    "bin_margin_t_OG": 0.325,
+    "local_margin_t_OG": 0.41,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": 127.6,
+    "t_OG": 0.227,
+    "bin_margin_t_OG": 0.204,
+    "local_margin_t_OG": 0.229,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -170.5,
+    "t_OG": 0.15,
+    "bin_margin_t_OG": 0.095,
+    "local_margin_t_OG": 0.139,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   },
+   {
+    "angle_from_facial_deg": -170.4,
+    "t_OG": 0.117,
+    "bin_margin_t_OG": 0.095,
+    "local_margin_t_OG": 0.139,
+    "hole_local": false,
+    "hole_binned_5deg": true,
+    "dome": false
+   }
+  ],
+  "biting_side_17": [
+   {
+    "angle_from_facial_deg": -47.1,
+    "t_OG": 0.894,
+    "below_margin_OG": 0.034,
+    "dist_to_crown_OG": 0.062
+   },
+   {
+    "angle_from_facial_deg": -47.5,
+    "t_OG": 0.894,
+    "below_margin_OG": 0.035,
+    "dist_to_crown_OG": 0.013
+   },
+   {
+    "angle_from_facial_deg": -78.1,
+    "t_OG": 0.785,
+    "below_margin_OG": 0.039,
+    "dist_to_crown_OG": 0.058
+   },
+   {
+    "angle_from_facial_deg": -79.7,
+    "t_OG": 0.775,
+    "below_margin_OG": 0.049,
+    "dist_to_crown_OG": 0.033
+   }
+  ],
+  "biting_side_16": [
+   {
+    "angle_from_facial_deg": -54.6,
+    "t_OG": 0.773,
+    "below_margin_OG": 0.042,
+    "dist_to_crown_OG": 0.18
+   }
+  ],
+  "biting_side_15": [
+   {
+    "angle_from_facial_deg": -78.3,
+    "t_OG": 0.871,
+    "below_margin_OG": 0.03,
+    "dist_to_crown_OG": 0.074
+   },
+   {
+    "angle_from_facial_deg": -75.5,
+    "t_OG": 0.872,
+    "below_margin_OG": 0.03,
+    "dist_to_crown_OG": 0.047
+   },
+   {
+    "angle_from_facial_deg": -78.1,
+    "t_OG": 0.865,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.055
+   },
+   {
+    "angle_from_facial_deg": -78.3,
+    "t_OG": 0.867,
+    "below_margin_OG": 0.035,
+    "dist_to_crown_OG": 0.046
+   },
+   {
+    "angle_from_facial_deg": 94.1,
+    "t_OG": 0.575,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.038
+   },
+   {
+    "angle_from_facial_deg": 118.6,
+    "t_OG": 0.506,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.024
+   },
+   {
+    "angle_from_facial_deg": 139.0,
+    "t_OG": 0.453,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.032
+   },
+   {
+    "angle_from_facial_deg": 140.8,
+    "t_OG": 0.448,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.06
+   },
+   {
+    "angle_from_facial_deg": 142.4,
+    "t_OG": 0.441,
+    "below_margin_OG": 0.04,
+    "dist_to_crown_OG": 0.035
+   },
+   {
+    "angle_from_facial_deg": 143.1,
+    "t_OG": 0.444,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.025
+   },
+   {
+    "angle_from_facial_deg": 142.1,
+    "t_OG": 0.441,
+    "below_margin_OG": 0.04,
+    "dist_to_crown_OG": 0.05
+   },
+   {
+    "angle_from_facial_deg": 146.4,
+    "t_OG": 0.425,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.047
+   },
+   {
+    "angle_from_facial_deg": 147.6,
+    "t_OG": 0.429,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.036
+   },
+   {
+    "angle_from_facial_deg": 146.3,
+    "t_OG": 0.424,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.072
+   },
+   {
+    "angle_from_facial_deg": -158.0,
+    "t_OG": 0.471,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.188
+   },
+   {
+    "angle_from_facial_deg": -158.2,
+    "t_OG": 0.471,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.206
+   },
+   {
+    "angle_from_facial_deg": 149.8,
+    "t_OG": 0.409,
+    "below_margin_OG": 0.052,
+    "dist_to_crown_OG": 0.072
+   },
+   {
+    "angle_from_facial_deg": 150.3,
+    "t_OG": 0.413,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.06
+   },
+   {
+    "angle_from_facial_deg": 151.7,
+    "t_OG": 0.413,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.064
+   },
+   {
+    "angle_from_facial_deg": 149.8,
+    "t_OG": 0.407,
+    "below_margin_OG": 0.054,
+    "dist_to_crown_OG": 0.101
+   },
+   {
+    "angle_from_facial_deg": 152.1,
+    "t_OG": 0.399,
+    "below_margin_OG": 0.046,
+    "dist_to_crown_OG": 0.099
+   },
+   {
+    "angle_from_facial_deg": 152.0,
+    "t_OG": 0.397,
+    "below_margin_OG": 0.048,
+    "dist_to_crown_OG": 0.121
+   },
+   {
+    "angle_from_facial_deg": 154.7,
+    "t_OG": 0.408,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.092
+   },
+   {
+    "angle_from_facial_deg": 152.9,
+    "t_OG": 0.398,
+    "below_margin_OG": 0.046,
+    "dist_to_crown_OG": 0.11
+   },
+   {
+    "angle_from_facial_deg": 154.5,
+    "t_OG": 0.399,
+    "below_margin_OG": 0.045,
+    "dist_to_crown_OG": 0.12
+   },
+   {
+    "angle_from_facial_deg": 156.1,
+    "t_OG": 0.393,
+    "below_margin_OG": 0.045,
+    "dist_to_crown_OG": 0.156
+   },
+   {
+    "angle_from_facial_deg": 157.2,
+    "t_OG": 0.397,
+    "below_margin_OG": 0.041,
+    "dist_to_crown_OG": 0.151
+   },
+   {
+    "angle_from_facial_deg": 152.9,
+    "t_OG": 0.397,
+    "below_margin_OG": 0.047,
+    "dist_to_crown_OG": 0.132
+   },
+   {
+    "angle_from_facial_deg": 152.7,
+    "t_OG": 0.397,
+    "below_margin_OG": 0.047,
+    "dist_to_crown_OG": 0.163
+   },
+   {
+    "angle_from_facial_deg": 155.3,
+    "t_OG": 0.39,
+    "below_margin_OG": 0.049,
+    "dist_to_crown_OG": 0.166
+   }
+  ],
+  "biting_side_13": [
+   {
+    "angle_from_facial_deg": -64.8,
+    "t_OG": 0.745,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.244
+   },
+   {
+    "angle_from_facial_deg": -66.8,
+    "t_OG": 0.734,
+    "below_margin_OG": 0.038,
+    "dist_to_crown_OG": 0.228
+   },
+   {
+    "angle_from_facial_deg": -69.0,
+    "t_OG": 0.728,
+    "below_margin_OG": 0.044,
+    "dist_to_crown_OG": 0.207
+   },
+   {
+    "angle_from_facial_deg": -69.8,
+    "t_OG": 0.733,
+    "below_margin_OG": 0.039,
+    "dist_to_crown_OG": 0.198
+   },
+   {
+    "angle_from_facial_deg": -78.2,
+    "t_OG": 0.667,
+    "below_margin_OG": 0.039,
+    "dist_to_crown_OG": 0.139
+   },
+   {
+    "angle_from_facial_deg": -80.0,
+    "t_OG": 0.669,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.128
+   },
+   {
+    "angle_from_facial_deg": -84.9,
+    "t_OG": 0.644,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.092
+   },
+   {
+    "angle_from_facial_deg": -120.3,
+    "t_OG": 0.575,
+    "below_margin_OG": 0.047,
+    "dist_to_crown_OG": 0.087
+   },
+   {
+    "angle_from_facial_deg": -128.1,
+    "t_OG": 0.616,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.13
+   },
+   {
+    "angle_from_facial_deg": -133.1,
+    "t_OG": 0.638,
+    "below_margin_OG": 0.049,
+    "dist_to_crown_OG": 0.16
+   },
+   {
+    "angle_from_facial_deg": -136.8,
+    "t_OG": 0.649,
+    "below_margin_OG": 0.058,
+    "dist_to_crown_OG": 0.178
+   }
+  ],
+  "biting_side_23": [
+   {
+    "angle_from_facial_deg": -151.5,
+    "t_OG": 0.745,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.175
+   },
+   {
+    "angle_from_facial_deg": -146.4,
+    "t_OG": 0.728,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.144
+   },
+   {
+    "angle_from_facial_deg": 140.8,
+    "t_OG": 0.614,
+    "below_margin_OG": 0.083,
+    "dist_to_crown_OG": 0.159
+   },
+   {
+    "angle_from_facial_deg": 141.2,
+    "t_OG": 0.642,
+    "below_margin_OG": 0.055,
+    "dist_to_crown_OG": 0.181
+   },
+   {
+    "angle_from_facial_deg": 130.6,
+    "t_OG": 0.586,
+    "below_margin_OG": 0.04,
+    "dist_to_crown_OG": 0.095
+   },
+   {
+    "angle_from_facial_deg": 99.9,
+    "t_OG": 0.629,
+    "below_margin_OG": 0.051,
+    "dist_to_crown_OG": 0.06
+   },
+   {
+    "angle_from_facial_deg": 99.1,
+    "t_OG": 0.644,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.066
+   },
+   {
+    "angle_from_facial_deg": 95.2,
+    "t_OG": 0.65,
+    "below_margin_OG": 0.03,
+    "dist_to_crown_OG": 0.068
+   },
+   {
+    "angle_from_facial_deg": 94.6,
+    "t_OG": 0.675,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.076
+   },
+   {
+    "angle_from_facial_deg": 89.9,
+    "t_OG": 0.689,
+    "below_margin_OG": 0.03,
+    "dist_to_crown_OG": 0.087
+   },
+   {
+    "angle_from_facial_deg": 84.5,
+    "t_OG": 0.704,
+    "below_margin_OG": 0.04,
+    "dist_to_crown_OG": 0.094
+   },
+   {
+    "angle_from_facial_deg": 74.8,
+    "t_OG": 0.769,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.133
+   },
+   {
+    "angle_from_facial_deg": 72.3,
+    "t_OG": 0.773,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.145
+   },
+   {
+    "angle_from_facial_deg": 64.3,
+    "t_OG": 0.805,
+    "below_margin_OG": 0.034,
+    "dist_to_crown_OG": 0.184
+   },
+   {
+    "angle_from_facial_deg": 59.9,
+    "t_OG": 0.813,
+    "below_margin_OG": 0.034,
+    "dist_to_crown_OG": 0.212
+   }
+  ],
+  "biting_side_24": [
+   {
+    "angle_from_facial_deg": 109.8,
+    "t_OG": 0.63,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.068
+   }
+  ],
+  "biting_side_25": [
+   {
+    "angle_from_facial_deg": -150.2,
+    "t_OG": 0.452,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.14
+   },
+   {
+    "angle_from_facial_deg": -177.3,
+    "t_OG": 0.542,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.188
+   },
+   {
+    "angle_from_facial_deg": -175.0,
+    "t_OG": 0.542,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.175
+   },
+   {
+    "angle_from_facial_deg": 178.5,
+    "t_OG": 0.553,
+    "below_margin_OG": 0.039,
+    "dist_to_crown_OG": 0.247
+   },
+   {
+    "angle_from_facial_deg": 177.1,
+    "t_OG": 0.555,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.237
+   },
+   {
+    "angle_from_facial_deg": 175.6,
+    "t_OG": 0.56,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.243
+   },
+   {
+    "angle_from_facial_deg": 178.0,
+    "t_OG": 0.559,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.171
+   }
+  ],
+  "biting_side_26": [
+   {
+    "angle_from_facial_deg": -166.4,
+    "t_OG": 0.292,
+    "below_margin_OG": 0.041,
+    "dist_to_crown_OG": 0.22
+   },
+   {
+    "angle_from_facial_deg": -166.6,
+    "t_OG": 0.301,
+    "below_margin_OG": 0.032,
+    "dist_to_crown_OG": 0.225
+   },
+   {
+    "angle_from_facial_deg": -166.2,
+    "t_OG": 0.29,
+    "below_margin_OG": 0.044,
+    "dist_to_crown_OG": 0.205
+   },
+   {
+    "angle_from_facial_deg": -166.7,
+    "t_OG": 0.301,
+    "below_margin_OG": 0.033,
+    "dist_to_crown_OG": 0.209
+   },
+   {
+    "angle_from_facial_deg": -163.2,
+    "t_OG": 0.278,
+    "below_margin_OG": 0.076,
+    "dist_to_crown_OG": 0.234
+   },
+   {
+    "angle_from_facial_deg": -164.6,
+    "t_OG": 0.278,
+    "below_margin_OG": 0.076,
+    "dist_to_crown_OG": 0.222
+   },
+   {
+    "angle_from_facial_deg": -166.4,
+    "t_OG": 0.3,
+    "below_margin_OG": 0.034,
+    "dist_to_crown_OG": 0.185
+   },
+   {
+    "angle_from_facial_deg": -165.6,
+    "t_OG": 0.285,
+    "below_margin_OG": 0.048,
+    "dist_to_crown_OG": 0.194
+   },
+   {
+    "angle_from_facial_deg": -165.0,
+    "t_OG": 0.298,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.153
+   },
+   {
+    "angle_from_facial_deg": -163.5,
+    "t_OG": 0.296,
+    "below_margin_OG": 0.059,
+    "dist_to_crown_OG": 0.149
+   },
+   {
+    "angle_from_facial_deg": -162.1,
+    "t_OG": 0.294,
+    "below_margin_OG": 0.06,
+    "dist_to_crown_OG": 0.179
+   },
+   {
+    "angle_from_facial_deg": -160.9,
+    "t_OG": 0.297,
+    "below_margin_OG": 0.058,
+    "dist_to_crown_OG": 0.217
+   },
+   {
+    "angle_from_facial_deg": -157.2,
+    "t_OG": 0.344,
+    "below_margin_OG": 0.046,
+    "dist_to_crown_OG": 0.231
+   },
+   {
+    "angle_from_facial_deg": -164.8,
+    "t_OG": 0.317,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.088
+   },
+   {
+    "angle_from_facial_deg": -159.9,
+    "t_OG": 0.314,
+    "below_margin_OG": 0.076,
+    "dist_to_crown_OG": 0.162
+   },
+   {
+    "angle_from_facial_deg": -158.2,
+    "t_OG": 0.33,
+    "below_margin_OG": 0.06,
+    "dist_to_crown_OG": 0.165
+   },
+   {
+    "angle_from_facial_deg": -161.8,
+    "t_OG": 0.317,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.104
+   },
+   {
+    "angle_from_facial_deg": -159.4,
+    "t_OG": 0.326,
+    "below_margin_OG": 0.064,
+    "dist_to_crown_OG": 0.121
+   },
+   {
+    "angle_from_facial_deg": -159.8,
+    "t_OG": 0.359,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.035
+   },
+   {
+    "angle_from_facial_deg": -158.4,
+    "t_OG": 0.35,
+    "below_margin_OG": 0.04,
+    "dist_to_crown_OG": 0.076
+   },
+   {
+    "angle_from_facial_deg": -156.6,
+    "t_OG": 0.355,
+    "below_margin_OG": 0.035,
+    "dist_to_crown_OG": 0.097
+   },
+   {
+    "angle_from_facial_deg": -154.2,
+    "t_OG": 0.376,
+    "below_margin_OG": 0.053,
+    "dist_to_crown_OG": 0.113
+   },
+   {
+    "angle_from_facial_deg": -154.5,
+    "t_OG": 0.386,
+    "below_margin_OG": 0.043,
+    "dist_to_crown_OG": 0.057
+   },
+   {
+    "angle_from_facial_deg": -152.5,
+    "t_OG": 0.395,
+    "below_margin_OG": 0.034,
+    "dist_to_crown_OG": 0.082
+   },
+   {
+    "angle_from_facial_deg": -149.2,
+    "t_OG": 0.424,
+    "below_margin_OG": 0.061,
+    "dist_to_crown_OG": 0.093
+   },
+   {
+    "angle_from_facial_deg": -147.2,
+    "t_OG": 0.444,
+    "below_margin_OG": 0.041,
+    "dist_to_crown_OG": 0.129
+   },
+   {
+    "angle_from_facial_deg": -147.1,
+    "t_OG": 0.443,
+    "below_margin_OG": 0.042,
+    "dist_to_crown_OG": 0.073
+   },
+   {
+    "angle_from_facial_deg": -148.9,
+    "t_OG": 0.45,
+    "below_margin_OG": 0.035,
+    "dist_to_crown_OG": 0.044
+   },
+   {
+    "angle_from_facial_deg": -142.9,
+    "t_OG": 0.476,
+    "below_margin_OG": 0.051,
+    "dist_to_crown_OG": 0.117
+   },
+   {
+    "angle_from_facial_deg": -143.3,
+    "t_OG": 0.47,
+    "below_margin_OG": 0.056,
+    "dist_to_crown_OG": 0.094
+   }
+  ],
+  "biting_side_27": [
+   {
+    "angle_from_facial_deg": -176.1,
+    "t_OG": 0.068,
+    "below_margin_OG": 0.03,
+    "dist_to_crown_OG": 0.223
+   },
+   {
+    "angle_from_facial_deg": -176.4,
+    "t_OG": 0.067,
+    "below_margin_OG": 0.031,
+    "dist_to_crown_OG": 0.213
+   },
+   {
+    "angle_from_facial_deg": -176.0,
+    "t_OG": 0.062,
+    "below_margin_OG": 0.036,
+    "dist_to_crown_OG": 0.19
+   },
+   {
+    "angle_from_facial_deg": -175.8,
+    "t_OG": 0.062,
+    "below_margin_OG": 0.037,
+    "dist_to_crown_OG": 0.204
+   },
+   {
+    "angle_from_facial_deg": -175.4,
+    "t_OG": 0.064,
+    "below_margin_OG": 0.035,
+    "dist_to_crown_OG": 0.181
+   },
+   {
+    "angle_from_facial_deg": -44.6,
+    "t_OG": 0.919,
+    "below_margin_OG": 0.041,
+    "dist_to_crown_OG": 0.013
+   }
+  ]
+ },
+ "overall_passed": false,
+ "replacement_evidence": {
+  "seal_exact": {
+   "replaces": "margin_seal_and_alignment",
+   "why": "the original nearest-sample distance has a sampling floor (mean spacing of 250k samples on the full-arch surface) of 0.02-0.04 O->G at posterior teeth, at or above the threshold",
+   "method": "exact point-to-triangle distance (libigl) from the identical margin-ring points",
+   "threshold_p95_OG": 0.02,
+   "mean_sample_spacing_units": 0.172,
+   "per_tooth": {
+    "17": {
+     "p95_OG": 0.0273,
+     "median_OG": 0.0091,
+     "max_OG": 0.0423,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0373
+    },
+    "16": {
+     "p95_OG": 0.0263,
+     "median_OG": 0.009,
+     "max_OG": 0.1013,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0335
+    },
+    "15": {
+     "p95_OG": 0.0175,
+     "median_OG": 0.0052,
+     "max_OG": 0.0369,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0298
+    },
+    "14": {
+     "p95_OG": 0.0199,
+     "median_OG": 0.0054,
+     "max_OG": 0.0309,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0278
+    },
+    "13": {
+     "p95_OG": 0.0156,
+     "median_OG": 0.0043,
+     "max_OG": 0.0238,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0202
+    },
+    "12": {
+     "p95_OG": 0.0123,
+     "median_OG": 0.0033,
+     "max_OG": 0.0293,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0231
+    },
+    "11": {
+     "p95_OG": 0.0142,
+     "median_OG": 0.0035,
+     "max_OG": 0.0184,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0198
+    },
+    "21": {
+     "p95_OG": 0.0123,
+     "median_OG": 0.0032,
+     "max_OG": 0.0187,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0206
+    },
+    "22": {
+     "p95_OG": 0.011,
+     "median_OG": 0.0036,
+     "max_OG": 0.0142,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0231
+    },
+    "23": {
+     "p95_OG": 0.0125,
+     "median_OG": 0.0037,
+     "max_OG": 0.0278,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0202
+    },
+    "24": {
+     "p95_OG": 0.0134,
+     "median_OG": 0.0039,
+     "max_OG": 0.0199,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0242
+    },
+    "25": {
+     "p95_OG": 0.0149,
+     "median_OG": 0.0046,
+     "max_OG": 0.0274,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0298
+    },
+    "26": {
+     "p95_OG": 0.0241,
+     "median_OG": 0.0099,
+     "max_OG": 0.1374,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0432
+    },
+    "27": {
+     "p95_OG": 0.0339,
+     "median_OG": 0.0077,
+     "max_OG": 0.1032,
+     "bins_with_margin": 72,
+     "sampled_metric_spacing_OG": 0.0391
+    }
+   },
+   "passed": false
+  },
+  "biting_side_classified": {
+   "replaces": "no_tissue_on_biting_side",
+   "why": "the D6D-2 rule counts free-standing interdental tissue in open embrasures (no contact) as tissue on a crown's biting side",
+   "classification_rule": "open-embrasure interdental = between the two adjacent crowns (directions to their nearest surface points > 100 deg apart), both within 0.35 O->G, contact gap > 0.05 O->G, not occlusal of the contact point (-0.02 O->G); all other flagged vertices are genuine",
+   "contact_gaps_OG": {
+    "17-16": 0.0506,
+    "16-15": 0.0009,
+    "15-14": 0.0033,
+    "14-13": 0.0096,
+    "13-12": 0.0018,
+    "12-11": 0.0009,
+    "11-21": 0.0635,
+    "21-22": 0.0021,
+    "22-23": 0.0016,
+    "23-24": 0.0014,
+    "24-25": 0.0021,
+    "25-26": 0.0027,
+    "26-27": 0.1347
+   },
+   "per_tooth": {
+    "17": {
+     "flagged": 4,
+     "open_embrasure_interdental": 0,
+     "genuine": 4
+    },
+    "16": {
+     "flagged": 1,
+     "open_embrasure_interdental": 0,
+     "genuine": 1
+    },
+    "15": {
+     "flagged": 40,
+     "open_embrasure_interdental": 0,
+     "genuine": 40
+    },
+    "14": {
+     "flagged": 0,
+     "open_embrasure_interdental": 0,
+     "genuine": 0
+    },
+    "13": {
+     "flagged": 11,
+     "open_embrasure_interdental": 0,
+     "genuine": 11
+    },
+    "12": {
+     "flagged": 0,
+     "open_embrasure_interdental": 0,
+     "genuine": 0
+    },
+    "11": {
+     "flagged": 0,
+     "open_embrasure_interdental": 0,
+     "genuine": 0
+    },
+    "21": {
+     "flagged": 0,
+     "open_embrasure_interdental": 0,
+     "genuine": 0
+    },
+    "22": {
+     "flagged": 0,
+     "open_embrasure_interdental": 0,
+     "genuine": 0
+    },
+    "23": {
+     "flagged": 15,
+     "open_embrasure_interdental": 0,
+     "genuine": 15
+    },
+    "24": {
+     "flagged": 1,
+     "open_embrasure_interdental": 0,
+     "genuine": 1
+    },
+    "25": {
+     "flagged": 7,
+     "open_embrasure_interdental": 0,
+     "genuine": 7
+    },
+    "26": {
+     "flagged": 40,
+     "open_embrasure_interdental": 0,
+     "genuine": 40
+    },
+    "27": {
+     "flagged": 6,
+     "open_embrasure_interdental": 0,
+     "genuine": 6
+    }
+   },
+   "genuine_total": 125,
+   "original_total": 125,
+   "passed": false
+  }
+ },
+ "overall_passed_with_replacements": false,
+ "replacement_policy": "overall_passed uses only the original checks. overall_passed_with_replacements substitutes each listed replacement for the check it names; the original result of that check is kept above. Thresholds are unchanged.",
+ "note": "Engineering targets for an illustrative prototype; passing them is not visual or clinical approval. Units are unverified; tolerances are fractions of each tooth's O->G length.",
+ "unavailable_measurements": {
+  "paths": [],
+  "meaning": "null = not measurable (e.g. a 5-degree bin of a crown with no covered sample has no margin height)"
+ }
+}

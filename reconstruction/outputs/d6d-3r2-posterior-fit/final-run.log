@@ -1,0 +1,120 @@
+﻿{
+ "overall_passed": false,
+ "overall_passed_with_replacements": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": true,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": true,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": true,
+ "opposing_arch": true,
+ "appliance_clearance": true,
+ "R:seal_exact": false,
+ "R:biting_side_classified": false
+}
+uncovered_17 9 [{'angle_from_facial_deg': -130.5, 't_OG': 0.267, 'bin_margin_t_OG': 0.233, 'local_margin_t_OG': 0.259, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -136.7, 't_OG': 0.19, 'bin_margin_t_OG': 0.169, 'local_margin_t_OG': 0.182, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_16 13 [{'angle_from_facial_deg': -141.9, 't_OG': 0.311, 'bin_margin_t_OG': 0.277, 'local_margin_t_OG': 0.336, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -135.2, 't_OG': 0.386, 'bin_margin_t_OG': 0.36, 'local_margin_t_OG': 0.394, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_15 11 [{'angle_from_facial_deg': -162.4, 't_OG': 0.579, 'bin_margin_t_OG': 0.539, 'local_margin_t_OG': 0.567, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -162.2, 't_OG': 0.572, 'bin_margin_t_OG': 0.539, 'local_margin_t_OG': 0.567, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_14 1 [{'angle_from_facial_deg': -150.3, 't_OG': 0.504, 'bin_margin_t_OG': 0.483, 'local_margin_t_OG': 0.51, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_13 3 [{'angle_from_facial_deg': -149.9, 't_OG': 0.675, 'bin_margin_t_OG': 0.649, 'local_margin_t_OG': 0.684, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -143.4, 't_OG': 0.629, 'bin_margin_t_OG': 0.606, 'local_margin_t_OG': 0.637, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_12 1 [{'angle_from_facial_deg': 129.6, 't_OG': 0.615, 'bin_margin_t_OG': 0.59, 'local_margin_t_OG': 0.624, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_21 3 [{'angle_from_facial_deg': -84.9, 't_OG': 0.562, 'bin_margin_t_OG': 0.537, 'local_margin_t_OG': 0.568, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -60.8, 't_OG': 0.572, 'bin_margin_t_OG': 0.55, 'local_margin_t_OG': 0.579, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_24 1 [{'angle_from_facial_deg': 140.4, 't_OG': 0.631, 'bin_margin_t_OG': 0.603, 'local_margin_t_OG': 0.633, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_25 19 [{'angle_from_facial_deg': 171.9, 't_OG': 0.688, 'bin_margin_t_OG': 0.66, 'local_margin_t_OG': 0.696, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 171.2, 't_OG': 0.696, 'bin_margin_t_OG': 0.66, 'local_margin_t_OG': 0.714, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+{
+ "overall_passed": false,
+ "overall_passed_with_replacements": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": false,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": false,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": false,
+ "opposing_arch": true,
+ "appliance_clearance": true,
+ "R:seal_exact": false,
+ "R:biting_side_classified": false
+}
+uncovered_47 25 [{'angle_from_facial_deg': -165.3, 't_OG': -0.211, 'bin_margin_t_OG': -0.223, 'local_margin_t_OG': -0.233, 'hole_local': True, 'hole_binned_5deg': False, 'dome': False}, {'angle_from_facial_deg': 150.5, 't_OG': -0.115, 'bin_margin_t_OG': -0.19, 'local_margin_t_OG': -0.179, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_46 1 [{'angle_from_facial_deg': 55.3, 't_OG': 0.717, 'bin_margin_t_OG': 0.695, 'local_margin_t_OG': 0.731, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_45 25 [{'angle_from_facial_deg': -169.2, 't_OG': 0.809, 'bin_margin_t_OG': 0.26, 'local_margin_t_OG': 0.26, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -133.1, 't_OG': 0.824, 'bin_margin_t_OG': 0.268, 'local_margin_t_OG': 0.272, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_44 4 [{'angle_from_facial_deg': 140.3, 't_OG': 0.539, 'bin_margin_t_OG': 0.508, 'local_margin_t_OG': 0.543, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 141.5, 't_OG': 0.535, 'bin_margin_t_OG': 0.508, 'local_margin_t_OG': 0.533, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_43 3 [{'angle_from_facial_deg': -85.5, 't_OG': 0.511, 'bin_margin_t_OG': 0.488, 'local_margin_t_OG': 0.52, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -119.4, 't_OG': 0.547, 'bin_margin_t_OG': 0.522, 'local_margin_t_OG': 0.546, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_42 4 [{'angle_from_facial_deg': -55.6, 't_OG': 0.546, 'bin_margin_t_OG': 0.523, 'local_margin_t_OG': 0.557, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -41.0, 't_OG': 0.7, 'bin_margin_t_OG': 0.676, 'local_margin_t_OG': 0.696, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_41 8 [{'angle_from_facial_deg': 46.1, 't_OG': 0.655, 'bin_margin_t_OG': 0.634, 'local_margin_t_OG': 0.662, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 42.3, 't_OG': 0.712, 'bin_margin_t_OG': 0.688, 'local_margin_t_OG': 0.717, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_31 4 [{'angle_from_facial_deg': -75.2, 't_OG': 0.632, 'bin_margin_t_OG': 0.611, 'local_margin_t_OG': 0.639, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -10.7, 't_OG': 0.929, 'bin_margin_t_OG': 0.903, 'local_margin_t_OG': 0.903, 'hole_local': True, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_32 4 [{'angle_from_facial_deg': 114.7, 't_OG': 0.576, 'bin_margin_t_OG': 0.552, 'local_margin_t_OG': 0.589, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 75.3, 't_OG': 0.568, 'bin_margin_t_OG': 0.535, 'local_margin_t_OG': 0.561, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+{
+ "overall_passed": false,
+ "overall_passed_with_replacements": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": true,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": true,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": true,
+ "opposing_arch": true,
+ "appliance_clearance": true,
+ "R:seal_exact": false,
+ "R:biting_side_classified": false
+}
+uncovered_17 11 [{'angle_from_facial_deg': 145.3, 't_OG': 0.536, 'bin_margin_t_OG': 0.496, 'local_margin_t_OG': 0.545, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 151.3, 't_OG': 0.451, 'bin_margin_t_OG': 0.414, 'local_margin_t_OG': 0.452, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_16 12 [{'angle_from_facial_deg': -140.2, 't_OG': 0.3, 'bin_margin_t_OG': 0.179, 'local_margin_t_OG': 0.307, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -142.2, 't_OG': 0.232, 'bin_margin_t_OG': 0.179, 'local_margin_t_OG': 0.25, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_15 6 [{'angle_from_facial_deg': -145.4, 't_OG': 0.565, 'bin_margin_t_OG': 0.525, 'local_margin_t_OG': 0.561, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -145.9, 't_OG': 0.551, 'bin_margin_t_OG': 0.525, 'local_margin_t_OG': 0.538, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_11 1 [{'angle_from_facial_deg': 80.1, 't_OG': 0.562, 'bin_margin_t_OG': 0.534, 'local_margin_t_OG': 0.555, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_22 3 [{'angle_from_facial_deg': 35.3, 't_OG': 0.823, 'bin_margin_t_OG': 0.796, 'local_margin_t_OG': 0.841, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 55.1, 't_OG': 0.673, 'bin_margin_t_OG': 0.638, 'local_margin_t_OG': 0.679, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_23 1 [{'angle_from_facial_deg': -119.0, 't_OG': 0.598, 'bin_margin_t_OG': 0.574, 'local_margin_t_OG': 0.6, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_25 1 [{'angle_from_facial_deg': -135.3, 't_OG': 0.452, 'bin_margin_t_OG': 0.416, 'local_margin_t_OG': 0.477, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_26 20 [{'angle_from_facial_deg': 136.6, 't_OG': 0.137, 'bin_margin_t_OG': 0.113, 'local_margin_t_OG': 0.171, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 121.4, 't_OG': 0.346, 'bin_margin_t_OG': 0.321, 'local_margin_t_OG': 0.355, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_27 17 [{'angle_from_facial_deg': 121.1, 't_OG': 0.367, 'bin_margin_t_OG': 0.325, 'local_margin_t_OG': 0.41, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 76.1, 't_OG': 0.778, 'bin_margin_t_OG': 0.746, 'local_margin_t_OG': 0.773, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+{
+ "overall_passed": false,
+ "overall_passed_with_replacements": false,
+ "export_topology": true,
+ "asset_size": true,
+ "binding": true,
+ "anatomical_orientation": true,
+ "glb_orientation": true,
+ "tissue_presence": true,
+ "dome_concealment": false,
+ "coverage_continuity": false,
+ "margin_seal_and_alignment": false,
+ "facial_coverage": false,
+ "margin_vs_design": null,
+ "no_tissue_on_biting_side": false,
+ "papilla_tips": false,
+ "opposing_arch": true,
+ "appliance_clearance": true,
+ "R:seal_exact": false,
+ "R:biting_side_classified": false
+}
+uncovered_47 25 [{'angle_from_facial_deg': -151.1, 't_OG': -0.095, 'bin_margin_t_OG': -0.123, 'local_margin_t_OG': -0.042, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -150.3, 't_OG': -0.103, 'bin_margin_t_OG': -0.123, 'local_margin_t_OG': 0.011, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_45 19 [{'angle_from_facial_deg': -147.7, 't_OG': 0.254, 'bin_margin_t_OG': 0.216, 'local_margin_t_OG': 0.246, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -95.7, 't_OG': 0.563, 'bin_margin_t_OG': 0.542, 'local_margin_t_OG': 0.579, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_44 1 [{'angle_from_facial_deg': 145.7, 't_OG': 0.502, 'bin_margin_t_OG': 0.477, 'local_margin_t_OG': 0.508, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_42 1 [{'angle_from_facial_deg': -60.4, 't_OG': 0.647, 'bin_margin_t_OG': 0.625, 'local_margin_t_OG': 0.663, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_41 1 [{'angle_from_facial_deg': 60.1, 't_OG': 0.661, 'bin_margin_t_OG': 0.635, 'local_margin_t_OG': 0.661, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_31 12 [{'angle_from_facial_deg': -36.1, 't_OG': 0.76, 'bin_margin_t_OG': 0.735, 'local_margin_t_OG': 0.762, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': -41.3, 't_OG': 0.705, 'bin_margin_t_OG': 0.668, 'local_margin_t_OG': 0.712, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_32 2 [{'angle_from_facial_deg': -40.7, 't_OG': 0.773, 'bin_margin_t_OG': 0.753, 'local_margin_t_OG': 0.784, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}, {'angle_from_facial_deg': 50.3, 't_OG': 0.653, 'bin_margin_t_OG': 0.626, 'local_margin_t_OG': 0.667, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_33 1 [{'angle_from_facial_deg': 100.0, 't_OG': 0.551, 'bin_margin_t_OG': 0.531, 'local_margin_t_OG': 0.559, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
+uncovered_34 1 [{'angle_from_facial_deg': -136.0, 't_OG': 0.47, 'bin_margin_t_OG': 0.447, 'local_margin_t_OG': 0.479, 'hole_local': False, 'hole_binned_5deg': True, 'dome': False}]
