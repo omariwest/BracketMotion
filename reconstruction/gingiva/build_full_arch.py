@@ -401,7 +401,7 @@ def margin_profile(T, tips, is_end):
                            tips=[(float(a), float(t), o) for a, t, o in tips])
 
 
-def crown_extent(S, c, O, u, f, m, N=None):
+def crown_extent(S, c, O, u, f, m, N=None, u_crown=None):
     """Gingival-most crown extent per 5 deg around (c, u) from dense surface samples (as tooth_data).
 
     N given (D6D-3R1, tissue frame): the extent at the outer rim of the crown's closed cervical
@@ -410,6 +410,12 @@ def crown_extent(S, c, O, u, f, m, N=None):
     margin designed from it lies below the rim. Cap samples are those whose normal faces apically
     along u (n.u > 0.6) within 0.4 h of the sector's extent; per sector the outermost cap sample
     gives the rim height (sectors without cap samples keep the gingival-most extent).
+
+    u_crown given: a cap sample must also face apically along the crown's own axis (n.u_crown >
+    0.5). On a strongly tipped molar (case 1 47, 36 deg) the overhanging lingual wall faces down
+    along the near-vertical tissue axis but lies parallel to the crown axis; without this test it
+    was taken as cap, its outermost sample (near the lingual cusp) became the lingual margin and
+    the lingual tissue climbed to cusp level.
     """
     ang = np.arctan2((S - c) @ m, (S - c) @ f)
     bins = ((ang + np.pi) / (2 * np.pi) * 72).astype(int) % 72
@@ -421,6 +427,8 @@ def crown_extent(S, c, O, u, f, m, N=None):
         rel = S - c
         r = np.linalg.norm(rel - np.outer(rel @ u, u), axis=1)
         cap = (N @ u > 0.6) & (t > ext[bins] - 0.4 * h_est)
+        if u_crown is not None:
+            cap &= N @ u_crown > 0.5
         idx = np.nonzero(cap)[0]
         if len(idx):
             o = idx[np.lexsort((r[idx], bins[idx]))]          # per bin, outermost cap sample last
@@ -455,7 +463,11 @@ def tissue_frame(T, emb_tips, is_end, g_arch):
     fc = f - (f @ uc) * uc; fc /= np.linalg.norm(fc)
     mc = np.cross(uc, fc)
     mdc = T["md"] - (T["md"] @ uc) * uc; mdc /= np.linalg.norm(mdc)
-    Tc = dict(T, u=uc, f=fc, m=mc, md=mdc, t_ext=crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=T["N"]))
+    # cap-rim extent (dome concealment) on molars only: the reconstructed premolars (case 1 34/35/45)
+    # end lingually in a large oblique cap whose rim lies at half crown height; a margin on that rim
+    # raised the lingual tissue as tall tabs over the premolar crowns
+    capN = T["N"] if T["family"] == "molar" else None
+    Tc = dict(T, u=uc, f=fc, m=mc, md=mdc, t_ext=crown_extent(T["S"], T["c"], T["O"], uc, fc, mc, N=capN, u_crown=u))
     tips_c = []
     for tip, other in emb_tips:
         v = tip - T["c"]

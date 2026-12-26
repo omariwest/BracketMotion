@@ -13,7 +13,8 @@ $py = (Resolve-Path "..\.venv\Scripts\python.exe").Path
 $blender = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
 $out = (Resolve-Path "..\outputs").Path + "\d6d-3r1-gingiva-refinement"
 $views = "frontal,right,left,oblique,upper-occlusal,lower-occlusal,anterior,detail-12," +
-         "tooth-17-post,tooth-27-post,tooth-37-post,tooth-47-post"
+         "tooth-17-post,tooth-27-post,tooth-37-post,tooth-47-post," +
+         "tooth-37-linguh,tooth-47-linguh,tooth-34-lingual,tooth-44-lingual"
 foreach ($c in $Cases) {
     node appliance_placement.mjs $c "$out\case$c\_work" | Out-Null
     if ($LASTEXITCODE) { throw "appliance placement failed: case $c" }

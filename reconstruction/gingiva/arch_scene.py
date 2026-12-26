@@ -159,7 +159,9 @@ def tooth_camera(view, frames, crowns, gums):
     occl = Vector((0, 0, 1 if arch == "lower" else -1))
     d = {"facial": f + 0.25 * u, "lingual": -f + 0.35 * u, "distal": md + 0.3 * u - 0.15 * f,
          "occlusal": -u + 0.25 * f,
-         "post": horiz(f) + 0.8 * horiz(md) + 0.45 * occl}[direction].normalized()
+         "post": horiz(f) + 0.8 * horiz(md) + 0.45 * occl,
+         # horizontal lingual view, slightly from occlusal (independent of the tooth's axis lean)
+         "linguh": -horiz(f) + 0.3 * horiz(md) + 0.3 * occl}[direction].normalized()
     up = f if direction == "occlusal" else world_up
     near = [crowns[x] for x in ids[max(0, k - 1):k + 2]]
     target = G * 0.75 + O * 0.25
