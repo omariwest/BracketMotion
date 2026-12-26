@@ -276,6 +276,13 @@ P = {
     # posterior papilla tip cut: facio-lingual half-width (h) of the column around the tip where the frame-axis
     # bound also applies (keeps the tip apical of the contact; outside it the arch-vertical bound alone)
     "tip_cut_frame_column_h": 0.30,
+    # facial half of these families keeps the R1 margin, blended to the cap-frame margin between the two angles
+    # from facial (arch-vertical frame): full R1 within the first, full cap frame beyond the second
+    "cap_frame_facial_r1_families": ["premolar"],
+    "cap_frame_facial_r1_deg": [60.0, 100.0],
+    # same families: the cap-frame margin alone only in the lingual core (beyond the second angle from facial);
+    # up to the first, the stricter of R1 and cap frame
+    "cap_frame_lingual_core_deg": [110.0, 150.0],
 }
 
 
@@ -585,6 +592,18 @@ def tissue_frame(T, emb_tips, is_end, g_arch):
     return vertical_margin(T, prof, uc, fc, mc, g_arch)
 
 
+def assign_margin(T, margin, mc_):
+    """Margin used by the field: the tissue-frame / cap-frame profile when tissue_frame returned one, else the
+    tooth-frame profile. D6D-3R2: premolars in cap_frame_facial_r1_families also keep the R1 (tooth-frame)
+    profile; field() uses it on the facial side (blended to the cap frame towards lingual). The cap frame is
+    needed lingually (exposed lingual caps); facially R1 already covered the rim, while the cap-frame margin,
+    carried level along the arch vertical, let the 43-44 facial papilla reach the 43 bracket (case 0)."""
+    T["marginc"] = (margin[0], margin[1]) if mc_ is None else (mc_[0], mc_[1])
+    T.pop("marginc_r1", None)
+    if T.get("cap_frame") and T["family"] in P["cap_frame_facial_r1_families"] and T["tissue_beta"] <= 1e-6:
+        T["marginc_r1"] = (margin[0], margin[1])
+
+
 def vertical_margin(T, prof, uc, fc, mc, g_arch):
     """D6D-3R2: the cap-frame margin ring re-expressed as heights along the arch vertical.
 
@@ -595,6 +614,15 @@ def vertical_margin(T, prof, uc, fc, mc, g_arch):
     one cut axis, so neighbouring margins do not disagree where the nearest crown changes.
     """
     phis, M, info = prof
+    psi_u, Mg, Q = ring_to_vertical(T, phis, M, uc, fc, mc, g_arch)
+    fg = T["f"] - (T["f"] @ g_arch) * g_arch; fg /= np.linalg.norm(fg)
+    T["uc"], T["fc"], T["mc"] = g_arch.copy(), fg, np.cross(g_arch, fg)
+    T["margin_ring"] = Q
+    return psi_u, Mg, info
+
+
+def ring_to_vertical(T, phis, M, uc, fc, mc, g_arch):
+    """Margin t(phi) around (c, uc) -> ring on the crown -> (psi, height along g) in the arch-vertical frame."""
     S, c, O, h = T["S"], T["c"], T["O"], T["h"]
     rel = S - c
     t = (S - O) @ uc
@@ -621,9 +649,7 @@ def vertical_margin(T, prof, uc, fc, mc, g_arch):
     o = np.argsort(psi)
     psi_u = np.linspace(-np.pi, np.pi, len(phis), endpoint=False)
     Mg = np.interp(psi_u, psi[o], tg[o], period=2 * np.pi)
-    T["uc"], T["fc"], T["mc"] = g_arch.copy(), fg, mg
-    T["margin_ring"] = Q
-    return psi_u, Mg, info
+    return psi_u, Mg, Q
 
 
 def footprint(T, g_arch, H):
@@ -661,7 +687,8 @@ def context_key(case, arch, pose=None):
                       sort_keys=True)
     import inspect
     src = hashlib.sha256("".join(inspect.getsource(fn) for fn in (
-        tooth_data, cap_normal, contact_and_tip, margin_profile, crown_extent, tissue_frame, vertical_margin, footprint, build_context,
+        tooth_data, cap_normal, contact_and_tip, margin_profile, crown_extent, tissue_frame, vertical_margin, ring_to_vertical,
+        assign_margin, footprint, build_context,
         build_ridge, ridge_raw, ridge_grid, place_pads, build_palate)).encode()
     ).hexdigest()[:16]
     return hashlib.sha256((blob + src).encode()).hexdigest()[:24]
@@ -707,7 +734,7 @@ def build_context(case, arch, pose=None):
         is_end = k in (0, len(teeth_ids) - 1)
         margins[f] = margin_profile(teeth[f], tips, is_end=is_end)
         mc_ = tissue_frame(teeth[f], raw, is_end, g_arch)
-        teeth[f]["marginc"] = (margins[f][0], margins[f][1]) if mc_ is None else (mc_[0], mc_[1])
+        assign_margin(teeth[f], margins[f], mc_)
         if teeth[f]["family"] in P["footprint_families"]:
             teeth[f]["foot"] = footprint(teeth[f], g_arch, H)
     ctx = dict(case=case, arch=arch, teeth_ids=teeth_ids, teeth=teeth, emb=emb, margins=margins, H=H, g=g_arch,
@@ -999,11 +1026,27 @@ def field(ctx, PTS, components=None):
         phis, prof = T["marginc"]
         M = np.interp(phi, phis, prof, period=2 * np.pi)
         above = t - M
+        if "marginc_r1" in T:
+            # D6D-3R2 (assign_margin): R1 tooth-frame margin on the facial side, cap frame towards lingual
+            t1 = (PTS - T["O"]) @ T["u"]
+            M1 = np.interp(np.arctan2(rel @ T["m"], rel @ T["f"]), T["marginc_r1"][0], T["marginc_r1"][1], period=2 * np.pi)
+            rh = rel - np.outer(rel @ g, g)
+            cps = (rh @ T["fc"]) / np.maximum(np.linalg.norm(rh, axis=1), 1e-9)
+            a1 = t1 - M1
+            # outside the lingual core the stricter of the two (case 0: 44 stands facial of 43, so the 43
+            # bracket lies on 44's lingual-mesial side, where the high cap-frame margin carried level along
+            # the vertical let the 43-44 papilla onto the bracket); facially exactly R1
+            lo_s, hi_s = np.cos(np.radians(P["cap_frame_lingual_core_deg"]))
+            ws = np.clip((cps - hi_s) / (lo_s - hi_s), 0, 1); ws = ws * ws * (3 - 2 * ws)
+            above = above + ws * (np.minimum(above, a1) - above)     # smaller t - M = less tissue
+            lo_c, hi_c = np.cos(np.radians(P["cap_frame_facial_r1_deg"]))
+            wf = np.clip((cps - hi_c) / (lo_c - hi_c), 0, 1); wf = wf * wf * (3 - 2 * wf)
+            above = above + wf * (a1 - above)
         w = np.exp(-(np.maximum(sdf[fdi], 0) - dmin) / (P["blend_sigma"] * h))
-        wsum += w; cut += w * (M - t); hl += w * h
+        wsum += w; cut += w * (-above); hl += w * h
         # own-margin constraint of the teeth nearest to the point (gated, combined by soft max below)
         gate = np.clip(1 - (np.maximum(sdf[fdi], 0) - dmin) / (P["own_margin_gate"] * h), 0, 1)
-        own.append((M - t) - (1 - gate * gate) * 1e3)
+        own.append(-above - (1 - gate * gate) * 1e3)
         facial = np.clip((rel @ T["f"]) / (T["a_f"] + 0.2 * s_), 0, 1)
         hsum += w * ((t - h) / h); fsum += w * facial; asum += w * (above / h)
         if T.get("cap_frame"):

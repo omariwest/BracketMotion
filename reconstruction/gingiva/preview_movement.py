@@ -78,7 +78,7 @@ def update_context(ctx, pose):
         is_end = k in (0, len(ids) - 1)
         margins[f] = B.margin_profile(teeth[f], tips, is_end=is_end)
         mc_ = B.tissue_frame(teeth[f], raw, is_end, g)
-        teeth[f]["marginc"] = (margins[f][0], margins[f][1]) if mc_ is None else (mc_[0], mc_[1])
+        B.assign_margin(teeth[f], margins[f], mc_)
         if teeth[f]["family"] in B.P["footprint_families"]:
             teeth[f]["foot"] = B.footprint(teeth[f], g, H)
     B.build_ridge(ctx)
