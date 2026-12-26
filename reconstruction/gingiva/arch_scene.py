@@ -139,9 +139,11 @@ def export_gum(gum, arch, params):
 
 
 def tooth_camera(view, frames, crowns, gums):
-    """tooth-<fdi>-<facial|lingual|distal|occlusal>: close-up of one tooth's cervical region with its
+    """tooth-<fdi>-<facial|lingual|distal|occlusal|post>: close-up of one tooth's cervical region with its
     neighbours, the tooth's own arch only. Directions come from the tooth's frame (data frame mapped
-    to Blender); distal is the frame's mesiodistal axis signed away from the arch midline."""
+    to Blender); distal is the frame's mesiodistal axis signed away from the arch midline. post (D6D-3R1):
+    horizontal bucco-distal oblique, slightly from the occlusal side, independent of the frame's
+    inclination; frames the tooth and the tissue behind it (retromolar region / tuberosity)."""
     _, fdi, direction = view.split("-")
     fr = frames[fdi]
     arch = "upper" if fdi[0] in "12" else "lower"
@@ -152,8 +154,12 @@ def tooth_camera(view, frames, crowns, gums):
     f = ss.data_to_blender(fr["facial"]).normalized()
     md = ss.data_to_blender(fr["mesiodistal"]).normalized()   # signed distal (as the generator's posterior pads use it)
     world_up = Vector((0, 0, 1))
+    def horiz(v):
+        v = Vector((v.x, v.y, 0.0)); return v.normalized()
+    occl = Vector((0, 0, 1 if arch == "lower" else -1))
     d = {"facial": f + 0.25 * u, "lingual": -f + 0.35 * u, "distal": md + 0.3 * u - 0.15 * f,
-         "occlusal": -u + 0.25 * f}[direction].normalized()
+         "occlusal": -u + 0.25 * f,
+         "post": horiz(f) + 0.8 * horiz(md) + 0.45 * occl}[direction].normalized()
     up = f if direction == "occlusal" else world_up
     near = [crowns[x] for x in ids[max(0, k - 1):k + 2]]
     target = G * 0.75 + O * 0.25
@@ -161,7 +167,8 @@ def tooth_camera(view, frames, crowns, gums):
     gum = gums.get(arch)
     if gum is not None:
         span = max((p - target).length for p in ss.scene_points([crowns[fdi]], step=3))
-        pts += [p for p in ss.scene_points([gum], step=4) if (p - target).length < 1.6 * span]
+        reach = 2.4 if direction == "post" else 1.6
+        pts += [p for p in ss.scene_points([gum], step=4) if (p - target).length < reach * span]
     return ss.framed_camera(f"Cam_{view}", d, pts, 60, fill=0.9, up=up), arch
 
 
