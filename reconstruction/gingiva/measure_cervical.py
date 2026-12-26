@@ -12,7 +12,11 @@ depend on the (unverified, protected) frame axes:
   fraction of the crown's vertical height (occlusal-most to apical-most along the arch vertical) that the
   tissue covers, from the apical end up to the highest covered sample in that sector (tissue climbing the
   crown); median over the sector's 5-deg bins.
-* edge_crown_area: crown surface area covered by tissue, as a fraction of total crown area.
+* climb_<sector>: [median, p90] over the sector's 5-deg bins around the cap normal of (highest tissue-covered
+  crown sample - cap rim), in the tooth's own O->G (h), measured along the cap normal. 0 = tissue ends at the
+  cervical closure; positive = tissue covers the crown wall above it (natural cuff ~0.1-0.2 h; climbing well
+  beyond); negative = the rim is exposed. Teeth without a detected cap (incisors, canines) report none.
+* covered_crown_area: fraction of crown surface samples covered by tissue.
 """
 import argparse
 import json
@@ -40,6 +44,25 @@ def tooth_metrics(crown, fr, g, gum):
         cap = (N @ n_cap > 0.8) & (tc > tc.max() - 0.30 * h)
         out["cap_samples"] = int(cap.sum())
         out["cap_exposed"] = round(float((cap & ~cov).sum() / max(cap.sum(), 1)), 4)
+        # climb above the cervical closure, in the crown's own cap frame (independent of the frame axis):
+        # per 5-deg bin around n_cap, highest covered crown sample minus the cap rim (highest cap sample),
+        # in h; sector values = median and 90th percentile over the sector's bins
+        a = (tc.max() - tc) / h
+        fc = np.array(fr["facial"], float); fc -= (fc @ n_cap) * n_cap; fc /= np.linalg.norm(fc)
+        mc = np.cross(n_cap, fc)
+        cc = S[cap].mean(0) if cap.any() else S.mean(0)
+        angc = np.degrees(np.arctan2((S - cc) @ mc, (S - cc) @ fc))
+        mdc = np.array(fr["mesiodistal"], float)
+        dang_c = float(np.degrees(np.arctan2(mdc @ mc, mdc @ fc)))
+        climbs = {}
+        for b0 in range(-180, 180, 5):
+            sel = (angc >= b0) & (angc < b0 + 5)
+            if not (sel & cap).any() or not (sel & cov).any():
+                continue
+            climbs[b0 + 2.5] = float(a[sel & cov].max() - a[sel & cap].max())
+        for name, centre in (("facial", 0.0), ("lingual", 180.0), ("distal", dang_c), ("mesial", dang_c + 180.0)):
+            v = [c for b, c in climbs.items() if abs((b - centre + 180) % 360 - 180) < 45]
+            out[f"climb_{name}"] = [round(float(np.median(v)), 3), round(float(np.percentile(v, 90)), 3)] if v else None
     else:
         out["cap_samples"], out["cap_exposed"] = 0, None
     top, bot = tg.min(), tg.max()                 # occlusal-most, apical-most along g
@@ -83,11 +106,13 @@ def main():
         gum = load_gum(Path(mp))
         res[lab] = {f: tooth_metrics(crowns[f], frames[f], g, gum) for f in ids}
     keys = ["cap_exposed", "cover_facial", "cover_lingual", "cover_mesial", "cover_distal", "covered_crown_area"]
-    print("tooth  " + "  ".join(f"{k:>18s}" for k in keys))
+    ck = ["climb_facial", "climb_lingual", "climb_mesial", "climb_distal"]
+    print("tooth  " + "  ".join(f"{k:>13s}" for k in keys) + "  " + "  ".join(f"{k + ' p90':>18s}" for k in ck))
     for f in ids:
         for lab in labels:
             r = res[lab][f]
-            print(f"{f} {lab[:14]:14s} " + "  ".join(f"{(r[k] if r[k] is not None else float('nan')):18.3f}" for k in keys))
+            print(f"{f} {lab[:6]:6s} " + "  ".join(f"{(r[k] if r[k] is not None else float('nan')):13.3f}" for k in keys) + "  "
+                  + "  ".join(f"{(r.get(k) or [float('nan')] * 2)[1]:18.3f}" for k in ck))
     if a.json:
         Path(a.json).write_text(json.dumps({"case": a.case, "arch": a.arch, "results": res,
                                             "definitions": __doc__}, indent=1))

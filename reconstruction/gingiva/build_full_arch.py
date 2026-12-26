@@ -265,12 +265,17 @@ P = {
     # stood up to the rim as a flat lingual ledge 0.15-0.25 H wide (in R1 the tilted margin plane cut it
     # away, and with it the lingual cap of 45). Lingually of cap-frame teeth the margin cone is steeper,
     # so the tissue falls away from the rim over a bounded depth (the cone cap); facial side unchanged.
-    "cone_slope_lingual_extra": 0.9,     # added to margin_cone_slope, lingual side of cap-frame teeth
+    "cone_slope_lingual_extra": 0.6,     # added to margin_cone_slope, lingual side of cap-frame teeth
     "cone_cap_lingual_extra": 0.10,      # added to margin_cone_cap (h), same weighting
+    "cone_cap_round_lingual_extra": 0.6, # added to the cap blend radius (fraction of the cap), same weighting
     "cone_free_between": [0.15, 0.40],   # posterior embrasures: distance ratio range over which the zone fades in
-    # posterior embrasures (gated to between the crowns, above): palatal extension as the facial one; at 0.20 h
-    # the cone returned just lingual of the papilla and carved a notch (dark lingual nicks at 45-46, 46-47)
-    "cone_free_palatal_h_posterior": 0.35,
+    # posterior embrasures (gated to between the crowns, above): palatal extension. 0.35 h was tried against the
+    # dark lingual nicks at 45-46 / 46-47 (their cause was the papilla tip cut, see field()) and left a flat
+    # lingual lip 0.1-0.25 H lingual of 45; the R1 value is kept.
+    "cone_free_palatal_h_posterior": 0.20,
+    # posterior papilla tip cut: facio-lingual half-width (h) of the column around the tip where the frame-axis
+    # bound also applies (keeps the tip apical of the contact; outside it the arch-vertical bound alone)
+    "tip_cut_frame_column_h": 0.30,
 }
 
 
@@ -1097,7 +1102,10 @@ def field(ctx, PTS, components=None):
     # to the nearest crown and, across a wide posterior space (case 1, 46-47), forbade even the
     # alveolar ridge, leaving the end molar's tissue as a detached island. Capped smoothly.
     cap = (P["margin_cone_cap"] + P["cone_cap_lingual_extra"] * ling) * h_local
-    cone = smin(cone, cap, 0.25 * cap)
+    # D6D-3R2: on the lingual of cap-frame teeth the steeper cone reached its cap ~0.2 H out with a sharp
+    # corner: a near-vertical lingual wall then a flat shelf (case 1 47). A rounder cap blend there gives a
+    # convex shoulder; near the crown (cone << cap) the blend has no effect.
+    cone = smin(cone, cap, (0.25 + P["cone_cap_round_lingual_extra"] * ling) * cap)
     cut = cut + cone
     # D6D-3: the blended cut averages neighbouring margins. Between posterior teeth of very
     # different O->G and axis it can let tissue climb past the nearest crown's own margin
@@ -1189,14 +1197,18 @@ def field(ctx, PTS, components=None):
         # the pair's mean frame axis (46-47: ~27 deg from vertical) lingual tissue at ordinary height counted as
         # occlusal of the tip, and the band (unbounded facio-lingually) cut a vertical-walled slot into the
         # lingual tissue (dark lingual nicks at 45-46, 46-47)
+        # Within a narrow facio-lingual column around the tip the frame-axis bound is kept as well (the
+        # stricter of the two), so the tip itself stays apical of the contact as in R1.
+        dt = s - e["s_tip"]
         if post:
-            s_t, s_tip_t = rel @ ctx["g"], float((e["tip"] - e["contact"]) @ ctx["g"])
-        else:
-            s_t, s_tip_t = s, e["s_tip"]
-        inside = (np.abs(lat) < half) & (s_t < s_tip_t + 0.3 * e["h"])
+            tip_rel = e["tip"] - e["contact"]
+            dg = rel @ ctx["g"] - float(tip_rel @ ctx["g"])
+            xq = np.clip(1 - np.abs(q - float(tip_rel @ e["w"])) / (P["tip_cut_frame_column_h"] * e["h"]), 0, 1)
+            dt = dg + xq * xq * (3 - 2 * xq) * (np.minimum(dg, dt) - dg)
+        inside = (np.abs(lat) < half) & (dt < 0.3 * e["h"])
         rise = P["papilla_tip_rounding"] * e["h"] * np.abs(lat / half) ** P["papilla_tip_exponent"]
         tc = np.full(n, -1e3)
-        tc[idx] = np.where(inside, (s_tip_t + rise) - s_t, -1e3)
+        tc[idx] = np.where(inside, rise - dt, -1e3)
         tip_cuts.append(tc)
 
     # Inside a papilla wedge the tip cut (and the margin nodes through the tip) bound the
