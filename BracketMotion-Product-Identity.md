@@ -1,7 +1,7 @@
 # BracketMotion — Product Identity & Direction
 
 > **Document role:** The stable source of truth for who we are, whom we serve, what we build, and how we want it to feel.  
-> **Status:** Photo-first, clinician-reviewed product direction is active. Five-photo reconstruction has demonstrated limited public-case correction feasibility; frozen appliance families are integrated into the real viewer, D6B is founder-approved, and D6C full-arch visual calibration is active. STL/PLY is not the default V1 workflow.  
+> **Status:** Photo-first, clinician-reviewed product direction is active. Five-photo reconstruction has demonstrated limited public-case correction feasibility; frozen appliance families are integrated into the real viewer, D6B is founder-approved, and D6C-P3 placement is integrated. The founder accepted R2 gingiva for a stationary illustrative preview. Viewer integration is next. Dynamic gingival adaptation remains unapproved. STL/PLY is not the default V1 workflow.  
 > **Product:** BracketMotion  
 > **Positioning:** *Five intraoral photos → clinician-reviewed 3D illustration → clear fixed-appliance treatment options and mechanics.*  
 > **Task execution:** `BracketMotion-Current-State.md` is the single living execution source of truth on `omariwest/BracketMotion` branch `main`.  

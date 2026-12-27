@@ -280,3 +280,12 @@ Case 0 was initially held out and subsequently informed review. Both public demo
 The founder added Claude Pro for independent architectural review and difficult debugging. ChatGPT remains manager, Codex owns ordinary engineering, Claude Code reviews assumptions and AG inspects the resulting visuals. This extends the controlled workflow in section 17. One named owner writes a given change, with explicit handoffs when quota or expertise warrants switching. See START HERE for operating modes.
 
 Claude's read-only review exposed mismatched lower-jaw transforms, an unproven pairing between the old preview GLB and the demo H5, the risk of the legacy case detector matching another fit, and the tube pad/lumen distinction. The selected direction is full template coverage before integration, a separate frame manifest generated with its own GLB, bonding-pad contact and continued generic reference support. The lead accepted that direction with landmark checks and broader BG picker support. The founder paused before authorising any Claude edits or sending the picker assignment. No production changes are implied by this decision.
+
+
+## 22. December 2026 — from landmark placement to stationary gingiva
+
+The founder merged D6C-P3 (PR #2). The team retained transferred 28-tooth clinical frames and corrected surface seating and handedness. Claude Code Opus took primary engineering ownership during gingiva work. Codex and Antigravity remain available for focused independent tasks.
+
+The first generalized gum proof was superseded by D6D-1R crown-conforming anterior tissue. D6D-2 supported generating each case from its own crowns. Large movements stretched and folded tissue. D6D-3 expanded to full arches, R1 improved support and arch isolation, and R2 addressed inclined cervical closures and posterior contour without roots. See the active record in Current State for evidence and unresolved measurements.
+
+On 27 December Ammar accepted the R2 visual trade-offs for stationary preview use. Further refinements risked complicating the generator without improving ordinary use. Evaluate the models inside the real viewer before considering more geometry work. Preserve failed checks. Dynamic movement and clinical accuracy remain separate questions.
