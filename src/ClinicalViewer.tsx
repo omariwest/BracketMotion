@@ -1478,7 +1478,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               {gingivaNotice && (
                 <p className={`clinical-viewer__notice${gingivaError ? " is-error" : ""}`}
                   role={gingivaError ? "alert" : "status"}>
-                  {gingivaNotice}
+                  <span>{gingivaNotice}</span>
                 </p>
               )}
             </div>

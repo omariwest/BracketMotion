@@ -3085,11 +3085,16 @@ a {
 .clinical-viewer__layers {
   margin-left: auto;
 }
+/* Its own row, so the toggles never shift when a notice appears. */
 .clinical-viewer__notice {
-  flex: 1 0 100%;
-  width: fit-content;
-  max-width: min(100%, 520px);
+  display: flex;
+  flex: 0 0 100%;
+  justify-content: flex-end;
   margin: 0;
+  pointer-events: none;
+}
+.clinical-viewer__notice span {
+  max-width: min(100%, 520px);
   padding: 5px 9px;
   border: 1px solid #dbe0e9;
   border-radius: 7px;
@@ -3098,7 +3103,7 @@ a {
   font-size: 0.6rem;
   line-height: 1.4;
 }
-.clinical-viewer__notice.is-error {
+.clinical-viewer__notice.is-error span {
   border-color: #efcccc;
   background: rgba(255, 248, 248, 0.94);
   color: #8a3b3b;
