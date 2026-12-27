@@ -12,7 +12,28 @@
 
 ## D6D-4
 
-**Active mandate · 27 December 2026, Manila.** Ammar accepted D6D-3R2 for the stationary illustrative viewer. Record the defects and proceed. No further geometry round is scheduled. D6D-4 is authorized and has not been dispatched at this handoff. Check for newer work first. All earlier instructions below the archive heading are historical.
+**Active mandate · 27 December 2026, Manila.** Ammar accepted D6D-3R2 for the stationary illustrative viewer. Record the defects and proceed. No further geometry round is scheduled. D6D-4 engineering is complete on local branch `claude/d6d-4-static-gingiva-viewer` and awaits manager review and founder visual approval (see status below). Check for newer work first. All earlier instructions below the archive heading are historical.
+
+### D6D-4 status · engineering complete, founder visual approval pending
+
+- Branch `claude/d6d-4-static-gingiva-viewer` from R2 `ee878f4`. Commits are local only, not pushed or merged:
+  - `f74d5af` integration
+  - `0802eb8` notice row
+  - `ff8d9d0` upright orbit from the occlusal views
+- **Tissue binding.** `/appliance-preview?case=0|1` loads byte-identical copies of the four R2 GLBs from `public/appliance-preview/`. Each arch is bound by embedded metadata to its case, arch, FDI list, crown GLB hash and appliance-manifest hash.
+- **Line endings.** The manifest hash is accepted in LF or CRLF form, so either checkout binds. A modified manifest, the wrong case, arch, crown or frame, missing files and corrupt files are all rejected. On rejection the gums are hidden, a notice appears and crowns and appliances stay usable. The strict appliance-manifest failure is unchanged.
+- **Tissue behaviour.** The tissue is placed in the model frame unchanged, with no second pose. It is never part of a tooth and is unpickable.
+- **Controls.** Gums, Brackets and Wire toggles. Upper and Lower show one arch, viewed from the biting side.
+- **Edits.** An edited or absent tooth hides that arch's gums until reset. Editing stays enabled.
+- **Engineering checks.** `validate:v1`, `tsc -b`, the Vite build and `npm run test:gingiva` (7) pass. Python contract tests pass on an LF checkout. On a CRLF Windows checkout, `test_real_case_pairs_pass_geometric_binding` fails before this work too, because the landmark JSON is hashed as LF.
+- **Browser checks.** Real browser runs, hardware WebGL, both cases, every view.
+- **Performance.**
+  - Load time is unchanged, about 1.1–1.6 s on a warm load.
+  - Gums add 2 draw calls and about 141k triangles.
+  - 60 fps at 1280×800.
+  - At 1920×1080 ×1.5, gums cost about 15% of frame time (~40 fps with appliances).
+- **Evidence.** In `reconstruction/outputs/d6d-4-static-gingiva-viewer/`: README, four boards and the browser-check scripts.
+- **Unchanged.** The recorded R2 compromises below are still visible at their sites, and movement remains unapproved. Crowns still use the default glTF material, which looks metallic; that belongs to D6D-5. The `/app` Upper/Lower camera directions are unchanged.
 
 ### Starting point and ownership
 
@@ -37,7 +58,7 @@ R2 follows the artificial cervical caps more closely. The main causes were tilte
 - All four arch reports still fail overall, including with replacement checks. Margin seal, continuity and biting-side flags remain. Both lowers also flag dome concealment, facial coverage and papilla tips. Opus attributes several to measurement axes. Preserve thresholds and uncertainty. Topology, size, binding, orientation, opposing arch and appliance clearance passed for stationary tissue. The pre-existing case 0 wire/crown issue near 43–44 is separate. Molar O landmark review is deferred.
 - Movement is **unapproved**. Case 0 tooth 45 rotation by 10° took 15.2 seconds and produced 493 flipped faces in the preview. Do not enable it. No patient-specific accuracy, verified units, biological prediction or clinical sign-off is implied.
 - Evidence on R2 under `reconstruction/gingiva/README-D6D-3R2.md` and `reconstruction/outputs/d6d-3r2-posterior-fit/`. Read both cases’ validation JSONs, movement preview JSON and boards `d6d-3r2-board1-case0.jpg`, `d6d-3r2-board2-case1.jpg` and `d6d-3r2-board3-posterior-review.jpg`. First two boards run R1, R2, R2 with appliances from left to right.
-- Two visual stages remain including the current one. D6D-4 stationary viewer integration and founder review, then D6D-5 natural tooth colour, gingival materials and lighting. Dynamic movement is a separate later task.
+- Two visual stages remain including the current one. D6D-4 stationary viewer integration (engineering complete, founder review pending), then D6D-5 natural tooth colour, gingival materials and lighting. Dynamic movement is a separate later task.
 
 ## Archive — superseded assignments and earlier technical evidence
 
