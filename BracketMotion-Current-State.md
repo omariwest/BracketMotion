@@ -10,16 +10,33 @@
 >
 > **Historical snapshot:** legacy DentAIstudy branch `bracketmotion-archive-v135`.
 
+## D6D-5
+
+**Active mandate · 27 December 2026, Manila.** Ammar visually approved D6D-4 stationary gingiva in the interactive viewer on both prepared cases after engineering review. D6C-P3 strap-up stays closed with the Case 0 observations below. Proceed to natural enamel, gingival material and lighting only. This section supersedes earlier D6D-4 dispatch instructions, including the older START HERE snapshot. Earlier tasks below the archive are historical.
+
+- Work from published `claude/d6d-4-static-gingiva-viewer`, reviewed viewer [4974b5b](https://github.com/omariwest/BracketMotion/commit/4974b5b79dbe2df9ee5c7219864ba8409696347c) plus the approval documentation. Research code remains separate from stable main. No merge or production release has been approved.
+- Fresh Claude Code chat, Opus 5.5 High, Auto. Create `claude/d6d-5-natural-materials-lighting` from the clean updated D6D-4 branch. Work locally and commit only. Ammar publishes via GitHub Desktop after the completion report. A running Vite preview can stay open. Manager inspects published work before founder review. Codex and Antigravity on standby.
+- Improve appearance in the existing `/appliance-preview?case=0` and `?case=1` only. Address metallic, faceted crowns, harsh black areas and flat uniform pink tissue. Both crown GLBs contain vertex colours and lack explicit materials and normals. Check shading on viewer copies without altering anatomy or source data. Preserve appliance finishes, seating, wires, cameras, interactions, validation, other routes and the visible clinician-review boundary.
+- Compare real browser screenshots at matching cameras for both cases, all five views and close-ups. Check layer toggles, edit/reset, generic viewer, build, tests and performance. Stop at founder review.
+- **One visual stage remains**, D6D-5. Seven broader stages follow in order — archwire materials, sizes and cross-sections, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Dynamic gingiva has separate prerequisites.
+
+## Bug Fix Plan
+
+**Founder decision · 27 December 2026.** Record issues as found and keep moving. After the planned model work, reproduce the remaining issues and make a short prioritized fix plan. Keep this list in Current State. Fix regressions in the active task. Escalate a genuine blocker before reopening a closed stage.
+
+| Area | Evidence and deferred review |
+| --- | --- |
+| Case 0 strap-up | In the founder’s Front and right buccal views, upper teeth obscure portions of the lower brackets and wire, with apparent overlap of opposing appliances, especially anteriorly and on the patient’s right. Case 1 is the comparison. In later review distinguish visual overlap from physical interference using the same bite, isolated arches and a 3D clearance check. No new collision has been established from the screenshots. |
+| Case 0 wire | Lower wire appears interrupted or obscured near the incisors and right canine/premolar region, with pronounced changes of direction on the right. The earlier independent placement report separately confirmed a lower wire/crown intersection at 43–44. Recheck continuity, slot engagement and crown clearance later. Preserve the bite and landmark placement. No offsets to flatten the wire. |
+| Stationary gingiva | Retain all R2 observations and failed measures below. Small cuts, pits, cap exposure and posterior contours are accepted for stationary viewing. No further geometry pass now. |
+| Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue below persists. These are outside D6D-5. |
+
+Founder screenshots from 27 December at 19:49 show the Case 0 concern. Reproduce on the published viewer at the reviewed commit. [Case 0 comparison](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board1-case0.jpg) · [Close-ups with and without tissue](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board4-closeups.jpg)
+
 ## D6D-4
 
-**Active mandate · 27 December 2026, Manila.** Ammar accepted D6D-3R2 for the stationary illustrative viewer. Record the defects and proceed. No further geometry round is scheduled. D6D-4 engineering is complete on local branch `claude/d6d-4-static-gingiva-viewer` and awaits manager review and founder visual approval (see status below). Check for newer work first. All earlier instructions below the archive heading are historical.
+**Passed · 27 December 2026.** Manager engineering review and founder visual approval complete for stationary illustrative tissue. Published on the task branch from R2 `ee878f4`. Integration `f74d5af`, notice row `0802eb8`, upright orbit `ff8d9d0`, evidence `4974b5b`. The original evidence README predates approval.
 
-### D6D-4 status · engineering complete, founder visual approval pending
-
-- Branch `claude/d6d-4-static-gingiva-viewer` from R2 `ee878f4`. Commits are local only, not pushed or merged:
-  - `f74d5af` integration
-  - `0802eb8` notice row
-  - `ff8d9d0` upright orbit from the occlusal views
 - **Tissue binding.** `/appliance-preview?case=0|1` loads byte-identical copies of the four R2 GLBs from `public/appliance-preview/`. Each arch is bound by embedded metadata to its case, arch, FDI list, crown GLB hash and appliance-manifest hash.
 - **Line endings.** The manifest hash is accepted in LF or CRLF form, so either checkout binds. A modified manifest, the wrong case, arch, crown or frame, missing files and corrupt files are all rejected. On rejection the gums are hidden, a notice appears and crowns and appliances stay usable. The strict appliance-manifest failure is unchanged.
 - **Tissue behaviour.** The tissue is placed in the model frame unchanged, with no second pose. It is never part of a tooth and is unpickable.
@@ -35,30 +52,14 @@
 - **Evidence.** In `reconstruction/outputs/d6d-4-static-gingiva-viewer/`: README, four boards and the browser-check scripts.
 - **Unchanged.** The recorded R2 compromises below are still visible at their sites, and movement remains unapproved. Crowns still use the default glTF material, which looks metallic; that belongs to D6D-5. The `/app` Upper/Lower camera directions are unchanged.
 
-### Starting point and ownership
-
-- Repository `omariwest/BracketMotion`. Stable main at handoff before documentation edits was `f09c9085ff232c56bed7cde92fa76ca666b1ba29`. D6C-P3 landmark-driven placement is integrated on main. Leave the 28-tooth annotation, frame transfer, seating and handedness work intact. The old calibration waves are closed.
-- Published R2 branch `claude/d6d-3r2-posterior-fit`, reviewed geometry commit `c4354b0aa59abf7213aa3dc9850e50013cfd0763`, based on R1 `90af7b8`. R2 research assets have not been merged into main. The R2 README predates founder acceptance. Its technical results still stand.
-- ChatGPT manages, reviews GitHub and decides the next bounded assignment. Ammar gives final visual and clinical judgement. Claude Code is primary engineer. Codex and AG stay idle unless assigned.
-- First action for the next manager after reading the handoff and chats is to verify the remote branches and give one paste-ready prompt to a fresh Claude Code chat, Opus 5.5 High, Auto. Include the brief below. Check for an existing D6D-4 branch or dispatched task to avoid duplication.
-- Opus verifies clean local state and correct base, then creates `claude/d6d-4-static-gingiva-viewer` from the up-to-date R2 branch. Preserve local work and resolve any unexpected divergence first. No need to merge the research history into main to begin. Commit locally, no push, PR, merge or deployment by Opus. Ammar publishes the new task branch in GitHub Desktop after completion. Manager reviews the actual remote diff and browser evidence before recommending any integration. Decide separately how to keep bulky research outputs out of the production change.
-
-### D6D-4 implementation brief
-
-1. Inspect the existing viewer, preview route, case selection, model transforms and asset delivery. Reuse the existing renderer and state. Use only the four final R2 GLBs under `reconstruction/outputs/d6d-3r2-posterior-fit/case{0,1}/case{0,1}.gingiva-{upper,lower}.glb` as tissue sources. Verify case and arch binding to the correct crown data before rendering. Align in the existing model frame exactly once. Load only needed runtime assets. Keep reports, Blender masters and scratch outputs out of the browser bundle.
-2. Integrate stationary illustrative gingiva in the existing `/appliance-preview` for cases 0 and 1. Provide a simple Gums visibility toggle and respect existing upper/lower visibility, cameras, appliances and wire controls. Keep tooth selection usable. Preserve the generic reference and unrelated routes. Fail safely on missing or mismatched assets, with a clear message and usable crown view. Never show stale tissue on case changes or edited tooth positions. Hide it when the displayed tooth pose no longer matches the rest pose and restore it appropriately on reset. Preserve existing editing capability. Keep “Photo-guided approximation · clinician review required.” visible.
-3. Run `npm run validate:v1`, local TypeScript build (`./node_modules/.bin/tsc -b` or Windows equivalent), targeted binding and visibility tests, and a production build if available. Inspect real browser views of both cases front, right, left, upper and lower, gums on/off, with and without appliances. Check case switching, isolation, picking, edits/reset, load errors, narrow screens, generic reference, console and performance. Record reproducible timings, paired screenshots and verified preview routes. Correct in-scope regressions autonomously. Report exact commits, tests, limitations and evidence at one final founder review.
-4. No crown, landmark, frame, appliance, placement, wire or gingiva generator changes. No roots, hidden extensions, premium materials, dynamic tissue, new renderer, auth, billing or infrastructure changes. If a documented issue actually blocks viewer use, isolate it and show the evidence before reopening geometry.
-
-### What the founder accepted and what remains open
+### R2 stationary limitations retained
 
 R2 follows the artificial cervical caps more closely. The main causes were tilted crown closures relative to tooth axes, local margin cuts and ridge construction. No roots or cervical extensions were required. Keep the improved posterior contours and support. Avoid further sculpting for details seen only at extreme zoom.
 
-- Inspect case 0 high lingual tissue at 34/35/45, small pit at 34–35, facial depression by 43–44 and residual notch or crease near 44–45. Cap exposure on 45 fell from 53.3% to 12.1% using the cap-based measure. Some canine cap exposure remains. Check 37/47 distal rise and limited facial coverage, small 46–47 tags, 36–37 groove, narrow posterior ends and 26 seal. These are recorded compromises. Revisit if normal viewing, interaction or usability warrants it.
+- Inspect case 0 high lingual tissue at 34/35/45, small pit at 34–35, facial depression by 43–44 and residual notch or crease near 44–45. Cap exposure on 45 fell from 53.3% to 12.1% using the cap-based measure. Some canine cap exposure remains. Check 37/47 distal rise and limited facial coverage, small 46–47 tags, 36–37 groove, narrow posterior ends and 26 seal. These are recorded compromises. Retain for the Bug Fix Plan.
 - All four arch reports still fail overall, including with replacement checks. Margin seal, continuity and biting-side flags remain. Both lowers also flag dome concealment, facial coverage and papilla tips. Opus attributes several to measurement axes. Preserve thresholds and uncertainty. Topology, size, binding, orientation, opposing arch and appliance clearance passed for stationary tissue. The pre-existing case 0 wire/crown issue near 43–44 is separate. Molar O landmark review is deferred.
 - Movement is **unapproved**. Case 0 tooth 45 rotation by 10° took 15.2 seconds and produced 493 flipped faces in the preview. Do not enable it. No patient-specific accuracy, verified units, biological prediction or clinical sign-off is implied.
-- Evidence on R2 under `reconstruction/gingiva/README-D6D-3R2.md` and `reconstruction/outputs/d6d-3r2-posterior-fit/`. Read both cases’ validation JSONs, movement preview JSON and boards `d6d-3r2-board1-case0.jpg`, `d6d-3r2-board2-case1.jpg` and `d6d-3r2-board3-posterior-review.jpg`. First two boards run R1, R2, R2 with appliances from left to right.
-- Two visual stages remain including the current one. D6D-4 stationary viewer integration (engineering complete, founder review pending), then D6D-5 natural tooth colour, gingival materials and lighting. Dynamic movement is a separate later task.
+- Evidence on R2 under `reconstruction/gingiva/README-D6D-3R2.md` and `reconstruction/outputs/d6d-3r2-posterior-fit/`. Archived evidence includes both cases’ validation JSONs, movement preview JSON and boards `d6d-3r2-board1-case0.jpg`, `d6d-3r2-board2-case1.jpg` and `d6d-3r2-board3-posterior-review.jpg`. First two boards run R1, R2, R2 with appliances from left to right.
 
 ## Archive — superseded assignments and earlier technical evidence
 
