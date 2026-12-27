@@ -3063,7 +3063,7 @@ a {
   background: rgba(255, 248, 248, 0.94);
 }
 
-.clinical-viewer__views {
+.clinical-viewer__toolbar {
   position: absolute;
   z-index: 4;
   top: 10px;
@@ -3071,10 +3071,39 @@ a {
   left: 10px;
   display: flex;
   min-width: 0;
+  align-items: flex-start;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+}
+.clinical-viewer__views,
+.clinical-viewer__layers {
+  display: flex;
+  min-width: 0;
   gap: 4px;
   flex-wrap: wrap;
 }
-.clinical-viewer__views button {
+.clinical-viewer__layers {
+  margin-left: auto;
+}
+.clinical-viewer__notice {
+  flex: 1 0 100%;
+  width: fit-content;
+  max-width: min(100%, 520px);
+  margin: 0;
+  padding: 5px 9px;
+  border: 1px solid #dbe0e9;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #566174;
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+.clinical-viewer__notice.is-error {
+  border-color: #efcccc;
+  background: rgba(255, 248, 248, 0.94);
+  color: #8a3b3b;
+}
+.clinical-viewer__toolbar button {
   min-height: 28px;
   padding: 5px 9px;
   border: 1px solid #dbe0e9;
@@ -3085,12 +3114,16 @@ a {
   font-weight: 700;
   cursor: pointer;
 }
-.clinical-viewer__views button.is-active {
+.clinical-viewer__toolbar button.is-active {
   color: #593db5;
   border-color: #baa9ee;
   background: #f1edff;
 }
-.clinical-viewer__views button:focus-visible {
+.clinical-viewer__toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+.clinical-viewer__toolbar button:focus-visible {
   outline: 2px solid #a390e4;
   outline-offset: 2px;
 }

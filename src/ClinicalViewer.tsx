@@ -22,11 +22,20 @@ import {
   Quaternion,
   Raycaster,
   Vector3,
+  type Intersection,
 } from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { fdiForToothId, type PhotoMatchState, type PhotoToothOffset } from "./photoMatch";
+import {
+  GINGIVA_ARCHES,
+  archForFdi,
+  archesAtRest,
+  gingivaBindingProblem,
+  manifestDigests,
+  type GingivaArch,
+} from "./researchGingiva";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -59,7 +68,26 @@ type Props = {
   showArchwire?: boolean;
   modelUrl?: string; // Research-only local blob URL; normal product keeps its reference model
   frameManifestUrl?: string; // Optional validated P3 appliance frame manifest
+  gingiva?: GingivaSource; // Optional stationary tissue bound to this crown GLB and manifest
+  isolateArchViews?: boolean; // Upper/Lower show only that arch, from its biting side
+  onToggleLayer?: (layer: ViewerLayer) => void; // Shows the compact layer toggles
 };
+
+export type ViewerLayer = "gingiva" | "brackets" | "archwire";
+type GingivaSource = { caseId: string; urls: Record<GingivaArch, string> };
+type StationaryTissue = {
+  group: Group;
+  arches: Record<GingivaArch, Mesh>;
+  material: MeshStandardMaterial;
+};
+
+// Hidden teeth and tissue must not be picked: three.js raycasts invisible meshes.
+function raycastWhenShown(this: Mesh, raycaster: Raycaster, intersects: Intersection[]) {
+  for (let node: Object3D | null = this; node; node = node.parent) {
+    if (!node.visible) return;
+  }
+  Mesh.prototype.raycast.call(this, raycaster, intersects);
+}
 
 function isTooth(object: Object3D) {
   const id = String(object.userData.structureId || object.name || "");
@@ -97,8 +125,8 @@ function cloneModel(source: Group, researchModel = false) {
       return;
     }
 
-    // The original gingiva stays visible, but only teeth are selectable.
-    if (isReferenceGingiva(object)) object.raycast = () => {};
+    // The original gingiva stays visible, but only shown teeth are selectable.
+    object.raycast = isReferenceGingiva(object) ? () => {} : raycastWhenShown;
 
     if (Array.isArray(object.material)) {
       object.material = object.material.map((material) => material.clone());
@@ -144,6 +172,84 @@ function disposeModel(model: Group) {
       : [object.material];
     materials.forEach((material) => material.dispose());
   });
+}
+
+async function fetchTissue(source: GingivaSource, signal: AbortSignal) {
+  const entries = await Promise.all(GINGIVA_ARCHES.map(async (arch) => {
+    const response = await fetch(source.urls[arch], { signal });
+    if (!response.ok) throw new Error(`${arch} gums request failed with HTTP ${response.status}.`);
+    return [arch, await response.arrayBuffer()] as const;
+  }));
+  return Object.fromEntries(entries) as Record<GingivaArch, ArrayBuffer>;
+}
+
+function disposeTissue(tissue: StationaryTissue) {
+  GINGIVA_ARCHES.forEach((arch) => tissue.arches[arch].geometry.dispose());
+  tissue.material.dispose();
+}
+
+// The R2 tissue is exported in the crown GLB's common frame with the lower-jaw
+// pose already applied, so it is added unchanged: never recentred, rescaled,
+// re-posed or attached to a tooth. Every arch must pass before any is shown.
+async function buildStationaryTissue(
+  buffers: Record<GingivaArch, ArrayBuffer>,
+  binding: { caseId: string; crownSha256: string; frameSha256: string[] },
+  crowns: Group,
+): Promise<StationaryTissue> {
+  // Restrained temporary soft pink matching the approved R2 boards; the GLBs carry no material.
+  const material = new MeshStandardMaterial({
+    name: "BM_Illustrative_Gingiva", color: "#d48c96", roughness: 0.62, metalness: 0,
+  });
+  const group = new Group();
+  group.name = "BM_Stationary_Gingiva";
+  const parsed: Mesh[] = [];
+  try {
+    crowns.updateWorldMatrix(true, true);
+    const arches = {} as Record<GingivaArch, Mesh>;
+    for (const arch of GINGIVA_ARCHES) {
+      const gltf = await new GLTFLoader().parseAsync(buffers[arch], "").catch(() => {
+        throw new Error(`${arch} gums file is not a readable GLB.`);
+      });
+      const meshes: Mesh[] = [];
+      gltf.scene.traverse((item) => { if (item instanceof Mesh) meshes.push(item); });
+      parsed.push(...meshes);
+      if (meshes.length !== 1) throw new Error(`${arch} gums file must contain exactly one tissue mesh.`);
+      const mesh = meshes[0];
+      const problem = gingivaBindingProblem(mesh.userData, { ...binding, arch });
+      if (problem) throw new Error(`${arch} gums rejected: ${problem}.`);
+      gltf.scene.updateWorldMatrix(true, true);
+      if (!mesh.matrixWorld.equals(new Matrix4())) {
+        throw new Error(`${arch} gums carry an unexpected transform.`);
+      }
+      const geometry = mesh.geometry;
+      if (!geometry.getAttribute("position")?.count || !geometry.getAttribute("normal")) {
+        throw new Error(`${arch} gums geometry is incomplete.`);
+      }
+      geometry.computeBoundingBox();
+      const tissueBox = geometry.boundingBox;
+      const crownBox = new Box3();
+      crowns.traverse((item) => {
+        const fdi = item instanceof Mesh && isTooth(item)
+          ? fdiForToothId(String(item.userData.structureId || item.name || "")) : null;
+        if (fdi && archForFdi(fdi) === arch) crownBox.expandByObject(item);
+      });
+      if (!tissueBox || tissueBox.isEmpty() || ![tissueBox.min, tissueBox.max].every(
+        (corner) => Number.isFinite(corner.x + corner.y + corner.z),
+      ) || !tissueBox.intersectsBox(crownBox)) {
+        throw new Error(`${arch} gums do not surround the ${arch} crowns.`);
+      }
+      (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((item) => item.dispose());
+      mesh.material = material;
+      mesh.raycast = raycastWhenShown;
+      group.add(mesh);
+      arches[arch] = mesh;
+    }
+    return { group, arches, material };
+  } catch (cause) {
+    parsed.forEach((mesh) => mesh.geometry.dispose());
+    material.dispose();
+    throw cause;
+  }
 }
 
 function SceneModel({
@@ -745,6 +851,8 @@ function ViewerControls({
   onToothEdit,
   readOnly = false,
   researchModel = false,
+  tissue = null,
+  occlusalViews = false,
 }: {
   model: Group;
   selected: Object3D | null;
@@ -754,6 +862,8 @@ function ViewerControls({
   onToothEdit?: (fdi: string, edit: PhotoToothOffset) => void;
   readOnly?: boolean;
   researchModel?: boolean;
+  tissue?: Group | null;
+  occlusalViews?: boolean;
 }) {
   const { camera, gl, scene } = useThree();
   const orbitRef = useRef<OrbitControls | null>(null);
@@ -778,11 +888,15 @@ function ViewerControls({
     if (box.isEmpty()) {
       box.setFromObject(model);
     }
+    // Close inspection keeps the crown-based zoom limit; framing includes the
+    // complete stationary tissue (shown or not) so its bases are never clipped.
+    const toothRadius = Math.max(1, box.getSize(new Vector3()).length() / 2);
+    if (tissue) box.expandByObject(tissue);
 
     const center = box.getCenter(new Vector3());
     const radius = Math.max(1, box.getSize(new Vector3()).length() / 2);
-    return { center, radius };
-  }, [model]);
+    return { center, radius, toothRadius };
+  }, [model, tissue]);
 
   useEffect(() => {
     const orbit = new OrbitControls(camera, gl.domElement);
@@ -791,7 +905,7 @@ function ViewerControls({
     orbit.rotateSpeed = 0.65;
     orbit.zoomSpeed = 0.8;
     orbit.panSpeed = 0.6;
-    orbit.minDistance = bounds.radius * 1.15;
+    orbit.minDistance = bounds.toothRadius * 1.15;
     orbit.maxDistance = bounds.radius * 7;
     orbit.target.copy(bounds.center);
     orbitRef.current = orbit;
@@ -854,7 +968,7 @@ function ViewerControls({
       transformRef.current = null;
       orbitRef.current = null;
     };
-  }, [bounds.center, bounds.radius, camera, gl.domElement, scene, researchModel]);
+  }, [bounds.center, bounds.radius, bounds.toothRadius, camera, gl.domElement, scene, researchModel]);
 
   useEffect(() => {
     const orbit = orbitRef.current;
@@ -870,21 +984,25 @@ function ViewerControls({
     const orbit = orbitRef.current;
     if (!orbit) return;
 
+    // Occlusal inspection looks at each arch from its biting side (upper from
+    // below, lower from above), incisors toward the image edge and the
+    // patient's right on the viewer's left. The generic viewer keeps its views.
+    const upperY = occlusalViews ? -1 : 1;
     const direction =
       view === "Right"
         ? new Vector3(-1, 0, 0)
         : view === "Left"
           ? new Vector3(1, 0, 0)
           : view === "Upper"
-            ? new Vector3(0, 1, 0)
+            ? new Vector3(0, upperY, 0)
             : view === "Lower"
-              ? new Vector3(0, -1, 0)
+              ? new Vector3(0, -upperY, 0)
               : new Vector3(0, 0, 1);
 
     camera.up.set(
       0,
       view === "Upper" || view === "Lower" ? 0 : 1,
-      view === "Upper" ? -1 : view === "Lower" ? 1 : 0,
+      view === "Upper" ? -upperY : view === "Lower" ? upperY : 0,
     );
 
     orbit.target.copy(bounds.center);
@@ -893,7 +1011,7 @@ function ViewerControls({
       .add(direction.multiplyScalar(bounds.radius * 2.55));
     camera.lookAt(bounds.center);
     orbit.update();
-  }, [bounds.center, bounds.radius, camera, view, viewNonce]);
+  }, [bounds.center, bounds.radius, camera, view, viewNonce, occlusalViews]);
 
   useFrame(() => orbitRef.current?.update());
 
@@ -983,9 +1101,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
   function ClinicalViewer({
     onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
     readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
-    modelUrl, frameManifestUrl,
+    modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, onToggleLayer,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
+    const [tissue, setTissue] = useState<StationaryTissue | null>(null);
+    const [gingivaError, setGingivaError] = useState<string | null>(null);
     const [selected, setSelected] = useState<Object3D | null>(null);
     const [mode, setMode] = useState<TransformMode>("translate");
     const [view, setView] = useState<ViewName>("Front");
@@ -996,38 +1116,55 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [frameManifest, setFrameManifest] = useState<Map<string, LandmarkFrame> | null>(null);
     const [placementError, setPlacementError] = useState<string | null>(null);
     const researchModel = Boolean(modelUrl);
+    const gingivaCase = gingiva?.caseId;
+    const gingivaUpperUrl = gingiva?.urls.upper;
+    const gingivaLowerUrl = gingiva?.urls.lower;
 
     useEffect(() => {
       let cancelled = false;
       let loaded: Group | null = null;
+      let loadedTissue: StationaryTissue | null = null;
+      const abort = new AbortController();
+      const tissueSource: GingivaSource | null = gingivaCase && gingivaUpperUrl && gingivaLowerUrl
+        ? { caseId: gingivaCase, urls: { upper: gingivaUpperUrl, lower: gingivaLowerUrl } } : null;
 
       async function loadModel() {
         setLoading(true);
         setError(null);
         setSelected(null);
+        setModel(null);
+        setTissue(null);
+        setGingivaError(null);
         setFrameManifest(null);
         setPlacementError(null);
+        // Optional tissue downloads alongside the crowns but is only validated against them.
+        const tissueRequest = tissueSource ? fetchTissue(tissueSource, abort.signal) : null;
+        tissueRequest?.catch(() => undefined);
 
         try {
-          const response = await fetch(modelUrl || MODEL_URL);
+          const response = await fetch(modelUrl || MODEL_URL, { signal: abort.signal });
           if (!response.ok) {
             throw new Error(`Model request failed with HTTP ${response.status}.`);
           }
 
           const data = await response.arrayBuffer();
           let validatedFrames: Map<string, LandmarkFrame> | null = null;
+          let crownSha256: string | null = null;
+          let manifestText: string | null = null;
           if (frameManifestUrl) {
-            const manifestResponse = await fetch(frameManifestUrl);
+            const manifestResponse = await fetch(frameManifestUrl, { signal: abort.signal });
             if (!manifestResponse.ok) {
               throw new Error(`Appliance frame manifest request failed with HTTP ${manifestResponse.status}.`);
             }
+            manifestText = await manifestResponse.text();
             let manifestJson: unknown;
             try {
-              manifestJson = await manifestResponse.json();
+              manifestJson = JSON.parse(manifestText);
             } catch (cause) {
               throw new Error(`Appliance frame manifest is not valid JSON: ${cause instanceof Error ? cause.message : String(cause)}`);
             }
-            validatedFrames = validateFrameManifest(manifestJson, await sha256Hex(data));
+            crownSha256 = await sha256Hex(data);
+            validatedFrames = validateFrameManifest(manifestJson, crownSha256);
           }
           const gltf = await new GLTFLoader().parseAsync(data, "");
           loaded = cloneModel(gltf.scene, researchModel);
@@ -1045,12 +1182,34 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
             }
           }
 
+          // Invalid tissue never blocks a valid crown and appliance viewer,
+          // and no other case's tissue is ever substituted.
+          let tissueProblem: string | null = null;
+          if (tissueRequest) {
+            try {
+              if (!crownSha256 || !manifestText) {
+                throw new Error("gums need a validated appliance frame manifest.");
+              }
+              loadedTissue = await buildStationaryTissue(await tissueRequest, {
+                caseId: tissueSource!.caseId,
+                crownSha256,
+                frameSha256: await manifestDigests(manifestText),
+              }, loaded);
+            } catch (cause) {
+              tissueProblem = cause instanceof Error ? cause.message : String(cause);
+              if (!cancelled) console.warn("BracketMotion stationary gums unavailable:", tissueProblem);
+            }
+          }
+
           if (cancelled) {
             disposeModel(loaded);
+            if (loadedTissue) disposeTissue(loadedTissue);
             return;
           }
 
           setModel(loaded);
+          setTissue(loadedTissue);
+          setGingivaError(tissueProblem);
           setFrameManifest(validatedFrames);
         } catch (cause) {
           if (!cancelled) {
@@ -1067,9 +1226,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
 
       return () => {
         cancelled = true;
+        abort.abort();
         if (loaded) disposeModel(loaded);
+        if (loadedTissue) disposeTissue(loadedTissue);
       };
-    }, [modelUrl, frameManifestUrl, researchModel]);
+    }, [modelUrl, frameManifestUrl, researchModel, gingivaCase, gingivaUpperUrl, gingivaLowerUrl]);
 
     useEffect(() => {
       if (!model) return;
@@ -1093,9 +1254,54 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           object.position.add(new Vector3(...edit.position));
           object.quaternion.multiply(new Quaternion().setFromEuler(new Euler(...edit.rotation)));
         }
-        object.visible = !photoFit.absent.includes(fdi);
       });
     }, [model, photoFit]);
+
+    // Upper/Lower inspection isolates one arch by explicit FDI membership. It
+    // never changes the clinical absent-tooth list; appliances and wires follow
+    // their tooth's visibility.
+    const isolatedArch: GingivaArch | null = !isolateArchViews ? null
+      : view === "Upper" ? "upper" : view === "Lower" ? "lower" : null;
+    useEffect(() => {
+      if (!model) return;
+      model.traverse((object) => {
+        if (!(object instanceof Mesh) || !isTooth(object)) return;
+        const fdi = fdiForToothId(String(object.userData.structureId || object.name || ""));
+        if (!fdi) return;
+        object.visible = !photoFit?.absent.includes(fdi) &&
+          (!isolatedArch || archForFdi(fdi) === isolatedArch);
+      });
+    }, [model, photoFit, isolatedArch]);
+
+    useEffect(() => {
+      if (!isolatedArch || !selected) return;
+      const fdi = fdiForToothId(String(selected.userData.structureId || selected.name || ""));
+      if (fdi && archForFdi(fdi) !== isolatedArch) {
+        setSelected(null);
+        onSelectFdi?.(null);
+      }
+    }, [isolatedArch, selected, onSelectFdi]);
+
+    // Stationary tissue fits only the original crown arrangement: an arch with
+    // an edited or absent tooth hides its tissue until it is back at rest.
+    const restArches = useMemo(
+      () => photoFit ? archesAtRest(photoFit.offsets, photoFit.absent) : { upper: false, lower: false },
+      [photoFit],
+    );
+    useEffect(() => {
+      if (!tissue) return;
+      GINGIVA_ARCHES.forEach((arch) => {
+        tissue.arches[arch].visible = showGingiva && restArches[arch] &&
+          (!isolatedArch || isolatedArch === arch);
+      });
+    }, [tissue, showGingiva, restArches, isolatedArch]);
+    const editedArches = GINGIVA_ARCHES.filter((arch) =>
+      tissue && photoFit && showGingiva && !restArches[arch] && (!isolatedArch || isolatedArch === arch));
+    const gingivaNotice = gingivaError
+      ? `Gums unavailable · ${gingivaError}`
+      : editedArches.length
+        ? `${editedArches.length === 2 ? "Upper and lower" : editedArches[0] === "upper" ? "Upper" : "Lower"} gums hidden: they fit the original tooth positions only. Reset edited teeth to restore.`
+        : null;
 
     useEffect(() => {
       if (!model || !photoFit || selectedFdi === undefined) return;
@@ -1188,6 +1394,14 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <directionalLight position={[-5, 7, 8]} intensity={3.2} />
               <directionalLight position={[6, 3, 6]} intensity={1.8} />
               <directionalLight position={[0, 6, -7]} intensity={1.6} />
+              {isolateArchViews && (
+                // The upper occlusal view looks up from below every existing light;
+                // mirror the key and fill for that view only (kept mounted: no recompile).
+                <>
+                  <directionalLight position={[-5, -7, 8]} intensity={isolatedArch === "upper" ? 3.2 : 0} />
+                  <directionalLight position={[6, -3, 6]} intensity={isolatedArch === "upper" ? 1.8 : 0} />
+                </>
+              )}
               <SceneModel
                 model={model}
                 selected={selected}
@@ -1196,6 +1410,19 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   onSelectFdi?.(fdiForToothId(String(object.userData.structureId || object.name || "")));
                 }}
               />
+              {tissue && (
+                // Visible tissue occludes teeth behind it and is never a selection
+                // target; a click on it behaves like a click on empty space.
+                <primitive
+                  object={tissue.group}
+                  onClick={(event: ThreeEvent<MouseEvent>) => {
+                    event.stopPropagation();
+                    if (event.delta > 2) return;
+                    setSelected(null);
+                    onSelectFdi?.(null);
+                  }}
+                />
+              )}
               <ApplianceIllustration
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} researchModel={researchModel}
@@ -1211,22 +1438,49 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 onToothEdit={photoFit && !readOnly ? onPhotoToothEdit : undefined}
                 readOnly={readOnly}
                 researchModel={researchModel}
+                tissue={tissue?.group ?? null}
+                occlusalViews={isolateArchViews}
               />
               {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
             </Canvas>
 
-            <div className="clinical-viewer__views" role="group" aria-label="3D camera view">
-              {(["Front", "Right", "Left", "Upper", "Lower"] as const).map((cameraView) => (
-                <button type="button" key={cameraView}
-                  className={cameraView === view ? "is-active" : ""}
-                  aria-pressed={cameraView === view}
-                  onClick={() => {
-                    setView(cameraView);
-                    setViewNonce((value) => value + 1);
-                  }}>
-                  {cameraView}
-                </button>
-              ))}
+            <div className="clinical-viewer__toolbar">
+              <div className="clinical-viewer__views" role="group" aria-label="3D camera view">
+                {(["Front", "Right", "Left", "Upper", "Lower"] as const).map((cameraView) => (
+                  <button type="button" key={cameraView}
+                    className={cameraView === view ? "is-active" : ""}
+                    aria-pressed={cameraView === view}
+                    onClick={() => {
+                      setView(cameraView);
+                      setViewNonce((value) => value + 1);
+                    }}>
+                    {cameraView}
+                  </button>
+                ))}
+              </div>
+              {onToggleLayer && (
+                <div className="clinical-viewer__layers" role="group" aria-label="Model layers">
+                  {([
+                    ["gingiva", "Gums", showGingiva && Boolean(tissue)],
+                    ["brackets", "Brackets", showBrackets],
+                    ["archwire", "Wire", showArchwire],
+                  ] as const).map(([layer, label, shown]) => (
+                    <button type="button" key={layer}
+                      className={shown ? "is-active" : ""}
+                      aria-pressed={shown}
+                      disabled={layer === "gingiva" && !tissue}
+                      onClick={() => onToggleLayer(layer)}>
+                      {label}
+                    </button>
+                  ))}
+                </div>
+              )}
+              {gingivaNotice && (
+                <p className={`clinical-viewer__notice${gingivaError ? " is-error" : ""}`}
+                  role={gingivaError ? "alert" : "status"}>
+                  {gingivaNotice}
+                </p>
+              )}
             </div>
             {!readOnly && selected && (
             <div className="clinical-viewer__controls">
@@ -1273,7 +1527,9 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <a className="clinical-viewer__credit"
                 href="https://github.com/SJTUzhou/3D-Teeth-Reconstruction-from-Five-Intra-oral-Images"
                 target="_blank" rel="noreferrer">
-                Public research approximation · SJTU five-photo model · clinician correction required
+                {gingiva
+                  ? "Photo-guided approximation · clinician review required · illustrative gums · SJTU five-photo research model"
+                  : "Public research approximation · SJTU five-photo model · clinician correction required"}
               </a>
             ) : (
               <a className="clinical-viewer__credit"

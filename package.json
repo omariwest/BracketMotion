@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "npm run validate:v1 && tsc -b && node scripts/fetch-ceph-model.mjs && vite build",
     "preview": "vite preview",
-    "validate:v1": "node scripts/validate-v1.mjs"
+    "validate:v1": "node scripts/validate-v1.mjs",
+    "test:gingiva": "node --test scripts/test-research-gingiva.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

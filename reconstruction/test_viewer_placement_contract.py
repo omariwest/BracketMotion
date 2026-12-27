@@ -54,6 +54,21 @@ class ViewerPlacementContractTests(unittest.TestCase):
         ):
             self.assertNotIn(obsolete, VIEWER, obsolete)
 
+    def test_stationary_gingiva_is_case_bound_and_never_a_research_tooth(self):
+        for case in ("0", "1"):
+            for arch in ("upper", "lower"):
+                name = f"case{case}.gingiva-{arch}.glb"
+                served = ROOT / "public" / "appliance-preview" / name
+                source = ROOT / "reconstruction" / "outputs" / "d6d-3r2-posterior-fit" / f"case{case}" / name
+                self.assertEqual(served.read_bytes(), source.read_bytes(), name)
+        self.assertIn("upper: previewBase + `case${previewCase}.gingiva-upper.glb`", APP)
+        self.assertIn("lower: previewBase + `case${previewCase}.gingiva-lower.glb`", APP)
+        # Tissue lives outside the crown model, so tooth recentring and FDI
+        # counting can never touch it; it is not attached to any tooth.
+        self.assertIn("<primitive\n                  object={tissue.group}", VIEWER)
+        self.assertNotIn("tooth.add(", VIEWER)
+        self.assertIn('throw new Error("Research GLB must contain 28 identifiable FDI teeth")', VIEWER)
+
 
 if __name__ == "__main__":
     unittest.main()

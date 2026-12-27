@@ -26,6 +26,7 @@ import {
   type BracketMotionCaseSummary,
   type BracketMotionSession,
 } from "./supabase";
+import type { ViewerLayer } from "./ClinicalViewer";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4103,11 +4104,22 @@ function ApplianceQuickPreview() {
     ...emptyPhotoMatch(),
     source: "five_intraoral_photos",
   }));
+  const [layers, setLayers] = useState<Record<ViewerLayer, boolean>>({
+    gingiva: true, brackets: true, archwire: true,
+  });
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
   const caseModel = previewBase + `case${previewCase}.glb`;
   const frameManifestUrl = previewBase + `case${previewCase}.appliance-frames.json`;
+  // Stationary R2 tissue for this case only; the viewer verifies its binding.
+  const gingiva = {
+    caseId: previewCase,
+    urls: {
+      upper: previewBase + `case${previewCase}.gingiva-upper.glb`,
+      lower: previewBase + `case${previewCase}.gingiva-lower.glb`,
+    },
+  };
 
   return (
     <main className="clinical-app">
@@ -4125,9 +4137,12 @@ function ApplianceQuickPreview() {
               offsets: { ...current.offsets, [fdi]: edit },
             }));
           }}
-          showGingiva
-          showBrackets
-          showArchwire
+          gingiva={gingiva}
+          isolateArchViews
+          showGingiva={layers.gingiva}
+          showBrackets={layers.brackets}
+          showArchwire={layers.archwire}
+          onToggleLayer={(layer) => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
         />
       </Suspense>
     </main>

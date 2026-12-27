@@ -117,6 +117,26 @@ for (const required of [
   }
 }
 
+// D6D-4: stationary research gingiva is bound to the loaded crowns and frame
+// manifest, added unchanged in the common frame, hidden when its arch leaves
+// the rest pose, never pickable when hidden and never recentred like a tooth.
+const researchGingiva = read("../src/researchGingiva.ts");
+for (const [source, required] of [
+  [genericViewer, "gingivaBindingProblem(mesh.userData, { ...binding, arch })"],
+  [genericViewer, "frameSha256: await manifestDigests(manifestText)"],
+  [genericViewer, "mesh.matrixWorld.equals(new Matrix4())"],
+  [genericViewer, "archesAtRest(photoFit.offsets, photoFit.absent)"],
+  [genericViewer, "object.raycast = isReferenceGingiva(object) ? () => {} : raycastWhenShown;"],
+  [researchGingiva, 'bm_clinical_approval !== false'],
+  [app, "gingiva={gingiva}"],
+  [app, "isolateArchViews"],
+]) {
+  if (!source.includes(required)) throw new Error("D6D-4 validation failed: missing stationary gingiva contract " + required);
+}
+if (/gingiva[^\n]*\.(?:translate|scale|position\.(?:set|add)|applyMatrix4)\(/i.test(genericViewer)) {
+  throw new Error("D6D-4 validation failed: stationary gingiva must not be repositioned in the viewer.");
+}
+
 // D6B: wire segments must follow the FDI arch, even when teeth are crowded or edited.
 if (genericViewer.includes("a.pos.x - b.pos.x") ||
     !genericViewer.includes("const rightQuadrant = arch === \"upper\" ? \"1\" : \"4\";") ||
