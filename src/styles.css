@@ -3132,6 +3132,94 @@ a {
   outline: 2px solid #a390e4;
   outline-offset: 2px;
 }
+/* Archwire settings: a summary of both arches beside Wire, opening a compact
+   popover under the toolbar's right edge (never wider than the viewer). */
+.clinical-viewer__wire {
+  display: contents;
+}
+.clinical-viewer__toolbar .clinical-viewer__wire-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.clinical-viewer__toolbar .clinical-viewer__wire-trigger.is-open {
+  border-color: #baa9ee;
+}
+.clinical-viewer__wire-trigger svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clinical-viewer__wire-trigger.is-open svg {
+  transform: rotate(180deg);
+}
+.clinical-viewer__sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.clinical-viewer__wire-panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  display: grid;
+  width: min(296px, 100%);
+  max-height: min(460px, calc(100dvh - 72px));
+  overflow-y: auto;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid #dbe0e9;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 12px 30px rgba(20, 25, 35, 0.1);
+}
+.clinical-viewer__wire-arch {
+  display: grid;
+  gap: 6px;
+}
+.clinical-viewer__wire-arch + .clinical-viewer__wire-arch {
+  padding-top: 10px;
+  border-top: 1px solid #eceff4;
+}
+.clinical-viewer__wire-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.clinical-viewer__wire-head strong {
+  color: #2f3742;
+  font-size: 0.66rem;
+}
+.clinical-viewer__wire-materials {
+  display: flex;
+  gap: 4px;
+}
+.clinical-viewer__wire-sizes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.clinical-viewer__toolbar .clinical-viewer__wire-sizes button {
+  padding-inline: 4px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.clinical-viewer__wire-note {
+  margin: 0;
+  color: #6b7380;
+  font-size: 0.56rem;
+}
 
 .clinical-viewer__controls {
   position: absolute;

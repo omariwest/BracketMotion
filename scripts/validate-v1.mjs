@@ -10,6 +10,8 @@ const ceph = read("../src/CephAnalysis.tsx");
 const photoMatch = read("../src/photoMatch.ts");
 const photoWorkspace = read("../src/PhotoMatchWorkspace.tsx");
 const genericViewer = read("../src/ClinicalViewer.tsx");
+const archwire = read("../src/archwire.ts");
+const archwireSettings = read("../src/ArchwireSettings.tsx");
 
 // D6B: published appliance GLBs must be byte-identical to the frozen, founder-approved assets.
 const approvedAppliances = [
@@ -104,17 +106,57 @@ if (genericViewer.includes("const distance = vertex.dot(localX);")) {
 
 // D6B-4: the existing anchored wire must read as a smooth, restrained NiTi
 // archwire rather than a dark generic tube. Routing/anchors remain unchanged.
+// D6E moved the wire catalogue and centreline into src/archwire.ts; the
+// approved finish, curve and round tube are asserted there and exercised by
+// scripts/test-archwire.mjs.
 for (const required of [
-  'name: "BM_NiTi_Archwire"',
-  'color: "#e2e6ea"',
-  "metalness: 0.92",
-  "roughness: 0.1",
+  'finish: { name: "BM_NiTi_Archwire", color: "#e2e6ea", metalness: 0.92, roughness: 0.1 }',
   'new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal")',
-  "Math.max(40, points.length * 12)",
+  "new TubeGeometry(curve, Math.max(40, points.length * 12), section.radius, 12, false)",
+  "return Math.max(0.002, Math.min(0.16, avgSpacing * 0.017));",
 ]) {
-  if (!genericViewer.includes(required)) {
+  if (!archwire.includes(required)) {
     throw new Error("D6B-4 validation failed: missing NiTi presentation contract " + required);
   }
+}
+
+// D6E: one wire, material and stable reference gauge per arch. The gauge is
+// fixed at the original arrangement; live anchors only route the wire. A
+// material change updates that arch's own uniforms; a rectangular section's
+// roll follows the appliance slot axes and is part of the geometry key.
+for (const [source, required] of [
+  [genericViewer, "const wires = { upper: makeWire(), lower: makeWire() };"],
+  [genericViewer, "new Mesh(new BufferGeometry(), new MeshStandardMaterial(ARCHWIRE_MATERIALS.niti.finish))"],
+  [genericViewer, "restSlot: slotLocal.clone().applyMatrix4(world),"],
+  [genericViewer, "wireReference[arch] = archwireReferenceRadius(appliances"],
+  [genericViewer, ".sort(byArchSequence(arch)).map((item) => item.restSlot)"],
+  [genericViewer, "archwireSection(spec.size, setup.wireReference[arch])"],
+  [genericViewer, "attachment.slotAxis.setFromMatrixColumn(attachment.model.matrix, 1).normalize();"],
+  [genericViewer, "const key = archwireGeometryKey(section, points, axes);"],
+  [genericViewer, "if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);"],
+  [genericViewer, "setup.wireMaterials[arch].dispose();"],
+  [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} />"],
+  [archwire, '"016x022": { label: ".016 × .022", height: 0.016, depth: 0.022 }'],
+  [archwire, '"019x025": { label: ".019 × .025", height: 0.019, depth: 0.025 }'],
+  [archwire, 'export const DEFAULT_ARCHWIRE: ArchwireSpec = { material: "niti", size: "016" };'],
+  [archwire, "if (axes[i].dot(axes[i - 1]) < 0) axes[i].negate();"],
+  [archwireSettings, 'role="radiogroup"'],
+  [archwireSettings, 'aria-haspopup="dialog"'],
+  [archwireSettings, "Nominal inches · illustrative scale"],
+  [app, "onArchwireChange={setArchwires}"],
+  [app, 'import type { ArchwireSelection } from "./archwire";'],
+]) {
+  if (!source.includes(required)) throw new Error("D6E validation failed: missing archwire contract " + required);
+}
+for (const [failed, reason] of [
+  [genericViewer.includes("avgSpacing") || genericViewer.includes("new TubeGeometry("),
+    "the wire gauge must come from the rest reference, not live anchors"],
+  [/makeWire\(\s*\w+\s*\)/.test(genericViewer), "wire materials must not be shared between arches"],
+  [/from "\.\/archwire"/.test(app.replace('import type { ArchwireSelection } from "./archwire";', "")),
+    "the main App bundle must stay free of three.js (type-only archwire import)"],
+  [/\.envMap\b|envMap:|\.environment\b/.test(archwire), "wire finishes receive no environment"],
+]) {
+  if (failed) throw new Error("D6E validation failed: " + reason + ".");
 }
 
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
@@ -153,7 +195,7 @@ for (const [source, required] of [
   if (!source.includes(required)) throw new Error("D6D-5 validation failed: missing natural material contract " + required);
 }
 if (selectionBlock.includes(".roughness =") || selectionBlock.includes("needsUpdate") ||
-    /scene\.environment\s*=/.test(genericViewer) || /(?:applianceMaterial|wiresMaterial)\.envMap/.test(genericViewer)) {
+    /scene\.environment\s*=/.test(genericViewer) || /\.envMap\b/.test(genericViewer)) {
   throw new Error("D6D-5 validation failed: selection must not rewrite the finish and appliances must not receive the environment.");
 }
 

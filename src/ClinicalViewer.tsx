@@ -11,8 +11,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   AmbientLight,
   Box3,
-  type BufferGeometry,
-  CatmullRomCurve3,
+  BufferGeometry,
   DirectionalLight,
   DoubleSide,
   Float32BufferAttribute,
@@ -23,7 +22,6 @@ import {
   Euler,
   MeshStandardMaterial,
   Matrix4,
-  TubeGeometry,
   Object3D,
   Quaternion,
   Raycaster,
@@ -42,6 +40,17 @@ import {
   manifestDigests,
   type GingivaArch,
 } from "./researchGingiva";
+import {
+  ARCHWIRE_MATERIALS,
+  DEFAULT_ARCHWIRES,
+  archwireFinish,
+  archwireGeometryKey,
+  archwireReferenceRadius,
+  archwireSection,
+  buildArchwireGeometry,
+  type ArchwireSelection,
+} from "./archwire";
+import ArchwireSettings from "./ArchwireSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -78,6 +87,8 @@ type Props = {
   isolateArchViews?: boolean; // Upper/Lower show only that arch, from its biting side
   naturalAppearance?: boolean; // Research crowns: enamel material and camera-relative inspection lighting
   onToggleLayer?: (layer: ViewerLayer) => void; // Shows the compact layer toggles
+  archwires?: ArchwireSelection; // Per-arch wire material and nominal size; default .016 NiTi
+  onArchwireChange?: (next: ArchwireSelection) => void; // Shows the wire settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -629,31 +640,46 @@ type PlacedAppliance = {
   toothRelative: Matrix4;
   slotLocal: Vector3;
   slotWorld: Vector3;
+  slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
+  restSlot: Vector3; // slot anchor with the tooth at its original position
 };
 type ApplianceSetup = {
   group: Group;
   appliances: PlacedAppliance[];
-  wires: { upper: Mesh; lower: Mesh };
+  // One wire, material and reference gauge per arch: nothing is shared between arches.
+  wires: Record<GingivaArch, Mesh>;
+  wireMaterials: Record<GingivaArch, MeshStandardMaterial>;
+  wireReference: Record<GingivaArch, number>;
   applianceMaterial: MeshStandardMaterial;
-  wireMaterial: MeshStandardMaterial;
   diagnosticError: string | null;
 };
 
-function makeWire(material: MeshStandardMaterial): Mesh {
-  const path = new CatmullRomCurve3([new Vector3(), new Vector3(0, 0.01, 0)]);
-  const mesh = new Mesh(new TubeGeometry(path, 2, 0.01, 6, false), material);
+function makeWire(): Mesh {
+  const mesh = new Mesh(new BufferGeometry(), new MeshStandardMaterial(ARCHWIRE_MATERIALS.niti.finish));
   mesh.visible = false;
   mesh.raycast = () => {};
   return mesh;
 }
 
+// Follow the anatomical FDI arch sequence, not world X: crowded or edited teeth
+// must not reorder the wire or make it double back through unrelated brackets.
+function byArchSequence(arch: GingivaArch) {
+  const rightQuadrant = arch === "upper" ? "1" : "4";
+  return (a: { id: string }, b: { id: string }) => {
+    const aIndex = a.id[0] === rightQuadrant ? 8 - Number(a.id[1]) : 8 + Number(a.id[1]);
+    const bIndex = b.id[0] === rightQuadrant ? 8 - Number(b.id[1]) : 8 + Number(b.id[1]);
+    return aIndex - bIndex;
+  };
+}
+
 function ApplianceIllustration({
-  model, fit, brackets, archwire, researchModel, frameManifest, onDiagnostic,
+  model, fit, brackets, archwire, wireSpecs, researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
   brackets: boolean;
   archwire: boolean;
+  wireSpecs: ArchwireSelection;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -697,13 +723,7 @@ function ApplianceIllustration({
       metalness: 0.68,
       roughness: 0.24,
     });
-    const wiresMaterial = new MeshStandardMaterial({
-      name: "BM_NiTi_Archwire",
-      color: "#e2e6ea",
-      metalness: 0.92,
-      roughness: 0.1,
-    });
-    const wires = { upper: makeWire(wiresMaterial), lower: makeWire(wiresMaterial) };
+    const wires = { upper: makeWire(), lower: makeWire() };
     group.add(wires.upper, wires.lower);
     const appliances: PlacedAppliance[] = [];
     let diagnosticError: string | null = null;
@@ -901,18 +921,31 @@ function ApplianceIllustration({
       group.add(object);
       appliances.push({
         id, arch, tooth, model: object, toothRelative, slotLocal,
-        slotWorld: new Vector3(),
+        slotWorld: new Vector3(), slotAxis: new Vector3(),
+        restSlot: slotLocal.clone().applyMatrix4(world),
       });
     }
-    return { group, appliances, wires, applianceMaterial, wireMaterial: wiresMaterial, diagnosticError };
+    // Each arch's nominal .016 gauge comes from its original arrangement and
+    // stays fixed: editing, hiding or absent teeth never change the wire size.
+    const wireReference = { upper: 0, lower: 0 };
+    for (const arch of ["upper", "lower"] as const) {
+      wireReference[arch] = archwireReferenceRadius(appliances
+        .filter((item) => item.arch === arch).sort(byArchSequence(arch)).map((item) => item.restSlot));
+    }
+    const wireMaterials = {
+      upper: wires.upper.material as MeshStandardMaterial,
+      lower: wires.lower.material as MeshStandardMaterial,
+    };
+    return { group, appliances, wires, wireMaterials, wireReference, applianceMaterial, diagnosticError };
   }, [model, library, researchModel, frameManifest]);
 
   useEffect(() => () => {
     if (!setup) return;
-    setup.wires.upper.geometry.dispose();
-    setup.wires.lower.geometry.dispose();
+    for (const arch of ["upper", "lower"] as const) {
+      setup.wires[arch].geometry.dispose();
+      setup.wireMaterials[arch].dispose();
+    }
     setup.applianceMaterial.dispose();
-    setup.wireMaterial.dispose();
   }, [setup]);
 
   useEffect(() => {
@@ -922,8 +955,7 @@ function ApplianceIllustration({
   useFrame(() => {
     if (!setup) return;
     model.updateWorldMatrix(true, true);
-    const slotRows = { upper: [] as { id: string; pos: Vector3 }[],
-      lower: [] as { id: string; pos: Vector3 }[] };
+    const slotRows = { upper: [] as PlacedAppliance[], lower: [] as PlacedAppliance[] };
     for (const attachment of setup.appliances) {
       const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
       attachment.model.visible = brackets && visible;
@@ -931,34 +963,25 @@ function ApplianceIllustration({
       attachment.model.matrix.multiplyMatrices(attachment.tooth.matrixWorld, attachment.toothRelative);
       attachment.model.matrixWorldNeedsUpdate = true;
       attachment.slotWorld.copy(attachment.slotLocal).applyMatrix4(attachment.model.matrix);
-      slotRows[attachment.arch].push({ id: attachment.id, pos: attachment.slotWorld });
+      attachment.slotAxis.setFromMatrixColumn(attachment.model.matrix, 1).normalize();
+      slotRows[attachment.arch].push(attachment);
     }
     for (const arch of ["upper", "lower"] as const) {
       const wire = setup.wires[arch];
-      // Follow the anatomical FDI arch sequence, not world X: crowded or edited teeth
-      // must not reorder the wire or make it double back through unrelated brackets.
-      const rightQuadrant = arch === "upper" ? "1" : "4";
-      const ordered = slotRows[arch].sort((a, b) => {
-        const aIndex = a.id[0] === rightQuadrant ? 8 - Number(a.id[1]) : 8 + Number(a.id[1]);
-        const bIndex = b.id[0] === rightQuadrant ? 8 - Number(b.id[1]) : 8 + Number(b.id[1]);
-        return aIndex - bIndex;
-      });
+      const spec = wireSpecs[arch];
+      const section = archwireSection(spec.size, setup.wireReference[arch]);
+      // A finish change only updates uniforms on this arch's own material.
+      const finish = archwireFinish(spec.material, section.kind === "rectangular");
+      if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);
+      const ordered = slotRows[arch].sort(byArchSequence(arch));
       wire.visible = archwire && ordered.length >= 2;
       if (!wire.visible) continue;
-      const points = ordered.map(({ pos }) => pos);
-      const key = points.map((p) => [p.x, p.y, p.z].map((v) => v.toFixed(4)).join(",")).join(";");
+      const points = ordered.map((item) => item.slotWorld);
+      const axes = ordered.map((item) => item.slotAxis);
+      const key = archwireGeometryKey(section, points, axes);
       if (wire.userData.pathKey === key) continue;
       wire.userData.pathKey = key;
-      const avgSpacing = points.slice(1).reduce((total, p, i) =>
-        total + p.distanceTo(points[i]), 0) / Math.max(1, points.length - 1);
-      const radius = Math.max(0.002, Math.min(0.16, avgSpacing * 0.017));
-      const next = new TubeGeometry(
-        new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal"),
-        Math.max(40, points.length * 12),
-        radius,
-        12,
-        false,
-      );
+      const next = buildArchwireGeometry(points, axes, section);
       wire.geometry.dispose();
       wire.geometry = next;
     }
@@ -1232,7 +1255,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
     readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
     modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, naturalAppearance = false,
-    onToggleLayer,
+    onToggleLayer, archwires = DEFAULT_ARCHWIRES, onArchwireChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1546,7 +1569,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               )}
               <ApplianceIllustration
                 model={model} fit={photoFit ?? null}
-                brackets={showBrackets} archwire={showArchwire} researchModel={researchModel}
+                brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
+                researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
               />
@@ -1595,6 +1619,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       {label}
                     </button>
                   ))}
+                  {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} />}
                 </div>
               )}
               {gingivaNotice && (

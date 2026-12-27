@@ -27,6 +27,7 @@ import {
   type BracketMotionSession,
 } from "./supabase";
 import type { ViewerLayer } from "./ClinicalViewer";
+import type { ArchwireSelection } from "./archwire";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4107,6 +4108,8 @@ function ApplianceQuickPreview() {
   const [layers, setLayers] = useState<Record<ViewerLayer, boolean>>({
     gingiva: true, brackets: true, archwire: true,
   });
+  // Session-local clinician choice, one per arch; unset is the viewer's .016 NiTi default.
+  const [archwires, setArchwires] = useState<ArchwireSelection>();
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4144,6 +4147,8 @@ function ApplianceQuickPreview() {
           showBrackets={layers.brackets}
           showArchwire={layers.archwire}
           onToggleLayer={(layer) => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
+          archwires={archwires}
+          onArchwireChange={setArchwires}
         />
       </Suspense>
     </main>
