@@ -985,8 +985,12 @@ function ViewerControls({
     if (!orbit) return;
 
     // Occlusal inspection looks at each arch from its biting side (upper from
-    // below, lower from above), incisors toward the image edge and the
-    // patient's right on the viewer's left. The generic viewer keeps its views.
+    // below, lower from above) with the patient's right on the viewer's left.
+    // Keeping the camera Y-up and just in front of the orbit pole puts the
+    // upper incisors at the top and the lower at the bottom, and free orbit
+    // from there stays upright. The generic viewer keeps its views.
+    const occlusal = view === "Upper" || view === "Lower";
+    const upright = occlusalViews && occlusal;
     const upperY = occlusalViews ? -1 : 1;
     const direction =
       view === "Right"
@@ -994,15 +998,16 @@ function ViewerControls({
         : view === "Left"
           ? new Vector3(1, 0, 0)
           : view === "Upper"
-            ? new Vector3(0, upperY, 0)
+            ? new Vector3(0, upperY, upright ? 0.002 : 0)
             : view === "Lower"
-              ? new Vector3(0, -upperY, 0)
+              ? new Vector3(0, -upperY, upright ? 0.002 : 0)
               : new Vector3(0, 0, 1);
+    direction.normalize();
 
     camera.up.set(
       0,
-      view === "Upper" || view === "Lower" ? 0 : 1,
-      view === "Upper" ? -upperY : view === "Lower" ? upperY : 0,
+      occlusal && !upright ? 0 : 1,
+      occlusal && !upright ? (view === "Upper" ? -1 : 1) : 0,
     );
 
     orbit.target.copy(bounds.center);
