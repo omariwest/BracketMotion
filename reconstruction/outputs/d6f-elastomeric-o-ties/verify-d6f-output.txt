@@ -1,0 +1,63 @@
+PASS  20 tie meshes, one per twin bracket (ready 2612 ms)
+PASS  no tie mesh on any of the 8 molar tubes
+PASS  default: no ties shown, no tie geometry built (D6E appearance)
+PASS  trigger shows "O-ties"; accessible name "O-tie settings: O-ties (none)"
+PASS  idle, ties off: 60 draws/frame, 0 uploads, 0 links
+PASS  Enter on the trigger opens the panel
+PASS  focus moves to the checked scope (Both arches)
+PASS  ArrowRight selects the next scope (Upper|true)
+PASS  Tab reaches the colour group at one stop (Pearl)
+PASS  arrow keys move between colours (Blue)
+PASS  keyboard: Enter on Blue ties the upper arch blue
+PASS  applied colour is announced with aria-pressed and a check mark, not colour alone
+PASS  Escape closes and returns focus to the trigger
+PASS  apply Pearl to both arches: 20 pearl ties
+PASS  every tie takes its bracket's live matrix (scale once); 2240 vertices each
+PASS  status: 20 of 20 tied · Pearl
+INFO  applying to 20 teeth: 30 buffer uploads, 0 program links (one-time)
+PASS  idle, 20 ties: 80 draws/frame (+20.0), 0 uploads, 0 links
+PASS  recolour upper Teal; lower stays Pearl
+PASS  colour change touches no geometry (0 uploads, 0 links)
+PASS  an orbit drag on the model keeps the panel open
+PASS  camera orbit: no tie regeneration (0 uploads, 0 links)
+PASS  the Front view button counts as an outside click and closed the panel
+PASS  a tooth selected while the panel was closed (34) is the target when it reopens
+PASS  recolour one lower bracket (34 red); neighbours and upper unchanged
+PASS  trigger keeps the overall count; accessible name "O-tie settings: O-ties 20 of 20 brackets tied"
+PASS  remove one tie (12): released and disposed; 11 and 13 kept
+PASS  molar selection: "Tooth 36 has a molar tube: no O-tie.", colours disabled
+PASS  tie meshes never raycast (selection and gizmo unaffected)
+INFO  click on tie 21's mesial run selects a tooth behind it: yes
+PASS  remove the lower arch: 0 lower, 9 upper remain
+PASS  remove all: no ties, all tie geometry released
+PASS  trigger shows no count once all are removed
+PASS  6 apply/remove cycles: live GL buffers 202 -> 202
+PASS  Brackets hidden: ties hidden
+PASS  Wire hidden: ties stay, same geometry
+PASS  Gums hidden: ties independent
+PASS  Upper view (isolated arch): only upper ties shown
+PASS  Lower view (isolated arch): only lower ties shown
+PASS  Right view: 20 ties
+PASS  Left view: 20 ties
+PASS  Front view: 20 ties
+PASS  upper .019 × .025 SS: upper ties rebuilt to the new section, lower untouched
+PASS  material-only change (SS -> NiTi): no tie rebuild
+PASS  back to .016 NiTi: upper ties return to the identical shape
+PASS  translate 13: its tie follows the bracket and re-fits to the wire
+INFO  ties rebuilt by the translation: 11, 12, 13, 14, 15
+PASS  rotate 13: tie follows
+PASS  Reset tooth: every tie returns to its exact original shape and pose
+PASS  idle after edits: 85 draws/frame, no uploads, no links
+PASS  console clean (1280x800, case 1)
+PASS  case 0 opens with no ties (nothing carried over from case 1)
+PASS  case 0: upper Purple, lower Silver grey (20 ties)
+PASS  case 0: ties follow their brackets
+PASS  console clean (1280x800, case 0)
+PASS  390px: panel 84..380 within 390, page scroll width 390
+PASS  390px: applying works
+PASS  console clean (390x844, case 1)
+PASS  768px: panel 462..758 within 768, page scroll width 768
+PASS  768px: applying works
+PASS  console clean (768x1024, case 1)
+
+ALL CHECKS PASSED

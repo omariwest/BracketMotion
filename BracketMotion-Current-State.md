@@ -12,7 +12,45 @@
 
 ## D6F — Elastomeric O-ties
 
-**Active mandate · 28 December 2026, Manila.** Ammar approved D6E archwire customization for the illustrative viewer. Proceed to individual standard elastomeric O-ties. Keep the wire seating observation in the Bug Fix Plan. This section supersedes old dispatch notes in START HERE and the archive.
+**Engineering complete · founder visual approval pending · 28 December 2026, Manila.** Implemented locally on `claude/d6f-elastomeric-o-ties` at `a3b1095`, from D6E documentation commit `f7ec3e5`. It is not yet published, and manager review and founder visual approval have not happened. No merge or production release is authorized.
+
+- **Controls.** `/appliance-preview` adds a compact "O-ties" popover beside the archwire control, with the tied count on the button.
+  - Scopes: Both arches, Upper, Lower or Selected tooth (the existing tooth selection).
+  - Eight named colours with check marks, Pearl first: Pearl, Silver grey, Blue, Teal, Purple, Pink, Red and Black.
+  - Remove for the current scope, and a status line.
+  - Off by default: D6F with ties off is pixel-identical to D6E at six matched cameras.
+  - A molar selection says it has a molar tube. Keyboard, Escape, outside-click and 390/768 px behaviour are covered.
+  - Choices are session-local per FDI (`{ type: "o-tie", colour }`, ready for later ligature types) and reset on a case switch.
+- **Geometry.** One closed elastic tube per family (standard, canine, premolar), in bracket coordinates, mirrored exactly for left brackets.
+  - The gingival and occlusal runs sit in the wing undercuts. The mesial and distal legs pass facial to wherever the live wire crosses their planes, accounting for the wire section, slope and leg thickness.
+  - Corners and fillets tighten where the wire needs room. Hooks stay outside the loop. No torus, hook engagement or cover.
+  - Each tie copies its bracket's live matrix (scale once) and is rebuilt only when that bracket's wire crossing changes: edits, reset and wire size.
+  - Hiding brackets hides the ties, and hiding the wire keeps them. Ties never intercept picking.
+  - No wire, anchor, bracket, tooth, tissue, GLB, material or light changed.
+- **Inherited wire.** At the tie planes the D6E wire is already up to 6.6 local units from the slot line in case 1 (45, 43), and further in the crowded case 0 43–44 segment. The legs bulge around it rather than move it, and they will straighten automatically after a wire-depth fix. The crossing table is in the README.
+- **Checks.**
+  - `test:o-ties` (new) passes 14/14, `test:archwire` 12/12 and `test:gingiva` 7/7.
+  - `validate:v1` passes with D6F contracts. The D6E radiogroup contract moved with the shared popover and was not weakened.
+  - `tsc -b` and `vite build` pass. Python contracts: 22/23, with only the known CRLF landmark failure.
+  - Offline real-GLB check: 0 bracket penetrations, minimum clearance 0.13–0.43, wire gap 0.03–0.04.
+  - World-space check, case 1: no tie inside a crown, gingiva, bracket or wire.
+  - Browser verification passes:
+    - the six editing flows;
+    - 0 uploads for colour changes and orbits;
+    - GL buffers stable over six apply/remove cycles;
+    - layers, isolation, edits and reset work;
+    - no carry-over between cases;
+    - the console is clean.
+- **Performance** on Intel UHD:
+  - 60 fps at 1280×800 with 20 ties: +20 draw calls and about 90k triangles.
+  - 41–46 fps at 1920×1080 ×1.5, against 41.6–45.3 for D6E.
+  - Applying costs 30 uploads once; there are no per-frame rebuilds.
+- **Evidence.** `reconstruction/outputs/d6f-elastomeric-o-ties/` holds six boards, the README, verification outputs and the browser-check scripts.
+- **Limitations.**
+  - Illustrative only, with no fit, tension, force or friction implied. Ties have uniform relaxed shapes.
+  - Case 0 overbite and crowding overlaps are inherited from the brackets and wire, and remain in the Bug Fix Plan: lower ties reach upper crowns by up to 1.02 world units, and the 43 tie meets the 44 crown.
+
+**Mandate · 28 December 2026, Manila.** Ammar approved D6E archwire customization for the illustrative viewer. Proceed to individual standard elastomeric O-ties. Keep the wire seating observation in the Bug Fix Plan. This section supersedes old dispatch notes in START HERE and the archive.
 
 - **Base.** Published `claude/d6e-archwire-controls` at [24e9468](https://github.com/omariwest/BracketMotion/commit/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa) plus this approval documentation. Stable main receives documentation only. No merge or production release is authorized.
 - **Owner.** Fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Verify the updated clean D6E branch and create `claude/d6f-elastomeric-o-ties` from it. Commit locally. Ammar publishes in GitHub Desktop after the completion report. Manager reviews published code and actual browser evidence before founder visual approval. Codex, Antigravity and Blender stay idle.
