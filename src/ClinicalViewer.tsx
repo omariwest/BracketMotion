@@ -9,10 +9,16 @@ import {
 } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
+  AmbientLight,
   Box3,
+  type BufferGeometry,
   CatmullRomCurve3,
+  DirectionalLight,
   DoubleSide,
+  Float32BufferAttribute,
   Group,
+  HemisphereLight,
+  MathUtils,
   Mesh,
   Euler,
   MeshStandardMaterial,
@@ -70,6 +76,7 @@ type Props = {
   frameManifestUrl?: string; // Optional validated P3 appliance frame manifest
   gingiva?: GingivaSource; // Optional stationary tissue bound to this crown GLB and manifest
   isolateArchViews?: boolean; // Upper/Lower show only that arch, from its biting side
+  naturalAppearance?: boolean; // Research crowns: enamel material and camera-relative inspection lighting
   onToggleLayer?: (layer: ViewerLayer) => void; // Shows the compact layer toggles
 };
 
@@ -114,7 +121,50 @@ function labelFor(object: Object3D | null) {
     .join(" ");
 }
 
-function cloneModel(source: Group, researchModel = false) {
+// The research crown GLBs define no material and no normals, so GLTFLoader gives
+// them its glTF default (fully metallic) with flat shading and a uniform vertex
+// colour. Natural presentation replaces that on the viewer copy only: positions
+// and triangles are untouched. A calibrated dielectric base colour replaces the
+// placeholder vertex colour (235,230,219 in glTF's linear slot, which would read
+// as a chalk-white 0.92 albedo); the copy's colour attribute carries only the
+// generic shade progression below, so nothing is multiplied twice.
+const NATURAL_ENAMEL = {
+  name: "BM_Natural_Enamel",
+  vertexColors: true, // generic shade progression only, see shadeEnamel
+  color: "#e3d9c6",
+  roughness: 0.3,
+  metalness: 0,
+} as const;
+const NATURAL_GINGIVA = {
+  name: "BM_Illustrative_Gingiva",
+  color: "#c27d7a",
+  roughness: 0.56,
+  metalness: 0,
+} as const;
+
+// The same generic shade progression on every crown: a little warmer toward
+// the cervical third, marginally cooler toward the incisal or occlusal third.
+// It replaces the uniform placeholder colour on the viewer copy and implies no
+// patient detail.
+function shadeEnamel(geometry: BufferGeometry, cervicalUp: boolean) {
+  const position = geometry.getAttribute("position");
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox!;
+  const height = Math.max(max.y - min.y, 1e-6);
+  const shade = new Float32Array(position.count * 3);
+  for (let i = 0; i < position.count; i++) {
+    const t = (position.getY(i) - min.y) / height;
+    const cervical = cervicalUp ? t : 1 - t;
+    const warm = MathUtils.smoothstep(cervical, 0.45, 1);
+    const cool = 1 - MathUtils.smoothstep(cervical, 0, 0.35);
+    shade[i * 3] = 1 - 0.03 * warm - 0.04 * cool;
+    shade[i * 3 + 1] = 1 - 0.08 * warm - 0.02 * cool;
+    shade[i * 3 + 2] = 1 - 0.17 * warm;
+  }
+  geometry.setAttribute("color", new Float32BufferAttribute(shade, 3));
+}
+
+function cloneModel(source: Group, researchModel = false, naturalAppearance = false) {
   const copy = source.clone(true);
 
   copy.traverse((object) => {
@@ -128,10 +178,22 @@ function cloneModel(source: Group, researchModel = false) {
     // The original gingiva stays visible, but only shown teeth are selectable.
     object.raycast = isReferenceGingiva(object) ? () => {} : raycastWhenShown;
 
-    if (Array.isArray(object.material)) {
+    const enamel = naturalAppearance && researchModel && isTooth(object);
+    if (enamel) {
+      (Array.isArray(object.material) ? object.material : [object.material])
+        .forEach((material) => material.dispose());
+      object.material = new MeshStandardMaterial(NATURAL_ENAMEL);
+    } else if (Array.isArray(object.material)) {
       object.material = object.material.map((material) => material.clone());
     } else {
       object.material = object.material.clone();
+    }
+    // Earlier finish for the reference and correction viewers, applied once
+    // rather than on every selection change.
+    if (!enamel && isTooth(object)) {
+      (Array.isArray(object.material) ? object.material : [object.material]).forEach((material) => {
+        if (material instanceof MeshStandardMaterial) material.roughness = 0.55;
+      });
     }
 
     if (researchModel) {
@@ -145,6 +207,14 @@ function cloneModel(source: Group, researchModel = false) {
       const extent = box.getSize(new Vector3());
       object.geometry = object.geometry.clone();
       object.geometry.translate(-center.x, -center.y, -center.z);
+      // Each crown is one closed, indexed surface with shared vertices and no
+      // hard creases (under 0.06% of edges exceed 45°), so area-weighted vertex
+      // normals resolve the faceting without splitting or moving any vertex.
+      if (enamel) {
+        if (!object.geometry.getAttribute("normal")) object.geometry.computeVertexNormals();
+        const fdi = fdiForToothId(String(object.userData.structureId || object.name || ""));
+        shadeEnamel(object.geometry, !fdi || archForFdi(fdi) === "upper");
+      }
       object.position.add(center.multiply(object.scale).applyQuaternion(object.quaternion));
       object.userData.bmCorrectionLimit = Math.max(extent.x, extent.y, extent.z) * 0.4;
     }
@@ -196,10 +266,8 @@ async function buildStationaryTissue(
   binding: { caseId: string; crownSha256: string; frameSha256: string[] },
   crowns: Group,
 ): Promise<StationaryTissue> {
-  // Restrained temporary soft pink matching the approved R2 boards; the GLBs carry no material.
-  const material = new MeshStandardMaterial({
-    name: "BM_Illustrative_Gingiva", color: "#d48c96", roughness: 0.62, metalness: 0,
-  });
+  // The GLBs carry no material: an illustrative soft-tissue finish, not observed tissue.
+  const material = new MeshStandardMaterial(NATURAL_GINGIVA);
   const group = new Group();
   group.name = "BM_Stationary_Gingiva";
   const parsed: Mesh[] = [];
@@ -269,14 +337,14 @@ function SceneModel({
         ? object.material
         : [object.material];
 
+      // Selection only tints: emissive is a uniform, so the finish is kept and
+      // no shader is rebuilt.
       materials.forEach((material) => {
         if (!(material instanceof MeshStandardMaterial)) return;
 
         const selectedTooth = object === selected;
         material.emissive.set(selectedTooth ? "#6d4cf5" : "#000000");
         material.emissiveIntensity = selectedTooth ? 0.34 : 0;
-        material.roughness = 0.55;
-        material.needsUpdate = true;
       });
     });
   }, [model, selected]);
@@ -291,6 +359,63 @@ function SceneModel({
       }}
     />
   );
+}
+
+// Camera-space light set for natural enamel and tissue (camera looks down -Z,
+// +Y up): the studio set below with less flat fill. That fill suited fully
+// metallic crowns, which ignore it; dielectric enamel needs a stronger
+// key-to-fill ratio to show its anatomy. A neutral hemisphere ground avoids a
+// blue-grey cast on enamel facing away from the viewer's light. Key and back
+// keep their direction and strength, so steel and NiTi highlights read as
+// before.
+const INSPECTION_LIGHTS = {
+  ambient: 0.4,
+  hemisphere: { sky: "#ffffff", ground: "#aaa8a6", intensity: 1.15 },
+  directional: [
+    { position: new Vector3(-5, 7, 8), intensity: 3.2 }, // key: above-left of the viewer
+    { position: new Vector3(6, 3, 6), intensity: 1.2 }, // fill
+    { position: new Vector3(0, 6, -7), intensity: 1.6 }, // back: edge separation
+  ],
+} as const;
+
+// World-fixed studio lights of the reference and correction viewers, unchanged.
+function StudioLighting() {
+  return (
+    <>
+      <ambientLight intensity={0.85} />
+      <hemisphereLight args={["#ffffff", "#9aa2b0", 1.35]} />
+      <directionalLight position={[-5, 7, 8]} intensity={3.2} />
+      <directionalLight position={[6, 3, 6]} intensity={1.8} />
+      <directionalLight position={[0, 6, -7]} intensity={1.6} />
+    </>
+  );
+}
+
+// Natural presentation carries its lights with the camera: every preset and
+// free-orbit angle receives the same light. No blackened far side, no change
+// between presets, upper and lower arches equally readable from their biting
+// sides. Direct lights only: an environment map cost about 10% of frame time
+// on Intel UHD for a marginal difference on enamel.
+function InspectionLighting() {
+  const { camera } = useThree();
+  const rig = useMemo(() => {
+    const { ambient, hemisphere, directional } = INSPECTION_LIGHTS;
+    const sky = new HemisphereLight(hemisphere.sky, hemisphere.ground, hemisphere.intensity);
+    const lights = directional.map(({ intensity }) => new DirectionalLight("#ffffff", intensity));
+    const group = new Group();
+    group.add(new AmbientLight("#ffffff", ambient), sky, ...lights);
+    return { group, sky, lights };
+  }, []);
+
+  useFrame(() => {
+    const view = camera.quaternion;
+    rig.sky.position.set(0, 1, 0).applyQuaternion(view);
+    rig.lights.forEach((light, index) => {
+      light.position.copy(INSPECTION_LIGHTS.directional[index].position).applyQuaternion(view);
+    });
+  });
+
+  return <primitive object={rig.group} />;
 }
 
 // Frozen appliance geometry. Blender authoring coordinates are Z-up; GLB / Three.js are Y-up.
@@ -1106,7 +1231,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
   function ClinicalViewer({
     onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
     readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
-    modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, onToggleLayer,
+    modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, naturalAppearance = false,
+    onToggleLayer,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1172,7 +1298,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
             validatedFrames = validateFrameManifest(manifestJson, crownSha256);
           }
           const gltf = await new GLTFLoader().parseAsync(data, "");
-          loaded = cloneModel(gltf.scene, researchModel);
+          loaded = cloneModel(gltf.scene, researchModel, naturalAppearance);
           if (researchModel) {
             const fdis = new Set<string>();
             loaded.traverse((item) => {
@@ -1235,7 +1361,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         if (loaded) disposeModel(loaded);
         if (loadedTissue) disposeTissue(loadedTissue);
       };
-    }, [modelUrl, frameManifestUrl, researchModel, gingivaCase, gingivaUpperUrl, gingivaLowerUrl]);
+    }, [modelUrl, frameManifestUrl, researchModel, naturalAppearance,
+      gingivaCase, gingivaUpperUrl, gingivaLowerUrl]);
 
     useEffect(() => {
       if (!model) return;
@@ -1394,19 +1521,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               onPointerMissed={() => { setSelected(null); onSelectFdi?.(null); }}
             >
               <color attach="background" args={["#edf1f7"]} />
-              <ambientLight intensity={0.85} />
-              <hemisphereLight args={["#ffffff", "#9aa2b0", 1.35]} />
-              <directionalLight position={[-5, 7, 8]} intensity={3.2} />
-              <directionalLight position={[6, 3, 6]} intensity={1.8} />
-              <directionalLight position={[0, 6, -7]} intensity={1.6} />
-              {isolateArchViews && (
-                // The upper occlusal view looks up from below every existing light;
-                // mirror the key and fill for that view only (kept mounted: no recompile).
-                <>
-                  <directionalLight position={[-5, -7, 8]} intensity={isolatedArch === "upper" ? 3.2 : 0} />
-                  <directionalLight position={[6, -3, 6]} intensity={isolatedArch === "upper" ? 1.8 : 0} />
-                </>
-              )}
+              {/* Reference and correction viewers keep the lights fixed in the world. */}
+              {!naturalAppearance && <StudioLighting />}
               <SceneModel
                 model={model}
                 selected={selected}
@@ -1446,6 +1562,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 tissue={tissue?.group ?? null}
                 occlusalViews={isolateArchViews}
               />
+              {naturalAppearance && <InspectionLighting />}
               {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
             </Canvas>
 

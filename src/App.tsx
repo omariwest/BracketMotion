@@ -4139,6 +4139,7 @@ function ApplianceQuickPreview() {
           }}
           gingiva={gingiva}
           isolateArchViews
+          naturalAppearance
           showGingiva={layers.gingiva}
           showBrackets={layers.brackets}
           showArchwire={layers.archwire}

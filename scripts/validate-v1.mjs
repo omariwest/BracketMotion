@@ -137,6 +137,26 @@ if (/gingiva[^\n]*\.(?:translate|scale|position\.(?:set|add)|applyMatrix4)\(/i.t
   throw new Error("D6D-4 validation failed: stationary gingiva must not be repositioned in the viewer.");
 }
 
+// D6D-5: prepared research crowns render as dielectric enamel with smooth
+// normals on the viewer copy; tooth selection only tints, and the inspection
+// environment never reaches the approved steel or NiTi finishes.
+const enamelBlock = genericViewer.split("const NATURAL_ENAMEL = {")[1]?.split("} as const;")[0] || "";
+const selectionBlock = genericViewer.split("function SceneModel(")[1]?.split("return (")[0] || "";
+for (const [source, required] of [
+  [genericViewer, "object.material = new MeshStandardMaterial(NATURAL_ENAMEL);"],
+  [genericViewer, "object.geometry.computeVertexNormals();"],
+  [genericViewer, "function InspectionLighting("],
+  [genericViewer, "{!naturalAppearance && <StudioLighting />}"],
+  [enamelBlock, "metalness: 0,"],
+  [app, "naturalAppearance"],
+]) {
+  if (!source.includes(required)) throw new Error("D6D-5 validation failed: missing natural material contract " + required);
+}
+if (selectionBlock.includes(".roughness =") || selectionBlock.includes("needsUpdate") ||
+    /scene\.environment\s*=/.test(genericViewer) || /(?:applianceMaterial|wiresMaterial)\.envMap/.test(genericViewer)) {
+  throw new Error("D6D-5 validation failed: selection must not rewrite the finish and appliances must not receive the environment.");
+}
+
 // D6B: wire segments must follow the FDI arch, even when teeth are crowded or edited.
 if (genericViewer.includes("a.pos.x - b.pos.x") ||
     !genericViewer.includes("const rightQuadrant = arch === \"upper\" ? \"1\" : \"4\";") ||
