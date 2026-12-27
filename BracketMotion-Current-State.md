@@ -10,17 +10,57 @@
 >
 > **Historical snapshot:** legacy DentAIstudy branch `bracketmotion-archive-v135`.
 
+## D6G — Individual stainless steel ligatures
+
+**Active mandate · 28 December 2026, Manila.** Ammar approved D6F for the illustrative viewer and authorized individual steel ligatures. This section supersedes older dispatch notes in START HERE and the archive.
+
+- **Base.** Use the published `claude/d6f-elastomeric-o-ties` branch at [0d98ea1](https://github.com/omariwest/BracketMotion/commit/0d98ea106fd4495a133cc46b70c98f2b70e323ef) plus the D6F approval documentation. Stable main receives documentation only. No merge or release is authorized.
+- **Owner.** Fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Check the clean updated D6F base, create `claude/d6g-steel-ligatures` and commit locally. Ammar publishes the new branch in GitHub Desktop. Manager reviews published work before founder visual approval. Codex, Antigravity and Blender stay idle.
+- **Scope.** Existing appliance preview, cases 0 and 1. One conventional individual steel tie style. Reuse the D6F panel and per-FDI assignments. Choose an O-tie colour, Steel or Remove for both arches, one arch or a selected tooth. One ligature at most per eligible bracket, allowing mixed arrangements. Preserve the eight O-tie colours, empty default and session-local choices. Exclude molar tubes and absent teeth.
+- **Visual target.** Fine round satin stainless wire with a compact twisted pair of ends tucked close to the bracket. Use nominal .010 relative to the existing .016 reference as a visual starting point. Follow the wing undercuts, cross facial to the exposed wire on both sides and clear hooks. Check handedness, both arches, wire changes, editing, reset and visibility. Preserve approved geometry, archwire path and materials. Leave inherited issues in the Bug Fix Plan. No force or fit claims, other tie styles, chains or dynamics.
+- **Review.** Check incisor, hooked canine and premolar close-ups first, then both full cases, mixed assignments and controls. Compare against D6F with steel off. Publishable browser evidence, tests and limitations belong in `reconstruction/outputs/d6g-steel-ligatures/`. Stop at founder review.
+
+**Five planned stages remain including D6G** — steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Prioritize the Bug Fix Plan after planned model work. Dynamic gingiva has separate prerequisites.
+
 ## D6F — Elastomeric O-ties
 
-**Active mandate · 28 December 2026, Manila.** Ammar approved D6E archwire customization for the illustrative viewer. Proceed to individual standard elastomeric O-ties. Keep the wire seating observation in the Bug Fix Plan. This section supersedes old dispatch notes in START HERE and the archive.
+**Passed · 28 December 2026, Manila.** Manager engineering review and founder visual approval complete for the illustrative viewer with the limitations below. Implementation `a3b1095` and [review evidence](https://github.com/omariwest/BracketMotion/blob/0d98ea106fd4495a133cc46b70c98f2b70e323ef/reconstruction/outputs/d6f-elastomeric-o-ties/README.md) at `0d98ea1` on `claude/d6f-elastomeric-o-ties`, from D6E approval commit `f7ec3e5`. The evidence README predates approval. The manager independently reran the 14 O-tie tests and the offline five-bracket check with .016 and .019 × .025 wire sections.
 
-- **Base.** Published `claude/d6e-archwire-controls` at [24e9468](https://github.com/omariwest/BracketMotion/commit/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa) plus this approval documentation. Stable main receives documentation only. No merge or production release is authorized.
-- **Owner.** Fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Verify the updated clean D6E branch and create `claude/d6f-elastomeric-o-ties` from it. Commit locally. Ammar publishes in GitHub Desktop after the completion report. Manager reviews published code and actual browser evidence before founder visual approval. Codex, Antigravity and Blender stay idle.
-- **Lead's scope.** Existing `/appliance-preview?case=0` and `?case=1` only. Start with O-ties off. Apply, recolour or remove simple individual O-ties on both arches, one arch or the selected bracketed tooth. Use the existing tooth selection and compact contextual controls. Offer a small named palette with neutral pearl first. Keep choices session-local by FDI. Each complete case has 20 eligible incisor, canine and premolar brackets, 10 per arch. Exclude all eight molar tubes.
-- **Geometry.** Inspect the frozen meshes in bracket coordinates. Seat a single continuous elastic around the tie wings, passing over the visible wire mesially and distally and staying clear of hooks. Verify both handed variants and both arches. Follow the existing live appliance transforms, wire sizes, editing, reset and isolation. Hiding brackets hides the ties. Hiding wire alone leaves ties for inspection. Hide absent teeth’s ties and preserve choices during visibility changes. Do not shift wires, slots, brackets, teeth or tissue. No figure-eight, steel ligatures, chains, forces or dynamic simulation.
-- **Review.** Inspect a representative bracket from each family up close before expanding internally to both full cases. Prove correct routing from multiple angles with .016 NiTi and .019 × .025 SS. Include controls, mixed choices, edits and resets, performance and a D6E comparison with ties off. No physical fit or activation claims. One founder review at completion.
-
-**Six planned appliance stages remain including D6F** — O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Prioritize the accumulated Bug Fix Plan after the planned model work. Dynamic gingiva has separate prerequisites.
+- **Controls.** `/appliance-preview` adds a compact "O-ties" popover beside the archwire control, with the tied count on the button.
+  - Scopes: Both arches, Upper, Lower or Selected tooth (the existing tooth selection).
+  - Eight named colours with check marks, Pearl first: Pearl, Silver grey, Blue, Teal, Purple, Pink, Red and Black.
+  - Remove for the current scope, and a status line.
+  - Off by default: D6F with ties off is pixel-identical to D6E at six matched cameras.
+  - A molar selection says it has a molar tube. Keyboard, Escape, outside-click and 390/768 px behaviour are covered.
+  - Choices are session-local per FDI (`{ type: "o-tie", colour }`, ready for later ligature types) and reset on a case switch.
+- **Geometry.** One closed elastic tube per family (standard, canine, premolar), in bracket coordinates, mirrored exactly for left brackets.
+  - The gingival and occlusal runs sit in the wing undercuts. The mesial and distal legs pass facial to wherever the live wire crosses their planes, accounting for the wire section, slope and leg thickness.
+  - Corners and fillets tighten where the wire needs room. Hooks stay outside the loop. No torus, hook engagement or cover.
+  - Each tie copies its bracket's live matrix (scale once) and is rebuilt only when that bracket's wire crossing changes: edits, reset and wire size.
+  - Hiding brackets hides the ties, and hiding the wire keeps them. Ties never intercept picking.
+  - No wire, anchor, bracket, tooth, tissue, GLB, material or light changed.
+- **Inherited wire.** At the tie planes the D6E wire is already up to 6.6 local units from the slot line in case 1 (45, 43), and further in the crowded case 0 43–44 segment. The legs bulge around it rather than move it, and should be reassessed after any wire changes. The crossing table is in the README.
+- **Checks.**
+  - `test:o-ties` (new) passes 14/14, `test:archwire` 12/12 and `test:gingiva` 7/7.
+  - `validate:v1` passes with D6F contracts. The D6E radiogroup contract moved with the shared popover and was not weakened.
+  - `tsc -b` and `vite build` pass. Python contracts: 22/23, with only the known CRLF landmark failure.
+  - Offline real-GLB check: 0 bracket penetrations, minimum clearance 0.13–0.43, wire gap 0.03–0.04.
+  - World-space check, case 1: no tie inside a crown, gingiva, bracket or wire.
+  - Browser verification passes:
+    - the six editing flows;
+    - 0 uploads for colour changes and orbits;
+    - GL buffers stable over six apply/remove cycles;
+    - layers, isolation, edits and reset work;
+    - no carry-over between cases;
+    - the console is clean.
+- **Performance** on Intel UHD:
+  - 60 fps at 1280×800 with 20 ties: +20 draw calls and about 90k triangles.
+  - 41–46 fps at 1920×1080 ×1.5, against 41.6–45.3 for D6E.
+  - Applying costs 30 uploads once; there are no per-frame rebuilds.
+- **Evidence.** `reconstruction/outputs/d6f-elastomeric-o-ties/` holds six boards, the README, verification outputs and the browser-check scripts.
+- **Limitations.**
+  - Illustrative only, with no fit, tension, force or friction implied. Ties have uniform relaxed shapes.
+  - Case 0 overbite and crowding overlaps are inherited from the brackets and wire, and remain in the Bug Fix Plan: lower ties reach upper crowns by up to 1.02 world units, and the 43 tie meets the 44 crown.
 
 ## D6E — Archwire controls
 
@@ -92,14 +132,16 @@
 
 | Area | Evidence and deferred review |
 | --- | --- |
-| Case 0 strap-up | In the founder’s Front and right buccal views, upper teeth obscure portions of the lower brackets and wire, with apparent overlap of opposing appliances, especially anteriorly and on the patient’s right. Case 1 is the comparison. In later review distinguish visual overlap from physical interference using the same bite, isolated arches and a 3D clearance check. No new collision has been established from the screenshots. |
-| Case 0 wire | Lower wire appears interrupted or obscured near the incisors and right canine/premolar region, with pronounced changes of direction on the right. The earlier independent placement report separately confirmed a lower wire/crown intersection at 43–44. Recheck continuity, slot engagement and crown clearance later. Preserve the bite and landmark placement. No offsets to flatten the wire. |
-| Wire depth at bracket slots · D6E review, 28 December | The inherited wire centreline meets the slot floor on the standard twin and sampled canine. Roughly half the section extends into the bracket body there. The sampled premolar centreline sits only 0.19 local model units facial to the floor, leaving partial embedding. The sampled molar anchor is centred in the lumen. Separate from the Case 0 crown intersection. Later compare wire envelopes against actual seated slots and lumens across sizes, families and both cases, then review any correction against placement and ligation. Preserve D6E anchors during D6F. Use the exposed wire surface for tie clearance. [Evidence and measurements](https://github.com/omariwest/BracketMotion/blob/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa/reconstruction/outputs/d6e-archwire-controls/README.md#scaling). |
+| Case 0 strap-up | In the founder’s Front and right buccal views, upper teeth obscure portions of the lower brackets and wire, with apparent overlap of opposing appliances, especially anteriorly and on the patient’s right. Case 1 is the comparison. In later review distinguish visual overlap from physical interference using the same bite, isolated arches and a 3D clearance check. The original screenshots alone could not establish contact. D6F's [model checks](https://github.com/omariwest/BracketMotion/blob/0d98ea106fd4495a133cc46b70c98f2b70e323ef/reconstruction/outputs/d6f-elastomeric-o-ties/README.md#limitations) report lower bracket and wire overlap with upper crowns. Lower ties on 31, 32, 41, 42, 44 and 45 also enter upper crowns, by up to 1.02 model units. Distinguish this from bracket-to-bracket contact, which remains unconfirmed. |
+| Case 0 wire | Lower wire appears interrupted or obscured near the incisors and right canine/premolar region, with pronounced changes of direction on the right. The earlier independent placement report separately confirmed a lower wire/crown intersection at 43–44. D6F also reports that the tie on 43 enters the crown of 44 by 0.50 model units in the same crowded segment. [D6E and D6F comparison](https://github.com/omariwest/BracketMotion/blob/0d98ea106fd4495a133cc46b70c98f2b70e323ef/reconstruction/outputs/d6f-elastomeric-o-ties/d6f-board1-d6e-vs-d6f-pearl.jpg). Recheck continuity, slot engagement, ligature and crown clearance later. Preserve the bite and landmark placement. No offsets to flatten the wire. |
+| Wire depth at bracket slots · D6E review, 28 December | The inherited wire centreline meets the slot floor on the standard twin and sampled canine. Roughly half the section extends into the bracket body there. The sampled premolar centreline sits only 0.19 local model units facial to the floor, leaving partial embedding. The sampled molar anchor is centred in the lumen. Separate from the Case 0 crown intersection. Later compare wire envelopes against actual seated slots and lumens across sizes, families and both cases, then review any correction against placement and ligation. Preserve D6E anchors during ligature work. Use the exposed wire surface for tie clearance. [Evidence and measurements](https://github.com/omariwest/BracketMotion/blob/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa/reconstruction/outputs/d6e-archwire-controls/README.md#scaling). |
+| O-tie profile · D6F | Some side views look angular or rigid around the wire. Inspect the turns and transitions later. Very tight corners can fold in synthetic extreme crossings. Verify on actual cases before deciding on smoothing. [Ligation close-ups](https://github.com/omariwest/BracketMotion/blob/0d98ea106fd4495a133cc46b70c98f2b70e323ef/reconstruction/outputs/d6f-elastomeric-o-ties/d6f-board2-ligation-anatomy.jpg). |
+| O-tie asymmetry · D6F | Case 1, especially 43 and 45, shows facial bulging as ties follow the oblique wire. Recheck after reviewing both slot depth and the path between brackets. Avoid tooth-specific offsets or assuming depth alone resolves it. [Crossing measurements](https://github.com/omariwest/BracketMotion/blob/0d98ea106fd4495a133cc46b70c98f2b70e323ef/reconstruction/outputs/d6f-elastomeric-o-ties/README.md#tiewire-relationship-and-the-inherited-wire). |
 | Stationary gingiva | Retain all R2 observations and failed measures below. Small cuts, pits, cap exposure and posterior contours are accepted for stationary viewing. No further geometry pass now. |
 | D6D-5 enamel | The enamel reads slightly too uniformly in the frontal views. Review subtle shade variation later. |
 | D6D-5 upper gingiva | Some upper gingival margins read dark, especially around the anterior teeth. Check different light angles before considering a change. |
 | D6D-5 posterior anatomy | Molar cusps and fossae could use slightly more contrast in occlusal views. Preserve the approved crown shapes. |
-| Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue persists (reconfirmed in D6D-5). These remain deferred. |
+| Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue persists (reconfirmed in D6F). These remain deferred. |
 
 Founder screenshots from 27 December at 19:49 show the Case 0 concern. Reproduce on the published viewer at the reviewed commit. [Case 0 comparison](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board1-case0.jpg) · [Close-ups with and without tissue](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board4-closeups.jpg)
 
