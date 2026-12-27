@@ -12,13 +12,30 @@
 
 ## D6D-5
 
-**Active mandate · 27 December 2026, Manila.** Ammar visually approved D6D-4 stationary gingiva in the interactive viewer on both prepared cases after engineering review. D6C-P3 strap-up stays closed with the Case 0 observations below. Proceed to natural enamel, gingival material and lighting only. This section supersedes earlier D6D-4 dispatch instructions, including the older START HERE snapshot. Earlier tasks below the archive are historical.
+**Engineering complete · founder visual approval pending · 27 December 2026, Manila.** The task branch is local `claude/d6d-5-natural-materials-lighting`, created from the D6D-4 tip `8129d82`. Nothing is pushed, merged or deployed. Ammar publishes via GitHub Desktop, then the manager inspects the published work before founder review. D6C-P3 strap-up stays closed with the Case 0 observations below. This section supersedes the earlier D6D-4 dispatch instructions.
 
-- Work from published `claude/d6d-4-static-gingiva-viewer`, reviewed viewer [4974b5b](https://github.com/omariwest/BracketMotion/commit/4974b5b79dbe2df9ee5c7219864ba8409696347c) plus the approval documentation. Research code remains separate from stable main. No merge or production release has been approved.
-- Fresh Claude Code chat, Opus 5.5 High, Auto. Create `claude/d6d-5-natural-materials-lighting` from the clean updated D6D-4 branch. Work locally and commit only. Ammar publishes via GitHub Desktop after the completion report. A running Vite preview can stay open. Manager inspects published work before founder review. Codex and Antigravity on standby.
-- Improve appearance in the existing `/appliance-preview?case=0` and `?case=1` only. Address metallic, faceted crowns, harsh black areas and flat uniform pink tissue. Both crown GLBs contain vertex colours and lack explicit materials and normals. Check shading on viewer copies without altering anatomy or source data. Preserve appliance finishes, seating, wires, cameras, interactions, validation, other routes and the visible clinician-review boundary.
-- Compare real browser screenshots at matching cameras for both cases, all five views and close-ups. Check layer toggles, edit/reset, generic viewer, build, tests and performance. Stop at founder review.
-- **One visual stage remains**, D6D-5. Seven broader stages follow in order — archwire materials, sizes and cross-sections, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Dynamic gingiva has separate prerequisites.
+- **Causes.** The crown GLBs carry no material and no normals. GLTFLoader therefore gave them its fully metallic glTF default with flat shading, and the selection effect forced roughness 0.55. Metal with nothing to reflect gave chrome, speckled crowns and black surfaces wherever no direct light struck. The uniform COLOR_0 placeholder (235,230,219) sits in the linear slot and would read as chalk white.
+- **Change.** `/appliance-preview` now passes `naturalAppearance`.
+  - **Viewer copy.** Each crown becomes dielectric enamel (ivory, roughness 0.30) with smooth vertex normals and a generic cervical-to-incisal shade. Fewer than 0.06% of crown edges exceed 45° and there are no hard creases. No vertex or triangle changes.
+  - **Tissue.** It uses one restrained illustrative material.
+  - **Lights.** They travel with the camera: the approved key and back light, with less flat fill. This replaces the view-gated upper lights.
+  - **Selection.** It only tints.
+  - **Unchanged.** The steel and NiTi materials, appliance seating, wire, cameras, tone mapping and background. `/app` and `/research-correction` keep the old path and are pixel-identical to D6D-4.
+  - **Rejected alternatives.** Neutral tone mapping and an enamel environment map. The environment map cost about 10% of frame time on Intel UHD for a marginal visual gain.
+- **Checks.** Run on a Windows CRLF checkout.
+  - `validate:v1` passes and gains a D6D-5 contract. It requires dielectric enamel and smooth normals, a selection effect that does not rewrite the finish, and no environment on the appliances.
+  - `tsc -b`, the Vite build and `test:gingiva` (7) pass.
+  - Python contracts: 22/23. The single failure is the pre-existing CRLF landmark hash in `test_real_case_pairs_pass_geometric_binding`.
+  - Protected assets are byte-identical.
+  - In the browser, both cases, all views, orbit, isolation, toggles, edits, reset, Gums-off persistence, case switching, the 390 and 768 px layouts and the console match D6D-4 step for step.
+- **Performance** on Intel UHD:
+  - 60 fps at 1280×800.
+  - At 1920×1080 ×1.5 with gums and appliances, 41–46 fps against 39–41 before.
+  - Gums off 46–55 fps; crowns only 60 fps.
+  - Draw calls and triangles are unchanged. Retained heap rises by 1.5 MB.
+- **Evidence.** `reconstruction/outputs/d6d-5-natural-materials-lighting/` holds the README, four before/after boards, a full-viewer screenshot and the browser-check scripts.
+- **Visible limitations.** The R2 tissue compromises and the Case 0 strap-up and wire observations are unchanged and not concealed. At extreme zoom, fine molar mesh structure is visible. A palatal vault tilted away from the viewer renders a deeper coral.
+- **One visual gate remains**, D6D-5 founder approval. Seven broader stages follow in order: archwire materials, sizes and cross-sections; O-ties; steel ligatures; power chains; coil springs; interarch elastics; final mechanics integration and regression. Do not start the archwire stage before approval. Dynamic gingiva has separate prerequisites.
 
 ## Bug Fix Plan
 
@@ -29,7 +46,7 @@
 | Case 0 strap-up | In the founder’s Front and right buccal views, upper teeth obscure portions of the lower brackets and wire, with apparent overlap of opposing appliances, especially anteriorly and on the patient’s right. Case 1 is the comparison. In later review distinguish visual overlap from physical interference using the same bite, isolated arches and a 3D clearance check. No new collision has been established from the screenshots. |
 | Case 0 wire | Lower wire appears interrupted or obscured near the incisors and right canine/premolar region, with pronounced changes of direction on the right. The earlier independent placement report separately confirmed a lower wire/crown intersection at 43–44. Recheck continuity, slot engagement and crown clearance later. Preserve the bite and landmark placement. No offsets to flatten the wire. |
 | Stationary gingiva | Retain all R2 observations and failed measures below. Small cuts, pits, cap exposure and posterior contours are accepted for stationary viewing. No further geometry pass now. |
-| Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue below persists. These are outside D6D-5. |
+| Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue below persists (reconfirmed in D6D-5). These are outside D6D-5. |
 
 Founder screenshots from 27 December at 19:49 show the Case 0 concern. Reproduce on the published viewer at the reviewed commit. [Case 0 comparison](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board1-case0.jpg) · [Close-ups with and without tissue](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board4-closeups.jpg)
 
