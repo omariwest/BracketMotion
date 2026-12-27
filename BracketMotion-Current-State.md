@@ -20,6 +20,42 @@
 - **Preserve the baseline.** The existing polished round NiTi appearance at rest is the visual reference for nominal .016. It was never physically measured. Use stable relative sizing through edits and a true rounded rectangular section oriented consistently along the existing wire. Preserve FDI order, slot/lumen anchors, centreline, placement, visibility, appearance of the rest of the model and existing routes. Arch-form choice remains a later product consideration. No auxiliaries, new renderer, dynamics or Case 0 placement corrections here.
 - **Review.** Show matched browser evidence on both cases, including direct views of wire profiles, independent arch choices, edits and reset. Compare against D6D-5. Distinguish existing limitations from any new regressions. Stop for founder review.
 
+**Engineering complete · founder visual approval pending · 28 December 2026, Manila.** Local branch `claude/d6e-archwire-controls` from `64f7f8a`, committed locally and not yet published. Manager engineering review and founder visual approval are next. Do not start O-ties.
+
+- **Controls.** `/appliance-preview` adds a compact archwire popover beside the Gums, Brackets and Wire toggles. The Wire toggle is unchanged.
+  - Upper and lower are chosen independently: NiTi or SS, in .014, .016, .018, .016 × .022, .017 × .025 and .019 × .025. The size sets the section.
+  - The default is .016 NiTi on both arches. The selection is session-local and survives views, layers, selection and edits.
+  - Keyboard, Escape, outside-click and narrow-screen behaviour are covered. `/app` and `/research-correction` are unchanged.
+- **Geometry.** Same centripetal centreline, anchors and FDI order.
+  - Each arch's .016 reference is the approved D6B-4 gauge rule, evaluated once on its rest anchors and then fixed. In D6D-5 the gauge drifted during edits; it is now constant through edits and reset.
+  - All sizes scale through one factor per arch.
+  - The default round wire is the identical approved `TubeGeometry`: 30/30 preset captures are pixel-identical to D6D-5.
+  - Rectangular wires are a swept 16-point rounded rectangle, oriented by each appliance's live slot-height axis. The roll is interpolated, sign-aligned and re-projected between slots, so it has no flips. They have flat end caps.
+  - The geometry key includes slot orientation.
+  - All sizes clear the measured slot walls and molar lumen at the illustrative scale. Nothing is shrunk.
+- **Materials.** NiTi is unchanged. SS is a distinct, brighter satin steel. Rectangular faces use the same colours slightly less mirror-like, so they do not read black under camera-relative light. Material-only changes update uniforms only. Enamel, tissue, bracket and lighting materials are untouched.
+- **Checks.**
+  - `test:archwire` (new) passes 12/12, `test:gingiva` 7/7.
+  - Python contracts: 22/23. The single failure is the pre-existing CRLF landmark hash. No protected asset changed.
+  - `validate:v1` passes with a D6E contract. `tsc -b` and `vite build` pass; the main bundle is unchanged.
+  - Browser verification has 0 failures:
+    - no stationary or orbit rebuilds;
+    - one rebuild per size change, no shader links;
+    - no cross-arch leakage and no GL buffer growth over 36 changes;
+    - edits, reset, toggles and isolation work, and the 390 and 768 px layouts fit;
+    - the console is clean apart from the known `THREE.Clock` warning.
+- **Performance** on Intel UHD, against D6D-5:
+  - 60 fps at 1280×800 in every layer state, including both arches at .019 × .025 SS.
+  - At 1920×1080 ×1.5 with gums and appliances, 39–45 fps against 39–43 for D6D-5 in the same session (41–46 in its own review; vsync-quantised noise). At the same pose, rectangular and default wires measure the same.
+  - Draw calls are unchanged. Rectangular wires on both arches add about 2k triangles.
+  - Ready time, retained heap (+0.1–0.2 MB) and the main bundle are unchanged. There is no growth in GL buffers or retained heap over repeated wire changes.
+- **Evidence.** `reconstruction/outputs/d6e-archwire-controls/` holds six boards, the README and the browser-check scripts.
+- **Limitations.**
+  - Sizes are nominal at an illustrative scale, with no fit, force or torque implied.
+  - Half of each section sits in the slot floor, as the approved anchor convention already does.
+  - Round wires keep the approved arc-length tessellation and open ends.
+  - Case 0 43–44 and the strap-up observations are unchanged and remain in the Bug Fix Plan.
+
 **Seven planned appliance stages remain including D6E** — archwires, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Consolidate the Bug Fix Plan after the planned model work. Dynamic gingiva has separate prerequisites.
 
 ## D6D-5
