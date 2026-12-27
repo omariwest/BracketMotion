@@ -3132,22 +3132,26 @@ a {
   outline: 2px solid #a390e4;
   outline-offset: 2px;
 }
-/* Archwire settings: a summary of both arches beside Wire, opening a compact
+/* Archwire and O-tie settings: a summary beside Wire, opening a compact
    popover under the toolbar's right edge (never wider than the viewer). */
-.clinical-viewer__wire {
+.clinical-viewer__wire,
+.clinical-viewer__ties {
   display: contents;
 }
-.clinical-viewer__toolbar .clinical-viewer__wire-trigger {
+.clinical-viewer__toolbar .clinical-viewer__wire-trigger,
+.clinical-viewer__toolbar .clinical-viewer__ties-trigger {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.clinical-viewer__toolbar .clinical-viewer__wire-trigger.is-open {
+.clinical-viewer__toolbar .clinical-viewer__wire-trigger.is-open,
+.clinical-viewer__toolbar .clinical-viewer__ties-trigger.is-open {
   border-color: #baa9ee;
 }
-.clinical-viewer__wire-trigger svg {
+.clinical-viewer__wire-trigger svg,
+.clinical-viewer__ties-trigger svg {
   width: 12px;
   height: 12px;
   fill: none;
@@ -3156,7 +3160,8 @@ a {
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-.clinical-viewer__wire-trigger.is-open svg {
+.clinical-viewer__wire-trigger.is-open svg,
+.clinical-viewer__ties-trigger.is-open svg {
   transform: rotate(180deg);
 }
 .clinical-viewer__sr-only {
@@ -3168,7 +3173,8 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.clinical-viewer__wire-panel {
+.clinical-viewer__wire-panel,
+.clinical-viewer__ties-panel {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -3219,6 +3225,87 @@ a {
   margin: 0;
   color: #6b7380;
   font-size: 0.56rem;
+}
+/* O-ties: where (scope), then a named colour to apply, or Remove. The active
+   colour is marked by border, fill and a check, not by colour alone. */
+.clinical-viewer__ties-dots {
+  display: inline-flex;
+}
+.clinical-viewer__ties-dot {
+  width: 8px;
+  height: 8px;
+  border: 1px solid rgba(40, 46, 56, 0.28);
+  border-radius: 50%;
+}
+.clinical-viewer__ties-dot + .clinical-viewer__ties-dot {
+  margin-left: -3px;
+}
+.clinical-viewer__ties-scope {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1.2fr;
+  gap: 4px;
+}
+.clinical-viewer__toolbar .clinical-viewer__ties-scope button {
+  padding-inline: 4px;
+  white-space: nowrap;
+}
+.clinical-viewer__ties-colours {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.clinical-viewer__toolbar .clinical-viewer__ties-colours button {
+  position: relative;
+  display: flex;
+  min-height: 44px;
+  padding: 6px 2px 5px;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.56rem;
+  line-height: 1.1;
+}
+.clinical-viewer__toolbar .clinical-viewer__ties-colours button.is-active::after {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  content: "✓";
+  font-size: 0.6rem;
+}
+.clinical-viewer__ties-swatch,
+.clinical-viewer__ties-dot {
+  display: block;
+  flex: 0 0 auto;
+  background: #ccc;
+}
+.clinical-viewer__ties-swatch {
+  width: 14px;
+  height: 14px;
+  border: 1px solid rgba(40, 46, 56, 0.24);
+  border-radius: 50%;
+}
+.clinical-viewer__ties-swatch.is-pearl, .clinical-viewer__ties-dot.is-pearl { background: #ebe8e1; }
+.clinical-viewer__ties-swatch.is-silver, .clinical-viewer__ties-dot.is-silver { background: #a5a9ae; }
+.clinical-viewer__ties-swatch.is-blue, .clinical-viewer__ties-dot.is-blue { background: #2f69b3; }
+.clinical-viewer__ties-swatch.is-teal, .clinical-viewer__ties-dot.is-teal { background: #1d8a86; }
+.clinical-viewer__ties-swatch.is-purple, .clinical-viewer__ties-dot.is-purple { background: #6c4aa8; }
+.clinical-viewer__ties-swatch.is-pink, .clinical-viewer__ties-dot.is-pink { background: #dc7aa2; }
+.clinical-viewer__ties-swatch.is-red, .clinical-viewer__ties-dot.is-red { background: #b8303a; }
+.clinical-viewer__ties-swatch.is-black, .clinical-viewer__ties-dot.is-black { background: #2a2b2e; }
+.clinical-viewer__ties-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.clinical-viewer__ties-foot p {
+  margin: 0;
+  color: #4f5866;
+  font-size: 0.58rem;
+  line-height: 1.35;
+}
+.clinical-viewer__toolbar .clinical-viewer__ties-remove {
+  flex: 0 0 auto;
 }
 
 .clinical-viewer__controls {

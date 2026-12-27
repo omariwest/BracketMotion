@@ -28,6 +28,7 @@ import {
 } from "./supabase";
 import type { ViewerLayer } from "./ClinicalViewer";
 import type { ArchwireSelection } from "./archwire";
+import type { LigatureAssignments } from "./oTies";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4110,6 +4111,8 @@ function ApplianceQuickPreview() {
   });
   // Session-local clinician choice, one per arch; unset is the viewer's .016 NiTi default.
   const [archwires, setArchwires] = useState<ArchwireSelection>();
+  // Session-local O-ties, one per bracketed FDI of this page's case; none by default.
+  const [ligatures, setLigatures] = useState<LigatureAssignments>({});
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4149,6 +4152,8 @@ function ApplianceQuickPreview() {
           onToggleLayer={(layer) => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
           archwires={archwires}
           onArchwireChange={setArchwires}
+          ligatures={ligatures}
+          onLigaturesChange={setLigatures}
         />
       </Suspense>
     </main>

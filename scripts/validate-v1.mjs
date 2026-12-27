@@ -12,6 +12,9 @@ const photoWorkspace = read("../src/PhotoMatchWorkspace.tsx");
 const genericViewer = read("../src/ClinicalViewer.tsx");
 const archwire = read("../src/archwire.ts");
 const archwireSettings = read("../src/ArchwireSettings.tsx");
+const viewerPopover = read("../src/ViewerPopover.tsx");
+const oTies = read("../src/oTies.ts");
+const oTieSettings = read("../src/OTieSettings.tsx");
 
 // D6B: published appliance GLBs must be byte-identical to the frozen, founder-approved assets.
 const approvedAppliances = [
@@ -140,7 +143,11 @@ for (const [source, required] of [
   [archwire, '"019x025": { label: ".019 × .025", height: 0.019, depth: 0.025 }'],
   [archwire, 'export const DEFAULT_ARCHWIRE: ArchwireSpec = { material: "niti", size: "016" };'],
   [archwire, "if (axes[i].dot(axes[i - 1]) < 0) axes[i].negate();"],
-  [archwireSettings, 'role="radiogroup"'],
+  // D6F moved the radio group and popover behaviour into ViewerPopover.tsx,
+  // shared with the O-tie control; the wire control must still use them.
+  [viewerPopover, 'role="radiogroup"'],
+  [archwireSettings, 'import { Choice, useViewerPopover } from "./ViewerPopover";'],
+  [archwireSettings, "<Choice"],
   [archwireSettings, 'aria-haspopup="dialog"'],
   [archwireSettings, "Nominal inches · illustrative scale"],
   [app, "onArchwireChange={setArchwires}"],
@@ -157,6 +164,47 @@ for (const [failed, reason] of [
   [/\.envMap\b|envMap:|\.environment\b/.test(archwire), "wire finishes receive no environment"],
 ]) {
   if (failed) throw new Error("D6E validation failed: " + reason + ".");
+}
+
+// D6F: elastomeric O-ties on the 20 twin brackets only (never molar tubes),
+// one session-local assignment per FDI, default none. Each tie takes its
+// bracket's live matrix (scale applied once), is never picked, shows with the
+// brackets layer, reads the same wire path whether or not the wire is shown,
+// rebuilds only when its quantised wire crossing changes, and is disposed.
+// Nothing may hide an intersection by transparency or render ordering.
+for (const [source, required] of [
+  [oTies, "return /^[1-4][1-5]$/.test(fdi);"],
+  [oTies, "export const NO_LIGATURES: LigatureAssignments = Object.freeze({});"],
+  [oTies, 'export type Ligature = { type: "o-tie"; colour: OTieColour };'],
+  [oTies, 'pearl: { label: "Pearl", finish: { name: "BM_OTie_Pearl"'],
+  [genericViewer, 'if (family !== "molar") {'],
+  [genericViewer, 'mesh.name = "BM_OTie_" + id;'],
+  [genericViewer, "mesh.raycast = () => {};"],
+  [genericViewer, 'const mirrored = sourceKey.endsWith("Left");'],
+  [genericViewer, "tie.mesh.matrix.copy(item.model.matrix);"],
+  [genericViewer, "tie.mesh.visible = brackets;"],
+  [genericViewer, "findOTieWireCrossings(curve, index, ordered.length, toLocal, tie.planes)"],
+  [genericViewer, "if (geometryKey !== tie.key) {"],
+  [genericViewer, "setup.tieMaterials.forEach((material) => material.dispose());"],
+  [genericViewer, "ligatures = NO_LIGATURES"],
+  [genericViewer, "<OTieSettings value={ligatures} onChange={onLigaturesChange}"],
+  [oTieSettings, 'role="dialog" aria-label="O-tie settings"'],
+  [oTieSettings, "Illustrative elastomeric ligatures · no force implied"],
+  [app, 'import type { LigatureAssignments } from "./oTies";'],
+  [app, "useState<LigatureAssignments>({})"],
+  [app, "onLigaturesChange={setLigatures}"],
+]) {
+  if (!source.includes(required)) throw new Error("D6F validation failed: missing O-tie contract " + required);
+}
+for (const [failed, reason] of [
+  [/from "\.\/oTies"/.test(app.replace('import type { LigatureAssignments } from "./oTies";', "")),
+    "the main App bundle must stay free of three.js (type-only oTies import)"],
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(oTies + genericViewer),
+    "ties and appliances must not conceal intersections by render order, depth or transparency"],
+  [!genericViewer.includes("O_TIE_COLOURS[colour].finish") || /applianceMaterial\.(color|setValues)/.test(genericViewer),
+    "tie colours use their own materials; the approved steel and wire materials are unchanged"],
+]) {
+  if (failed) throw new Error("D6F validation failed: " + reason + ".");
 }
 
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame

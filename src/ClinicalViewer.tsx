@@ -43,6 +43,7 @@ import {
 import {
   ARCHWIRE_MATERIALS,
   DEFAULT_ARCHWIRES,
+  archwireCurve,
   archwireFinish,
   archwireGeometryKey,
   archwireReferenceRadius,
@@ -51,6 +52,20 @@ import {
   type ArchwireSelection,
 } from "./archwire";
 import ArchwireSettings from "./ArchwireSettings";
+import {
+  NO_LIGATURES,
+  O_TIE_COLOURS,
+  O_TIE_FDIS,
+  buildOTieGeometry,
+  findOTieWireCrossings,
+  oTieCrossingPlanes,
+  oTieGeometryKey,
+  oTieWireSection,
+  type LigatureAssignments,
+  type OTieColour,
+  type OTieFamily,
+} from "./oTies";
+import OTieSettings from "./OTieSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -89,6 +104,8 @@ type Props = {
   onToggleLayer?: (layer: ViewerLayer) => void; // Shows the compact layer toggles
   archwires?: ArchwireSelection; // Per-arch wire material and nominal size; default .016 NiTi
   onArchwireChange?: (next: ArchwireSelection) => void; // Shows the wire settings
+  ligatures?: LigatureAssignments; // Per-FDI O-ties on twin brackets; default none
+  onLigaturesChange?: (next: LigatureAssignments) => void; // Shows the O-tie settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -632,6 +649,19 @@ function projectLandmarkSurface(
   return hits[0]?.point?.clone() || null;
 }
 
+// An O-tie in its twin bracket's own frame: the mesh takes the bracket's live
+// matrix, and its shape follows where the wire crosses the bracket's mesial and
+// distal tie planes. Shape and crossings are re-read only when the wire path
+// or the bracket's pose changes; an unassigned tie holds no geometry.
+type PlacedTie = {
+  mesh: Mesh;
+  family: OTieFamily;
+  mirrored: boolean;
+  planes: { plus: number; minus: number };
+  key: string; // geometry key of the current shape, "" when released
+  pathKey: string; // wire path the crossings were read from
+  pose: Matrix4; // bracket matrix the crossings were read with
+};
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -642,6 +672,7 @@ type PlacedAppliance = {
   slotWorld: Vector3;
   slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
   restSlot: Vector3; // slot anchor with the tooth at its original position
+  tie: PlacedTie | null; // twin brackets only; molar tubes take no O-tie
 };
 type ApplianceSetup = {
   group: Group;
@@ -651,8 +682,19 @@ type ApplianceSetup = {
   wireMaterials: Record<GingivaArch, MeshStandardMaterial>;
   wireReference: Record<GingivaArch, number>;
   applianceMaterial: MeshStandardMaterial;
+  // One shared material per O-tie colour, made on first use.
+  tieMaterials: Map<OTieColour, MeshStandardMaterial>;
   diagnosticError: string | null;
 };
+
+function releaseTie(tie: PlacedTie) {
+  tie.mesh.visible = false;
+  if (!tie.key) return;
+  tie.mesh.geometry.dispose();
+  tie.mesh.geometry = new BufferGeometry();
+  tie.key = "";
+  tie.pathKey = "";
+}
 
 function makeWire(): Mesh {
   const mesh = new Mesh(new BufferGeometry(), new MeshStandardMaterial(ARCHWIRE_MATERIALS.niti.finish));
@@ -673,13 +715,14 @@ function byArchSequence(arch: GingivaArch) {
 }
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, wireSpecs, researchModel, frameManifest, onDiagnostic,
+  model, fit, brackets, archwire, wireSpecs, ligatures, researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
   brackets: boolean;
   archwire: boolean;
   wireSpecs: ArchwireSelection;
+  ligatures: LigatureAssignments;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -919,10 +962,27 @@ function ApplianceIllustration({
       object.matrix.copy(world);
       object.matrixWorldNeedsUpdate = true;
       group.add(object);
+      let tie: PlacedTie | null = null;
+      if (family !== "molar") {
+        // Hidden until assigned; never picked, so tooth selection and the
+        // transform gizmo are unaffected.
+        const mesh = new Mesh(new BufferGeometry(), applianceMaterial);
+        mesh.name = "BM_OTie_" + id;
+        mesh.visible = false;
+        mesh.matrixAutoUpdate = false;
+        mesh.raycast = () => {};
+        group.add(mesh);
+        const mirrored = sourceKey.endsWith("Left");
+        tie = {
+          mesh, family, mirrored, planes: oTieCrossingPlanes(family, mirrored),
+          key: "", pathKey: "", pose: new Matrix4(),
+        };
+      }
       appliances.push({
         id, arch, tooth, model: object, toothRelative, slotLocal,
         slotWorld: new Vector3(), slotAxis: new Vector3(),
         restSlot: slotLocal.clone().applyMatrix4(world),
+        tie,
       });
     }
     // Each arch's nominal .016 gauge comes from its original arrangement and
@@ -936,7 +996,10 @@ function ApplianceIllustration({
       upper: wires.upper.material as MeshStandardMaterial,
       lower: wires.lower.material as MeshStandardMaterial,
     };
-    return { group, appliances, wires, wireMaterials, wireReference, applianceMaterial, diagnosticError };
+    return {
+      group, appliances, wires, wireMaterials, wireReference, applianceMaterial,
+      tieMaterials: new Map(), diagnosticError,
+    };
   }, [model, library, researchModel, frameManifest]);
 
   useEffect(() => () => {
@@ -945,12 +1008,25 @@ function ApplianceIllustration({
       setup.wires[arch].geometry.dispose();
       setup.wireMaterials[arch].dispose();
     }
+    setup.appliances.forEach((item) => item.tie?.mesh.geometry.dispose());
+    setup.tieMaterials.forEach((material) => material.dispose());
     setup.applianceMaterial.dispose();
   }, [setup]);
 
   useEffect(() => {
     onDiagnostic?.(setup?.diagnosticError || null);
   }, [onDiagnostic, setup]);
+
+  const tieMaterial = (colour: OTieColour) => {
+    let material = setup!.tieMaterials.get(colour);
+    if (!material) {
+      material = new MeshStandardMaterial(O_TIE_COLOURS[colour].finish);
+      setup!.tieMaterials.set(colour, material);
+    }
+    return material;
+  };
+  const toLocal = useMemo(() => new Matrix4(), []);
+  const column = useMemo(() => new Vector3(), []);
 
   useFrame(() => {
     if (!setup) return;
@@ -959,6 +1035,11 @@ function ApplianceIllustration({
     for (const attachment of setup.appliances) {
       const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
       attachment.model.visible = brackets && visible;
+      // A tie is shown below, with its bracket, once its shape follows the wire.
+      if (attachment.tie) {
+        if (ligatures[attachment.id]) attachment.tie.mesh.visible = false;
+        else releaseTie(attachment.tie);
+      }
       if (!visible) continue;
       attachment.model.matrix.multiplyMatrices(attachment.tooth.matrixWorld, attachment.toothRelative);
       attachment.model.matrixWorldNeedsUpdate = true;
@@ -975,15 +1056,48 @@ function ApplianceIllustration({
       if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);
       const ordered = slotRows[arch].sort(byArchSequence(arch));
       wire.visible = archwire && ordered.length >= 2;
-      if (!wire.visible) continue;
       const points = ordered.map((item) => item.slotWorld);
       const axes = ordered.map((item) => item.slotAxis);
       const key = archwireGeometryKey(section, points, axes);
-      if (wire.userData.pathKey === key) continue;
-      wire.userData.pathKey = key;
-      const next = buildArchwireGeometry(points, axes, section);
-      wire.geometry.dispose();
-      wire.geometry = next;
+      if (wire.visible && wire.userData.pathKey !== key) {
+        wire.userData.pathKey = key;
+        const next = buildArchwireGeometry(points, axes, section);
+        wire.geometry.dispose();
+        wire.geometry = next;
+      }
+
+      // O-ties read the same wire path whether the wire is shown or hidden, so
+      // hiding the wire leaves each elastic exactly where it was.
+      let curve: ReturnType<typeof archwireCurve> | null | undefined;
+      ordered.forEach((item, index) => {
+        const tie = item.tie;
+        const ligature = tie && ligatures[item.id];
+        if (!tie || !ligature) return;
+        tie.mesh.matrix.copy(item.model.matrix);
+        tie.mesh.matrixWorldNeedsUpdate = true;
+        tie.mesh.material = tieMaterial(ligature.colour);
+        tie.mesh.visible = brackets;
+        if (tie.key && tie.pathKey === key && tie.pose.equals(item.model.matrix)) return;
+        if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(points) : null;
+        toLocal.copy(item.model.matrix).invert();
+        const local = oTieWireSection(section, column.setFromMatrixColumn(item.model.matrix, 0).length());
+        const at = curve
+          ? findOTieWireCrossings(curve, index, ordered.length, toLocal, tie.planes)
+          : { plus: null, minus: null };
+        const crossings = {
+          plus: at.plus && { ...at.plus, ...local },
+          minus: at.minus && { ...at.minus, ...local },
+        };
+        const geometryKey = oTieGeometryKey(tie.family, tie.mirrored, crossings);
+        if (geometryKey !== tie.key) {
+          const next = buildOTieGeometry(tie.family, tie.mirrored, crossings);
+          tie.mesh.geometry.dispose();
+          tie.mesh.geometry = next;
+          tie.key = geometryKey;
+        }
+        tie.pathKey = key;
+        tie.pose.copy(item.model.matrix);
+      });
     }
   });
 
@@ -1256,6 +1370,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     readOnly = false, showGingiva = true, showBrackets = false, showArchwire = false,
     modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, naturalAppearance = false,
     onToggleLayer, archwires = DEFAULT_ARCHWIRES, onArchwireChange,
+    ligatures = NO_LIGATURES, onLigaturesChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1474,6 +1589,20 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const selectedToothFdi = selected
       ? fdiForToothId(String(selected.userData.structureId || selected.name || "")) : null;
 
+    // Teeth an O-tie scope can address: present twin-bracketed teeth, in FDI order.
+    const modelFdis = useMemo(() => {
+      const fdis = new Set<string>();
+      model?.traverse((object) => {
+        const fdi = isTooth(object) ? fdiForToothId(String(object.userData.structureId || object.name || "")) : null;
+        if (fdi) fdis.add(fdi);
+      });
+      return fdis;
+    }, [model]);
+    const bracketedFdis = useMemo(
+      () => O_TIE_FDIS.filter((fdi) => modelFdis.has(fdi) && !photoFit?.absent.includes(fdi)),
+      [modelFdis, photoFit],
+    );
+
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
     }, [onSelectionChange, selectedLabel]);
@@ -1570,6 +1699,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <ApplianceIllustration
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
+                ligatures={ligatures}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -1620,6 +1750,10 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     </button>
                   ))}
                   {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} />}
+                  {onLigaturesChange && (
+                    <OTieSettings value={ligatures} onChange={onLigaturesChange}
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} />
+                  )}
                 </div>
               )}
               {gingivaNotice && (

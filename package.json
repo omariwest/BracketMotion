@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate:v1": "node scripts/validate-v1.mjs",
     "test:gingiva": "node --test scripts/test-research-gingiva.mjs",
-    "test:archwire": "node --test scripts/test-archwire.mjs"
+    "test:archwire": "node --test scripts/test-archwire.mjs",
+    "test:o-ties": "node --test scripts/test-o-ties.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

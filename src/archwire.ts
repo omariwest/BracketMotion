@@ -118,10 +118,15 @@ export function archwireGeometryKey(section: WireSection, anchors: Vector3[], sl
 }
 
 // The approved centreline: a centripetal Catmull-Rom curve through the slot
-// and lumen anchors in anatomical order. slotAxes are each appliance's slot
-// height direction (local Y), used only by rectangular sections.
+// and lumen anchors in anatomical order. Ligatures read the same curve.
+export function archwireCurve(points: Vector3[]): CatmullRomCurve3 {
+  return new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal");
+}
+
+// slotAxes are each appliance's slot height direction (local Y), used only by
+// rectangular sections.
 export function buildArchwireGeometry(points: Vector3[], slotAxes: Vector3[], section: WireSection): BufferGeometry {
-  const curve = new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal");
+  const curve = archwireCurve(points);
   if (section.kind === "round") {
     return new TubeGeometry(curve, Math.max(40, points.length * 12), section.radius, 12, false);
   }
