@@ -15,7 +15,7 @@ Use the latest `BracketMotion-Current-State.md` on `main` for the execution mand
 
 ## Working method
 
-- Work on one small bounded task at a time.
+- Work on one bounded assignment at a time. Complete its internal milestones and self-review before one founder review at the end.
 - Do not broaden scope because another improvement looks convenient.
 - Prefer the smallest clean change that solves the assigned problem.
 - Edit the existing responsible implementation in place; do not hide broken code with overrides.
@@ -26,7 +26,7 @@ Use the latest `BracketMotion-Current-State.md` on `main` for the execution mand
 
 ## Parallel-worker safety
 
-- The lead assistant assigns one implementation owner. Codex is the default engineer, Claude Code handles independent planning and review, and Antigravity handles visual QA. A handoff must name the new owner and scope.
+- The lead assistant assigns one implementation owner. Claude Code Opus is the primary implementation engineer. Codex is available for bounded engineering or independent review and Antigravity for focused visual QA. A handoff must name the new owner and scope.
 - Workers may run in parallel only when their tasks and files do not overlap.
 - Prefer an isolated branch/worktree for each worker task.
 - Never have two workers edit the same source file, Blender source, or exported asset concurrently.

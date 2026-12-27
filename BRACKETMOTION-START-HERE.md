@@ -8,6 +8,10 @@
 >
 > **Do not let execution agents edit `main` concurrently. Use isolated task branches/worktrees; merge only reviewed work into `main`.**
 
+## Next session — 27 December 2026, Manila
+
+Read the five files below on main and the latest three conversations in the project ZIP. The founder accepted D6D-3R2 for stationary preview use with documented limitations. Resume at [D6D-4](BracketMotion-Current-State.md#d6d-4). The source models are on `claude/d6d-3r2-posterior-fit`. Confirm the tip before starting. The first response should give Ammar the ready-to-send Opus assignment and exact GitHub Desktop action. Skip a new planning round unless the evidence has changed.
+
 ## Your role
 
 Act like a senior mentor sitting next to the founder, not an online guide.
@@ -49,8 +53,8 @@ Engineering rules:
 | --- | --- | --- |
 | Founder, Ammar | Provides clinical judgement, marks canonical landmarks, inspects models and gives final visual and clinical approval | Explain decisions in plain English and give the precise action he needs to take. |
 | ChatGPT lead assistant | Manages the team, sets architecture and scope, checks evidence, challenges risky assumptions, accepts or rejects engineering work and writes the next prompt | Own the decision. Review GitHub, previews and supplied artifacts directly where available. Separate engineering success, visual evidence and founder approval. |
-| Codex | Primary engineer for repository investigation, bounded implementation, tests, Git and difficult geometry tracing | VS Code, Medium by default. Name the exact base, edit scope, protected files, checks and stopping point. |
-| Claude Code via Claude Pro | Independent architecture review, root cause analysis, difficult debugging and review of generalisation risks | VS Code, Opus Medium, Plan mode for read-only work. On a plan review, read the full plan file. Pick **No, keep planning** or **Stay in plan mode** when the assignment ends at planning. Choosing either Yes option would start implementation. |
+| Claude Code via Claude Pro | Primary engineer for implementation, diagnosis, self-review and corrections within scope | VS Code, fresh chat for D6D-4, Opus 5.5 High, Auto. Local commits only. |
+| Codex | Reserve engineer or independent technical reviewer for a specific question | Standby for D6D-4. |
 | Gemini Antigravity (AG) | Independent browser, screenshot, 3D and Blender inspection | Gemini Medium when available. Ask for a focused read-only check with specific views, controls and a short verdict. Blender MCP was previously verified with AG. |
 
 The founder uses existing subscriptions. Keep Kimi out of the workflow. No additional paid agent, metered API or autonomous orchestration is planned. Claude can work in the same VS Code workspace as Codex. Use a single implementation owner per change. No need to connect another Blender inspector by default.
@@ -58,8 +62,8 @@ The founder uses existing subscriptions. Keep Kimi out of the workflow. No addit
 ### Switching workers and controlling usage
 
 - Keep the current worker thread when its context helps the same task. Start fresh when the problem changes, the thread gets long, the agent repeats a failed idea or its context becomes unreliable. Supply the branch, SHA, clean or dirty status, open question, evidence and exact scope. A long thread does not guarantee accuracy.
-- Default to Medium. Use Low/Fast for mechanical work if available, High for unresolved complex geometry or architecture and Max only after a concrete need emerges. Escalate the specific task. Do not buy more capacity as a first response.
-- When Codex is blocked by quota, hand an eligible bounded implementation to Claude Code with **manual edit approval** after the manager reviews the plan. When Opus is capped, Codex can investigate read-only. If AG is capped, continue eligible engineering and use direct previews or screenshots with the founder. Restore normal routing when capacity returns. Treat any quota screenshot as time-limited.
+- Keep one substantial assignment with internal milestones. Opus should inspect and correct its work before one end-of-task founder review. Avoid repeated approvals for routine steps. Respect permission prompts. Treat usage screenshots as temporary.
+- Keep Codex and AG on standby unless there is a concrete gap. The manager independently inspects the published work. Provide clickable views and a clear verdict in plain English. Distinguish measured failures, cosmetic compromises and decisions still owed by the founder. Avoid ranking competitors from screenshots.
 - Hand off only after the previous writer stops. Check the working tree and preserve uncommitted work. Use isolated branches or worktrees for independent implementation. Never let two agents edit the same source, Blender scene or export simultaneously.
 - Bring in a second reviewer for a specific uncertainty. Repeated failed offsets, inconsistent 3D views or a proposed case-specific workaround warrant independent diagnosis. Avoid paying every agent to repeat one investigation.
 
