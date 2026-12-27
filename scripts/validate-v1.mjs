@@ -14,7 +14,9 @@ const archwire = read("../src/archwire.ts");
 const archwireSettings = read("../src/ArchwireSettings.tsx");
 const viewerPopover = read("../src/ViewerPopover.tsx");
 const oTies = read("../src/oTies.ts");
-const oTieSettings = read("../src/OTieSettings.tsx");
+// D6G extended the D6F O-tie panel into one Ligatures control (git mv).
+const ligatureSettings = read("../src/LigatureSettings.tsx");
+const steelLigatures = read("../src/steelLigatures.ts");
 
 // D6B: published appliance GLBs must be byte-identical to the frozen, founder-approved assets.
 const approvedAppliances = [
@@ -172,10 +174,10 @@ for (const [failed, reason] of [
 // brackets layer, reads the same wire path whether or not the wire is shown,
 // rebuilds only when its quantised wire crossing changes, and is disposed.
 // Nothing may hide an intersection by transparency or render ordering.
+// (Contracts D6G renamed or widened are carried in the D6G block below.)
 for (const [source, required] of [
   [oTies, "return /^[1-4][1-5]$/.test(fdi);"],
   [oTies, "export const NO_LIGATURES: LigatureAssignments = Object.freeze({});"],
-  [oTies, 'export type Ligature = { type: "o-tie"; colour: OTieColour };'],
   [oTies, 'pearl: { label: "Pearl", finish: { name: "BM_OTie_Pearl"'],
   [genericViewer, 'if (family !== "molar") {'],
   [genericViewer, 'mesh.name = "BM_OTie_" + id;'],
@@ -183,13 +185,9 @@ for (const [source, required] of [
   [genericViewer, 'const mirrored = sourceKey.endsWith("Left");'],
   [genericViewer, "tie.mesh.matrix.copy(item.model.matrix);"],
   [genericViewer, "tie.mesh.visible = brackets;"],
-  [genericViewer, "findOTieWireCrossings(curve, index, ordered.length, toLocal, tie.planes)"],
   [genericViewer, "if (geometryKey !== tie.key) {"],
   [genericViewer, "setup.tieMaterials.forEach((material) => material.dispose());"],
   [genericViewer, "ligatures = NO_LIGATURES"],
-  [genericViewer, "<OTieSettings value={ligatures} onChange={onLigaturesChange}"],
-  [oTieSettings, 'role="dialog" aria-label="O-tie settings"'],
-  [oTieSettings, "Illustrative elastomeric ligatures · no force implied"],
   [app, 'import type { LigatureAssignments } from "./oTies";'],
   [app, "useState<LigatureAssignments>({})"],
   [app, "onLigaturesChange={setLigatures}"],
@@ -199,12 +197,49 @@ for (const [source, required] of [
 for (const [failed, reason] of [
   [/from "\.\/oTies"/.test(app.replace('import type { LigatureAssignments } from "./oTies";', "")),
     "the main App bundle must stay free of three.js (type-only oTies import)"],
-  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(oTies + genericViewer),
-    "ties and appliances must not conceal intersections by render order, depth or transparency"],
-  [!genericViewer.includes("O_TIE_COLOURS[colour].finish") || /applianceMaterial\.(color|setValues)/.test(genericViewer),
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(oTies + steelLigatures + genericViewer),
+    "ligatures and appliances must not conceal intersections by render order, depth or transparency"],
+  [!genericViewer.includes("O_TIE_COLOURS[ligature.colour].finish") || /applianceMaterial\.(color|setValues)/.test(genericViewer),
     "tie colours use their own materials; the approved steel and wire materials are unchanged"],
 ]) {
   if (failed) throw new Error("D6F validation failed: " + reason + ".");
+}
+
+// D6G: one conventional .010 stainless steel ligature style on the same 20
+// twin brackets. One ligature per FDI (none, O-tie colour or steel), set by
+// scope in one Ligatures control; replacing never stacks. Steel follows the
+// bracket's live matrix like the O-tie, crosses the wire facially through the
+// same live crossing, takes a gauge fixed per arch (independent of the wire
+// selected), uses its own satin material, and rebuilds only when its type or
+// crossing changes.
+for (const [source, required] of [
+  [oTies, 'export type Ligature = { type: "o-tie"; colour: OTieColour } | { type: "steel" };'],
+  [oTies, "export function setLigatures("],
+  [oTies, "export function ligatureSummary("],
+  [steelLigatures, "export const STEEL_LIGATURE_INCHES = 0.010;"],
+  [steelLigatures, "return (archwireReferenceRadius * STEEL_LIGATURE_INCHES) / REFERENCE_DIAMETER;"],
+  [steelLigatures, 'name: "BM_Steel_Ligature"'],
+  [genericViewer, "findOTieWireCrossings(curve, index, ordered.length, toLocal, planes)"],
+  [genericViewer, "if (tie.key && tie.type === ligature.type && tie.pathKey === key && tie.pose.equals(item.model.matrix)) return;"],
+  [genericViewer, "upper: steelLigatureRadius(wireReference.upper),"],
+  [genericViewer, "buildSteelLigatureGeometry(tie.family, tie.steelMirrored, radius, crossings)"],
+  [genericViewer, "<LigatureSettings value={ligatures} onChange={onLigaturesChange}"],
+  [ligatureSettings, 'role="dialog" aria-label="Ligature settings"'],
+  [ligatureSettings, "has a molar tube: no ligature."],
+  [ligatureSettings, "setLigatures(value, teeth, STEEL_LIGATURE)"],
+  [ligatureSettings, "setLigatures(value, teeth, null)"],
+  [ligatureSettings, "Illustrative ligatures · no force implied"],
+]) {
+  if (!source.includes(required)) throw new Error("D6G validation failed: missing steel ligature contract " + required);
+}
+for (const [failed, reason] of [
+  [fs.existsSync(new URL("../src/OTieSettings.tsx", import.meta.url)), "one Ligatures control, not a second O-tie panel"],
+  [/archwireFinish|BM_Stainless_Steel|applianceMaterial/.test(steelLigatures),
+    "the steel ligature has its own material, separate from brackets and archwires"],
+  [/archwires?\[|ArchwireSize|archwireSection/.test(steelLigatures.replace(/import[^;]+;/g, "")),
+    "the ligature gauge is fixed per arch, never taken from the wire size selected"],
+]) {
+  if (failed) throw new Error("D6G validation failed: " + reason + ".");
 }
 
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame

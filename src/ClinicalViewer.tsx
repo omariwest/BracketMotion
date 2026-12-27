@@ -53,19 +53,27 @@ import {
 } from "./archwire";
 import ArchwireSettings from "./ArchwireSettings";
 import {
+  LIGATURE_FDIS,
   NO_LIGATURES,
   O_TIE_COLOURS,
-  O_TIE_FDIS,
   buildOTieGeometry,
   findOTieWireCrossings,
   oTieCrossingPlanes,
   oTieGeometryKey,
   oTieWireSection,
+  type Ligature,
   type LigatureAssignments,
   type OTieColour,
   type OTieFamily,
 } from "./oTies";
-import OTieSettings from "./OTieSettings";
+import {
+  STEEL_LIGATURE_FINISH,
+  buildSteelLigatureGeometry,
+  steelCrossingPlanes,
+  steelLigatureGeometryKey,
+  steelLigatureRadius,
+} from "./steelLigatures";
+import LigatureSettings from "./LigatureSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -104,8 +112,8 @@ type Props = {
   onToggleLayer?: (layer: ViewerLayer) => void; // Shows the compact layer toggles
   archwires?: ArchwireSelection; // Per-arch wire material and nominal size; default .016 NiTi
   onArchwireChange?: (next: ArchwireSelection) => void; // Shows the wire settings
-  ligatures?: LigatureAssignments; // Per-FDI O-ties on twin brackets; default none
-  onLigaturesChange?: (next: LigatureAssignments) => void; // Shows the O-tie settings
+  ligatures?: LigatureAssignments; // Per-FDI O-tie or steel ligature on twin brackets; default none
+  onLigaturesChange?: (next: LigatureAssignments) => void; // Shows the ligature settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -649,15 +657,19 @@ function projectLandmarkSurface(
   return hits[0]?.point?.clone() || null;
 }
 
-// An O-tie in its twin bracket's own frame: the mesh takes the bracket's live
-// matrix, and its shape follows where the wire crosses the bracket's mesial and
-// distal tie planes. Shape and crossings are re-read only when the wire path
-// or the bracket's pose changes; an unassigned tie holds no geometry.
+// The ligature (O-tie or steel) of one twin bracket, in the bracket's own
+// frame: one mesh per bracket, so two ligatures can never stack. It takes the
+// bracket's live matrix, and its shape follows where the wire crosses the
+// bracket's mesial and distal planes. Shape and crossings are re-read only when
+// the ligature type, the wire path or the bracket's pose changes; an
+// unassigned bracket holds no ligature geometry.
 type PlacedTie = {
   mesh: Mesh;
   family: OTieFamily;
-  mirrored: boolean;
+  mirrored: boolean; // left GLB variant (O-tie)
+  steelMirrored: boolean; // mesial is +X (left side of either arch): steel twist side
   planes: { plus: number; minus: number };
+  type: Ligature["type"] | null; // type the current shape was built for
   key: string; // geometry key of the current shape, "" when released
   pathKey: string; // wire path the crossings were read from
   pose: Matrix4; // bracket matrix the crossings were read with
@@ -672,7 +684,7 @@ type PlacedAppliance = {
   slotWorld: Vector3;
   slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
   restSlot: Vector3; // slot anchor with the tooth at its original position
-  tie: PlacedTie | null; // twin brackets only; molar tubes take no O-tie
+  tie: PlacedTie | null; // twin brackets only; molar tubes take no ligature
 };
 type ApplianceSetup = {
   group: Group;
@@ -681,9 +693,11 @@ type ApplianceSetup = {
   wires: Record<GingivaArch, Mesh>;
   wireMaterials: Record<GingivaArch, MeshStandardMaterial>;
   wireReference: Record<GingivaArch, number>;
+  // Nominal .010 steel ligature radius per arch, from that arch's fixed gauge.
+  ligatureRadius: Record<GingivaArch, number>;
   applianceMaterial: MeshStandardMaterial;
-  // One shared material per O-tie colour, made on first use.
-  tieMaterials: Map<OTieColour, MeshStandardMaterial>;
+  // One shared material per O-tie colour and one for steel, made on first use.
+  tieMaterials: Map<OTieColour | "steel", MeshStandardMaterial>;
   diagnosticError: string | null;
 };
 
@@ -692,6 +706,7 @@ function releaseTie(tie: PlacedTie) {
   if (!tie.key) return;
   tie.mesh.geometry.dispose();
   tie.mesh.geometry = new BufferGeometry();
+  tie.type = null;
   tie.key = "";
   tie.pathKey = "";
 }
@@ -973,9 +988,11 @@ function ApplianceIllustration({
         mesh.raycast = () => {};
         group.add(mesh);
         const mirrored = sourceKey.endsWith("Left");
+        // +X is distal on right-handed placements, so a left-handed one
+        // (including the symmetric standard twin) puts mesial at +X.
         tie = {
-          mesh, family, mirrored, planes: oTieCrossingPlanes(family, mirrored),
-          key: "", pathKey: "", pose: new Matrix4(),
+          mesh, family, mirrored, steelMirrored: !rightHand, planes: oTieCrossingPlanes(family, mirrored),
+          type: null, key: "", pathKey: "", pose: new Matrix4(),
         };
       }
       appliances.push({
@@ -992,12 +1009,16 @@ function ApplianceIllustration({
       wireReference[arch] = archwireReferenceRadius(appliances
         .filter((item) => item.arch === arch).sort(byArchSequence(arch)).map((item) => item.restSlot));
     }
+    const ligatureRadius = {
+      upper: steelLigatureRadius(wireReference.upper),
+      lower: steelLigatureRadius(wireReference.lower),
+    };
     const wireMaterials = {
       upper: wires.upper.material as MeshStandardMaterial,
       lower: wires.lower.material as MeshStandardMaterial,
     };
     return {
-      group, appliances, wires, wireMaterials, wireReference, applianceMaterial,
+      group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
       tieMaterials: new Map(), diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1017,11 +1038,13 @@ function ApplianceIllustration({
     onDiagnostic?.(setup?.diagnosticError || null);
   }, [onDiagnostic, setup]);
 
-  const tieMaterial = (colour: OTieColour) => {
-    let material = setup!.tieMaterials.get(colour);
+  const tieMaterial = (ligature: Ligature) => {
+    const name = ligature.type === "steel" ? "steel" : ligature.colour;
+    let material = setup!.tieMaterials.get(name);
     if (!material) {
-      material = new MeshStandardMaterial(O_TIE_COLOURS[colour].finish);
-      setup!.tieMaterials.set(colour, material);
+      material = new MeshStandardMaterial(ligature.type === "steel"
+        ? STEEL_LIGATURE_FINISH : O_TIE_COLOURS[ligature.colour].finish);
+      setup!.tieMaterials.set(name, material);
     }
     return material;
   };
@@ -1066,8 +1089,8 @@ function ApplianceIllustration({
         wire.geometry = next;
       }
 
-      // O-ties read the same wire path whether the wire is shown or hidden, so
-      // hiding the wire leaves each elastic exactly where it was.
+      // Ligatures read the same wire path whether the wire is shown or hidden,
+      // so hiding the wire leaves each one exactly where it was.
       let curve: ReturnType<typeof archwireCurve> | null | undefined;
       ordered.forEach((item, index) => {
         const tie = item.tie;
@@ -1075,26 +1098,37 @@ function ApplianceIllustration({
         if (!tie || !ligature) return;
         tie.mesh.matrix.copy(item.model.matrix);
         tie.mesh.matrixWorldNeedsUpdate = true;
-        tie.mesh.material = tieMaterial(ligature.colour);
+        tie.mesh.material = tieMaterial(ligature);
         tie.mesh.visible = brackets;
-        if (tie.key && tie.pathKey === key && tie.pose.equals(item.model.matrix)) return;
+        if (tie.key && tie.type === ligature.type && tie.pathKey === key && tie.pose.equals(item.model.matrix)) return;
         if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(points) : null;
         toLocal.copy(item.model.matrix).invert();
-        const local = oTieWireSection(section, column.setFromMatrixColumn(item.model.matrix, 0).length());
+        const scale = column.setFromMatrixColumn(item.model.matrix, 0).length();
+        const local = oTieWireSection(section, scale);
+        const steel = ligature.type === "steel";
+        // The steel gauge is fixed per arch in world units; in this bracket's
+        // frame it scales with the bracket.
+        const radius = setup.ligatureRadius[arch] / scale;
+        const planes = steel ? steelCrossingPlanes(tie.family, radius) : tie.planes;
         const at = curve
-          ? findOTieWireCrossings(curve, index, ordered.length, toLocal, tie.planes)
+          ? findOTieWireCrossings(curve, index, ordered.length, toLocal, planes)
           : { plus: null, minus: null };
         const crossings = {
           plus: at.plus && { ...at.plus, ...local },
           minus: at.minus && { ...at.minus, ...local },
         };
-        const geometryKey = oTieGeometryKey(tie.family, tie.mirrored, crossings);
+        const geometryKey = steel
+          ? steelLigatureGeometryKey(tie.family, tie.steelMirrored, radius, crossings)
+          : oTieGeometryKey(tie.family, tie.mirrored, crossings);
         if (geometryKey !== tie.key) {
-          const next = buildOTieGeometry(tie.family, tie.mirrored, crossings);
+          const next = steel
+            ? buildSteelLigatureGeometry(tie.family, tie.steelMirrored, radius, crossings)
+            : buildOTieGeometry(tie.family, tie.mirrored, crossings);
           tie.mesh.geometry.dispose();
           tie.mesh.geometry = next;
           tie.key = geometryKey;
         }
+        tie.type = ligature.type;
         tie.pathKey = key;
         tie.pose.copy(item.model.matrix);
       });
@@ -1589,7 +1623,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const selectedToothFdi = selected
       ? fdiForToothId(String(selected.userData.structureId || selected.name || "")) : null;
 
-    // Teeth an O-tie scope can address: present twin-bracketed teeth, in FDI order.
+    // Teeth a ligature scope can address: present twin-bracketed teeth, in FDI order.
     const modelFdis = useMemo(() => {
       const fdis = new Set<string>();
       model?.traverse((object) => {
@@ -1599,7 +1633,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       return fdis;
     }, [model]);
     const bracketedFdis = useMemo(
-      () => O_TIE_FDIS.filter((fdi) => modelFdis.has(fdi) && !photoFit?.absent.includes(fdi)),
+      () => LIGATURE_FDIS.filter((fdi) => modelFdis.has(fdi) && !photoFit?.absent.includes(fdi)),
       [modelFdis, photoFit],
     );
 
@@ -1751,7 +1785,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   ))}
                   {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} />}
                   {onLigaturesChange && (
-                    <OTieSettings value={ligatures} onChange={onLigaturesChange}
+                    <LigatureSettings value={ligatures} onChange={onLigaturesChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} />
                   )}
                 </div>

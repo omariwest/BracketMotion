@@ -3,26 +3,38 @@ import {
   DEFAULT_O_TIE_COLOUR,
   O_TIE_COLOURS,
   O_TIE_COLOUR_ORDER,
-  oTieEligible,
-  oTieScopeTeeth,
-  oTieSummary,
-  setOTies,
+  STEEL_LIGATURE,
+  ligatureEligible,
+  ligatureScopeTeeth,
+  ligatureSummary,
+  setLigatures,
   type LigatureAssignments,
+  type LigatureScope,
   type OTieColour,
-  type OTieScope,
 } from "./oTies";
 import { Choice, useViewerPopover } from "./ViewerPopover";
 
-const SCOPE_NAMES: Record<Exclude<OTieScope, "tooth">, string> = {
+const SCOPE_NAMES: Record<Exclude<LigatureScope, "tooth">, string> = {
   both: "both arches", upper: "the upper arch", lower: "the lower arch",
 };
 
-// Compact O-tie control beside the archwire settings. Choose where (both
-// arches, one arch or the tooth selected in the model), then a colour to apply
-// or Remove. Every other tooth keeps its tie and colour. A plain click on the
-// model picks a tooth and keeps the panel open; selecting a bracketed tooth
-// makes it the target.
-export default function OTieSettings({ value, onChange, bracketed, selectedFdi }: {
+// What a scope's teeth carry, in words: one type and colour, or the mixture.
+function describe(summary: ReturnType<typeof ligatureSummary>): string {
+  if (summary.steel && summary.oTies) {
+    return `${summary.steel} steel, ${summary.oTies} O-tie${summary.oTies === 1 ? "" : "s"}`;
+  }
+  if (summary.steel) return "stainless steel";
+  return summary.colours.length === 1
+    ? `${O_TIE_COLOURS[summary.colours[0]].label} O-ties` : "O-ties, mixed colours";
+}
+
+// Compact ligature control beside the archwire settings. Choose where (both
+// arches, one arch or the tooth selected in the model), then a stainless steel
+// ligature, an O-tie colour, or Remove. Each bracket carries at most one
+// ligature: applying one replaces the other, and every tooth outside the
+// scope keeps what it has. A plain click on the model picks a tooth and keeps
+// the panel open; selecting a bracketed tooth makes it the target.
+export default function LigatureSettings({ value, onChange, bracketed, selectedFdi }: {
   value: LigatureAssignments;
   onChange: (next: LigatureAssignments) => void;
   bracketed: readonly string[];
@@ -30,27 +42,35 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
-  const [scope, setScope] = useState<OTieScope>("both");
-  const selectedBracket = selectedFdi && oTieEligible(selectedFdi) && bracketed.includes(selectedFdi)
+  const [scope, setScope] = useState<LigatureScope>("both");
+  const selectedBracket = selectedFdi && ligatureEligible(selectedFdi) && bracketed.includes(selectedFdi)
     ? selectedFdi : null;
   useEffect(() => {
     if (selectedBracket) setScope("tooth");
   }, [selectedBracket]);
 
-  const teeth = oTieScopeTeeth(scope, bracketed, selectedFdi);
-  const summary = oTieSummary(value, teeth);
-  const uniform = summary.tied === summary.total && summary.colours.length === 1 ? summary.colours[0] : null;
-  const overall = oTieSummary(value, bracketed);
+  const teeth = ligatureScopeTeeth(scope, bracketed, selectedFdi);
+  const summary = ligatureSummary(value, teeth);
+  const allSteel = summary.total > 0 && summary.steel === summary.total;
+  const uniform = summary.total > 0 && summary.oTies === summary.total && summary.colours.length === 1
+    ? summary.colours[0] : null;
+  const overall = ligatureSummary(value, bracketed);
   const target = scope === "tooth" ? (selectedBracket ? `tooth ${selectedBracket}` : "the selected tooth") : SCOPE_NAMES[scope];
 
-  const status = scope === "tooth" && !selectedBracket
-    ? selectedFdi
-      ? `Tooth ${selectedFdi} has a molar tube: no O-tie.`
-      : "Select an incisor, canine or premolar in the model."
+  const toothLigature = selectedBracket ? value[selectedBracket] : undefined;
+  const status = scope === "tooth"
+    ? !selectedBracket
+      ? selectedFdi
+        ? `Tooth ${selectedFdi} has a molar tube: no ligature.`
+        : "Select an incisor, canine or premolar in the model."
+      : !toothLigature
+        ? `No ligature on tooth ${selectedBracket}.`
+        : toothLigature.type === "steel"
+          ? `Tooth ${selectedBracket} · stainless steel ligature`
+          : `Tooth ${selectedBracket} · ${O_TIE_COLOURS[toothLigature.colour].label} O-tie`
     : summary.tied === 0
-      ? `No O-ties on ${target}.`
-      : `${summary.tied} of ${summary.total} tied · ${summary.colours.length === 1
-        ? O_TIE_COLOURS[summary.colours[0]].label : "mixed colours"}`;
+      ? `No ligatures on ${target}.`
+      : `${summary.tied} of ${summary.total} tied · ${describe(summary)}`;
 
   // One tab stop for the colours; arrow keys move between them.
   const [focusColour, setFocusColour] = useState<OTieColour>(DEFAULT_O_TIE_COLOUR);
@@ -72,12 +92,13 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
         className={`clinical-viewer__ties-trigger${open ? " is-open" : ""}`}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((current) => !current)}>
-        <span className="clinical-viewer__sr-only">O-tie settings: </span>
-        O-ties
+        <span className="clinical-viewer__sr-only">Ligature settings: </span>
+        Ligatures
         {overall.tied > 0 ? (
           <>
             <span className="clinical-viewer__ties-dots" aria-hidden="true">
-              {overall.colours.slice(0, 3).map((colour) => (
+              {overall.steel > 0 && <span className="clinical-viewer__ties-dot is-steel" />}
+              {overall.colours.slice(0, overall.steel > 0 ? 2 : 3).map((colour) => (
                 <span key={colour} className={`clinical-viewer__ties-dot is-${colour}`} />
               ))}
             </span>
@@ -89,8 +110,8 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
       </button>
       {open && (
         <div className="clinical-viewer__ties-panel" id={panelId} ref={panelRef}
-          role="dialog" aria-label="O-tie settings">
-          <Choice className="clinical-viewer__ties-scope" label="Apply O-ties to"
+          role="dialog" aria-label="Ligature settings">
+          <Choice className="clinical-viewer__ties-scope" label="Apply ligatures to"
             options={[
               { value: "both", text: "Both arches" },
               { value: "upper", text: "Upper" },
@@ -99,6 +120,17 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
                 name: selectedBracket ? `Tooth ${selectedBracket}` : "Selected tooth" },
             ]}
             value={scope} onChange={setScope} />
+          <div className="clinical-viewer__ties-kind" role="group" aria-label={`Steel ligature for ${target}`}>
+            <span className="clinical-viewer__ties-heading" aria-hidden="true">Steel</span>
+            <button type="button" className={`clinical-viewer__ties-steel${allSteel ? " is-active" : ""}`}
+              aria-pressed={allSteel}
+              disabled={teeth.length === 0}
+              onClick={() => onChange(setLigatures(value, teeth, STEEL_LIGATURE))}>
+              <span className="clinical-viewer__ties-swatch is-steel" aria-hidden="true" />
+              Stainless steel
+            </button>
+          </div>
+          <span className="clinical-viewer__ties-heading" aria-hidden="true">O-tie</span>
           <div className="clinical-viewer__ties-colours" role="group" aria-label={`O-tie colour for ${target}`}>
             {O_TIE_COLOUR_ORDER.map((colour, index) => (
               <button type="button" key={colour}
@@ -107,7 +139,7 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
                 disabled={teeth.length === 0}
                 tabIndex={colour === tabColour ? 0 : -1}
                 onFocus={() => setFocusColour(colour)}
-                onClick={() => onChange(setOTies(value, teeth, colour))}
+                onClick={() => onChange(setLigatures(value, teeth, { type: "o-tie", colour }))}
                 onKeyDown={(event) => moveColour(event, index)}>
                 <span className={`clinical-viewer__ties-swatch is-${colour}`} aria-hidden="true" />
                 {O_TIE_COLOURS[colour].label}
@@ -118,11 +150,11 @@ export default function OTieSettings({ value, onChange, bracketed, selectedFdi }
             <p role="status">{status}</p>
             <button type="button" className="clinical-viewer__ties-remove"
               disabled={summary.tied === 0}
-              onClick={() => onChange(setOTies(value, teeth, null))}>
-              Remove<span className="clinical-viewer__sr-only"> O-ties from {target}</span>
+              onClick={() => onChange(setLigatures(value, teeth, null))}>
+              Remove<span className="clinical-viewer__sr-only"> ligatures from {target}</span>
             </button>
           </div>
-          <p className="clinical-viewer__wire-note">Illustrative elastomeric ligatures · no force implied</p>
+          <p className="clinical-viewer__wire-note">Illustrative ligatures · no force implied</p>
         </div>
       )}
     </span>

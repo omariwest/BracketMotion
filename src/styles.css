@@ -3132,7 +3132,7 @@ a {
   outline: 2px solid #a390e4;
   outline-offset: 2px;
 }
-/* Archwire and O-tie settings: a summary beside Wire, opening a compact
+/* Archwire and ligature settings: a summary beside Wire, opening a compact
    popover under the toolbar's right edge (never wider than the viewer). */
 .clinical-viewer__wire,
 .clinical-viewer__ties {
@@ -3226,8 +3226,9 @@ a {
   color: #6b7380;
   font-size: 0.56rem;
 }
-/* O-ties: where (scope), then a named colour to apply, or Remove. The active
-   colour is marked by border, fill and a check, not by colour alone. */
+/* Ligatures: where (scope), then stainless steel or a named O-tie colour to
+   apply, or Remove. The active choice is marked by border, fill and a check,
+   not by colour alone. */
 .clinical-viewer__ties-dots {
   display: inline-flex;
 }
@@ -3249,6 +3250,25 @@ a {
   padding-inline: 4px;
   white-space: nowrap;
 }
+.clinical-viewer__ties-kind {
+  display: grid;
+  gap: 4px;
+}
+.clinical-viewer__ties-heading {
+  margin-bottom: -6px;
+  color: #6b7380;
+  font-size: 0.56rem;
+  font-weight: 700;
+}
+.clinical-viewer__ties-kind .clinical-viewer__ties-heading {
+  margin-bottom: 0;
+}
+.clinical-viewer__toolbar .clinical-viewer__ties-steel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 .clinical-viewer__ties-colours {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -3265,7 +3285,8 @@ a {
   font-size: 0.56rem;
   line-height: 1.1;
 }
-.clinical-viewer__toolbar .clinical-viewer__ties-colours button.is-active::after {
+.clinical-viewer__toolbar .clinical-viewer__ties-colours button.is-active::after,
+.clinical-viewer__toolbar .clinical-viewer__ties-steel.is-active::after {
   position: absolute;
   top: 2px;
   right: 4px;
@@ -3292,6 +3313,9 @@ a {
 .clinical-viewer__ties-swatch.is-pink, .clinical-viewer__ties-dot.is-pink { background: #dc7aa2; }
 .clinical-viewer__ties-swatch.is-red, .clinical-viewer__ties-dot.is-red { background: #b8303a; }
 .clinical-viewer__ties-swatch.is-black, .clinical-viewer__ties-dot.is-black { background: #2a2b2e; }
+.clinical-viewer__ties-swatch.is-steel, .clinical-viewer__ties-dot.is-steel {
+  background: linear-gradient(135deg, #8d949c 0%, #e3e7eb 45%, #9aa1a9 100%);
+}
 .clinical-viewer__ties-foot {
   display: flex;
   align-items: center;

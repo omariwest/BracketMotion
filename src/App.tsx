@@ -4111,7 +4111,8 @@ function ApplianceQuickPreview() {
   });
   // Session-local clinician choice, one per arch; unset is the viewer's .016 NiTi default.
   const [archwires, setArchwires] = useState<ArchwireSelection>();
-  // Session-local O-ties, one per bracketed FDI of this page's case; none by default.
+  // Session-local ligatures (an O-tie colour or stainless steel), one per
+  // bracketed FDI of this page's case; none by default.
   const [ligatures, setLigatures] = useState<LigatureAssignments>({});
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";

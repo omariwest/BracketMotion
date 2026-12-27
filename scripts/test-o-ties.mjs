@@ -7,23 +7,31 @@ import { CatmullRomCurve3, Matrix4, Quaternion, Vector3 } from "three";
 import { ARCHWIRE_SIZE_ORDER, archwireCurve, archwireSection } from "../src/archwire.ts";
 import {
   DEFAULT_O_TIE_COLOUR,
+  LIGATURE_FDIS as O_TIE_FDIS,
   NO_LIGATURES,
   O_TIE_ANCHOR_Z,
   O_TIE_COLOURS,
   O_TIE_COLOUR_ORDER,
-  O_TIE_FDIS,
   O_TIE_PATHS,
   O_TIE_SECTION,
   buildOTieGeometry,
   findOTieWireCrossings,
+  ligatureEligible as oTieEligible,
+  ligatureScopeTeeth as oTieScopeTeeth,
+  ligatureSummary,
   oTieCrossingPlanes,
-  oTieEligible,
   oTieGeometryKey,
-  oTieScopeTeeth,
-  oTieSummary,
   oTieWireSection,
-  setOTies,
+  setLigatures,
 } from "../src/oTies.ts";
+
+// D6G generalised the assignments to O-ties and steel ligatures; the O-tie
+// flows below are unchanged and use the shared functions.
+const setOTies = (current, teeth, colour) => setLigatures(current, teeth, colour ? { type: "o-tie", colour } : null);
+const oTieSummary = (assignments, teeth) => {
+  const { tied, total, colours } = ligatureSummary(assignments, teeth);
+  return { tied, total, colours };
+};
 
 const UPPER = ["15", "14", "13", "12", "11", "21", "22", "23", "24", "25"];
 const LOWER = ["45", "44", "43", "42", "41", "31", "32", "33", "34", "35"];

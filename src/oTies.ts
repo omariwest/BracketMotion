@@ -2,6 +2,8 @@
 // bracket, seated in the tie-wing undercuts and passing facial to the archwire
 // mesially and distally. Illustrative only: physical units are unverified and
 // nothing here implies ligation force, friction, fit or elastic tension.
+// This module also holds the per-bracket ligature assignments shared with the
+// D6G stainless steel ligature (geometry in src/steelLigatures.ts).
 import {
   BufferGeometry,
   CatmullRomCurve3,
@@ -12,9 +14,10 @@ import {
 
 export type OTieColour = "pearl" | "silver" | "blue" | "teal" | "purple" | "pink" | "red" | "black";
 
-// One ligature per eligible FDI. The shape leaves room for other ligature
-// types later; only the elastomeric O-tie exists today.
-export type Ligature = { type: "o-tie"; colour: OTieColour };
+// At most one ligature per eligible FDI: an elastomeric O-tie in a colour, or
+// one conventional individual stainless steel ligature. Never both.
+export type Ligature = { type: "o-tie"; colour: OTieColour } | { type: "steel" };
+export const STEEL_LIGATURE: Ligature = Object.freeze({ type: "steel" });
 export type LigatureAssignments = Readonly<Partial<Record<string, Ligature>>>;
 export const NO_LIGATURES: LigatureAssignments = Object.freeze({});
 
@@ -38,52 +41,61 @@ export const O_TIE_COLOURS: Record<OTieColour, {
 export const O_TIE_COLOUR_ORDER: OTieColour[] = ["pearl", "silver", "blue", "teal", "purple", "pink", "red", "black"];
 export const DEFAULT_O_TIE_COLOUR: OTieColour = "pearl";
 
-// Incisor, canine and premolar twin brackets. Molar tubes take no O-tie.
-export function oTieEligible(fdi: string): boolean {
+// Incisor, canine and premolar twin brackets. Molar tubes take no ligature.
+export function ligatureEligible(fdi: string): boolean {
   return /^[1-4][1-5]$/.test(fdi);
 }
-export const O_TIE_FDIS = ["1", "2", "3", "4"].flatMap((quadrant) =>
+export const LIGATURE_FDIS = ["1", "2", "3", "4"].flatMap((quadrant) =>
   ["1", "2", "3", "4", "5"].map((digit) => quadrant + digit));
 
-export type OTieScope = "both" | "upper" | "lower" | "tooth";
+export type LigatureScope = "both" | "upper" | "lower" | "tooth";
 
 // The bracketed teeth a scope addresses. A tooth scope addresses nothing
 // unless the selected tooth carries an eligible bracket.
-export function oTieScopeTeeth(scope: OTieScope, bracketed: readonly string[], selectedFdi: string | null): string[] {
-  if (scope === "tooth") return selectedFdi && oTieEligible(selectedFdi) && bracketed.includes(selectedFdi) ? [selectedFdi] : [];
-  return bracketed.filter((fdi) => oTieEligible(fdi) &&
+export function ligatureScopeTeeth(scope: LigatureScope, bracketed: readonly string[], selectedFdi: string | null): string[] {
+  if (scope === "tooth") return selectedFdi && ligatureEligible(selectedFdi) && bracketed.includes(selectedFdi) ? [selectedFdi] : [];
+  return bracketed.filter((fdi) => ligatureEligible(fdi) &&
     (scope === "both" || (scope === "upper") === (fdi[0] === "1" || fdi[0] === "2")));
 }
 
-// Applies one colour to (or with null removes) the ties of the given teeth.
-// Every other assignment is kept as it was; an unchanged result is returned
-// as the same object.
-export function setOTies(current: LigatureAssignments, teeth: readonly string[], colour: OTieColour | null): LigatureAssignments {
+const sameLigature = (a: Ligature | undefined, b: Ligature) =>
+  a?.type === b.type && (a.type === "steel" || (b.type === "o-tie" && a.colour === b.colour));
+
+// Puts one ligature on (or with null removes the ligature from) each of the
+// given teeth, replacing whatever type was there. Every other assignment is
+// kept as it was; an unchanged result is returned as the same object.
+export function setLigatures(current: LigatureAssignments, teeth: readonly string[], ligature: Ligature | null): LigatureAssignments {
   const next: Partial<Record<string, Ligature>> = { ...current };
   let changed = false;
   for (const fdi of teeth) {
-    if (!oTieEligible(fdi)) continue;
-    if (colour === null) {
+    if (!ligatureEligible(fdi)) continue;
+    if (ligature === null) {
       if (next[fdi]) { delete next[fdi]; changed = true; }
-    } else if (next[fdi]?.colour !== colour) {
-      next[fdi] = { type: "o-tie", colour };
+    } else if (!sameLigature(next[fdi], ligature)) {
+      next[fdi] = ligature.type === "steel" ? STEEL_LIGATURE : { type: "o-tie", colour: ligature.colour };
       changed = true;
     }
   }
   return changed ? next : current;
 }
 
-// The colours present on a set of teeth, and how many carry a tie.
-export function oTieSummary(assignments: LigatureAssignments, teeth: readonly string[]) {
+// What a set of teeth carries: how many are tied, how many with steel, and the
+// O-tie colours present (palette order).
+export function ligatureSummary(assignments: LigatureAssignments, teeth: readonly string[]) {
   const colours = new Set<OTieColour>();
   let tied = 0;
+  let steel = 0;
   for (const fdi of teeth) {
-    const tie = assignments[fdi];
-    if (!tie) continue;
+    const ligature = assignments[fdi];
+    if (!ligature) continue;
     tied += 1;
-    colours.add(tie.colour);
+    if (ligature.type === "steel") steel += 1;
+    else colours.add(ligature.colour);
   }
-  return { tied, total: teeth.length, colours: O_TIE_COLOUR_ORDER.filter((colour) => colours.has(colour)) };
+  return {
+    tied, total: teeth.length, steel, oTies: tied - steel,
+    colours: O_TIE_COLOUR_ORDER.filter((colour) => colours.has(colour)),
+  };
 }
 
 // ---------------------------------------------------------------------------
@@ -222,7 +234,7 @@ export function oTieGeometryKey(family: OTieFamily, mirrored: boolean, crossings
   return `${family}${mirrored ? "L" : "R"}|${side(crossings.plus)}|${side(crossings.minus)}`;
 }
 
-type YZ = [number, number];
+export type YZ = [number, number];
 
 // The elastic's path over one wire crossing, in the plane of a mesial or distal
 // run: the taut, facial side of the convex hull of the run's two ends and the
@@ -233,14 +245,16 @@ type YZ = [number, number];
 // plane) at the plane and at either face of the run.
 const RUN_REACH = O_TIE_SECTION.side.width + CONTACT_GAP;
 
-function wireFootprint(wire: OTieWireCrossing, clearance: number): YZ[] {
+// Shared with the steel ligature (src/steelLigatures.ts), which passes its own
+// wire thickness as the reach.
+export function wireFootprint(wire: OTieWireCrossing, clearance: number, reach: number = RUN_REACH): YZ[] {
   const stretch = Math.hypot(1, wire.slopeY, wire.slopeZ);
   const hy = wire.halfHeight * stretch + clearance;
   const hz = wire.halfDepth * stretch + clearance;
   const r = Math.min(wire.corner * stretch + clearance, hy, hz);
   const centres: YZ[] = [[hy - r, hz - r], [-(hy - r), hz - r], [-(hy - r), -(hz - r)], [hy - r, -(hz - r)]];
   const points: YZ[] = [];
-  for (const dx of [-RUN_REACH, 0, RUN_REACH]) {
+  for (const dx of [-reach, 0, reach]) {
     const y0 = wire.y + wire.slopeY * dx;
     const z0 = wire.z + wire.slopeZ * dx;
     centres.forEach(([cy, cz], quadrant) => {
@@ -256,7 +270,7 @@ function wireFootprint(wire: OTieWireCrossing, clearance: number): YZ[] {
 const between = (top: YZ, bottom: YZ, footprint: readonly YZ[]) =>
   footprint.filter(([y]) => y < top[0] - 0.05 && y > bottom[0] + 0.05);
 
-function overTheWire(top: YZ, bottom: YZ, footprint: readonly YZ[]): YZ[] {
+export function overTheWire(top: YZ, bottom: YZ, footprint: readonly YZ[]): YZ[] {
   const points: YZ[] = [top, ...between(top, bottom, footprint), bottom];
   // Monotone chain from the gingival end to the occlusal end, keeping the hull
   // on its facial (-z) side: (-y, z) increasing in x, lower hull in z.
