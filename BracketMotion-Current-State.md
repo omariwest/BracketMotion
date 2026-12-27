@@ -10,17 +10,21 @@
 >
 > **Historical snapshot:** legacy DentAIstudy branch `bracketmotion-archive-v135`.
 
+## D6F — Elastomeric O-ties
+
+**Active mandate · 28 December 2026, Manila.** Ammar approved D6E archwire customization for the illustrative viewer. Proceed to individual standard elastomeric O-ties. Keep the wire seating observation in the Bug Fix Plan. This section supersedes old dispatch notes in START HERE and the archive.
+
+- **Base.** Published `claude/d6e-archwire-controls` at [24e9468](https://github.com/omariwest/BracketMotion/commit/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa) plus this approval documentation. Stable main receives documentation only. No merge or production release is authorized.
+- **Owner.** Fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Verify the updated clean D6E branch and create `claude/d6f-elastomeric-o-ties` from it. Commit locally. Ammar publishes in GitHub Desktop after the completion report. Manager reviews published code and actual browser evidence before founder visual approval. Codex, Antigravity and Blender stay idle.
+- **Lead's scope.** Existing `/appliance-preview?case=0` and `?case=1` only. Start with O-ties off. Apply, recolour or remove simple individual O-ties on both arches, one arch or the selected bracketed tooth. Use the existing tooth selection and compact contextual controls. Offer a small named palette with neutral pearl first. Keep choices session-local by FDI. Each complete case has 20 eligible incisor, canine and premolar brackets, 10 per arch. Exclude all eight molar tubes.
+- **Geometry.** Inspect the frozen meshes in bracket coordinates. Seat a single continuous elastic around the tie wings, passing over the visible wire mesially and distally and staying clear of hooks. Verify both handed variants and both arches. Follow the existing live appliance transforms, wire sizes, editing, reset and isolation. Hiding brackets hides the ties. Hiding wire alone leaves ties for inspection. Hide absent teeth’s ties and preserve choices during visibility changes. Do not shift wires, slots, brackets, teeth or tissue. No figure-eight, steel ligatures, chains, forces or dynamic simulation.
+- **Review.** Inspect a representative bracket from each family up close before expanding internally to both full cases. Prove correct routing from multiple angles with .016 NiTi and .019 × .025 SS. Include controls, mixed choices, edits and resets, performance and a D6E comparison with ties off. No physical fit or activation claims. One founder review at completion.
+
+**Six planned appliance stages remain including D6F** — O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Prioritize the accumulated Bug Fix Plan after the planned model work. Dynamic gingiva has separate prerequisites.
+
 ## D6E — Archwire controls
 
-**Active mandate · 28 December 2026, Manila.** Ammar approved D6D-5 for the illustrative viewer. The planned model appearance work is complete. Continue to archwire materials, sizes and cross-sections. The earlier dispatch notes in START HERE and the archive are historical. The Bug Fix Plan below remains active.
-
-- **Base.** Published `claude/d6d-5-natural-materials-lighting`, [reviewed implementation and evidence](https://github.com/omariwest/BracketMotion/commit/c74011713f2895868b2644648fb1e995d92f9790) plus the approval documentation. Stable main carries the documentation. No research merge or production release is authorized.
-- **Owner.** Use a fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Verify the clean updated D6D-5 branch and create `claude/d6e-archwire-controls` from it. Commit locally. Ammar publishes in GitHub Desktop at completion. Manager reviews the published diff and actual browser evidence before founder approval. Codex, Antigravity and Blender stay idle.
-- **Lead's first selection set.** In the existing appliance preview, independently choose the upper and lower wire. Use NiTi and stainless steel with nominal round .014, .016, .018 and rectangular .016 × .022, .017 × .025, .019 × .025 (inches). The size determines the section. These are illustrative controls only. No prescribed sequence, physical calibration, predicted forces, torque or guarantee of fit.
-- **Preserve the baseline.** The existing polished round NiTi appearance at rest is the visual reference for nominal .016. It was never physically measured. Use stable relative sizing through edits and a true rounded rectangular section oriented consistently along the existing wire. Preserve FDI order, slot/lumen anchors, centreline, placement, visibility, appearance of the rest of the model and existing routes. Arch-form choice remains a later product consideration. No auxiliaries, new renderer, dynamics or Case 0 placement corrections here.
-- **Review.** Show matched browser evidence on both cases, including direct views of wire profiles, independent arch choices, edits and reset. Compare against D6D-5. Distinguish existing limitations from any new regressions. Stop for founder review.
-
-**Engineering complete · founder visual approval pending · 28 December 2026, Manila.** Local branch `claude/d6e-archwire-controls` from `64f7f8a`, committed locally and not yet published. Manager engineering review and founder visual approval are next. Do not start O-ties.
+**Passed · 28 December 2026, Manila.** Manager engineering review and founder visual approval complete. Published on `claude/d6e-archwire-controls` at `24e9468`, from D6D-5 `64f7f8a`. The [review evidence](https://github.com/omariwest/BracketMotion/tree/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa/reconstruction/outputs/d6e-archwire-controls) predates approval. The manager independently reran the 12 wire tests and inspected the slot profiles.
 
 - **Controls.** `/appliance-preview` adds a compact archwire popover beside the Gums, Brackets and Wire toggles. The Wire toggle is unchanged.
   - Upper and lower are chosen independently: NiTi or SS, in .014, .016, .018, .016 × .022, .017 × .025 and .019 × .025. The size sets the section.
@@ -32,7 +36,7 @@
   - The default round wire is the identical approved `TubeGeometry`: 30/30 preset captures are pixel-identical to D6D-5.
   - Rectangular wires are a swept 16-point rounded rectangle, oriented by each appliance's live slot-height axis. The roll is interpolated, sign-aligned and re-projected between slots, so it has no flips. They have flat end caps.
   - The geometry key includes slot orientation.
-  - All sizes clear the measured slot walls and molar lumen at the illustrative scale. Nothing is shrunk.
+  - The nominal sections were compared with local opening dimensions without shrinking. Full 3D clearance along the seated path remains unverified.
 - **Materials.** NiTi is unchanged. SS is a distinct, brighter satin steel. Rectangular faces use the same colours slightly less mirror-like, so they do not read black under camera-relative light. Material-only changes update uniforms only. Enamel, tissue, bracket and lighting materials are untouched.
 - **Checks.**
   - `test:archwire` (new) passes 12/12, `test:gingiva` 7/7.
@@ -52,11 +56,9 @@
 - **Evidence.** `reconstruction/outputs/d6e-archwire-controls/` holds six boards, the README and the browser-check scripts.
 - **Limitations.**
   - Sizes are nominal at an illustrative scale, with no fit, force or torque implied.
-  - Half of each section sits in the slot floor, as the approved anchor convention already does.
+  - The inherited slot-floor anchoring embeds part of the wire at brackets. See the separate Bug Fix Plan entry below.
   - Round wires keep the approved arc-length tessellation and open ends.
   - Case 0 43–44 and the strap-up observations are unchanged and remain in the Bug Fix Plan.
-
-**Seven planned appliance stages remain including D6E** — archwires, O-ties, steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Consolidate the Bug Fix Plan after the planned model work. Dynamic gingiva has separate prerequisites.
 
 ## D6D-5
 
@@ -92,6 +94,7 @@
 | --- | --- |
 | Case 0 strap-up | In the founder’s Front and right buccal views, upper teeth obscure portions of the lower brackets and wire, with apparent overlap of opposing appliances, especially anteriorly and on the patient’s right. Case 1 is the comparison. In later review distinguish visual overlap from physical interference using the same bite, isolated arches and a 3D clearance check. No new collision has been established from the screenshots. |
 | Case 0 wire | Lower wire appears interrupted or obscured near the incisors and right canine/premolar region, with pronounced changes of direction on the right. The earlier independent placement report separately confirmed a lower wire/crown intersection at 43–44. Recheck continuity, slot engagement and crown clearance later. Preserve the bite and landmark placement. No offsets to flatten the wire. |
+| Wire depth at bracket slots · D6E review, 28 December | The inherited wire centreline meets the slot floor on the standard twin and sampled canine. Roughly half the section extends into the bracket body there. The sampled premolar centreline sits only 0.19 local model units facial to the floor, leaving partial embedding. The sampled molar anchor is centred in the lumen. Separate from the Case 0 crown intersection. Later compare wire envelopes against actual seated slots and lumens across sizes, families and both cases, then review any correction against placement and ligation. Preserve D6E anchors during D6F. Use the exposed wire surface for tie clearance. [Evidence and measurements](https://github.com/omariwest/BracketMotion/blob/24e9468d75dbf730ee407b8b3a2b90b24d8b68aa/reconstruction/outputs/d6e-archwire-controls/README.md#scaling). |
 | Stationary gingiva | Retain all R2 observations and failed measures below. Small cuts, pits, cap exposure and posterior contours are accepted for stationary viewing. No further geometry pass now. |
 | D6D-5 enamel | The enamel reads slightly too uniformly in the frontal views. Review subtle shade variation later. |
 | D6D-5 upper gingiva | Some upper gingival margins read dark, especially around the anterior teeth. Check different light angles before considering a change. |
