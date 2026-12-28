@@ -29,6 +29,7 @@ import {
 import type { ViewerLayer } from "./ClinicalViewer";
 import type { ArchwireSelection } from "./archwire";
 import type { LigatureAssignments } from "./oTies";
+import type { PowerChainAssignments } from "./powerChains";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4114,6 +4115,9 @@ function ApplianceQuickPreview() {
   // Session-local ligatures (an O-tie colour or stainless steel), one per
   // bracketed FDI of this page's case; none by default.
   const [ligatures, setLigatures] = useState<LigatureAssignments>({});
+  // Session-local power chains, at most one segment per arch; none by
+  // default. They cover, never change, the ligature choices above.
+  const [powerChains, setPowerChains] = useState<PowerChainAssignments>({});
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4155,6 +4159,8 @@ function ApplianceQuickPreview() {
           onArchwireChange={setArchwires}
           ligatures={ligatures}
           onLigaturesChange={setLigatures}
+          powerChains={powerChains}
+          onPowerChainsChange={setPowerChains}
         />
       </Suspense>
     </main>

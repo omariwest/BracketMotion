@@ -242,6 +242,48 @@ for (const [failed, reason] of [
   if (failed) throw new Error("D6G validation failed: " + reason + ".");
 }
 
+// D6H: one continuous short-link elastomeric power chain per arch, over every
+// twin bracket between two chosen teeth (never a molar tube, never across an
+// absent bracket), session-local and off by default. It covers the stored
+// ligatures without changing them, uses the O-tie colour materials, follows
+// the live brackets and wire, is never picked, and rebuilds only when its
+// span, the wire path or a chained bracket's pose changes.
+const powerChains = read("../src/powerChains.ts");
+const powerChainSettings = read("../src/PowerChainSettings.tsx");
+for (const [source, required] of [
+  [powerChains, "export const NO_POWER_CHAINS: PowerChainAssignments = Object.freeze({});"],
+  [powerChains, "if (!ligatureEligible(fdi)) return null;"],
+  [powerChains, "a chain cannot bridge it."],
+  [powerChains, "export function visibleLigatures("],
+  [powerChains, "export function buildPowerChainGeometry("],
+  [genericViewer, "powerChains = NO_POWER_CHAINS"],
+  [genericViewer, "visibleLigatures(ligatures, chainLayout.covered)"],
+  [genericViewer, 'mesh.name = "BM_PowerChain_" + arch;'],
+  [genericViewer, "chainMesh.visible = brackets;"],
+  [genericViewer, 'chainMesh.material = tieMaterial({ type: "o-tie", colour: chain.colour });'],
+  [genericViewer, "links.every((item, i) => build.poses[i].equals(item.model.matrix))) continue;"],
+  [genericViewer, "<PowerChainSettings value={powerChains} onChange={onPowerChainsChange}"],
+  [app, 'import type { PowerChainAssignments } from "./powerChains";'],
+  [app, "useState<PowerChainAssignments>({})"],
+  [powerChainSettings, 'role="dialog" aria-label="Power chain settings"'],
+  [powerChainSettings, "Illustrative short-link chain · no force or activation implied"],
+  [ligatureSettings, "under the power chain"],
+]) {
+  if (!source.includes(required)) throw new Error("D6H validation failed: missing power chain contract " + required);
+}
+for (const [failed, reason] of [
+  [/from "\.\/powerChains"/.test(app.replace('import type { PowerChainAssignments } from "./powerChains";', "")),
+    "the main App bundle must stay free of three.js (type-only powerChains import)"],
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(powerChains),
+    "the power chain must not conceal intersections by render order, depth or transparency"],
+  [/localStorage|sessionStorage|indexedDB/.test(powerChains + powerChainSettings),
+    "power chains are session-local, never persisted"],
+  [/force\s*[:=]|activation\s*[:=]|\bnewtons?\b|\bgrams?\b/i.test(powerChains.replace(/\/\/.*$/gm, "")),
+    "no force or activation is computed"],
+]) {
+  if (failed) throw new Error("D6H validation failed: " + reason + ".");
+}
+
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.

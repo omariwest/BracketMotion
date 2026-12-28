@@ -34,11 +34,15 @@ function describe(summary: ReturnType<typeof ligatureSummary>): string {
 // ligature: applying one replaces the other, and every tooth outside the
 // scope keeps what it has. A plain click on the model picks a tooth and keeps
 // the panel open; selecting a bracketed tooth makes it the target.
-export default function LigatureSettings({ value, onChange, bracketed, selectedFdi }: {
+// Brackets under a power chain (`covered`) show the chain instead: they are
+// left out of every edit here and keep their own ligature for when the chain
+// leaves them.
+export default function LigatureSettings({ value, onChange, bracketed, selectedFdi, covered = [] }: {
   value: LigatureAssignments;
   onChange: (next: LigatureAssignments) => void;
   bracketed: readonly string[];
   selectedFdi: string | null;
+  covered?: readonly string[];
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -49,28 +53,34 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
     if (selectedBracket) setScope("tooth");
   }, [selectedBracket]);
 
-  const teeth = ligatureScopeTeeth(scope, bracketed, selectedFdi);
+  // Individually ligated brackets: those not under a chain.
+  const available = covered.length ? bracketed.filter((fdi) => !covered.includes(fdi)) : bracketed;
+  const teeth = ligatureScopeTeeth(scope, available, selectedFdi);
   const summary = ligatureSummary(value, teeth);
   const allSteel = summary.total > 0 && summary.steel === summary.total;
   const uniform = summary.total > 0 && summary.oTies === summary.total && summary.colours.length === 1
     ? summary.colours[0] : null;
-  const overall = ligatureSummary(value, bracketed);
+  const overall = ligatureSummary(value, available);
   const target = scope === "tooth" ? (selectedBracket ? `tooth ${selectedBracket}` : "the selected tooth") : SCOPE_NAMES[scope];
+  const chained = scope === "tooth" ? 0 : ligatureScopeTeeth(scope, covered, null).length;
+  const chainNote = chained ? ` · ${chained} under power chain` : "";
 
   const toothLigature = selectedBracket ? value[selectedBracket] : undefined;
+  const ligatureName = !toothLigature ? null : toothLigature.type === "steel"
+    ? "stainless steel ligature" : `${O_TIE_COLOURS[toothLigature.colour].label} O-tie`;
   const status = scope === "tooth"
     ? !selectedBracket
       ? selectedFdi
         ? `Tooth ${selectedFdi} has a molar tube: no ligature.`
         : "Select an incisor, canine or premolar in the model."
-      : !toothLigature
-        ? `No ligature on tooth ${selectedBracket}.`
-        : toothLigature.type === "steel"
-          ? `Tooth ${selectedBracket} · stainless steel ligature`
-          : `Tooth ${selectedBracket} · ${O_TIE_COLOURS[toothLigature.colour].label} O-tie`
+      : covered.includes(selectedBracket)
+        ? `Tooth ${selectedBracket} is under the power chain${ligatureName ? `; its ${ligatureName} returns when the chain is removed` : ""}.`
+        : !ligatureName
+          ? `No ligature on tooth ${selectedBracket}.`
+          : `Tooth ${selectedBracket} · ${ligatureName}`
     : summary.tied === 0
-      ? `No ligatures on ${target}.`
-      : `${summary.tied} of ${summary.total} tied · ${describe(summary)}`;
+      ? `No ligatures on ${target}${chainNote}.`
+      : `${summary.tied} of ${summary.total} tied · ${describe(summary)}${chainNote}`;
 
   // One tab stop for the colours; arrow keys move between them.
   const [focusColour, setFocusColour] = useState<OTieColour>(DEFAULT_O_TIE_COLOUR);

@@ -1,13 +1,15 @@
 import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
 
-// A radio group with one tab stop; arrow keys move the choice.
+// A radio group with one tab stop (the first option while none is chosen);
+// arrow keys move the choice. An option may carry its own class.
 export function Choice<T extends string>({ label, options, value, onChange, className }: {
   label: string;
-  options: Array<{ value: T; text: string; name?: string }>;
+  options: Array<{ value: T; text: string; name?: string; className?: string }>;
   value: T;
   onChange: (value: T) => void;
   className: string;
 }) {
+  const chosen = options.some((option) => option.value === value);
   const move = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1
       : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
@@ -23,10 +25,10 @@ export function Choice<T extends string>({ label, options, value, onChange, clas
     <div className={className} role="radiogroup" aria-label={label}>
       {options.map((option, index) => (
         <button type="button" role="radio" key={option.value}
-          className={option.value === value ? "is-active" : ""}
+          className={[option.className, option.value === value ? "is-active" : ""].filter(Boolean).join(" ")}
           aria-checked={option.value === value}
           aria-label={option.name}
-          tabIndex={option.value === value ? 0 : -1}
+          tabIndex={option.value === value || (!chosen && index === 0) ? 0 : -1}
           onClick={() => onChange(option.value)}
           onKeyDown={(event) => move(event, index)}>
           {option.text}

@@ -117,7 +117,7 @@ export type OTieFamily = "standard" | "canine" | "premolar";
 //   (and clear of the canine and premolar hooks' inner faces), where the loop
 //   comes forward over the wire;
 // - corner: front-view corner radius, around the stem corners.
-type OTiePath = {
+export type OTiePath = {
   top: number;
   bottom: number;
   depth: number;
@@ -138,6 +138,12 @@ export const O_TIE_SECTION = {
   run: { depth: 1.6, width: 2.2 },
   side: { depth: 1.85, width: 1.85 },
 } as const;
+// Semi-axes of an elastic loop's section, flattened along the runs and round
+// over the wire. The D6H power-chain modules use their own.
+export type ElasticSection = {
+  run: { depth: number; width: number };
+  side: { depth: number; width: number };
+};
 const CONTACT_GAP = 0.04;
 export const O_TIE_ANCHOR_Z = -4.8;
 
@@ -420,11 +426,19 @@ function runProfile(top: number, bottom: number, depth: number, footprint: reado
 
 // Closed control polygon of the loop in the right-hand frame, ordered
 // gingival run (-X to +X), +X run over the wire, occlusal run, -X run.
-function controlLoop(path: OTiePath, plus: OTieWireCrossing | null, minus: OTieWireCrossing | null): Vector3[] {
+// The legs clear the wire by the section's own leg thickness; the O-tie
+// section is the default (shared with the D6H power-chain modules).
+export function controlLoop(
+  path: OTiePath,
+  plus: OTieWireCrossing | null,
+  minus: OTieWireCrossing | null,
+  section: ElasticSection = O_TIE_SECTION,
+): Vector3[] {
   const { top, bottom, depth, side: sideX } = path;
-  const clearance = O_TIE_SECTION.side.depth + CONTACT_GAP;
-  const plusFootprint = plus ? wireFootprint(plus, clearance) : [];
-  const minusFootprint = minus ? wireFootprint(minus, clearance) : [];
+  const clearance = section.side.depth + CONTACT_GAP;
+  const reach = section.side.width + CONTACT_GAP;
+  const plusFootprint = plus ? wireFootprint(plus, clearance, reach) : [];
+  const minusFootprint = minus ? wireFootprint(minus, clearance, reach) : [];
   const [plusTop, plusBottom] = runEnds(path, plusFootprint);
   const [minusTop, minusBottom] = runEnds(path, minusFootprint);
   const loop: Vector3[] = [];

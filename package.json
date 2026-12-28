@@ -11,7 +11,8 @@
     "test:gingiva": "node --test scripts/test-research-gingiva.mjs",
     "test:archwire": "node --test scripts/test-archwire.mjs",
     "test:o-ties": "node --test scripts/test-o-ties.mjs",
-    "test:steel-ligatures": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-steel-ligatures.mjs"
+    "test:steel-ligatures": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-steel-ligatures.mjs",
+    "test:power-chains": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-power-chains.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

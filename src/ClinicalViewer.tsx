@@ -74,6 +74,19 @@ import {
   steelLigatureRadius,
 } from "./steelLigatures";
 import LigatureSettings from "./LigatureSettings";
+import {
+  NO_POWER_CHAINS,
+  buildPowerChainGeometry,
+  buildPowerChainModule,
+  powerChainCrossingPlanes,
+  powerChainLayout,
+  powerChainModuleKey,
+  visibleLigatures,
+  type PowerChainAssignments,
+  type PowerChainLayout,
+  type PowerChainModule,
+} from "./powerChains";
+import PowerChainSettings from "./PowerChainSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -114,6 +127,8 @@ type Props = {
   onArchwireChange?: (next: ArchwireSelection) => void; // Shows the wire settings
   ligatures?: LigatureAssignments; // Per-FDI O-tie or steel ligature on twin brackets; default none
   onLigaturesChange?: (next: LigatureAssignments) => void; // Shows the ligature settings
+  powerChains?: PowerChainAssignments; // One short-link chain segment per arch; default none
+  onPowerChainsChange?: (next: PowerChainAssignments) => void; // Shows the power chain settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -673,7 +688,10 @@ type PlacedTie = {
   key: string; // geometry key of the current shape, "" when released
   pathKey: string; // wire path the crossings were read from
   pose: Matrix4; // bracket matrix the crossings were read with
+  module: PowerChainModule | null; // D6H power-chain module in this bracket's frame, kept while chained
 };
+// What one arch's power-chain mesh was last built from.
+type ChainBuild = { range: string; pathKey: string; poses: Matrix4[] };
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -698,8 +716,32 @@ type ApplianceSetup = {
   applianceMaterial: MeshStandardMaterial;
   // One shared material per O-tie colour and one for steel, made on first use.
   tieMaterials: Map<OTieColour | "steel", MeshStandardMaterial>;
+  // D6H: one power-chain mesh per arch (modules and bridges, world space),
+  // drawn in the shared elastomer colours.
+  chains: Record<GingivaArch, Mesh>;
+  chainBuilds: Record<GingivaArch, ChainBuild>;
   diagnosticError: string | null;
 };
+
+function releaseChain(setup: ApplianceSetup, arch: GingivaArch) {
+  const mesh = setup.chains[arch];
+  const build = setup.chainBuilds[arch];
+  mesh.visible = false;
+  if (!build.range) return;
+  mesh.geometry.dispose();
+  mesh.geometry = new BufferGeometry();
+  setup.chainBuilds[arch] = { range: "", pathKey: "", poses: [] };
+  setup.appliances.forEach((item) => { if (item.arch === arch && item.tie) item.tie.module = null; });
+}
+
+function makeChain(arch: GingivaArch, material: MeshStandardMaterial): Mesh {
+  const mesh = new Mesh(new BufferGeometry(), material);
+  mesh.name = "BM_PowerChain_" + arch;
+  mesh.visible = false;
+  mesh.matrixAutoUpdate = false;
+  mesh.raycast = () => {};
+  return mesh;
+}
 
 function releaseTie(tie: PlacedTie) {
   tie.mesh.visible = false;
@@ -730,14 +772,15 @@ function byArchSequence(arch: GingivaArch) {
 }
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, wireSpecs, ligatures, researchModel, frameManifest, onDiagnostic,
+  model, fit, brackets, archwire, wireSpecs, ligatures, chains, researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
   brackets: boolean;
   archwire: boolean;
   wireSpecs: ArchwireSelection;
-  ligatures: LigatureAssignments;
+  ligatures: LigatureAssignments; // shown individual ligatures: none on chain-covered brackets
+  chains: PowerChainLayout["arches"];
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -992,7 +1035,7 @@ function ApplianceIllustration({
         // (including the symmetric standard twin) puts mesial at +X.
         tie = {
           mesh, family, mirrored, steelMirrored: !rightHand, planes: oTieCrossingPlanes(family, mirrored),
-          type: null, key: "", pathKey: "", pose: new Matrix4(),
+          type: null, key: "", pathKey: "", pose: new Matrix4(), module: null,
         };
       }
       appliances.push({
@@ -1017,9 +1060,14 @@ function ApplianceIllustration({
       upper: wires.upper.material as MeshStandardMaterial,
       lower: wires.lower.material as MeshStandardMaterial,
     };
+    // Never picked; shown with the brackets once a chain is assigned.
+    const chains = { upper: makeChain("upper", applianceMaterial), lower: makeChain("lower", applianceMaterial) };
+    group.add(chains.upper, chains.lower);
     return {
       group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
-      tieMaterials: new Map(), diagnosticError,
+      tieMaterials: new Map(), chains,
+      chainBuilds: { upper: { range: "", pathKey: "", poses: [] }, lower: { range: "", pathKey: "", poses: [] } },
+      diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
 
@@ -1030,6 +1078,8 @@ function ApplianceIllustration({
       setup.wireMaterials[arch].dispose();
     }
     setup.appliances.forEach((item) => item.tie?.mesh.geometry.dispose());
+    setup.chains.upper.geometry.dispose();
+    setup.chains.lower.geometry.dispose();
     setup.tieMaterials.forEach((material) => material.dispose());
     setup.applianceMaterial.dispose();
   }, [setup]);
@@ -1132,6 +1182,53 @@ function ApplianceIllustration({
         tie.pathKey = key;
         tie.pose.copy(item.model.matrix);
       });
+
+      // D6H power chain: one module per shown bracket of the span, bridged
+      // only between anatomical neighbours that are both shown, so a hidden
+      // tooth never leaves a floating connector. Rebuilt only when the span,
+      // the wire path (anchors and section) or a chained bracket's pose
+      // changes; a colour change swaps the shared material.
+      const chain = chains[arch];
+      const links = chain ? ordered.filter((item) => item.tie && chain.teeth.includes(item.id)) : [];
+      if (!chain || !links.length) {
+        releaseChain(setup, arch);
+        continue;
+      }
+      const chainMesh = setup.chains[arch];
+      const build = setup.chainBuilds[arch];
+      chainMesh.material = tieMaterial({ type: "o-tie", colour: chain.colour });
+      chainMesh.visible = brackets;
+      const range = links.map((item) => item.id).join(",");
+      if (build.range === range && build.pathKey === key &&
+          links.every((item, i) => build.poses[i].equals(item.model.matrix))) continue;
+      if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(points) : null;
+      const wireHalfDepth = section.kind === "round" ? section.radius : section.halfDepth;
+      const chainLinks = links.map((item, i) => {
+        const tie = item.tie!;
+        const index = ordered.indexOf(item);
+        toLocal.copy(item.model.matrix).invert();
+        const local = oTieWireSection(section, column.setFromMatrixColumn(item.model.matrix, 0).length());
+        const at = curve
+          ? findOTieWireCrossings(curve, index, ordered.length, toLocal, powerChainCrossingPlanes(tie.family))
+          : { plus: null, minus: null };
+        const crossings = {
+          plus: at.plus && { ...at.plus, ...local },
+          minus: at.minus && { ...at.minus, ...local },
+        };
+        const moduleKey = powerChainModuleKey(tie.family, tie.mirrored, crossings);
+        if (tie.module?.key !== moduleKey) tie.module = buildPowerChainModule(tie.family, tie.mirrored, crossings);
+        const previous = links[i - 1];
+        return {
+          module: tie.module, crossings, matrix: item.model.matrix,
+          wireT: index / Math.max(1, ordered.length - 1),
+          linked: Boolean(previous) && ordered.indexOf(previous) === index - 1 &&
+            chain.teeth.indexOf(item.id) - chain.teeth.indexOf(previous.id) === 1,
+        };
+      });
+      const next = buildPowerChainGeometry(chainLinks, curve, wireHalfDepth);
+      chainMesh.geometry.dispose();
+      chainMesh.geometry = next;
+      setup.chainBuilds[arch] = { range, pathKey: key, poses: links.map((item) => item.model.matrix.clone()) };
     }
   });
 
@@ -1405,6 +1502,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     modelUrl, frameManifestUrl, gingiva, isolateArchViews = false, naturalAppearance = false,
     onToggleLayer, archwires = DEFAULT_ARCHWIRES, onArchwireChange,
     ligatures = NO_LIGATURES, onLigaturesChange,
+    powerChains = NO_POWER_CHAINS, onPowerChainsChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1636,6 +1734,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       () => LIGATURE_FDIS.filter((fdi) => modelFdis.has(fdi) && !photoFit?.absent.includes(fdi)),
       [modelFdis, photoFit],
     );
+    // D6H: a chain covers its brackets' individual ligatures while it is on;
+    // the stored ligature assignments are never changed by a chain.
+    const chainLayout = useMemo(() => powerChainLayout(powerChains, bracketedFdis), [powerChains, bracketedFdis]);
+    const shownLigatures = useMemo(() => visibleLigatures(ligatures, chainLayout.covered), [ligatures, chainLayout]);
+    const coveredFdis = useMemo(() => bracketedFdis.filter((fdi) => chainLayout.covered.has(fdi)), [bracketedFdis, chainLayout]);
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -1733,7 +1836,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <ApplianceIllustration
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
-                ligatures={ligatures}
+                ligatures={shownLigatures} chains={chainLayout.arches}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -1786,6 +1889,10 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} />}
                   {onLigaturesChange && (
                     <LigatureSettings value={ligatures} onChange={onLigaturesChange}
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} covered={coveredFdis} />
+                  )}
+                  {onPowerChainsChange && (
+                    <PowerChainSettings value={powerChains} onChange={onPowerChainsChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} />
                   )}
                 </div>
