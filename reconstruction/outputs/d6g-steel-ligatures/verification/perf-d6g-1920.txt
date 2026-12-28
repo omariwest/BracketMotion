@@ -1,0 +1,19 @@
+﻿base http://localhost:5332 | renderer ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1920x1080 @1.5x | Chrome 159.0.8154.113
+case 0 (D6G): ready 1853, 1386, 1814 ms | heap 92.7 MB
+  idle  off            : 42 fps (median 16.7 ms, p95 33.8 ms, max 34.6 ms) | 61 draws, 964496 tris
+  orbit off            : 40.4 fps (median 16.8 ms, p95 33.7 ms, max 83.3 ms) | 61 draws, 956267 tris
+  idle  20 Pearl O-ties: 41.6 fps (median 16.8 ms, p95 33.6 ms, max 37.4 ms) | 82 draws, 1056580 tris
+  orbit 20 Pearl O-ties: 39.1 fps (median 32.9 ms, p95 34 ms, max 66.2 ms) | 81 draws, 1047724 tris | heap 26.5 MB
+  idle  20 steel       : 42.3 fps (median 16.8 ms, p95 33.6 ms, max 34.3 ms) | 82 draws, 1009363 tris
+  orbit 20 steel       : 40.6 fps (median 16.8 ms, p95 33.6 ms, max 34.4 ms) | 81 draws, 995917 tris | heap 29 MB
+  orbit 20 steel + both .019x.025 SS: 40 fps (median 33 ms, p95 33.6 ms, max 35.3 ms) | 81 draws, 1002177 tris
+  idle  20 steel + both .019x.025 SS: 39.7 fps (median 33.1 ms, p95 33.6 ms, max 33.8 ms) | 83 draws, 1025157 tris
+case 1 (D6G): ready 1520, 1364, 1638 ms | heap 41.5 MB
+  idle  off            : 42.4 fps (median 16.7 ms, p95 33.7 ms, max 34.2 ms) | 61 draws, 957510 tris
+  orbit off            : 41.6 fps (median 16.8 ms, p95 33.6 ms, max 50.2 ms) | 61 draws, 956362 tris
+  idle  20 Pearl O-ties: 41.9 fps (median 16.7 ms, p95 33.6 ms, max 33.7 ms) | 81 draws, 1048752 tris
+  orbit 20 Pearl O-ties: 40.2 fps (median 16.9 ms, p95 33.6 ms, max 34 ms) | 81 draws, 1042664 tris | heap 30.3 MB
+  idle  20 steel       : 42.3 fps (median 16.7 ms, p95 33.7 ms, max 33.9 ms) | 81 draws, 1002150 tris
+  orbit 20 steel       : 40.8 fps (median 16.8 ms, p95 33.6 ms, max 33.8 ms) | 81 draws, 1001172 tris | heap 32.5 MB
+  orbit 20 steel + both .019x.025 SS: 40.8 fps (median 16.8 ms, p95 33.6 ms, max 33.9 ms) | 81 draws, 1002421 tris
+  idle  20 steel + both .019x.025 SS: 40.4 fps (median 16.9 ms, p95 33.6 ms, max 34 ms) | 82 draws, 1016949 tris

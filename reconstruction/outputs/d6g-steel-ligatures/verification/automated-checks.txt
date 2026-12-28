@@ -1,0 +1,77 @@
+﻿D6G automated checks, 2026-12-28 08:13 local (UTC+8), branch claude/d6g-steel-ligatures @ 3c64f31
+== npm run validate:v1
+BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, AI photo contract, ceph groups, and PWA invariants.
+== tsc -b: exit 0
+== npm run test:gingiva
+✔ served tissue is byte-identical to the accepted R2 exports (32.1237ms)
+✔ each arch binds to its own crowns and manifest with LF or CRLF line endings (54.3914ms)
+✔ a genuinely modified manifest is rejected in both line-ending forms (9.0645ms)
+✔ wrong case, arch, crown or frame binding is rejected (14.0256ms)
+✔ identity, tooth list and illustrative flags are required (3.6347ms)
+✔ no binding hash is hard-coded in the application source (4.2721ms)
+✔ arch rest state follows the actual tooth edits (3.3807ms)
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+== npm run test:archwire
+✔ catalogue offers six nominal sizes in both materials, .016 NiTi by default (4.5975ms)
+✔ NiTi keeps the approved finish; stainless is a distinct, bright metal (0.9305ms)
+✔ round wires use the catalogue finish; flat faces adjust only metalness and roughness (0.7553ms)
+✔ reference gauge is the approved rule on rest anchors and stays fixed (2.0795ms)
+✔ every size scales by one dimensional factor per arch (0.7857ms)
+✔ default .016 round reproduces the approved D6B-4 tube exactly (37.213ms)
+✔ rectangular sections are true, outward and continuous on a synthetic arch (80.9997ms)
+✔ rectangular roll follows rotated and tilted teeth without flips (34.7147ms)
+✔ both prepared cases sweep cleanly in every rectangular size (141.6772ms)
+✔ terminal ends are closed by flat caps at the end anchors (4.2434ms)
+✔ geometry key: size, anchors and slot roll invalidate; material never does (3.9967ms)
+✔ repeated size changes build independent geometries that dispose cleanly (88.8937ms)
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0
+== npm run test:o-ties
+✔ 20 eligible twin brackets, no molar tubes (6.1703ms)
+✔ default is no ties: the D6E appliance is unchanged until a tie is applied (4.291ms)
+✔ scopes address both arches, one arch or the selected bracketed tooth (0.9014ms)
+✔ required editing flows keep unrelated ties (3.6229ms)
+✔ palette: eight named, matt-to-satin dielectric colours with matching swatches (2.0611ms)
+✔ closed, finite, outward-facing loop for every family, handedness, wire size and crossing (5185.6258ms)
+✔ each run passes facial to the wire, with the elastic clear of the wire surface (1342.7702ms)
+✔ seated loop stays in the family envelope, behind no wire and in front of the pad (12.8168ms)
+✔ left variants are exact mirrors of the right-hand loop (12.8064ms)
+✔ geometry key: wire crossing and size only; colour and camera never rebuild (1.8944ms)
+✔ wire section is converted to local units once, by the bracket's own scale (0.4178ms)
+✔ crossings follow the live bracket and wire: rigid transforms and resets give the same loop (3.1919ms)
+✔ disposal: each build returns its own geometry and the viewer disposes replaced ones (8.9767ms)
+✔ the curve the ties read is the one the wire is swept along (0.5872ms)
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+== npm run test:steel-ligatures
+✔ eligibility: the same 20 twin brackets as the O-ties, never a molar tube (7.4522ms)
+✔ default is no ligatures, and steel is one shared immutable value (0.9221ms)
+✔ steel and O-ties are mutually exclusive: applying one replaces the other (0.6248ms)
+✔ scopes: both arches, one arch or the selected tooth, with steel (0.5418ms)
+✔ mixed arrangements, replacement and selective removal keep unrelated teeth (0.6042ms)
+✔ every O-tie colour replaces and is replaced by steel (0.7001ms)
+✔ gauge: nominal .010 against the arch's fixed .016 reference, finer than any O-tie (0.6879ms)
+✔ material: satin stainless, separate from brackets, archwires and the silver-grey O-tie (2.3549ms)
+✔ closed, connected, finite, outward-facing wire for every family, handedness, size and crossing (3323.253ms)
+✔ the wire is smooth and never passes through itself (220.1977ms)
+✔ twist: both ends meet in a short double-strand pigtail at the mesio-gingival corner, tucked lingually (4.3257ms)
+✔ each leg passes facial to the wire and touches it when seated; runs stay in the undercut (705.9147ms)
+✔ hooks stay clear: nothing enters the disto-gingival hook of canines and premolars (65.6416ms)
+✔ left variants mirror the right-hand loop; the twist keeps one handedness (7.5575ms)
+✔ geometry key: type, gauge and wire crossing only; never camera or colour (1.0754ms)
+✔ crossings follow the live bracket and wire: rigid transforms and resets give the same steel (4.6911ms)
+✔ viewer: one ligature mesh per twin bracket, steel material shared and disposed, never picked (4.4105ms)
+✔ control: one unified Ligatures panel with steel, eight O-tie colours, scopes and Remove (2.5816ms)
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0
+== python -m unittest discover -s reconstruction -p test_*.py
+ERROR: test_real_case_pairs_pass_geometric_binding (test_appliance_frames.ApplianceFrameTests.test_real_case_pairs_pass_geometric_binding)
+appliance_frames.FrameValidationError: Frame manifest does not match the landmark dataset
+Ran 23 tests in 13.116s
+FAILED (errors=1)
+(known: Windows CRLF landmark binding test, Bug Fix Plan item, not reopened)

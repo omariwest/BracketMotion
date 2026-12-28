@@ -20,6 +20,29 @@
 - **Visual target.** Fine round satin stainless wire with a compact twisted pair of ends tucked close to the bracket. Use nominal .010 relative to the existing .016 reference as a visual starting point. Follow the wing undercuts, cross facial to the exposed wire on both sides and clear hooks. Check handedness, both arches, wire changes, editing, reset and visibility. Preserve approved geometry, archwire path and materials. Leave inherited issues in the Bug Fix Plan. No force or fit claims, other tie styles, chains or dynamics.
 - **Review.** Check incisor, hooked canine and premolar close-ups first, then both full cases, mixed assignments and controls. Compare against D6F with steel off. Publishable browser evidence, tests and limitations belong in `reconstruction/outputs/d6g-steel-ligatures/`. Stop at founder review.
 
+**Status · engineering complete, founder visual approval pending (28 December 2026, Manila).**
+
+Work is committed locally on `claude/d6g-steel-ligatures` from `2fa7e89`: implementation `3c64f31`, followed by an evidence and status commit. It is not pushed. Evidence: [README](reconstruction/outputs/d6g-steel-ligatures/README.md) and six boards.
+
+- **Controls.** One "Ligatures" popover replaces the O-ties popover. It offers Both arches, Upper, Lower or Tooth NN; Stainless steel, the eight O-tie colours, or Remove.
+  - Each FDI carries at most one ligature (`{ type: "o-tie", colour } | { type: "steel" }`). Applying replaces, never stacks, and keeps teeth outside the scope.
+  - The status line states mixed arrangements and the molar-tube message.
+- **Geometry.**
+  - Fine round .010 wire (10/16 of the per-arch .016 reference, independent of the wire selected), seated in the wing undercuts, facial to the live wire crossing on both sides.
+  - Both ends meet at the mesio-gingival corner, away from the hooks, in a short two-strand twist (about 1.3 turns), tucked lingually and trimmed.
+  - Left brackets mirror the loop; the twist keeps one handedness.
+  - Material: own satin steel, `BM_Steel_Ligature`.
+- **Unchanged.** O-tie geometry is byte-identical to D6F (648 cases). With steel absent and with O-ties, D6G is pixel-identical to D6F at 18 matched cameras. No GLB, anchor, wire, tooth, tissue, light or approved material changed.
+- **Checks.**
+  - `validate:v1` and `tsc -b` pass.
+  - Node tests: gingiva 7/7, archwire 12/12, o-ties 14/14, and the new `test:steel-ligatures` 18/18.
+  - The build passes. Python contracts: 22/23, the one failure being the known CRLF test.
+  - 85/85 browser checks.
+  - Offline real-GLB check: 0 bracket penetrations.
+  - World-space check, case 1: no intersections.
+  - Performance: 60 fps at 1280×800 with 20 steel ligatures (+20 draws, about +39k triangles). At 1920×1080 ×1.5, equal to D6F.
+- **Limitations.** Case 0 shows only the inherited deep-bite and 43–44 overlaps (Bug Fix Plan), plus one marginal contact: the 21 pigtail tip rests 0.004 world units into an enamel surface that its bracket already sits 0.286 inside. The shape is illustrative and uniform, with no activation or force.
+
 **Five planned stages remain including D6G** — steel ligatures, power chains, coil springs, interarch elastics and final mechanics integration/regression. Prioritize the Bug Fix Plan after planned model work. Dynamic gingiva has separate prerequisites.
 
 ## D6F — Elastomeric O-ties

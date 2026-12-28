@@ -1,0 +1,11 @@
+﻿base http://localhost:5331 | renderer ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1920x1080 @1.5x | Chrome 159.0.8154.113
+case 0 (D6F): ready 1936, 1391, 1375 ms | heap 93.8 MB
+  idle  off            : 42.9 fps (median 16.8 ms, p95 33.6 ms, max 33.8 ms) | 61 draws, 964156 tris
+  orbit off            : 41.2 fps (median 16.8 ms, p95 33.7 ms, max 66.6 ms) | 61 draws, 956000 tris
+  idle  20 Pearl O-ties: 40.8 fps (median 16.8 ms, p95 33.6 ms, max 34.2 ms) | 82 draws, 1057179 tris
+  orbit 20 Pearl O-ties: 39.8 fps (median 18.5 ms, p95 33.7 ms, max 66.6 ms) | 82 draws, 1057808 tris | heap 27.2 MB
+case 1 (D6F): ready 1638, 1563, 1422 ms | heap 81.6 MB
+  idle  off            : 41 fps (median 16.7 ms, p95 33.6 ms, max 33.9 ms) | 61 draws, 957978 tris
+  orbit off            : 40.2 fps (median 16.9 ms, p95 33.6 ms, max 66.8 ms) | 61 draws, 956895 tris
+  idle  20 Pearl O-ties: 40.9 fps (median 16.7 ms, p95 33.6 ms, max 37.2 ms) | 82 draws, 1057472 tris
+  orbit 20 Pearl O-ties: 39.4 fps (median 33.2 ms, p95 33.6 ms, max 49.5 ms) | 81 draws, 1048136 tris | heap 29.4 MB

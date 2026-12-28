@@ -1,0 +1,90 @@
+PASS  20 ligature meshes, one per twin bracket (ready 3650 ms)
+PASS  no ligature mesh on any of the 8 molar tubes
+PASS  default: none shown, no ligature geometry built (D6E/D6F appearance)
+PASS  trigger shows "Ligatures"; accessible name "Ligature settings: Ligatures (none)"
+PASS  idle, no ligatures: 60 draws/frame, 0 uploads, 0 links
+PASS  Enter on the trigger opens the Ligature settings dialog
+PASS  focus moves to the checked scope (Both arches)
+PASS  ArrowRight selects the next scope (Upper|true)
+PASS  Tab reaches the steel choice (Stainless steel)
+PASS  keyboard: Enter on Stainless steel ties the upper arch in steel
+PASS  applied steel is announced with aria-pressed and a check mark, not colour alone
+PASS  next Tab reaches the O-tie colours at one stop (Pearl)
+PASS  arrow keys move between colours (Silver grey)
+PASS  Escape closes and returns focus to the trigger
+PASS  apply steel to both arches: 20 stainless steel ligatures
+PASS  one shared steel material for all 20
+PASS  every ligature takes its bracket's live matrix (scale once); 1042-1172 vertices each
+PASS  status: 20 of 20 tied · stainless steel
+PASS  trigger "Ligatures 20"; accessible name "Ligature settings: Ligatures 20 of 20 brackets tied"
+INFO  applying steel to 20 brackets: 30 buffer uploads, 0 program links (one-time)
+PASS  idle, 20 steel: 80 draws/frame (+20.0), 0 uploads, 0 links
+PASS  replacing never adds meshes: still one ligature mesh per bracket
+PASS  replace upper with Pearl O-ties (2240-vertex O-tie shape); lower keeps steel
+PASS  upper rebuilt as O-ties, lower geometry untouched
+PASS  upper status: 10 of 10 tied · Pearl O-ties
+PASS  mixed status: 20 of 20 tied · 10 steel, 10 O-ties
+PASS  mixed arrangement: no choice shown as pressed
+PASS  upper back to steel: identical steel shape
+PASS  an orbit drag on the model keeps the panel open
+PASS  camera orbit: no ligature regeneration (0 uploads, 0 links)
+PASS  a tooth selected in the model (34) is the target
+PASS  tooth status: Tooth 34 · stainless steel ligature
+PASS  tooth 34 replaced by a Red O-tie; neighbours and upper keep steel
+PASS  tooth status: Tooth 34 · Red O-tie
+PASS  lower status: 10 of 10 tied · 9 steel, 1 O-tie
+PASS  tooth 34 back to steel: identical shape
+PASS  remove one ligature (12): released and disposed; 11 and 13 kept
+PASS  status: No ligature on tooth 12.
+PASS  molar selection: "Tooth 36 has a molar tube: no ligature.", steel and colours disabled
+PASS  steel ligature meshes never raycast (selection and gizmo unaffected)
+INFO  click on the 21 steel twist: selects the tooth behind it
+PASS  remove the lower arch: 0 lower, 9 upper remain
+PASS  remove all: no ligatures, all geometry released
+PASS  trigger shows no count once all are removed
+PASS  6 steel -> O-tie -> none cycles: live GL buffers 202 -> 202
+INFO  distinct ligature materials referenced after cycling: 1 (one per colour/steel used, shared, disposed with the viewer)
+PASS  Brackets hidden: ligatures hidden
+PASS  Wire hidden: steel stays, same geometry
+PASS  Gums hidden: ligatures independent
+PASS  Upper view (isolated arch): only upper ligatures shown
+PASS  Lower view (isolated arch): only lower ligatures shown
+PASS  Right view: 20 ligatures
+PASS  Left view: 20 ligatures
+PASS  Front view: 20 ligatures
+PASS  hidden tooth 13: its ligature hidden, neighbours kept
+PASS  tooth 13 shown again: same ligature, no rebuild
+PASS  upper .019 × .025 SS: upper steel re-fitted to the new section, lower untouched
+PASS  steel gauge independent of the wire selected (world radius 0.09196 -> 0.09196)
+PASS  material-only change (SS -> NiTi): no rebuild
+PASS  upper .014 SS: 20 ligatures shown, re-fitted
+PASS  upper .018 SS: 20 ligatures shown, re-fitted
+PASS  upper .016 × .022 SS: 20 ligatures shown, re-fitted
+PASS  upper .017 × .025 SS: 20 ligatures shown, re-fitted
+PASS  back to .016 NiTi: upper steel returns to the identical shape
+PASS  translate 13: its steel ligature follows the bracket and re-fits to the wire
+INFO  ligatures re-fitted by the translation: 11, 12, 13, 14, 15
+PASS  rotate 13: steel follows its bracket
+PASS  Reset tooth: every ligature returns to its exact original shape and pose
+PASS  idle after edits: 85 draws/frame, no uploads, no links
+PASS  switch to case 0: no ligatures carried over
+PASS  console clean (1280x800, case 1)
+PASS  case 0 opens with no ligatures
+PASS  case 0: 20 steel ligatures, each following its bracket
+PASS  case 0: upper Purple O-ties, lower steel
+PASS  case 0 idle, mixed: 80 draws/frame, 0 uploads, 0 links
+PASS  console clean (1280x800, case 0)
+PASS  390px: panel 84..380 within 390, page scroll width 390
+PASS  390px: panel bottom 389 within the viewport height 844
+INFO  390px: smallest panel button 28 px tall
+PASS  390px: applying steel works
+INFO  390px: click at the canvas edge keeps the panel open (canvas clicks pick teeth)
+PASS  console clean (390x844, case 1)
+PASS  768px: panel 462..758 within 768, page scroll width 768
+PASS  768px: panel bottom 323 within the viewport height 1024
+INFO  768px: smallest panel button 28 px tall
+PASS  768px: applying steel works
+INFO  768px: click at the canvas edge keeps the panel open (canvas clicks pick teeth)
+PASS  console clean (768x1024, case 1)
+
+ALL CHECKS PASSED

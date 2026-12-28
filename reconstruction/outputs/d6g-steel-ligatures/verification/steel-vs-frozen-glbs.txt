@@ -1,0 +1,39 @@
+﻿--- steel radius 0.72 (bracket-local)
+standardR .016      v1032 t2060 closed true vol 177.00 | bracket minSD 1.35 at (11.74,-10.56,-2.69) inside 0 parity 0 | wire min 0.05 | x -18.41..13.82 y -11.98..16.49 z -7.45..0.76
+standardR .019x.025 v1212 t2420 closed true vol 178.99 | bracket minSD 1.09 at (-12.63,1.81,-7.66) inside 0 parity 0 | wire min 0.06 | x -18.41..13.83 y -11.99..16.49 z -8.10..0.78
+standardL .016      v1032 t2060 closed true vol 176.98 | bracket minSD 1.35 at (-11.73,-10.62,-2.99) inside 0 parity 0 | wire min 0.08 | x -13.84..18.33 y -11.97..16.55 z -7.43..0.79
+standardL .019x.025 v1212 t2420 closed true vol 178.98 | bracket minSD 1.10 at (12.53,1.76,-7.56) inside 0 parity 0 | wire min 0.09 | x -13.84..18.32 y -11.97..16.54 z -8.08..0.79
+canineR .016      v1152 t2300 closed true vol 162.03 | bracket minSD 1.60 at (10.69,9.06,-2.79) inside 0 parity 0 | wire min 0.06 | x -17.36..12.77 y -10.48..14.99 z -7.45..0.67
+canineR .019x.025 v1212 t2420 closed true vol 164.24 | bracket minSD 1.53 at (-11.36,1.67,-7.23) inside 0 parity 0 | wire min 0.07 | x -17.36..12.78 y -10.49..14.99 z -8.10..0.69
+canineL .016      v1152 t2300 closed true vol 162.02 | bracket minSD 1.61 at (-10.68,9.12,-3.09) inside 0 parity 0 | wire min 0.08 | x -12.79..17.28 y -10.47..15.05 z -7.42..0.69
+canineL .019x.025 v1212 t2420 closed true vol 164.23 | bracket minSD 1.52 at (11.46,1.81,-7.49) inside 0 parity 0 | wire min 0.11 | x -12.79..17.25 y -10.47..15.04 z -8.09..0.69
+premolarR .016      v1152 t2300 closed true vol 166.29 | bracket minSD 1.20 at (10.64,-9.65,-2.29) inside 0 parity 0 | wire min 0.06 | x -17.31..12.73 y -11.09..15.59 z -7.44..1.18
+premolarR .019x.025 v1212 t2420 closed true vol 168.60 | bracket minSD 0.79 at (-11.49,1.87,-7.57) inside 0 parity 0 | wire min 0.07 | x -17.31..12.74 y -11.09..15.59 z -8.09..1.19
+premolarL .016      v1152 t2300 closed true vol 166.27 | bracket minSD 1.20 at (-10.63,-9.72,-2.59) inside 0 parity 0 | wire min 0.09 | x -12.74..17.22 y -11.07..15.64 z -7.41..1.19
+premolarL .019x.025 v1212 t2420 closed true vol 168.58 | bracket minSD 0.80 at (11.40,1.81,-7.47) inside 0 parity 0 | wire min 0.12 | x -12.74..17.20 y -11.07..15.64 z -8.09..1.19
+--- steel radius 0.85 (bracket-local)
+standardR .016      v1052 t2100 closed true vol 256.07 | bracket minSD 1.23 at (11.62,-10.56,-2.69) inside 0 parity 0 | wire min 0.05 | x -19.49..14.08 y -12.24..17.56 z -7.91..1.40
+standardR .019x.025 v1202 t2400 closed true vol 259.63 | bracket minSD 0.77 at (-12.64,2.18,-8.10) inside 0 parity 0 | wire min 0.07 | x -19.49..14.09 y -12.24..17.56 z -8.68..1.41
+standardL .016      v1052 t2100 closed true vol 256.04 | bracket minSD 1.24 at (-11.61,-10.63,-3.05) inside 0 parity 0 | wire min 0.08 | x -14.10..19.40 y -12.23..17.63 z -7.88..1.42
+standardL .019x.025 v1202 t2400 closed true vol 259.60 | bracket minSD 0.77 at (12.54,2.12,-7.98) inside 0 parity 0 | wire min 0.09 | x -14.10..19.37 y -12.23..17.61 z -8.67..1.42
+canineR .016      v1152 t2300 closed true vol 235.42 | bracket minSD 1.50 at (10.57,9.06,-2.79) inside 0 parity 0 | wire min 0.06 | x -18.44..13.03 y -10.74..16.06 z -7.91..1.31
+canineR .019x.025 v1202 t2400 closed true vol 239.41 | bracket minSD 1.34 at (-11.35,1.98,-7.59) inside 0 parity 0 | wire min 0.08 | x -18.44..13.05 y -10.74..16.06 z -8.67..1.32
+canineL .016      v1152 t2300 closed true vol 235.39 | bracket minSD 1.53 at (-10.56,9.13,-3.15) inside 0 parity 0 | wire min 0.09 | x -13.05..18.34 y -10.73..16.12 z -7.87..1.32
+canineL .019x.025 v1202 t2400 closed true vol 239.38 | bracket minSD 1.36 at (11.46,2.17,-7.88) inside 0 parity 0 | wire min 0.07 | x -13.04..18.33 y -10.73..16.13 z -8.68..1.32
+premolarR .016      v1152 t2300 closed true vol 241.39 | bracket minSD 1.08 at (10.52,-9.66,-2.29) inside 0 parity 0 | wire min 0.06 | x -18.39..12.99 y -11.34..16.66 z -7.91..1.81
+premolarR .019x.025 v1202 t2400 closed true vol 245.52 | bracket minSD 0.52 at (-11.50,2.23,-7.99) inside 0 parity 0 | wire min 0.08 | x -18.39..13.00 y -11.34..16.66 z -8.67..1.82
+premolarL .016      v1152 t2300 closed true vol 241.37 | bracket minSD 1.09 at (-10.51,-9.73,-2.65) inside 0 parity 0 | wire min 0.10 | x -13.00..18.28 y -11.33..16.72 z -7.88..1.82
+premolarL .019x.025 v1202 t2400 closed true vol 245.49 | bracket minSD 0.50 at (11.40,2.16,-7.87) inside 0 parity 0 | wire min 0.14 | x -12.99..18.29 y -11.33..16.73 z -8.68..1.82
+--- steel radius 1.07 (bracket-local)
+standardR .016      v1142 t2280 closed true vol 431.53 | bracket minSD 1.04 at (11.42,-10.56,-2.69) inside 0 parity 0 | wire min 0.05 | x -21.33..14.52 y -12.68..19.37 z -8.69..2.47
+standardR .019x.025 v1192 t2380 closed true vol 439.52 | bracket minSD 0.39 at (-12.40,2.48,-8.29) inside 0 parity 0 | wire min 0.08 | x -21.33..14.54 y -12.68..19.37 z -9.65..2.48
+standardL .016      v1142 t2280 closed true vol 431.48 | bracket minSD 1.05 at (-11.41,-10.65,-3.14) inside 0 parity 0 | wire min 0.10 | x -14.54..21.20 y -12.66..19.45 z -8.65..2.48
+standardL .019x.025 v1192 t2380 closed true vol 439.47 | bracket minSD 0.35 at (12.53,2.71,-8.66) inside 0 parity 0 | wire min 0.07 | x -14.53..21.19 y -12.66..19.46 z -9.67..2.48
+canineR .016      v1142 t2280 closed true vol 398.90 | bracket minSD 1.35 at (10.37,9.06,-2.79) inside 0 parity 0 | wire min 0.06 | x -20.28..13.48 y -11.18..17.87 z -8.69..2.38
+canineR .019x.025 v1192 t2380 closed true vol 408.09 | bracket minSD 1.13 at (-11.35,2.69,-8.02) inside 0 parity 0 | wire min 0.11 | x -20.28..13.49 y -11.18..17.87 z -9.63..2.38
+canineL .016      v1142 t2280 closed true vol 398.84 | bracket minSD 1.38 at (10.39,-9.08,-2.58) inside 0 parity 0 | wire min 0.08 | x -13.49..20.12 y -11.16..17.95 z -8.67..2.38
+canineL .019x.025 v1192 t2380 closed true vol 408.04 | bracket minSD 1.13 at (-11.45,2.67,-8.60) inside 0 parity 0 | wire min 0.06 | x -13.47..20.16 y -11.16..17.98 z -9.68..2.38
+premolarR .016      v1142 t2280 closed true vol 408.49 | bracket minSD 0.77 at (-11.59,1.97,-7.79) inside 0 parity 0 | wire min 0.06 | x -20.23..13.43 y -11.78..18.47 z -8.68..2.88
+premolarR .019x.025 v1192 t2380 closed true vol 417.86 | bracket minSD 0.20 at (-11.30,2.62,-8.06) inside 0 parity 0 | wire min 0.10 | x -20.23..13.44 y -11.78..18.47 z -9.63..2.88
+premolarL .016      v1142 t2280 closed true vol 408.43 | bracket minSD 0.76 at (11.46,1.88,-7.65) inside 0 parity 0 | wire min 0.08 | x -13.44..20.07 y -11.76..18.55 z -8.67..2.88
+premolarL .019x.025 v1192 t2380 closed true vol 417.81 | bracket minSD 0.22 at (11.32,2.54,-7.85) inside 0 parity 0 | wire min 0.06 | x -13.42..20.11 y -11.76..18.58 z -9.68..2.88

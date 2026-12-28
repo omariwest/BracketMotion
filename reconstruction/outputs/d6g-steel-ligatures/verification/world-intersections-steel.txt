@@ -1,0 +1,152 @@
+﻿== case 1 wire default: 20 ties
+  BRACKETS ALREADY INSIDE CROWNS (inherited):
+    11 bracket vs upper-right-central-incisor: 2127/14374 bracket vertices inside, min -0.2188
+    12 bracket vs upper-right-lateral-incisor: 1731/14374 bracket vertices inside, min -0.1204
+    13 bracket vs upper-right-canine: 4504/44674 bracket vertices inside, min -0.0710
+    14 bracket vs upper-right-first-premolar: 1498/18450 bracket vertices inside, min -0.0993
+    15 bracket vs upper-right-second-premolar: 917/18450 bracket vertices inside, min -0.0622
+    21 bracket vs upper-left-central-incisor: 1518/14374 bracket vertices inside, min -0.2779
+    22 bracket vs upper-left-lateral-incisor: 1479/14374 bracket vertices inside, min -0.1844
+    23 bracket vs upper-left-canine: 3005/44674 bracket vertices inside, min -0.0509
+    24 bracket vs upper-left-first-premolar: 1765/18450 bracket vertices inside, min -0.1153
+    25 bracket vs upper-left-second-premolar: 1393/18450 bracket vertices inside, min -0.1254
+    31 bracket vs lower-left-central-incisor: 1712/14374 bracket vertices inside, min -0.2113
+    32 bracket vs lower-left-lateral-incisor: 2049/14374 bracket vertices inside, min -0.2093
+    33 bracket vs lower-left-canine: 4337/44674 bracket vertices inside, min -0.0657
+    34 bracket vs lower-left-first-premolar: 1706/18450 bracket vertices inside, min -0.1728
+    35 bracket vs lower-left-second-premolar: 2042/18450 bracket vertices inside, min -0.1693
+    41 bracket vs lower-right-central-incisor: 1781/14374 bracket vertices inside, min -0.1478
+    42 bracket vs lower-right-lateral-incisor: 1959/14374 bracket vertices inside, min -0.2573
+    43 bracket vs lower-right-canine: 6658/44674 bracket vertices inside, min -0.0921
+    44 bracket vs lower-right-first-premolar: 1984/18450 bracket vertices inside, min -0.1208
+    45 bracket vs lower-right-second-premolar: 2175/18450 bracket vertices inside, min -0.2530
+  crown: 22 pairs; closest 21/upper-left-central-incisor:0.0176(0.164L,in 0)  45/lower-right-second-premolar:0.2121(2.151L,in 0)  12/upper-right-lateral-incisor:0.243(2.682L,in 0)  31/lower-left-central-incisor:0.2669(3.284L,in 0)
+  gum: 16 pairs; closest 32/Gingiva_lower_case1:0.4632(5.221L,in 0)  33/Gingiva_lower_case1:0.5425(4.869L,in 0)  42/Gingiva_lower_case1:0.8053(9.001L,in 0)  15/Gingiva_upper_case1:0.8081(8.566L,in 0)
+  wire: 20 pairs; closest 31/wire:0.005(0.061L,in 0)  15/wire:0.0081(0.086L,in 0)  14/wire:0.0083(0.084L,in 0)  13/wire:0.0086(0.083L,in 0)
+  own bracket: 20 pairs; closest 42/BM_Approved_standard_42:0.0189(0.211L,in 0)  15/BM_Approved_premolar_15:0.0194(0.206L,in 0)  35/BM_Approved_premolar_35:0.0197(0.199L,in 0)  45/BM_Approved_premolar_45:0.0202(0.205L,in 0)
+  no vertex inside any nearby surface
+== case 1 wire ss:.019 × .025: 20 ties
+  BRACKETS ALREADY INSIDE CROWNS (inherited):
+    11 bracket vs upper-right-central-incisor: 2127/14374 bracket vertices inside, min -0.2188
+    12 bracket vs upper-right-lateral-incisor: 1731/14374 bracket vertices inside, min -0.1204
+    13 bracket vs upper-right-canine: 4504/44674 bracket vertices inside, min -0.0710
+    14 bracket vs upper-right-first-premolar: 1498/18450 bracket vertices inside, min -0.0993
+    15 bracket vs upper-right-second-premolar: 917/18450 bracket vertices inside, min -0.0622
+    21 bracket vs upper-left-central-incisor: 1518/14374 bracket vertices inside, min -0.2779
+    22 bracket vs upper-left-lateral-incisor: 1479/14374 bracket vertices inside, min -0.1844
+    23 bracket vs upper-left-canine: 3005/44674 bracket vertices inside, min -0.0509
+    24 bracket vs upper-left-first-premolar: 1765/18450 bracket vertices inside, min -0.1153
+    25 bracket vs upper-left-second-premolar: 1393/18450 bracket vertices inside, min -0.1254
+    31 bracket vs lower-left-central-incisor: 1712/14374 bracket vertices inside, min -0.2113
+    32 bracket vs lower-left-lateral-incisor: 2049/14374 bracket vertices inside, min -0.2093
+    33 bracket vs lower-left-canine: 4337/44674 bracket vertices inside, min -0.0657
+    34 bracket vs lower-left-first-premolar: 1706/18450 bracket vertices inside, min -0.1728
+    35 bracket vs lower-left-second-premolar: 2042/18450 bracket vertices inside, min -0.1693
+    41 bracket vs lower-right-central-incisor: 1781/14374 bracket vertices inside, min -0.1478
+    42 bracket vs lower-right-lateral-incisor: 1959/14374 bracket vertices inside, min -0.2573
+    43 bracket vs lower-right-canine: 6658/44674 bracket vertices inside, min -0.0921
+    44 bracket vs lower-right-first-premolar: 1984/18450 bracket vertices inside, min -0.1208
+    45 bracket vs lower-right-second-premolar: 2175/18450 bracket vertices inside, min -0.2530
+  crown: 22 pairs; closest 21/upper-left-central-incisor:0.0176(0.164L,in 0)  45/lower-right-second-premolar:0.2121(2.151L,in 0)  12/upper-right-lateral-incisor:0.2409(2.659L,in 0)  31/lower-left-central-incisor:0.2668(3.283L,in 0)
+  gum: 16 pairs; closest 32/Gingiva_lower_case1:0.4632(5.221L,in 0)  33/Gingiva_lower_case1:0.5425(4.869L,in 0)  42/Gingiva_lower_case1:0.8079(9.03L,in 0)  15/Gingiva_upper_case1:0.8081(8.566L,in 0)
+  wire: 20 pairs; closest 31/wire:0.006(0.074L,in 0)  15/wire:0.007(0.075L,in 0)  24/wire:0.007(0.07L,in 0)  44/wire:0.0078(0.08L,in 0)
+  own bracket: 20 pairs; closest 31/BM_Approved_standard_31:0.0163(0.2L,in 0)  41/BM_Approved_standard_41:0.0167(0.208L,in 0)  22/BM_Approved_standard_22:0.0181(0.202L,in 0)  42/BM_Approved_standard_42:0.0182(0.203L,in 0)
+  no vertex inside any nearby surface
+== case 0 wire default: 20 ties
+  BRACKETS ALREADY INSIDE CROWNS (inherited):
+    11 bracket vs upper-right-central-incisor: 2006/14374 bracket vertices inside, min -0.2131
+    12 bracket vs upper-right-lateral-incisor: 1947/14374 bracket vertices inside, min -0.1177
+    13 bracket vs upper-right-canine: 4138/44674 bracket vertices inside, min -0.0722
+    14 bracket vs upper-right-first-premolar: 1379/18450 bracket vertices inside, min -0.1087
+    15 bracket vs upper-right-second-premolar: 899/18450 bracket vertices inside, min -0.0622
+    21 bracket vs upper-left-central-incisor: 1509/14374 bracket vertices inside, min -0.2863
+    22 bracket vs upper-left-lateral-incisor: 1530/14374 bracket vertices inside, min -0.1981
+    23 bracket vs upper-left-canine: 3664/44674 bracket vertices inside, min -0.0603
+    24 bracket vs upper-left-first-premolar: 1648/18450 bracket vertices inside, min -0.0979
+    25 bracket vs upper-left-second-premolar: 1284/18450 bracket vertices inside, min -0.1083
+    31 D6E WIRE (in tie box) vs upper-right-central-incisor: 49/181 wire vertices inside, min -0.3966
+    31 D6E WIRE (in tie box) vs upper-left-central-incisor: 78/181 wire vertices inside, min -0.4278
+    31 bracket vs upper-right-central-incisor: 942/14374 bracket vertices inside, min -0.3114
+    31 bracket vs upper-left-central-incisor: 5568/14374 bracket vertices inside, min -0.9291
+    31 bracket vs lower-left-central-incisor: 1831/14374 bracket vertices inside, min -0.2105
+    32 bracket vs upper-left-central-incisor: 233/14374 bracket vertices inside, min -0.0919
+    32 bracket vs lower-left-lateral-incisor: 1988/14374 bracket vertices inside, min -0.2002
+    33 bracket vs lower-left-canine: 4659/44674 bracket vertices inside, min -0.0744
+    34 bracket vs lower-left-first-premolar: 1810/18450 bracket vertices inside, min -0.1821
+    35 bracket vs lower-left-second-premolar: 2034/18450 bracket vertices inside, min -0.1733
+    41 D6E WIRE (in tie box) vs upper-right-central-incisor: 109/168 wire vertices inside, min -0.4509
+    41 bracket vs upper-right-central-incisor: 5503/14374 bracket vertices inside, min -0.9020
+    41 bracket vs lower-right-central-incisor: 1840/14374 bracket vertices inside, min -0.1544
+    42 bracket vs upper-right-lateral-incisor: 5089/14374 bracket vertices inside, min -1.0102
+    42 bracket vs lower-right-lateral-incisor: 1948/14374 bracket vertices inside, min -0.2666
+    43 D6E WIRE (in tie box) vs lower-right-first-premolar: 60/251 wire vertices inside, min -0.7124
+    43 bracket vs lower-right-canine: 6242/44674 bracket vertices inside, min -0.0789
+    44 D6E WIRE (in tie box) vs upper-right-first-premolar: 12/192 wire vertices inside, min -0.3271
+    44 D6E WIRE (in tie box) vs lower-right-first-premolar: 26/192 wire vertices inside, min -0.4245
+    44 bracket vs upper-right-first-premolar: 183/18450 bracket vertices inside, min -0.2379
+    44 bracket vs lower-right-first-premolar: 1878/18450 bracket vertices inside, min -0.1048
+    45 bracket vs upper-right-second-premolar: 3614/18450 bracket vertices inside, min -1.0434
+    45 bracket vs lower-right-second-premolar: 2147/18450 bracket vertices inside, min -0.2529
+  crown: 40 pairs; closest 45/upper-right-second-premolar:-0.8819(-8.75L,in 213)  42/upper-right-lateral-incisor:-0.7071(-7.786L,in 140)  41/upper-right-central-incisor:-0.6997(-8.626L,in 91)  31/upper-right-central-incisor:-0.4937(-5.975L,in 70)
+  gum: 18 pairs; closest 42/Gingiva_lower_case0:0.2262(2.491L,in 0)  35/Gingiva_lower_case0:0.4048(4.081L,in 0)  43/Gingiva_lower_case0:0.5253(4.396L,in 0)  32/Gingiva_lower_case0:0.67(7.354L,in 0)
+  wire: 21 pairs; closest 32/wire:0.0105(0.116L,in 0)  31/wire:0.0112(0.136L,in 0)  41/wire:0.013(0.16L,in 0)  33/wire:0.0133(0.118L,in 0)
+  own bracket: 20 pairs; closest 41/BM_Approved_standard_41:0.0168(0.207L,in 0)  32/BM_Approved_standard_32:0.0182(0.2L,in 0)  42/BM_Approved_standard_42:0.0183(0.201L,in 0)  12/BM_Approved_standard_12:0.0189(0.2L,in 0)
+  other appliance: 2 pairs; closest 14/BM_Approved_premolar_44:Infinity(InfinityL,in 0)  45/BM_Approved_premolar_15:Infinity(InfinityL,in 0)
+  ISSUES:
+    21 vs crown upper-left-central-incisor: 1 vertices inside, min -0.0039 (-0.036 local) at local [17.51,15.61,1.48]
+    31 vs crown upper-right-central-incisor: 70 vertices inside, min -0.4937 (-5.975 local) at local [-11.51,-10.8,-2.03] [-11.45,-10.56,-2.62] [-11.43,-10.72,-3.25]
+    31 vs crown upper-left-central-incisor: 121 vertices inside, min -0.1845 (-2.233 local) at local [12.89,1.79,-5.51] [12.47,1.95,-5.98] [12.43,2.14,-6.6]
+    41 vs crown upper-right-central-incisor: 91 vertices inside, min -0.6997 (-8.626 local) at local [-13.74,-0.24,-5.68] [-13.08,-0.25,-5.72] [-14.29,-0.53,-5.96]
+    42 vs crown upper-right-lateral-incisor: 140 vertices inside, min -0.7071 (-7.786 local) at local [-13.11,-10.04,-4.02] [-13.69,-10.1,-3.98] [-14.15,-10.07,-3.6]
+    43 vs crown lower-right-first-premolar: 267 vertices inside, min -0.2141 (-1.792 local) at local [-11.46,3.19,-17.18] [-11.8,3.44,-17.32] [-12.25,3.47,-17.34]
+    44 vs crown upper-right-first-premolar: 70 vertices inside, min -0.3563 (-3.562 local) at local [-11.85,-9.71,-3.9] [-12.38,-9.79,-3.89] [-12.83,-9.66,-3.62]
+    45 vs crown upper-right-second-premolar: 213 vertices inside, min -0.8819 (-8.750 local) at local [-11.74,4.91,-7.17] [-12.26,4.97,-7.26] [-12.74,4.85,-7.07]
+== case 0 wire ss:.019 × .025: 20 ties
+  BRACKETS ALREADY INSIDE CROWNS (inherited):
+    11 bracket vs upper-right-central-incisor: 2006/14374 bracket vertices inside, min -0.2131
+    12 bracket vs upper-right-lateral-incisor: 1947/14374 bracket vertices inside, min -0.1177
+    13 bracket vs upper-right-canine: 4138/44674 bracket vertices inside, min -0.0722
+    14 bracket vs upper-right-first-premolar: 1379/18450 bracket vertices inside, min -0.1087
+    15 bracket vs upper-right-second-premolar: 899/18450 bracket vertices inside, min -0.0622
+    21 bracket vs upper-left-central-incisor: 1509/14374 bracket vertices inside, min -0.2863
+    22 bracket vs upper-left-lateral-incisor: 1530/14374 bracket vertices inside, min -0.1981
+    23 bracket vs upper-left-canine: 3664/44674 bracket vertices inside, min -0.0603
+    24 bracket vs upper-left-first-premolar: 1648/18450 bracket vertices inside, min -0.0979
+    25 bracket vs upper-left-second-premolar: 1284/18450 bracket vertices inside, min -0.1083
+    31 D6E WIRE (in tie box) vs upper-right-central-incisor: 72/320 wire vertices inside, min -0.3698
+    31 D6E WIRE (in tie box) vs upper-left-central-incisor: 114/320 wire vertices inside, min -0.4276
+    31 bracket vs upper-right-central-incisor: 942/14374 bracket vertices inside, min -0.3114
+    31 bracket vs upper-left-central-incisor: 5568/14374 bracket vertices inside, min -0.9291
+    31 bracket vs lower-left-central-incisor: 1831/14374 bracket vertices inside, min -0.2105
+    32 bracket vs upper-left-central-incisor: 233/14374 bracket vertices inside, min -0.0919
+    32 bracket vs lower-left-lateral-incisor: 1988/14374 bracket vertices inside, min -0.2002
+    33 bracket vs lower-left-canine: 4659/44674 bracket vertices inside, min -0.0744
+    34 bracket vs lower-left-first-premolar: 1810/18450 bracket vertices inside, min -0.1821
+    35 bracket vs lower-left-second-premolar: 2034/18450 bracket vertices inside, min -0.1733
+    41 D6E WIRE (in tie box) vs upper-right-central-incisor: 179/320 wire vertices inside, min -0.3641
+    41 bracket vs upper-right-central-incisor: 5503/14374 bracket vertices inside, min -0.9020
+    41 bracket vs lower-right-central-incisor: 1840/14374 bracket vertices inside, min -0.1544
+    42 bracket vs upper-right-lateral-incisor: 5089/14374 bracket vertices inside, min -1.0102
+    42 bracket vs lower-right-lateral-incisor: 1948/14374 bracket vertices inside, min -0.2666
+    43 D6E WIRE (in tie box) vs lower-right-first-premolar: 94/337 wire vertices inside, min -0.9156
+    43 bracket vs lower-right-canine: 6242/44674 bracket vertices inside, min -0.0789
+    44 D6E WIRE (in tie box) vs upper-right-first-premolar: 26/295 wire vertices inside, min -0.5030
+    44 D6E WIRE (in tie box) vs lower-right-first-premolar: 49/295 wire vertices inside, min -0.6696
+    44 bracket vs upper-right-first-premolar: 183/18450 bracket vertices inside, min -0.2379
+    44 bracket vs lower-right-first-premolar: 1878/18450 bracket vertices inside, min -0.1048
+    45 bracket vs upper-right-second-premolar: 3614/18450 bracket vertices inside, min -1.0434
+    45 bracket vs lower-right-second-premolar: 2147/18450 bracket vertices inside, min -0.2529
+  crown: 40 pairs; closest 45/upper-right-second-premolar:-0.8956(-8.886L,in 269)  42/upper-right-lateral-incisor:-0.7077(-7.793L,in 140)  41/upper-right-central-incisor:-0.7003(-8.633L,in 113)  31/upper-right-central-incisor:-0.4903(-5.935L,in 71)
+  gum: 18 pairs; closest 42/Gingiva_lower_case0:0.2286(2.518L,in 0)  35/Gingiva_lower_case0:0.4048(4.081L,in 0)  43/Gingiva_lower_case0:0.5189(4.342L,in 0)  32/Gingiva_lower_case0:0.67(7.354L,in 0)
+  wire: 21 pairs; closest 35/wire:0.0067(0.068L,in 0)  41/wire:0.0099(0.122L,in 0)  12/wire:0.0107(0.113L,in 0)  32/wire:0.0109(0.12L,in 0)
+  own bracket: 20 pairs; closest 31/BM_Approved_standard_31:0.0166(0.201L,in 0)  42/BM_Approved_standard_42:0.0186(0.205L,in 0)  32/BM_Approved_standard_32:0.0189(0.207L,in 0)  15/BM_Approved_premolar_15:0.0191(0.201L,in 0)
+  other appliance: 3 pairs; closest 14/BM_Approved_premolar_44:Infinity(InfinityL,in 0)  15/BM_Approved_premolar_45:Infinity(InfinityL,in 0)  45/BM_Approved_premolar_15:Infinity(InfinityL,in 0)
+  ISSUES:
+    21 vs crown upper-left-central-incisor: 1 vertices inside, min -0.0039 (-0.036 local) at local [17.51,15.61,1.48]
+    31 vs crown upper-right-central-incisor: 71 vertices inside, min -0.4903 (-5.935 local) at local [-11.53,-10.82,-2] [-11.46,-10.56,-2.59] [-11.43,-10.7,-3.22]
+    31 vs crown upper-left-central-incisor: 138 vertices inside, min -0.1945 (-2.354 local) at local [13.65,2.46,-6.46] [13.01,2.41,-6.54] [13.65,2.4,-6.46]
+    41 vs crown upper-right-central-incisor: 113 vertices inside, min -0.7003 (-8.633 local) at local [-13.2,-1.14,-6.7] [-13.86,-1.27,-6.72] [-13.2,-1.26,-6.68]
+    42 vs crown upper-right-lateral-incisor: 140 vertices inside, min -0.7077 (-7.793 local) at local [-12.98,-10.13,-4.11] [-13.56,-10.22,-4.14] [-14.06,-10.18,-3.84]
+    43 vs crown lower-right-first-premolar: 190 vertices inside, min -0.1708 (-1.429 local) at local [-11.76,3.99,-18.48] [-12.21,4.05,-18.5] [-12.6,3.85,-18.42]
+    44 vs crown upper-right-first-premolar: 70 vertices inside, min -0.3583 (-3.582 local) at local [-11.77,-9.88,-3.96] [-12.3,-9.99,-3.98] [-12.77,-9.87,-3.77]
+    45 vs crown upper-right-second-premolar: 269 vertices inside, min -0.8956 (-8.886 local) at local [-12.99,5.26,-7.08] [-12.69,4.96,-6.76] [-12.19,4.84,-6.62]
