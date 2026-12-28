@@ -730,7 +730,7 @@ type PlacedAppliance = {
   slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
   restSlot: Vector3; // slot anchor with the tooth at its original position
   tie: PlacedTie | null; // twin brackets only; molar tubes take no ligature
-  outline: Float32Array; // the frozen appliance's surface points in its own frame (D6I spring seating)
+  outline: () => Float32Array; // the frozen appliance's surface points in its own frame (D6I spring seating), sampled on first use
 };
 type ApplianceSetup = {
   group: Group;
@@ -921,9 +921,18 @@ function ApplianceIllustration({
     // at the rim, NOT at the bonding center; placing that rim at the central
     // enamel hit leaves the center visibly floating above the crown.
     const bondingDepth = new Map<ApplianceKey, number>();
+    // Spring seating outlines are sampled once per frozen appliance, on the
+    // first spring that needs one, so loading without springs costs nothing.
     const outlines = new Map<ApplianceKey, Float32Array>();
+    const outlineOf = (key: ApplianceKey) => () => {
+      let outline = outlines.get(key);
+      if (!outline) {
+        outline = key.startsWith("molar") ? new Float32Array(0) : applianceOutline(library[key]);
+        outlines.set(key, outline);
+      }
+      return outline;
+    };
     for (const key of APPLIANCE_KEYS) {
-      outlines.set(key, key.startsWith("molar") ? new Float32Array(0) : applianceOutline(library[key]));
       const source = library[key];
       source.updateWorldMatrix(true, true);
       const bounds = new Box3().setFromObject(source);
@@ -1121,7 +1130,7 @@ function ApplianceIllustration({
         slotWorld: new Vector3(), slotAxis: new Vector3(),
         restSlot: slotLocal.clone().applyMatrix4(world),
         tie,
-        outline: outlines.get(sourceKey)!,
+        outline: outlineOf(sourceKey),
       });
     }
     // Each arch's nominal .016 gauge comes from its original arrangement and
@@ -1358,7 +1367,7 @@ function ApplianceIllustration({
       if (build.fit && build.pair === pair && build.pathKey === path.key && build.ends === endsKey &&
           build.poses[0].equals(ends[0].model.matrix) && build.poses[1].equals(ends[1].model.matrix)) return build.fit;
       const end = (item: PlacedAppliance, points: ArrayLike<number> | null): CoilSpringEnd =>
-        ({ matrix: item.model.matrix, obstacles: points ? [item.outline, points] : [item.outline] });
+        ({ matrix: item.model.matrix, obstacles: points ? [item.outline(), points] : [item.outline()] });
       const last = Math.max(1, ordered.length - 1);
       const result = planCoilSpring(archwireCurve(path.points), ia / last, ib / last,
         end(ends[0], shown[0].points), end(ends[1], shown[1].points), setup.coilDims[arch], path.radius);
