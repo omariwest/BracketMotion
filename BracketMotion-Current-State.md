@@ -12,7 +12,38 @@
 
 ## D6I — Open-coil springs
 
-**Active mandate · 28 December 2026, Manila.** Ammar approved D6H with a visual reservation and asked to proceed to springs. This section supersedes older dispatch notes. The manager selected one open-coil illustration for V1. One engineering assignment and one founder review.
+**Engineering complete · 28 December 2026, Manila · manager review and founder visual approval pending.** Local commits on `claude/d6i-open-coil-springs` from `62f8a6c`: implementation `ac982cb`, first-use outline sampling `6db9c8b`, and the [evidence and six boards](https://github.com/omariwest/BracketMotion/blob/claude/d6i-open-coil-springs/reconstruction/outputs/d6i-open-coil-springs/README.md) with this update. Not yet published, merged or released. No clinical or founder approval is claimed.
+
+- **Delivered.**
+  - One optional open-coil spring per arch, independent and session-local, between neighbouring twin brackets 15…25 / 45…35, midline included. The default is none, and a case switch clears it.
+  - Molar tubes, absent brackets, non-neighbours and cross-arch picks are refused with a reason, and the applied spring is kept.
+  - A Coil spring control sits beside Power chain, with Apply/Update and Remove; teeth can also be picked in the model.
+- **Geometry and material.**
+  - A continuous right-handed helix around the live wire: nominal .010 strand on a .036 lumen, using the per-arch wire reference. It clears every offered section, including the .019 × .025 corners.
+  - A rotation-minimising frame keeps the turns from twisting along the curve. The ends seat against sampled facing attachment surfaces (brackets, hooks, and any shown O-tie, steel ligature or chain module); there are no tooth offsets.
+  - Each end has 0.6 closed turn, and the open body adapts at 1.9–4.4 strand diameters. Below 2.5 turns nothing is drawn and the panel explains why.
+  - The cut ends are tucked lingually and capped.
+  - The dedicated satin `BM_Open_Coil_Spring` finish is `#cfd4da`, metalness 0.66, roughness 0.3. Wire materials, lighting and enamel are unchanged.
+- **Coexistence.** Chains and springs never share an interval: refusals work in both directions, and an end bracket may be shared. Ligature assignments and geometry are never changed. D6H ligature restoration is preserved.
+- **Checks.**
+  - `validate:v1`, `tsc -b` and the build pass.
+  - Node tests: gingiva 7/7, archwire 12/12, o-ties 14/14, steel 18/18, power-chains 20/20, and the new `test:coil-springs` 16/16.
+  - Python contracts: 22/23, the one failure being the known CRLF test (reconfirmed).
+  - Browser: 101/101 functional checks. Springs off, D6I matches D6H with 0 differing pixels at 24 matched captures.
+  - All 72 interval/case/wire plans fit (3–13 turns).
+  - World space: 0 spring vertices inside own brackets, the wire, ligatures or chain modules. Every crown contact is inherited wire proximity.
+- **Performance (Intel UHD, 1280×800).**
+  - 60 fps idle and orbit with springs (+1 draw each). Dragging an end tooth runs at 56–59.5 fps.
+  - The first spring costs a one-time 33–50 ms frame, and later applies 17 ms.
+  - GL buffers stay flat over repeated cycles, and ready time is within D6H's range.
+- **Limitations.**
+  - Illustrative only: no compression, activation or force. The lumen is fixed, so the wire size does not change the spring.
+  - Case 1 21–22 and 22–23 touch the neighbouring crowns by up to 0.02 units, where the inherited wire already runs close.
+  - Case 0's deep bite and the 43–44 wire inside crown 44 leave the lower right springs partly inside the crowns (fragmented in view). No workaround was made.
+  - At 390 px the smallest pair button is 49 × 28 px.
+  - In one of five capture runs, the harness saw a blank viewer frame after a translate drag. It was not reproduced since, and the cause is unknown.
+
+**Mandate · 28 December 2026, Manila.** Ammar approved D6H with a visual reservation and asked to proceed to springs. This section supersedes older dispatch notes. The manager selected one open-coil illustration for V1. One engineering assignment and one founder review.
 
 - **Base and owner.** Start from `claude/d6h-power-chains` at [024b0ae](https://github.com/omariwest/BracketMotion/commit/024b0ae824597d262332f011f2bf39697d26abca) plus this approval documentation. Fresh Claude Code chat in VS Code, Opus 5.5 High, Auto. Confirm the updated D6H tip and clean tree, create `claude/d6i-open-coil-springs` and commit locally. Ammar publishes through GitHub Desktop. Manager review precedes founder approval. Codex, Antigravity and Blender stay idle. Documentation only on main. No merge or release.
 - **Scope.** Only `/appliance-preview` cases 0 and 1. One optional open spring on each arch, independent, off by default, session-local and cleared on case switch. A compact control for arch and one adjacent pair of present twin brackets in anatomical order (15 through 11 then 21 through 25, or 45 through 41 then 31 through 35). Include midline pairs. Show the pair and Apply/Update or Remove. Exclude molar tubes, missing sites, skipped teeth and cross-arch pairs. Defer closed traction coils, eyelets, stops, bypasses, multiple springs per arch, product catalogues and activation controls.
@@ -188,6 +219,7 @@
 | D6D-5 enamel | The enamel reads slightly too uniformly in the frontal views. Review subtle shade variation later. |
 | D6D-5 upper gingiva | Some upper gingival margins read dark, especially around the anterior teeth. Check different light angles before considering a change. |
 | D6D-5 posterior anatomy | Molar cusps and fossae could use slightly more contrast in occlusal views. Preserve the approved crown shapes. |
+| Coil springs near crowns · D6I | **New finding, all inherited.** The [world-space log](https://github.com/omariwest/BracketMotion/blob/claude/d6i-open-coil-springs/reconstruction/outputs/d6i-open-coil-springs/verification/world-intersections-coil.txt) finds no spring vertex inside its brackets, the wire or any ligature or chain.<br>Where the D6E wire runs within about one coil radius of a crown, the outer turns touch it:<br>• Case 1: 21–22 against 21 and 22–23 against 23, up to 0.02 model units and a few vertices; with Pearl O-ties also 12–11, 0.008.<br>• Case 0: lower springs reach the upper crowns in the deep bite, and 44–43 reaches into crown 44 by up to 1.09, where the wire itself runs 0.21–0.86 inside it. Lower right 43–44 and 44–45 therefore look fragmented ([Board 3](https://github.com/omariwest/BracketMotion/blob/claude/d6i-open-coil-springs/reconstruction/outputs/d6i-open-coil-springs/d6i-board3-locations.jpg)).<br>Recheck with the wire path and Case 0 strap-up. No coil offset or Case 0 workaround is applied. Units are uncalibrated. |
 | Other deferred checks | Molar O landmarks remain deferred. The separate Windows CRLF landmark test issue persists (reconfirmed in D6H). These remain deferred. |
 
 Founder screenshots from 27 December at 19:49 show the Case 0 concern. Reproduce on the published viewer at the reviewed commit. [Case 0 comparison](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board1-case0.jpg) · [Close-ups with and without tissue](https://github.com/omariwest/BracketMotion/blob/4974b5b79dbe2df9ee5c7219864ba8409696347c/reconstruction/outputs/d6d-4-static-gingiva-viewer/d6d-4-board4-closeups.jpg)

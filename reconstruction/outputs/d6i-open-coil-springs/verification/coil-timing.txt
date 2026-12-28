@@ -1,0 +1,7 @@
+outline standard : 7869 vertices, 14374 triangles -> 37142 surface points in 83.5 ms
+outline canineR  : 30061 vertices, 44674 triangles -> 30365 surface points in 78.5 ms
+outline canineL  : 30061 vertices, 44674 triangles -> 30416 surface points in 67.6 ms
+outline premolarR: 9871 vertices, 18450 triangles -> 32780 surface points in 69.2 ms
+outline premolarL: 9871 vertices, 18450 triangles -> 32780 surface points in 64.1 ms
+plan (curve + seating + helix path), bare ends: median 12.80 ms, max 22.89 ms (n 72)
+geometry build: median 1.36 ms, max 4.48 ms (n 72)

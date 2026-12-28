@@ -1,0 +1,15 @@
+base http://localhost:5333 | renderer ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800 @1x | Chrome 159.0.8154.113
+case 0 (D6H): ready 2296, 1322, 1239 ms | heap 23.7 MB | live GL buffers 152
+  idle  off                      : 55.4 fps (median 16.7 ms, p95 33.3 ms, max 36.4 ms) | 61 draws, 953627 tris
+  orbit off                      : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 60 draws, 948649 tris
+  drag 11 off                    : 59.5 fps (median 16.7 ms, p95 17.0 ms, max 50.0 ms) | 1.1 buffer uploads/frame
+  idle  mixed (ligatures + 2 chains          ): 59 fps (median 16.7 ms, p95 16.9 ms, max 68.7 ms) | 75 draws, 1044380 tris
+  orbit mixed (ligatures + 2 chains          ): 60 fps (median 16.7 ms, p95 16.8 ms, max 17.3 ms) | 74 draws, 1039638 tris
+  orbit mixed + both .019x.025 SS: 59.4 fps (median 16.7 ms, p95 16.8 ms, max 66.9 ms) | 74 draws, 1039284 tris
+case 1 (D6H): ready 1300, 1216, 1248 ms | heap 28.5 MB | live GL buffers 152
+  idle  off                      : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.8 ms) | 60 draws, 948073 tris
+  orbit off                      : 59.8 fps (median 16.7 ms, p95 16.8 ms, max 32.6 ms) | 60 draws, 946025 tris
+  drag 11 off                    : 59.5 fps (median 16.7 ms, p95 16.9 ms, max 49.9 ms) | 1.1 buffer uploads/frame
+  idle  mixed (ligatures + 2 chains          ): 60 fps (median 16.7 ms, p95 16.9 ms, max 17.2 ms) | 75 draws, 1044738 tris
+  orbit mixed (ligatures + 2 chains          ): 59.6 fps (median 16.7 ms, p95 16.9 ms, max 33.5 ms) | 75 draws, 1043688 tris
+  orbit mixed + both .019x.025 SS: 57.6 fps (median 16.7 ms, p95 17.4 ms, max 69.2 ms) | 75 draws, 1043552 tris

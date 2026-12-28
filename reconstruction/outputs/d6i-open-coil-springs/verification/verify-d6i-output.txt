@@ -1,0 +1,109 @@
+PASS  one spring mesh per arch (BM_CoilSpring_upper/lower); ready 3366 ms
+PASS  default OFF: no spring shown, no spring geometry built
+PASS  spring meshes never raycast (picking and the gizmo unaffected)
+PASS  both springs share the one BM_Open_Coil_Spring material
+PASS  trigger "Coil spring"; accessible name "Coil spring settings: Coil spring (none)"
+PASS  idle, no springs: 60 draws/frame, 0 uploads, 0 links
+PASS  Enter on the trigger opens the Coil spring settings dialog
+PASS  focus moves to the checked arch (Upper|true)
+PASS  empty draft status: "Choose two neighbouring teeth." (a prompt, not styled as an error)
+PASS  nothing chosen: Apply and Remove unavailable
+PASS  Tab reaches the pair row at its first pair (Teeth 14 and 15|false)
+PASS  arrow keys choose a pair (Teeth 12 and 13|true)
+PASS  proposed before applying: "Proposed · Upper · 12–13", Apply offered
+PASS  a proposal alone draws nothing
+PASS  Escape closes without applying and returns focus to the trigger
+PASS  Escape discarded the proposal: no spring
+PASS  ligatures: 19 pearl O-ties, stainless steel on 13
+PASS  proposal: "Proposed · Upper · 13–14"
+PASS  after Apply: "Applied · Upper · 13–14"; Update unavailable until the pair changes; Remove offered
+PASS  upper spring shown (3152 vertices); lower arch untouched
+PASS  every ligature kept, unrebuilt (the spring seats against them)
+PASS  exactly one pair announced as applied (1)
+INFO  applying a spring: 3 buffer uploads, 0 program links
+PASS  trigger "Coil spring 1"
+PASS  relocation proposed: "Proposed · Upper · 21–22", Update offered
+PASS  while proposing, the applied 13–14 spring stays as it was
+PASS  relocated: "Applied · Upper · 21–22", rebuilt at 21–22
+PASS  relocation leaves every ligature as stored
+PASS  lower 43–44 applied; upper spring untouched
+PASS  trigger "Coil spring 2"
+PASS  switching to the upper arch starts from its applied spring: "Applied · Upper · 21–22"
+PASS  molar picked: "Tooth 16 has a molar tube: springs sit between 15 and 25." (styled invalid, Apply unavailable)
+PASS  one model pick asks for its neighbour: "Choose its neighbour: 14 or 12."
+PASS  non-adjacent picks: "11 and 13 are not neighbours: a spring sits between two adjacent brackets."
+PASS  two neighbouring model picks propose their pair: "Proposed · Upper · 11–12"
+PASS  a pick on the other arch switches to it and starts a pair ("Choose its neighbour: 31 or 33.")
+PASS  picking teeth in the model keeps the panel open
+PASS  a plain click outside the viewer controls (div.clinical-viewer__controls at 1090,783) closes the panel
+PASS  after invalid choices and Escape: both applied springs unchanged
+PASS  chain 13–23 over the 21–22 spring: "The upper coil spring sits on 21–22: a chain cannot run over it. Choose a span that leaves it.", Apply unavailable
+PASS  refused chain: nothing drawn, the spring kept
+PASS  chain 13–23 beside the 13–14 spring: "Applied · Upper · 13–23 · 6 brackets · Purple"
+PASS  both shown; the spring re-seated against the chain module now at 13 (rebuilt)
+INFO  spring hash with steel at 13: -874918235; with the chain module at 13: -1780307870
+PASS  spring 12–13 under the 13–23 chain: "The upper power chain 13–23 already runs over 12–13: a spring needs its own interval."
+PASS  refused proposal: the applied 13–14 spring kept
+PASS  chain removed: every ligature restored exactly (pearl O-ties, steel on 13)
+PASS  chain removed: the spring returns to its exact steel-seated shape
+PASS  orbit and pan: no spring regeneration (0 uploads, 0 links)
+PASS  idle with two springs: 90 draws/frame (+30.0 vs none, ligatures also on), 0 uploads, 0 links
+INFO  click on the upper spring: selects the tooth or bracket behind it
+PASS  Brackets hidden: springs hidden
+PASS  Brackets shown: the same springs return, unrebuilt
+PASS  Wire hidden: springs hidden (assignment kept)
+PASS  wire hidden, panel still states the assignment: "Applied · Upper · 13–14"
+PASS  Wire shown: springs return, unrebuilt
+PASS  Gums hidden: springs independent
+PASS  Upper view: upper shown, lower hidden
+PASS  Lower view: upper hidden, lower shown
+PASS  Right view: upper shown, lower shown
+PASS  Left view: upper shown, lower shown
+PASS  Front view: upper shown, lower shown
+PASS  after the five presets: the identical springs
+PASS  hidden tooth 14: the 13–14 spring is not drawn (released); lower kept
+PASS  tooth 14 shown again: the identical 13–14 spring
+PASS  upper .019 × .025 SS: upper spring re-fitted, lower untouched
+PASS  material-only change (SS -> NiTi): no rebuild
+PASS  upper .014 SS: spring shown, re-fitted (3152 vertices)
+PASS  upper .018 SS: spring shown, re-fitted (3152 vertices)
+PASS  upper .016 × .022 SS: spring shown, re-fitted (3152 vertices)
+PASS  upper .017 × .025 SS: spring shown, re-fitted (3152 vertices)
+PASS  back to .016 NiTi: the identical spring
+PASS  translate 14: the upper spring follows its bracket (rebuilt), lower untouched
+PASS  rotate 14: the spring follows
+PASS  Reset tooth: the spring returns to its exact original shape
+PASS  Reset tooth: every ligature as before
+INFO  crowding 14 toward 13 (slot gap : spring vertices): 8.361:2312, 6.689:1472, 5.351:912, 4.281:0
+PASS  14 crowded onto 13: fewer turns as the gap closes, then too little room and nothing drawn (no impossible fit)
+PASS  assignment kept and explained: "Applied · Upper · 13–14 · not shown: too little room between the attachments"
+PASS  room restored: the spring is shown again, identical
+PASS  Remove upper: released, geometry disposed; status "Proposed · Upper · 13–14", Apply offered, Remove unavailable
+PASS  the lower spring stays; every ligature as stored
+PASS  Remove lower: no springs; trigger without a count
+PASS  6 apply -> relocate -> remove cycles on both arches: live GL buffers 236 -> 236
+PASS  switch to case 0: no spring carried over
+PASS  console clean (1280x800, case 1)
+PASS  case 0 opens with no springs
+PASS  case 0 lower 43–44: "Applied · Lower · 43–44", shown
+PASS  case 0 lower 44–45: "Applied · Lower · 44–45", shown
+PASS  case 0 upper 13–14: "Applied · Upper · 13–14", shown
+PASS  case 0 upper 11–21: "Applied · Upper · 11–21", shown
+PASS  case 0 idle, two springs: 62 draws/frame, 0 uploads, 0 links
+PASS  case 0: steel on both arches, springs re-seated and shown
+PASS  case 0: chain over the lower spring refused: "The lower coil spring sits on 44–45: a chain cannot run over it. Choose a span that leaves it."
+PASS  console clean (1280x800, case 0)
+PASS  390px: panel 84..380 within 390, trigger within, page scroll width 390
+PASS  390px: panel bottom 325 within the viewport height 844
+PASS  390px: the control row does not overflow (0px)
+INFO  390px: smallest panel button 49 x 28 px
+PASS  390px: applying a spring works
+PASS  console clean (390x844, case 1)
+PASS  768px: panel 462..758 within 768, trigger within, page scroll width 768
+PASS  768px: panel bottom 293 within the viewport height 1024
+PASS  768px: the control row does not overflow (0px)
+INFO  768px: smallest panel button 49 x 28 px
+PASS  768px: applying a spring works
+PASS  console clean (768x1024, case 1)
+
+ALL CHECKS PASSED

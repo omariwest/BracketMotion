@@ -1,0 +1,37 @@
+D6I automated checks, run on the final implementation.
+HEAD 6db9c8beba7db19476c6bcd2a3ff8fe338e2cdaf (claude/d6i-open-coil-springs), Windows 11, Node v24.16.0, Python 3.14.5.
+Run from the repo root on 2026-12-28 (Manila). Output trimmed to results; nothing else omitted.
+
+## npm run validate:v1
+BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, AI photo contract, ceph groups, and PWA invariants.
+exit 0
+
+## ./node_modules/.bin/tsc -b
+(no output)
+exit 0
+
+## npm run test:gingiva          tests 7   pass 7   fail 0   exit 0
+## npm run test:archwire         tests 12  pass 12  fail 0   exit 0
+## npm run test:o-ties           tests 14  pass 14  fail 0   exit 0
+## npm run test:steel-ligatures  tests 18  pass 18  fail 0   exit 0
+## npm run test:power-chains     tests 20  pass 20  fail 0   exit 0
+## npm run test:coil-springs     tests 16  pass 16  fail 0   exit 0   (new in D6I)
+
+## npm run build   (validate:v1 && tsc -b && fetch-ceph-model && vite build)
+dist/assets/ClinicalViewer-CXxRNMPT.js   156.49 kB | gzip  49.98 kB
+dist/assets/index-CDFryMly.js            557.30 kB | gzip 160.05 kB
+dist/assets/OrbitControls-CYzT29xA.js    944.93 kB | gzip 253.07 kB
+(!) Some chunks are larger than 500 kB after minification.   <- pre-existing warning
+built in 13.26s
+exit 0
+
+## python -m unittest discover -s reconstruction -p "test_*.py"
+Ran 23 tests: 22 pass, 1 error.
+ERROR: test_real_case_pairs_pass_geometric_binding (test_appliance_frames.ApplianceFrameTests)
+appliance_frames.FrameValidationError: Frame manifest does not match the landmark dataset
+exit 1
+-> The known Windows CRLF landmark-binding failure recorded in the Bug Fix Plan (checkout line endings change the
+   hashed landmark dataset). Not caused by D6I (no reconstruction file changed) and not repaired here, per dispatch.
+
+## Browser functional checks (browser-checks/verify-d6i.mjs against the D6I Vite dev server)
+101 passed, 0 failed  -> verify-d6i-output.txt
