@@ -107,6 +107,26 @@ import {
   type CoilSpringFitState,
 } from "./coilSprings";
 import CoilSpringSettings from "./CoilSpringSettings";
+import {
+  ELASTIC_CLASSES,
+  ELASTIC_SIDES,
+  INTERARCH_ELASTIC_ENDS,
+  INTERARCH_ELASTIC_FINISH,
+  NO_INTERARCH_ELASTICS,
+  buildInterarchElasticGeometry,
+  elasticFitKey,
+  isElasticHookPoint,
+  planInterarchElastic,
+  surfacePoints,
+  type ElasticClass,
+  type ElasticFitReport,
+  type ElasticFitState,
+  type ElasticHook,
+  type ElasticObstacle,
+  type ElasticSide,
+  type InterarchElasticAssignments,
+} from "./interarchElastics";
+import ElasticSettings from "./ElasticSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -151,6 +171,8 @@ type Props = {
   onPowerChainsChange?: (next: PowerChainAssignments) => void; // Shows the power chain settings
   coilSprings?: CoilSpringAssignments; // One open-coil spring per arch between neighbouring brackets; default none
   onCoilSpringsChange?: (next: CoilSpringAssignments) => void; // Shows the coil spring settings
+  elastics?: InterarchElasticAssignments; // One interarch elastic per patient side; default none
+  onElasticsChange?: (next: InterarchElasticAssignments) => void; // Shows the elastic settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -719,6 +741,11 @@ type ChainBuild = { range: string; pathKey: string; poses: Matrix4[]; bridges: P
 // each end. `fit` is null until evaluated.
 type CoilBuild = { pair: string; pathKey: string; poses: [Matrix4, Matrix4]; ends: string; fit: CoilSpringFitState | null };
 const emptyCoilBuild = (): CoilBuild => ({ pair: "", pathKey: "", poses: [new Matrix4(), new Matrix4()], ends: "", fit: null });
+// What a D6J elastic (or a configuration being checked for the open control)
+// was last planned from: what is shown on its side and the poses there, which
+// also fix both wires' paths along it. `fit` is null until planned.
+type ElasticBuild = { elastic: ElasticClass | null; key: string; poses: Matrix4[]; fit: ElasticFitState | null };
+const emptyElasticBuild = (): ElasticBuild => ({ elastic: null, key: "", poses: [], fit: null });
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -731,6 +758,13 @@ type PlacedAppliance = {
   restSlot: Vector3; // slot anchor with the tooth at its original position
   tie: PlacedTie | null; // twin brackets only; molar tubes take no ligature
   outline: () => Float32Array; // the frozen appliance's surface points in its own frame (D6I spring seating), sampled on first use
+  mirrored: boolean; // left GLB variant
+  // D6J: what an elastic must stay clear of here, sampled on first use: the
+  // whole appliance or, where the elastic is hooked, the appliance without
+  // that hook (both in the appliance's frame), and the crown's facial part (in
+  // the tooth's).
+  elasticSurface: (hooked: boolean) => Float32Array;
+  crownSurface: () => Float32Array;
 };
 type ApplianceSetup = {
   group: Group;
@@ -756,6 +790,13 @@ type ApplianceSetup = {
   coilDims: Record<GingivaArch, CoilSpringDimensions>;
   coilBuilds: Record<GingivaArch, CoilBuild>;
   coilProbe: CoilBuild;
+  // D6J: one interarch elastic mesh per patient side (world space), one shared
+  // rubber material, the last plan of each, and of each configuration checked
+  // for the open control.
+  elastics: Record<ElasticSide, Mesh>;
+  elasticMaterial: MeshStandardMaterial;
+  elasticBuilds: Record<ElasticSide, ElasticBuild>;
+  elasticProbes: Map<string, ElasticBuild>;
   diagnosticError: string | null;
 };
 
@@ -777,16 +818,34 @@ function makeCoil(arch: GingivaArch, material: MeshStandardMaterial): Mesh {
   return mesh;
 }
 
-// The frozen appliance's surface in its own frame (hooks included), for
-// seating a spring's end turns against it.
-function applianceOutline(source: Group): Float32Array {
+function releaseElastic(setup: ApplianceSetup, side: ElasticSide) {
+  const mesh = setup.elastics[side];
+  mesh.visible = false;
+  if (!setup.elasticBuilds[side].elastic) return;
+  mesh.geometry.dispose();
+  mesh.geometry = new BufferGeometry();
+  setup.elasticBuilds[side] = emptyElasticBuild();
+}
+
+function makeElastic(side: ElasticSide, material: MeshStandardMaterial): Mesh {
+  const mesh = new Mesh(new BufferGeometry(), material);
+  mesh.name = "BM_InterarchElastic_" + side;
+  mesh.visible = false;
+  mesh.matrixAutoUpdate = false;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
+// The frozen appliance's surface in its own frame (hooks included), as points
+// taken by `sample`: for seating a spring's end turns or clearing an elastic.
+function applianceOutline(source: Group, sample: (positions: ArrayLike<number>, index: ArrayLike<number> | null) => Float32Array): Float32Array {
   source.updateWorldMatrix(true, true);
   const parts: Float32Array[] = [];
   source.traverse((child) => {
     if (!(child instanceof Mesh)) return;
     const geometry = child.geometry.clone().applyMatrix4(child.matrixWorld);
     const index = geometry.getIndex();
-    parts.push(attachmentSurfacePoints(geometry.getAttribute("position").array, index ? index.array : null));
+    parts.push(sample(geometry.getAttribute("position").array, index ? index.array : null));
     geometry.dispose();
   });
   const merged = new Float32Array(parts.reduce((total, part) => total + part.length, 0));
@@ -832,6 +891,25 @@ function makeWire(): Mesh {
   return mesh;
 }
 
+// The points of an xyz list that pass `test`.
+function pointsWhere(points: Float32Array, test: (x: number, y: number, z: number) => boolean): Float32Array {
+  const kept: number[] = [];
+  for (let i = 0; i < points.length; i += 3) {
+    if (test(points[i], points[i + 1], points[i + 2])) kept.push(points[i], points[i + 1], points[i + 2]);
+  }
+  return new Float32Array(kept);
+}
+
+// The crown's facial part as points in the tooth's own frame. Whatever passes
+// facial to it never meets the rest.
+function crownFacialSurface(tooth: Mesh, toothToAppliance: Matrix4): Float32Array {
+  const index = tooth.geometry.getIndex();
+  const e = toothToAppliance.elements;
+  const unit = 1 / new Vector3().setFromMatrixColumn(toothToAppliance, 0).length();
+  const points = surfacePoints(tooth.geometry.getAttribute("position").array, index ? index.array : null, 1.1 * unit);
+  return pointsWhere(points, (x, y, z) => e[2] * x + e[6] * y + e[10] * z + e[14] < 12);
+}
+
 // Follow the anatomical FDI arch sequence, not world X: crowded or edited teeth
 // must not reorder the wire or make it double back through unrelated brackets.
 function byArchSequence(arch: GingivaArch) {
@@ -845,6 +923,7 @@ function byArchSequence(arch: GingivaArch) {
 
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, springProbe, onSpringFit,
+  elastics, elasticProbe, onElasticFit,
   researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
@@ -857,6 +936,9 @@ function ApplianceIllustration({
   springs: Partial<Record<CoilSpringArch, CoilSpring>>; // applied springs whose brackets are present
   springProbe: { arch: CoilSpringArch; spring: CoilSpring } | null; // proposal to check for room
   onSpringFit?: (report: CoilSpringFitReport) => void;
+  elastics: InterarchElasticAssignments;
+  elasticProbe: boolean; // the elastic control is open: check the other configurations too
+  onElasticFit?: (report: ElasticFitReport) => void;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -927,10 +1009,24 @@ function ApplianceIllustration({
     const outlineOf = (key: ApplianceKey) => () => {
       let outline = outlines.get(key);
       if (!outline) {
-        outline = key.startsWith("molar") ? new Float32Array(0) : applianceOutline(library[key]);
+        outline = key.startsWith("molar") ? new Float32Array(0) : applianceOutline(library[key], attachmentSurfacePoints);
         outlines.set(key, outline);
       }
       return outline;
+    };
+    const elasticSurfaces = new Map<string, Float32Array>();
+    const elasticSurfaceOf = (key: ApplianceKey, mirrored: boolean) => (hooked: boolean): Float32Array => {
+      const name = key + (hooked ? " without hook" : "");
+      let surface = elasticSurfaces.get(name);
+      if (!surface) {
+        const hookFamily = key.startsWith("molar") ? "molar" : "canine";
+        surface = hooked
+          ? pointsWhere(elasticSurfaceOf(key, mirrored)(false),
+            (x, y, z) => !isElasticHookPoint(hookFamily, mirrored ? -x : x, y, z))
+          : applianceOutline(library[key], (positions, index) => surfacePoints(positions, index, 0.5));
+        elasticSurfaces.set(name, surface);
+      }
+      return surface;
     };
     for (const key of APPLIANCE_KEYS) {
       const source = library[key];
@@ -1108,6 +1204,7 @@ function ApplianceIllustration({
       object.matrixWorldNeedsUpdate = true;
       group.add(object);
       let tie: PlacedTie | null = null;
+      const mirrored = sourceKey.endsWith("Left");
       if (family !== "molar") {
         // Hidden until assigned; never picked, so tooth selection and the
         // transform gizmo are unaffected.
@@ -1117,7 +1214,6 @@ function ApplianceIllustration({
         mesh.matrixAutoUpdate = false;
         mesh.raycast = () => {};
         group.add(mesh);
-        const mirrored = sourceKey.endsWith("Left");
         // +X is distal on right-handed placements, so a left-handed one
         // (including the symmetric standard twin) puts mesial at +X.
         tie = {
@@ -1125,12 +1221,16 @@ function ApplianceIllustration({
           type: null, key: "", pathKey: "", pose: new Matrix4(), module: null,
         };
       }
+      let crown: Float32Array | null = null;
       appliances.push({
         id, arch, tooth, model: object, toothRelative, slotLocal,
         slotWorld: new Vector3(), slotAxis: new Vector3(),
         restSlot: slotLocal.clone().applyMatrix4(world),
         tie,
         outline: outlineOf(sourceKey),
+        mirrored,
+        elasticSurface: elasticSurfaceOf(sourceKey, mirrored),
+        crownSurface: () => (crown ??= crownFacialSurface(tooth, toothRelative.clone().invert())),
       });
     }
     // Each arch's nominal .016 gauge comes from its original arrangement and
@@ -1155,6 +1255,10 @@ function ApplianceIllustration({
     const coilMaterial = new MeshStandardMaterial(COIL_SPRING_FINISH);
     const coils = { upper: makeCoil("upper", coilMaterial), lower: makeCoil("lower", coilMaterial) };
     group.add(coils.upper, coils.lower);
+    // D6J: never picked; shown with both its hooks.
+    const elasticMaterial = new MeshStandardMaterial(INTERARCH_ELASTIC_FINISH);
+    const elasticMeshes = { right: makeElastic("right", elasticMaterial), left: makeElastic("left", elasticMaterial) };
+    group.add(elasticMeshes.right, elasticMeshes.left);
     return {
       group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
       tieMaterials: new Map(), chains,
@@ -1166,6 +1270,9 @@ function ApplianceIllustration({
       coilDims: { upper: coilSpringDimensions(wireReference.upper), lower: coilSpringDimensions(wireReference.lower) },
       coilBuilds: { upper: emptyCoilBuild(), lower: emptyCoilBuild() },
       coilProbe: emptyCoilBuild(),
+      elastics: elasticMeshes, elasticMaterial,
+      elasticBuilds: { right: emptyElasticBuild(), left: emptyElasticBuild() },
+      elasticProbes: new Map(),
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1182,6 +1289,9 @@ function ApplianceIllustration({
     setup.coils.upper.geometry.dispose();
     setup.coils.lower.geometry.dispose();
     setup.coilMaterial.dispose();
+    setup.elastics.right.geometry.dispose();
+    setup.elastics.left.geometry.dispose();
+    setup.elasticMaterial.dispose();
     setup.tieMaterials.forEach((material) => material.dispose());
     setup.applianceMaterial.dispose();
   }, [setup]);
@@ -1207,6 +1317,11 @@ function ApplianceIllustration({
   useEffect(() => { springFit.current = onSpringFit; }, [onSpringFit]);
   const springReport = useRef("");
   useEffect(() => { springReport.current = ""; }, [setup]);
+  // D6J: likewise for the elastics.
+  const elasticFit = useRef(onElasticFit);
+  useEffect(() => { elasticFit.current = onElasticFit; }, [onElasticFit]);
+  const elasticReport = useRef("");
+  useEffect(() => { elasticReport.current = ""; }, [setup]);
 
   useFrame(() => {
     if (!setup) return;
@@ -1403,6 +1518,95 @@ function ApplianceIllustration({
     if (reported !== springReport.current) {
       springReport.current = reported;
       springFit.current?.(report);
+    }
+
+    // D6J interarch elastics, last: they lie over everything above. One is
+    // planned again only when its configuration, or a pose, wire size or
+    // attachment shown on its side changes, never for the camera or a hidden
+    // layer. It is drawn with its brackets. A hidden end (one arch isolated)
+    // hides it and keeps its shape; where it cannot be drawn credibly the
+    // assignment stays and nothing is drawn until it can be again.
+    const elasticStates: Record<string, ElasticFitState> = {};
+    let planned = false;
+    for (const side of ELASTIC_SIDES) {
+      const assigned = elastics[side];
+      if (!assigned) releaseElastic(setup, side);
+      else setup.elastics[side].visible = false;
+      if (!assigned && !elasticProbe) continue;
+      const nearby = (["upper", "lower"] as const).flatMap((arch) => (wirePaths[arch]?.ordered ?? [])
+        .filter((item) => (item.id[0] === "1" || item.id[0] === "4") === (side === "right")));
+      const layout = [
+        wirePaths.upper?.radius, wirePaths.upper?.ordered.length, wirePaths.lower?.radius, wirePaths.lower?.ordered.length,
+        ...nearby.map((item) => item.id + (item.tie && ligatures[item.id] ? ":" + item.tie.mesh.geometry.id : "")),
+        ...(["upper", "lower"] as const).flatMap((arch) => [setup.chains[arch].geometry.id, setup.coils[arch].geometry.id]),
+      ].join("|");
+      const plan = (elastic: ElasticClass, build: ElasticBuild) => {
+        const ends = INTERARCH_ELASTIC_ENDS[side][elastic];
+        const canine = nearby.find((item) => item.id === ends.canine);
+        const molar = nearby.find((item) => item.id === ends.molar);
+        if (!canine || !molar) return null;
+        if (build.fit && build.elastic === elastic && build.key === layout &&
+            nearby.every((item, i) => build.poses[i].equals(item.model.matrix))) return build.fit;
+        const obstacles: ElasticObstacle[] = nearby.flatMap((item) => {
+          // The central incisors only steer the wire here.
+          if (item.id[1] === "1") return [];
+          const list = [
+            { points: item.elasticSurface(item === canine || item === molar), matrix: item.model.matrix },
+            { points: item.crownSurface(), matrix: item.tooth.matrixWorld },
+          ];
+          if (item.tie && ligatures[item.id]) {
+            list.push({ points: item.tie.mesh.geometry.getAttribute("position").array as Float32Array, matrix: item.model.matrix });
+          }
+          return list;
+        });
+        for (const arch of ["upper", "lower"] as const) {
+          const path = wirePaths[arch];
+          // The wire's own centreline and envelope: the same whether it is shown.
+          if (path && path.points.length >= 2) {
+            const wire = new Float32Array(1203);
+            archwireCurve(path.points).getPoints(400).forEach((point, i) => point.toArray(wire, i * 3));
+            obstacles.push({ points: wire, matrix: null, radius: path.radius });
+          }
+          for (const mesh of [setup.chains[arch], setup.coils[arch]]) {
+            const shape = mesh.geometry.getAttribute("position");
+            if (shape) obstacles.push({ points: shape.array, matrix: null });
+          }
+        }
+        const hook = (item: PlacedAppliance, family: ElasticHook["family"]): ElasticHook =>
+          ({ family, mirrored: item.mirrored, matrix: item.model.matrix });
+        const result = planInterarchElastic(hook(canine, "canine"), hook(molar, "molar"), obstacles);
+        planned = true;
+        build.elastic = elastic;
+        build.key = layout;
+        build.poses = nearby.map((item) => item.model.matrix.clone());
+        build.fit = result.ok ? "fits" : result.reason;
+        if (build === setup.elasticBuilds[side]) {
+          const mesh = setup.elastics[side];
+          mesh.geometry.dispose();
+          mesh.geometry = result.ok ? buildInterarchElasticGeometry(result.plan) : new BufferGeometry();
+        }
+        return build.fit;
+      };
+      for (const elastic of ELASTIC_CLASSES) {
+        const name = elasticFitKey(side, elastic);
+        if (elastic === assigned) {
+          const state = plan(elastic, setup.elasticBuilds[side]);
+          if (!state) continue;
+          elasticStates[name] = state;
+          setup.elastics[side].visible = brackets && state === "fits";
+        } else if (elasticProbe) {
+          // At most one plan per frame for the choices not in use.
+          let probe = setup.elasticProbes.get(name);
+          if (!probe) setup.elasticProbes.set(name, probe = emptyElasticBuild());
+          const state = planned ? probe.fit : plan(elastic, probe);
+          if (state) elasticStates[name] = state;
+        }
+      }
+    }
+    const elasticsReported = JSON.stringify(elasticStates);
+    if (elasticsReported !== elasticReport.current) {
+      elasticReport.current = elasticsReported;
+      elasticFit.current?.(elasticStates);
     }
   });
 
@@ -1678,6 +1882,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     ligatures = NO_LIGATURES, onLigaturesChange,
     powerChains = NO_POWER_CHAINS, onPowerChainsChange,
     coilSprings = NO_COIL_SPRINGS, onCoilSpringsChange,
+    elastics = NO_INTERARCH_ELASTICS, onElasticsChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1920,6 +2125,13 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [springProbe, setSpringProbe] = useState<{ arch: CoilSpringArch; spring: CoilSpring } | null>(null);
     const [springFit, setSpringFit] = useState<CoilSpringFitReport>({});
     useEffect(() => { setSpringFit({}); }, [model]);
+    // D6J: teeth present for an elastic's hooks (the tubes too), whether its
+    // control is open, and what the scene could draw.
+    const presentFdis = useMemo(
+      () => [...modelFdis].filter((fdi) => !photoFit?.absent.includes(fdi)), [modelFdis, photoFit]);
+    const [elasticProbe, setElasticProbe] = useState(false);
+    const [elasticFit, setElasticFit] = useState<ElasticFitReport>({});
+    useEffect(() => { setElasticFit({}); }, [model]);
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -2019,6 +2231,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
                 ligatures={shownLigatures} chains={chainLayout.arches}
                 springs={springLayout} springProbe={springProbe} onSpringFit={setSpringFit}
+                elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -2081,6 +2294,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     <CoilSpringSettings value={coilSprings} onChange={onCoilSpringsChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} chains={powerChains}
                       fit={springFit} onProbe={setSpringProbe} />
+                  )}
+                  {onElasticsChange && (
+                    <ElasticSettings value={elastics} onChange={onElasticsChange}
+                      present={presentFdis} fit={elasticFit} onProbe={setElasticProbe}
+                      isolated={isolatedArch} bracketsShown={showBrackets} />
                   )}
                 </div>
               )}

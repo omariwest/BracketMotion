@@ -31,6 +31,7 @@ import type { ArchwireSelection } from "./archwire";
 import type { LigatureAssignments } from "./oTies";
 import type { PowerChainAssignments } from "./powerChains";
 import type { CoilSpringAssignments } from "./coilSprings";
+import type { InterarchElasticAssignments } from "./interarchElastics";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4122,6 +4123,9 @@ function ApplianceQuickPreview() {
   // Session-local open-coil springs, at most one per arch between two
   // neighbouring brackets; none by default. Never on a chain's interval.
   const [coilSprings, setCoilSprings] = useState<CoilSpringAssignments>({});
+  // Session-local interarch elastics, at most one per patient side; none by
+  // default.
+  const [elastics, setElastics] = useState<InterarchElasticAssignments>({});
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4167,6 +4171,8 @@ function ApplianceQuickPreview() {
           onPowerChainsChange={setPowerChains}
           coilSprings={coilSprings}
           onCoilSpringsChange={setCoilSprings}
+          elastics={elastics}
+          onElasticsChange={setElastics}
         />
       </Suspense>
     </main>

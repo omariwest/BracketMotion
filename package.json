@@ -13,7 +13,8 @@
     "test:o-ties": "node --test scripts/test-o-ties.mjs",
     "test:steel-ligatures": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-steel-ligatures.mjs",
     "test:power-chains": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-power-chains.mjs",
-    "test:coil-springs": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-coil-springs.mjs"
+    "test:coil-springs": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-coil-springs.mjs",
+    "test:interarch-elastics": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-interarch-elastics.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

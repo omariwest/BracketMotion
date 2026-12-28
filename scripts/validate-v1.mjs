@@ -326,6 +326,46 @@ for (const [failed, reason] of [
   if (failed) throw new Error("D6I validation failed: " + reason + ".");
 }
 
+// D6J: at most one illustrative interarch elastic per patient side between the
+// real canine and first-molar hooks, session-local and off by default. One
+// closed rubber loop, never picked, hidden with its brackets or either arch,
+// and rebuilt only when its configuration or what it lies over changes. Where
+// it cannot be shown credibly the choice is kept and explained.
+const interarchElastics = read("../src/interarchElastics.ts");
+const elasticSettings = read("../src/ElasticSettings.tsx");
+for (const [source, required] of [
+  [interarchElastics, "export const NO_INTERARCH_ELASTICS: InterarchElasticAssignments = Object.freeze({});"],
+  [interarchElastics, 'right: { class2: { canine: "13", molar: "46" }, class3: { canine: "43", molar: "16" } },'],
+  [interarchElastics, 'left: { class2: { canine: "23", molar: "36" }, class3: { canine: "33", molar: "26" } },'],
+  [interarchElastics, "export function planInterarchElastic("],
+  [interarchElastics, "export function buildInterarchElasticGeometry("],
+  [interarchElastics, 'name: "BM_Interarch_Elastic"'],
+  [genericViewer, "elastics = NO_INTERARCH_ELASTICS"],
+  [genericViewer, 'mesh.name = "BM_InterarchElastic_" + side;'],
+  [genericViewer, "new MeshStandardMaterial(INTERARCH_ELASTIC_FINISH)"],
+  [genericViewer, 'setup.elastics[side].visible = brackets && state === "fits";'],
+  [genericViewer, "nearby.every((item, i) => build.poses[i].equals(item.model.matrix))) return build.fit;"],
+  [genericViewer, "<ElasticSettings value={elastics} onChange={onElasticsChange}"],
+  [app, 'import type { InterarchElasticAssignments } from "./interarchElastics";'],
+  [app, "useState<InterarchElasticAssignments>({})"],
+  [elasticSettings, 'role="dialog" aria-label="Interarch elastic settings"'],
+  [elasticSettings, "Illustrative elastics, chosen by the clinician · no force, wear or outcome implied"],
+]) {
+  if (!source.includes(required)) throw new Error("D6J validation failed: missing interarch elastic contract " + required);
+}
+for (const [failed, reason] of [
+  [/from "\.\/interarchElastics"/.test(app.replace('import type { InterarchElasticAssignments } from "./interarchElastics";', "")),
+    "the main App bundle must stay free of three.js (type-only interarchElastics import)"],
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(interarchElastics),
+    "an elastic must not conceal intersections by render order, depth or transparency"],
+  [/localStorage|sessionStorage|indexedDB/.test(interarchElastics + elasticSettings),
+    "elastics are session-local, never persisted"],
+  [/force\s*[:=]|activation\s*[:=]|\bnewtons?\b|\bgrams?\b|\bounces?\b/i.test(interarchElastics.replace(/\/\/.*$/gm, "")),
+    "no elastic force or activation is computed"],
+]) {
+  if (failed) throw new Error("D6J validation failed: " + reason + ".");
+}
+
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.
