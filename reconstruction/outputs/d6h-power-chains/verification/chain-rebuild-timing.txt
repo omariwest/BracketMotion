@@ -1,0 +1,5 @@
+modules merge only: 5.68 ms
+modules + 9 bridges: 32.06 ms
+10 modules rebuilt: 22.06 ms
+simulated drag of 11 (curve + crossings + changed modules + cached bridges + merge): 24.83 ms/frame; cached vs fresh max diff 0 | bridges cached 9 | per frame: modules rebuilt 1.8 bridges rebuilt 5.0 geometry ms 18.4
+checksum 33488 -24.7979,0.1324,-3.4397 1879927.753

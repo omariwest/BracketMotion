@@ -1,0 +1,35 @@
+base http://localhost:5344 | renderer ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800 @1x | Chrome 159.0.8154.113
+case 0 (D6H): ready 2094, 1250, 1271 ms | heap 23.7 MB | live GL buffers 152
+  idle  off                     : 60 fps (median 16.7 ms, p95 16.8 ms, max 17 ms) | 61 draws, 952764 tris
+  orbit off                     : 59.8 fps (median 16.7 ms, p95 16.8 ms, max 33.3 ms) | 60 draws, 948691 tris
+  drag 11 off                   : 59.8 fps (median 16.7 ms, p95 17.0 ms, max 33.3 ms) | 1.2 buffer uploads/frame
+  apply 13–23 (6 modules): longest frame 116.6 ms
+  idle  one anterior chain      : 60 fps (median 16.7 ms, p95 16.9 ms, max 18.5 ms) | 62 draws, 992171 tris
+  orbit one anterior chain      : 60 fps (median 16.7 ms, p95 17 ms, max 19.4 ms) | 62 draws, 994326 tris
+  apply 15–25 / 45–35 (10 modules each): longest frame 49.9 / 83.3 ms
+  idle  both full arches        : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.8 ms) | 62 draws, 1081293 tris
+  orbit both full arches        : 60 fps (median 16.7 ms, p95 16.7 ms, max 16.8 ms) | 62 draws, 1078925 tris | heap 33.7 MB
+  drag 11 in a full upper chain : 43.6 fps (median 16.7 ms, p95 49.9 ms, max 50.1 ms) | 1.6 buffer uploads/frame
+  recolour 15–25 Pink -> Teal: longest frame 16.9 ms
+  idle  mixed (14 ligatures + 2 chains): 60 fps (median 16.7 ms, p95 16.8 ms, max 16.8 ms) | 72 draws, 1047890 tris
+  orbit mixed (14 ligatures + 2 chains): 60 fps (median 16.7 ms, p95 16.8 ms, max 17 ms) | 72 draws, 1049056 tris
+  orbit mixed + both .019x.025 SS     : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 72 draws, 1048557 tris
+  10 apply -> recolour -> shorten -> remove cycles, both arches: heap 28.5 -> 28.9 MB, live GL buffers 238 -> 238
+  idle  off after cycles        : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 70 draws, 978726 tris
+case 1 (D6H): ready 1172, 1085, 1147 ms | heap 29.2 MB | live GL buffers 152
+  idle  off                     : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.8 ms) | 60 draws, 948101 tris
+  orbit off                     : 60 fps (median 16.7 ms, p95 16.7 ms, max 16.9 ms) | 60 draws, 946014 tris
+  drag 11 off                   : 59.8 fps (median 16.7 ms, p95 16.8 ms, max 33.3 ms) | 1.5 buffer uploads/frame
+  apply 13–23 (6 modules): longest frame 83.3 ms
+  idle  one anterior chain      : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 62 draws, 992661 tris
+  orbit one anterior chain      : 60 fps (median 16.7 ms, p95 16.8 ms, max 17 ms) | 61 draws, 985074 tris
+  apply 15–25 / 45–35 (10 modules each): longest frame 49.9 / 83.4 ms
+  idle  both full arches        : 60 fps (median 16.7 ms, p95 16.8 ms, max 17 ms) | 62 draws, 1081780 tris
+  orbit both full arches        : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 62 draws, 1079398 tris | heap 38.4 MB
+  drag 11 in a full upper chain : 44.5 fps (median 16.7 ms, p95 50.0 ms, max 83.1 ms) | 1.6 buffer uploads/frame
+  recolour 15–25 Pink -> Teal: longest frame 16.8 ms
+  idle  mixed (14 ligatures + 2 chains): 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 73 draws, 1054379 tris
+  orbit mixed (14 ligatures + 2 chains): 60 fps (median 16.7 ms, p95 16.8 ms, max 17 ms) | 72 draws, 1046309 tris
+  orbit mixed + both .019x.025 SS     : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.9 ms) | 72 draws, 1052709 tris
+  10 apply -> recolour -> shorten -> remove cycles, both arches: heap 31.8 -> 30 MB, live GL buffers 238 -> 238
+  idle  off after cycles        : 60 fps (median 16.7 ms, p95 16.8 ms, max 16.8 ms) | 71 draws, 984512 tris

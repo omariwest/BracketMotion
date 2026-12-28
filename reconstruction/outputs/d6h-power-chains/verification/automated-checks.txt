@@ -1,0 +1,44 @@
+D6H automated checks, 2026-12-28 18:21 local (UTC+8), branch claude/d6h-power-chains (d71524a + working tree of the follow-up commit)
+
+## npm run validate:v1
+BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, AI photo contract, ceph groups, and PWA invariants.
+
+## npm run test:gingiva
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+
+## npm run test:archwire
+ℹ tests 12
+ℹ pass 12
+ℹ fail 0
+
+## npm run test:o-ties
+ℹ tests 14
+ℹ pass 14
+ℹ fail 0
+
+## npm run test:steel-ligatures
+ℹ tests 18
+ℹ pass 18
+ℹ fail 0
+
+## npm run test:power-chains
+ℹ tests 20
+ℹ pass 20
+ℹ fail 0
+
+## ./node_modules/.bin/tsc -b
+exit 0
+
+## npm run build
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 35.45s
+
+## python -m unittest discover -s reconstruction -p "test_*.py"
+ERROR: test_real_case_pairs_pass_geometric_binding (test_appliance_frames.ApplianceFrameTests.test_real_case_pairs_pass_geometric_binding)
+Ran 23 tests in 21.395s
+FAILED (errors=1)
+appliance_frames.FrameValidationError: Frame manifest does not match the landmark dataset
+(known: Windows CRLF landmark binding test, Bug Fix Plan item, not reopened; 22/23 as in D6G)

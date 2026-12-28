@@ -1,0 +1,258 @@
+== case 0 wire default: 38 chain parts
+  INHERITED (D6E wire/bracket already inside a crown):
+    premolar_15 vs upper-right-second-premolar (near module 15): 899/18450 vertices inside, min -0.0622
+    premolar_14 vs upper-right-first-premolar (near module 14): 1379/18450 vertices inside, min -0.1087
+    canine_13 vs upper-right-canine (near module 13): 4138/44042 vertices inside, min -0.0722
+    standard_12 vs upper-right-lateral-incisor (near module 12): 1947/14374 vertices inside, min -0.1177
+    standard_11 vs upper-right-central-incisor (near module 11): 1555/13907 vertices inside, min -0.1880
+    standard_21 vs upper-left-central-incisor (near module 21): 997/13568 vertices inside, min -0.6220
+    standard_22 vs upper-left-lateral-incisor (near module 22): 1530/14374 vertices inside, min -0.1981
+    canine_23 vs upper-left-canine (near module 23): 3657/44172 vertices inside, min -0.0603
+    premolar_24 vs upper-left-first-premolar (near module 24): 1648/18450 vertices inside, min -0.0979
+    premolar_25 vs upper-left-second-premolar (near module 25): 1284/17867 vertices inside, min -0.1083
+    standard_12 vs upper-right-lateral-incisor (near bridge 13–12): 137/1209 vertices inside, min -0.0384
+    canine_13 vs upper-right-canine (near bridge 13–12): 19/2539 vertices inside, min -0.0097
+    standard_11 vs upper-right-central-incisor (near bridge 12–11): 332/1320 vertices inside, min -0.1690
+    standard_11 vs upper-right-central-incisor (near bridge 11–21): 356/1307 vertices inside, min -0.2333
+    standard_21 vs upper-left-central-incisor (near bridge 21–22): 82/1303 vertices inside, min -0.0382
+    WIRE vs upper-right-second-premolar (near module 45): 52/183 vertices inside, min -0.2942
+    premolar_45 vs upper-right-second-premolar (near module 45): 3614/17582 vertices inside, min -1.0434
+    premolar_45 vs lower-right-second-premolar (near module 45): 2147/17582 vertices inside, min -0.2529
+    WIRE vs upper-right-first-premolar (near module 44): 12/168 vertices inside, min -0.3271
+    WIRE vs lower-right-first-premolar (near module 44): 7/168 vertices inside, min -0.1821
+    premolar_44 vs upper-right-first-premolar (near module 44): 183/18450 vertices inside, min -0.2379
+    premolar_44 vs lower-right-first-premolar (near module 44): 1878/18450 vertices inside, min -0.1048
+    WIRE vs lower-right-first-premolar (near module 43): 60/223 vertices inside, min -0.7124
+    canine_43 vs lower-right-canine (near module 43): 6242/44179 vertices inside, min -0.0789
+    standard_42 vs upper-right-lateral-incisor (near module 42): 5089/14374 vertices inside, min -1.0102
+    standard_42 vs lower-right-lateral-incisor (near module 42): 1948/14374 vertices inside, min -0.2666
+    WIRE vs upper-right-central-incisor (near module 41): 88/144 vertices inside, min -0.3851
+    standard_41 vs upper-right-central-incisor (near module 41): 4714/14293 vertices inside, min -0.7933
+    standard_41 vs lower-right-central-incisor (near module 41): 1759/14293 vertices inside, min -0.1544
+    WIRE vs upper-right-central-incisor (near module 31): 28/167 vertices inside, min -0.3749
+    WIRE vs upper-left-central-incisor (near module 31): 85/167 vertices inside, min -0.4619
+    standard_31 vs upper-right-central-incisor (near module 31): 942/14302 vertices inside, min -0.3114
+    standard_31 vs upper-left-central-incisor (near module 31): 5379/14302 vertices inside, min -0.8177
+    standard_31 vs lower-left-central-incisor (near module 31): 1759/14302 vertices inside, min -0.1915
+    standard_32 vs upper-left-central-incisor (near module 32): 233/14334 vertices inside, min -0.0919
+    standard_32 vs lower-left-lateral-incisor (near module 32): 1948/14334 vertices inside, min -0.2002
+    canine_33 vs lower-left-canine (near module 33): 4659/44151 vertices inside, min -0.0744
+    premolar_34 vs lower-left-first-premolar (near module 34): 1810/18205 vertices inside, min -0.1821
+    premolar_35 vs lower-left-second-premolar (near module 35): 2034/18450 vertices inside, min -0.1733
+    WIRE vs upper-right-first-premolar (near bridge 45–44): 144/288 vertices inside, min -0.6778
+    premolar_44 vs upper-right-first-premolar (near bridge 45–44): 45/1520 vertices inside, min -0.2379
+    premolar_44 vs lower-right-first-premolar (near bridge 45–44): 118/1520 vertices inside, min -0.0786
+    premolar_45 vs lower-right-second-premolar (near bridge 45–44): 113/914 vertices inside, min -0.1112
+    WIRE vs lower-right-first-premolar (near bridge 44–43): 110/214 vertices inside, min -0.8470
+    premolar_44 vs lower-right-first-premolar (near bridge 44–43): 349/1422 vertices inside, min -0.1048
+    standard_42 vs upper-right-lateral-incisor (near bridge 43–42): 285/1564 vertices inside, min -0.9961
+    standard_42 vs lower-right-lateral-incisor (near bridge 43–42): 135/1564 vertices inside, min -0.1775
+    WIRE vs upper-right-central-incisor (near bridge 42–41): 45/216 vertices inside, min -0.2408
+    standard_41 vs upper-right-central-incisor (near bridge 42–41): 933/1694 vertices inside, min -0.9162
+    standard_41 vs lower-right-central-incisor (near bridge 42–41): 327/1694 vertices inside, min -0.1047
+    standard_42 vs upper-right-lateral-incisor (near bridge 42–41): 293/1343 vertices inside, min -0.5874
+    WIRE vs upper-right-central-incisor (near bridge 41–31): 86/168 vertices inside, min -0.2914
+    WIRE vs upper-left-central-incisor (near bridge 41–31): 8/168 vertices inside, min -0.4922
+    standard_31 vs upper-right-central-incisor (near bridge 41–31): 90/997 vertices inside, min -0.3463
+    standard_31 vs upper-left-central-incisor (near bridge 41–31): 50/997 vertices inside, min -0.2296
+    standard_41 vs upper-right-central-incisor (near bridge 41–31): 467/1258 vertices inside, min -0.6549
+    standard_41 vs lower-right-central-incisor (near bridge 41–31): 88/1258 vertices inside, min -0.3660
+    WIRE vs upper-left-central-incisor (near bridge 31–32): 60/192 vertices inside, min -0.4084
+    standard_31 vs upper-left-central-incisor (near bridge 31–32): 835/1659 vertices inside, min -0.8278
+    standard_31 vs lower-left-central-incisor (near bridge 31–32): 506/1659 vertices inside, min -0.2030
+    standard_32 vs upper-left-central-incisor (near bridge 31–32): 97/1075 vertices inside, min -0.0911
+    standard_32 vs lower-left-lateral-incisor (near bridge 32–33): 142/1265 vertices inside, min -0.1308
+    premolar_34 vs lower-left-first-premolar (near bridge 34–35): 206/1451 vertices inside, min -0.1222
+  bridge vs crown: 40 pairs; closest bridge 45–44/upper-right-first-premolar:-0.6276(-6.227L,in 536)  bridge 31–32/upper-left-central-incisor:-0.4468(-5.408L,in 257)  bridge 41–31/upper-right-central-incisor:-0.3494(-4.307L,in 437)
+  bridge vs gum: 6 pairs; closest bridge 44–43/Gingiva_lower_case0:0.9416(9.413L,in 0)  bridge 13–12/Gingiva_upper_case0:Infinity(InfinityL,in 0)  bridge 22–23/Gingiva_upper_case0:Infinity(InfinityL,in 0)
+  bridge vs other appliance: 1 pairs; closest bridge 45–44/premolar_14:Infinity(InfinityL,in 0)
+  bridge vs own bracket: 36 pairs; closest bridge 42–41/standard_41:0.146(1.608L,in 0)  bridge 41–31/standard_41:0.146(1.8L,in 0)  bridge 41–31/standard_31:0.1487(1.833L,in 0)
+  bridge vs wire: 18 pairs; closest bridge 41–31/wire:0.0082(0.102L,in 0)  bridge 12–11/wire:0.0102(0.108L,in 0)  bridge 15–14/wire:0.0109(0.114L,in 0)
+  module vs crown: 34 pairs; closest module 45/upper-right-second-premolar:-0.9869(-9.792L,in 752)  module 42/upper-right-lateral-incisor:-0.9158(-10.084L,in 883)  module 31/upper-left-central-incisor:-0.9024(-10.921L,in 507)
+  module vs gum: 6 pairs; closest module 43/Gingiva_lower_case0:0.4215(3.527L,in 0)  module 42/Gingiva_lower_case0:Infinity(InfinityL,in 0)  module 41/Gingiva_lower_case0:Infinity(InfinityL,in 0)
+  module vs own bracket: 20 pairs; closest module 43/canine_43:-0.5798(-4.852L,in 1)  module 31/standard_31:0.0062(0.075L,in 0)  module 42/standard_42:0.0069(0.076L,in 0)
+  module vs wire: 20 pairs; closest module 41/wire:0.0074(0.091L,in 0)  module 32/wire:0.0081(0.089L,in 0)  module 15/wire:0.0082(0.086L,in 0)
+  CONTACTS:
+    module 45 vs crown upper-right-second-premolar: 752/2240 vertices inside, min -0.9869 (-9.792 local) e.g. at 45-local [-13.59,5.19,-5.01] [-12.9,5.04,-4.98]
+    module 44 vs crown upper-right-first-premolar: 260/2240 vertices inside, min -0.4798 (-4.797 local) e.g. at 44-local [-13.59,-6.41,-5.24] [-14.15,-5.98,-5.22]
+    module 43 vs crown lower-right-first-premolar: 628/2240 vertices inside, min -0.4432 (-3.709 local) e.g. at 43-local [-14.31,6.6,-3.37] [-14,6.2,-4.1]
+    module 43 vs own bracket BM_Approved_canine_43: 1/2240 vertices inside, min -0.5798 (-4.852 local) e.g. at 43-local [14.31,-0.84,-3.34]
+    module 42 vs crown upper-right-lateral-incisor: 883/2240 vertices inside, min -0.9158 (-10.084 local) e.g. at 42-local [12.75,-6.71,-1.99] [12.44,-6.83,-2.6]
+    module 41 vs crown upper-right-central-incisor: 518/2240 vertices inside, min -0.7642 (-9.421 local) e.g. at 41-local [14.69,-2.64,-6.81] [14,-2.57,-6.67]
+    module 31 vs crown upper-right-central-incisor: 366/2240 vertices inside, min -0.5643 (-6.829 local) e.g. at 31-local [-7.43,-14.01,-2.06] [-7.43,-13.34,-1.68]
+    module 31 vs crown upper-left-central-incisor: 507/2240 vertices inside, min -0.9024 (-10.921 local) e.g. at 31-local [14,3.46,-3.81] [13.31,3.58,-3.91]
+    module 32 vs crown upper-left-central-incisor: 23/2240 vertices inside, min -0.0507 (-0.557 local) e.g. at 32-local [-7.68,-14,-3.74] [-7.68,-14.37,-3.2]
+    bridge 45–44 vs crown upper-right-first-premolar: 536/1232 vertices inside, min -0.6276 (-6.227 local) e.g. at 45-local [23.52,-2.57,-12.01] [23.49,-3.04,-11.56]
+    bridge 44–43 vs crown lower-right-first-premolar: 565/1232 vertices inside, min -0.3448 (-3.447 local) e.g. at 44-local [22.39,0.07,9.05] [22.39,0.28,9.06]
+    bridge 43–42 vs crown upper-right-lateral-incisor: 32/1232 vertices inside, min -0.1608 (-1.346 local) e.g. at 43-local [55.64,-19.85,7.96] [55.38,-20.02,8.36]
+    bridge 42–41 vs crown upper-right-central-incisor: 105/1232 vertices inside, min -0.3236 (-3.564 local) e.g. at 42-local [47.38,-5.63,3.33] [47.25,-5.23,3.75]
+    bridge 41–31 vs crown upper-right-central-incisor: 437/1232 vertices inside, min -0.3494 (-4.307 local) e.g. at 41-local [14,-3.57,-5.38] [14,-3.05,-6.35]
+    bridge 31–32 vs crown upper-left-central-incisor: 257/1232 vertices inside, min -0.4468 (-5.408 local) e.g. at 31-local [14,-1.28,-4.32] [14,-0.43,-4.87]
+== case 1 wire default: 38 chain parts
+  INHERITED (D6E wire/bracket already inside a crown):
+    premolar_15 vs upper-right-second-premolar (near module 15): 917/18450 vertices inside, min -0.0622
+    premolar_14 vs upper-right-first-premolar (near module 14): 1498/17837 vertices inside, min -0.0993
+    canine_13 vs upper-right-canine (near module 13): 4504/43573 vertices inside, min -0.0710
+    standard_12 vs upper-right-lateral-incisor (near module 12): 1731/14374 vertices inside, min -0.1204
+    standard_11 vs upper-right-central-incisor (near module 11): 1940/14159 vertices inside, min -0.2188
+    standard_21 vs upper-left-central-incisor (near module 21): 1106/13644 vertices inside, min -0.3734
+    standard_22 vs upper-left-lateral-incisor (near module 22): 1479/14374 vertices inside, min -0.1844
+    canine_23 vs upper-left-canine (near module 23): 3005/43599 vertices inside, min -0.0509
+    premolar_24 vs upper-left-first-premolar (near module 24): 1765/18450 vertices inside, min -0.1153
+    premolar_25 vs upper-left-second-premolar (near module 25): 1393/18450 vertices inside, min -0.1254
+    premolar_15 vs upper-right-second-premolar (near bridge 15–14): 199/1273 vertices inside, min -0.0585
+    standard_12 vs upper-right-lateral-incisor (near bridge 13–12): 82/1213 vertices inside, min -0.0383
+    standard_11 vs upper-right-central-incisor (near bridge 12–11): 282/1044 vertices inside, min -0.1689
+    standard_11 vs upper-right-central-incisor (near bridge 11–21): 540/1683 vertices inside, min -0.1063
+    standard_21 vs upper-left-central-incisor (near bridge 21–22): 24/1063 vertices inside, min -0.0172
+    premolar_45 vs lower-right-second-premolar (near module 45): 2175/18450 vertices inside, min -0.2530
+    premolar_44 vs lower-right-first-premolar (near module 44): 1984/18450 vertices inside, min -0.1208
+    canine_43 vs lower-right-canine (near module 43): 6658/44125 vertices inside, min -0.0921
+    standard_42 vs lower-right-lateral-incisor (near module 42): 1959/14374 vertices inside, min -0.2573
+    standard_41 vs lower-right-central-incisor (near module 41): 1715/14308 vertices inside, min -0.1478
+    standard_31 vs lower-left-central-incisor (near module 31): 1636/14298 vertices inside, min -0.2113
+    standard_32 vs lower-left-lateral-incisor (near module 32): 2038/14363 vertices inside, min -0.2093
+    canine_33 vs lower-left-canine (near module 33): 4337/44674 vertices inside, min -0.0657
+    premolar_34 vs lower-left-first-premolar (near module 34): 1706/18450 vertices inside, min -0.1728
+    premolar_35 vs lower-left-second-premolar (near module 35): 2042/18450 vertices inside, min -0.1693
+    standard_42 vs lower-right-lateral-incisor (near bridge 43–42): 43/1080 vertices inside, min -0.1669
+    standard_41 vs lower-right-central-incisor (near bridge 42–41): 338/1793 vertices inside, min -0.0944
+    standard_42 vs lower-right-lateral-incisor (near bridge 42–41): 6/1486 vertices inside, min -0.5217
+    standard_41 vs lower-right-central-incisor (near bridge 41–31): 25/1124 vertices inside, min -0.0821
+    standard_31 vs lower-left-central-incisor (near bridge 31–32): 479/1559 vertices inside, min -0.1956
+    standard_32 vs lower-left-lateral-incisor (near bridge 32–33): 134/1304 vertices inside, min -0.1319
+    premolar_34 vs lower-left-first-premolar (near bridge 34–35): 3/1038 vertices inside, min -0.0915
+  bridge vs crown: 30 pairs; closest bridge 31–32/lower-left-central-incisor:0.4957(6.101L,in 0)  bridge 12–11/upper-right-central-incisor:0.5636(6.221L,in 0)  bridge 15–14/upper-right-second-premolar:0.5831(6.181L,in 0)
+  bridge vs gum: 6 pairs; closest bridge 14–13/Gingiva_upper_case1:Infinity(InfinityL,in 0)  bridge 13–12/Gingiva_upper_case1:Infinity(InfinityL,in 0)  bridge 22–23/Gingiva_upper_case1:Infinity(InfinityL,in 0)
+  bridge vs own bracket: 36 pairs; closest bridge 42–41/standard_41:0.1445(1.615L,in 0)  bridge 41–31/standard_41:0.1445(1.8L,in 0)  bridge 41–31/standard_31:0.1463(1.822L,in 0)
+  bridge vs wire: 18 pairs; closest bridge 31–32/wire:0.0062(0.076L,in 0)  bridge 24–25/wire:0.0079(0.079L,in 0)  bridge 33–34/wire:0.0082(0.073L,in 0)
+  module vs crown: 22 pairs; closest module 45/lower-right-second-premolar:0.2217(2.249L,in 0)  module 31/lower-left-central-incisor:0.2403(2.957L,in 0)  module 42/lower-right-lateral-incisor:0.2443(2.73L,in 0)
+  module vs gum: 6 pairs; closest module 45/Gingiva_lower_case1:Infinity(InfinityL,in 0)  module 44/Gingiva_lower_case1:Infinity(InfinityL,in 0)  module 32/Gingiva_lower_case1:Infinity(InfinityL,in 0)
+  module vs own bracket: 20 pairs; closest module 31/standard_31:0.0061(0.076L,in 0)  module 41/standard_41:0.0064(0.079L,in 0)  module 22/standard_22:0.007(0.078L,in 0)
+  module vs wire: 20 pairs; closest module 15/wire:0.0025(0.027L,in 0)  module 31/wire:0.0044(0.054L,in 0)  module 33/wire:0.0059(0.053L,in 0)
+  no chain vertex inside any nearby surface
+== case 0 wire ss:.019 × .025: 38 chain parts
+  INHERITED (D6E wire/bracket already inside a crown):
+    premolar_15 vs upper-right-second-premolar (near module 15): 899/18450 vertices inside, min -0.0622
+    premolar_14 vs upper-right-first-premolar (near module 14): 1379/18450 vertices inside, min -0.1087
+    canine_13 vs upper-right-canine (near module 13): 4138/44042 vertices inside, min -0.0722
+    standard_12 vs upper-right-lateral-incisor (near module 12): 1947/14374 vertices inside, min -0.1177
+    standard_11 vs upper-right-central-incisor (near module 11): 1555/13907 vertices inside, min -0.1880
+    standard_21 vs upper-left-central-incisor (near module 21): 993/13562 vertices inside, min -0.6220
+    standard_22 vs upper-left-lateral-incisor (near module 22): 1530/14374 vertices inside, min -0.1981
+    canine_23 vs upper-left-canine (near module 23): 3657/44172 vertices inside, min -0.0603
+    premolar_24 vs upper-left-first-premolar (near module 24): 1648/18450 vertices inside, min -0.0979
+    premolar_25 vs upper-left-second-premolar (near module 25): 1284/18450 vertices inside, min -0.1083
+    standard_12 vs upper-right-lateral-incisor (near bridge 13–12): 42/1063 vertices inside, min -0.0085
+    standard_11 vs upper-right-central-incisor (near bridge 12–11): 324/1271 vertices inside, min -0.1690
+    standard_21 vs upper-left-central-incisor (near bridge 21–22): 82/1349 vertices inside, min -0.0382
+    WIRE vs upper-right-second-premolar (near module 45): 51/203 vertices inside, min -0.3644
+    premolar_45 vs upper-right-second-premolar (near module 45): 3614/18450 vertices inside, min -1.0434
+    premolar_45 vs lower-right-second-premolar (near module 45): 2147/18450 vertices inside, min -0.2529
+    WIRE vs upper-right-first-premolar (near module 44): 26/263 vertices inside, min -0.5264
+    WIRE vs lower-right-first-premolar (near module 44): 22/263 vertices inside, min -0.5180
+    premolar_44 vs upper-right-first-premolar (near module 44): 183/18450 vertices inside, min -0.2379
+    premolar_44 vs lower-right-first-premolar (near module 44): 1878/18450 vertices inside, min -0.1048
+    WIRE vs lower-right-first-premolar (near module 43): 94/309 vertices inside, min -0.9156
+    canine_43 vs lower-right-canine (near module 43): 6242/44175 vertices inside, min -0.0789
+    standard_42 vs upper-right-lateral-incisor (near module 42): 5089/14374 vertices inside, min -1.0102
+    standard_42 vs lower-right-lateral-incisor (near module 42): 1948/14374 vertices inside, min -0.2666
+    WIRE vs upper-right-central-incisor (near module 41): 156/288 vertices inside, min -0.4149
+    standard_41 vs upper-right-central-incisor (near module 41): 4714/14296 vertices inside, min -0.7933
+    standard_41 vs lower-right-central-incisor (near module 41): 1762/14296 vertices inside, min -0.1544
+    WIRE vs upper-right-central-incisor (near module 31): 48/288 vertices inside, min -0.3962
+    WIRE vs upper-left-central-incisor (near module 31): 114/288 vertices inside, min -0.4276
+    standard_31 vs upper-right-central-incisor (near module 31): 942/14297 vertices inside, min -0.3114
+    standard_31 vs upper-left-central-incisor (near module 31): 5379/14297 vertices inside, min -0.8177
+    standard_31 vs lower-left-central-incisor (near module 31): 1754/14297 vertices inside, min -0.1915
+    standard_32 vs upper-left-central-incisor (near module 32): 233/14334 vertices inside, min -0.0919
+    standard_32 vs lower-left-lateral-incisor (near module 32): 1948/14334 vertices inside, min -0.2002
+    canine_33 vs lower-left-canine (near module 33): 4659/44149 vertices inside, min -0.0744
+    premolar_34 vs lower-left-first-premolar (near module 34): 1810/18450 vertices inside, min -0.1821
+    premolar_35 vs lower-left-second-premolar (near module 35): 2034/18450 vertices inside, min -0.1733
+    WIRE vs upper-right-first-premolar (near bridge 45–44): 162/337 vertices inside, min -0.7248
+    premolar_44 vs upper-right-first-premolar (near bridge 45–44): 45/1305 vertices inside, min -0.2379
+    premolar_44 vs lower-right-first-premolar (near bridge 45–44): 11/1305 vertices inside, min -0.0898
+    WIRE vs lower-right-first-premolar (near bridge 44–43): 162/241 vertices inside, min -0.8646
+    premolar_44 vs lower-right-first-premolar (near bridge 44–43): 326/1443 vertices inside, min -0.1048
+    standard_42 vs upper-right-lateral-incisor (near bridge 43–42): 203/1330 vertices inside, min -0.8945
+    standard_42 vs lower-right-lateral-incisor (near bridge 43–42): 40/1330 vertices inside, min -0.1429
+    WIRE vs upper-right-central-incisor (near bridge 42–41): 68/324 vertices inside, min -0.3081
+    standard_41 vs upper-right-central-incisor (near bridge 42–41): 933/1680 vertices inside, min -0.9162
+    standard_41 vs lower-right-central-incisor (near bridge 42–41): 327/1680 vertices inside, min -0.1047
+    standard_42 vs upper-right-lateral-incisor (near bridge 42–41): 281/1181 vertices inside, min -0.5637
+    WIRE vs upper-right-central-incisor (near bridge 41–31): 166/320 vertices inside, min -0.3698
+    WIRE vs upper-left-central-incisor (near bridge 41–31): 11/320 vertices inside, min -0.2890
+    standard_31 vs upper-right-central-incisor (near bridge 41–31): 79/558 vertices inside, min -0.2585
+    standard_31 vs upper-left-central-incisor (near bridge 41–31): 25/558 vertices inside, min -0.2423
+    standard_41 vs upper-right-central-incisor (near bridge 41–31): 454/1069 vertices inside, min -0.6549
+    WIRE vs upper-left-central-incisor (near bridge 31–32): 89/320 vertices inside, min -0.4923
+    standard_31 vs upper-left-central-incisor (near bridge 31–32): 756/1646 vertices inside, min -0.8278
+    standard_31 vs lower-left-central-incisor (near bridge 31–32): 498/1646 vertices inside, min -0.2030
+    standard_32 vs upper-left-central-incisor (near bridge 31–32): 97/513 vertices inside, min -0.0911
+    standard_32 vs lower-left-lateral-incisor (near bridge 32–33): 108/1075 vertices inside, min -0.1041
+    premolar_34 vs lower-left-first-premolar (near bridge 34–35): 105/1375 vertices inside, min -0.1078
+  bridge vs crown: 34 pairs; closest bridge 45–44/upper-right-first-premolar:-0.5882(-5.836L,in 511)  bridge 31–32/upper-left-central-incisor:-0.355(-4.297L,in 193)  bridge 44–43/lower-right-first-premolar:-0.258(-2.579L,in 386)
+  bridge vs gum: 5 pairs; closest bridge 13–12/Gingiva_upper_case0:Infinity(InfinityL,in 0)  bridge 22–23/Gingiva_upper_case0:Infinity(InfinityL,in 0)  bridge 43–42/Gingiva_lower_case0:Infinity(InfinityL,in 0)
+  bridge vs other appliance: 1 pairs; closest bridge 45–44/premolar_14:Infinity(InfinityL,in 0)
+  bridge vs own bracket: 35 pairs; closest bridge 42–41/standard_41:0.146(1.608L,in 0)  bridge 41–31/standard_41:0.146(1.8L,in 0)  bridge 41–31/standard_31:0.1487(1.833L,in 0)
+  bridge vs wire: 18 pairs; closest bridge 12–11/wire:0.0079(0.084L,in 0)  bridge 32–33/wire:0.0089(0.098L,in 0)  bridge 31–32/wire:0.0096(0.116L,in 0)
+  module vs crown: 34 pairs; closest module 45/upper-right-second-premolar:-0.9886(-9.808L,in 740)  module 42/upper-right-lateral-incisor:-0.9165(-10.092L,in 873)  module 31/upper-left-central-incisor:-0.9028(-10.926L,in 463)
+  module vs gum: 6 pairs; closest module 43/Gingiva_lower_case0:0.4246(3.553L,in 0)  module 42/Gingiva_lower_case0:Infinity(InfinityL,in 0)  module 41/Gingiva_lower_case0:Infinity(InfinityL,in 0)
+  module vs other appliance: 1 pairs; closest module 45/premolar_15:Infinity(InfinityL,in 0)
+  module vs own bracket: 20 pairs; closest module 41/standard_41:0.0066(0.081L,in 0)  module 42/standard_42:0.0073(0.08L,in 0)  module 31/standard_31:0.0074(0.09L,in 0)
+  module vs wire: 20 pairs; closest module 35/wire:0.0034(0.035L,in 0)  module 15/wire:0.0051(0.053L,in 0)  module 14/wire:0.0057(0.056L,in 0)
+  CONTACTS:
+    module 45 vs crown upper-right-second-premolar: 740/2240 vertices inside, min -0.9886 (-9.808 local) e.g. at 45-local [-13.59,5.51,-6.17] [-12.9,5.36,-6.16]
+    module 44 vs crown upper-right-first-premolar: 259/2240 vertices inside, min -0.4905 (-4.904 local) e.g. at 44-local [-12.9,-6.85,-5.47] [-13.59,-6.69,-5.47]
+    module 43 vs crown lower-right-first-premolar: 620/2240 vertices inside, min -0.4402 (-3.684 local) e.g. at 43-local [-14,6.39,-4.05] [-14.31,6.18,-3.47]
+    module 42 vs crown upper-right-lateral-incisor: 873/2240 vertices inside, min -0.9165 (-10.092 local) e.g. at 42-local [12.44,-6.62,-3.61] [12.75,-6.98,-4.12]
+    module 41 vs crown upper-right-central-incisor: 498/2240 vertices inside, min -0.7581 (-9.345 local) e.g. at 41-local [14,-3.46,-7.74] [13.31,-3.53,-7.87]
+    module 31 vs crown upper-right-central-incisor: 352/2240 vertices inside, min -0.5642 (-6.828 local) e.g. at 31-local [-7.98,-13.34,-4.12] [-7.99,-14,-3.74]
+    module 31 vs crown upper-left-central-incisor: 463/2240 vertices inside, min -0.9028 (-10.926 local) e.g. at 31-local [14,2.57,-6.4] [14.69,2.23,-6.59]
+    module 32 vs crown upper-left-central-incisor: 25/2240 vertices inside, min -0.0554 (-0.608 local) e.g. at 32-local [-7.47,-14,-3.74] [-7.47,-14.37,-3.2]
+    bridge 45–44 vs crown upper-right-first-premolar: 511/1232 vertices inside, min -0.5882 (-5.836 local) e.g. at 45-local [23.53,-2.55,-12.81] [23.51,-3.02,-12.37]
+    bridge 44–43 vs crown lower-right-first-premolar: 386/1232 vertices inside, min -0.2580 (-2.579 local) e.g. at 44-local [23.89,0.39,9.69] [23.89,0.59,9.7]
+    bridge 43–42 vs crown upper-right-lateral-incisor: 38/1232 vertices inside, min -0.1802 (-1.508 local) e.g. at 43-local [56.15,-19.9,7.09] [55.9,-20.08,7.48]
+    bridge 42–41 vs crown upper-right-central-incisor: 64/1232 vertices inside, min -0.2368 (-2.608 local) e.g. at 42-local [52.71,-6.4,4.5] [52.57,-6,4.9]
+    bridge 41–31 vs crown upper-right-central-incisor: 249/1232 vertices inside, min -0.1894 (-2.335 local) e.g. at 41-local [14,-3.75,-7.51] [14,-3.48,-7.75]
+    bridge 31–32 vs crown upper-left-central-incisor: 193/1232 vertices inside, min -0.3550 (-4.297 local) e.g. at 31-local [14,-1.05,-5.95] [14,-0.61,-6.34]
+== case 1 wire ss:.019 × .025: 38 chain parts
+  INHERITED (D6E wire/bracket already inside a crown):
+    premolar_15 vs upper-right-second-premolar (near module 15): 917/18450 vertices inside, min -0.0622
+    premolar_14 vs upper-right-first-premolar (near module 14): 1498/17838 vertices inside, min -0.0993
+    canine_13 vs upper-right-canine (near module 13): 4504/43575 vertices inside, min -0.0710
+    standard_12 vs upper-right-lateral-incisor (near module 12): 1731/14374 vertices inside, min -0.1204
+    standard_11 vs upper-right-central-incisor (near module 11): 1942/14162 vertices inside, min -0.2188
+    standard_21 vs upper-left-central-incisor (near module 21): 1106/13644 vertices inside, min -0.3734
+    standard_22 vs upper-left-lateral-incisor (near module 22): 1479/14374 vertices inside, min -0.1844
+    canine_23 vs upper-left-canine (near module 23): 3005/43594 vertices inside, min -0.0509
+    premolar_24 vs upper-left-first-premolar (near module 24): 1765/18450 vertices inside, min -0.1153
+    premolar_25 vs upper-left-second-premolar (near module 25): 1393/18450 vertices inside, min -0.1254
+    standard_12 vs upper-right-lateral-incisor (near bridge 13–12): 29/1145 vertices inside, min -0.0115
+    standard_11 vs upper-right-central-incisor (near bridge 12–11): 282/1120 vertices inside, min -0.1689
+    standard_11 vs upper-right-central-incisor (near bridge 11–21): 490/1654 vertices inside, min -0.1458
+    standard_21 vs upper-left-central-incisor (near bridge 21–22): 24/1063 vertices inside, min -0.0172
+    premolar_45 vs lower-right-second-premolar (near module 45): 2175/18450 vertices inside, min -0.2530
+    premolar_44 vs lower-right-first-premolar (near module 44): 1984/18450 vertices inside, min -0.1208
+    canine_43 vs lower-right-canine (near module 43): 6658/44135 vertices inside, min -0.0921
+    standard_42 vs lower-right-lateral-incisor (near module 42): 1959/14374 vertices inside, min -0.2573
+    standard_41 vs lower-right-central-incisor (near module 41): 1715/14308 vertices inside, min -0.1478
+    standard_31 vs lower-left-central-incisor (near module 31): 1636/14298 vertices inside, min -0.2113
+    standard_32 vs lower-left-lateral-incisor (near module 32): 2038/14363 vertices inside, min -0.2093
+    canine_33 vs lower-left-canine (near module 33): 4337/44674 vertices inside, min -0.0657
+    premolar_34 vs lower-left-first-premolar (near module 34): 1706/18450 vertices inside, min -0.1728
+    premolar_35 vs lower-left-second-premolar (near module 35): 2042/18450 vertices inside, min -0.1693
+    standard_42 vs lower-right-lateral-incisor (near bridge 43–42): 19/758 vertices inside, min -0.1087
+    standard_41 vs lower-right-central-incisor (near bridge 42–41): 338/1800 vertices inside, min -0.0944
+    standard_31 vs lower-left-central-incisor (near bridge 31–32): 408/1480 vertices inside, min -0.1956
+    standard_32 vs lower-left-lateral-incisor (near bridge 32–33): 108/1087 vertices inside, min -0.1173
+  bridge vs crown: 26 pairs; closest bridge 22–23/upper-left-canine:0.6581(7.329L,in 0)  bridge 44–43/lower-right-first-premolar:0.6617(6.731L,in 0)  bridge 42–41/lower-right-lateral-incisor:0.677(7.567L,in 0)
+  bridge vs gum: 6 pairs; closest bridge 14–13/Gingiva_upper_case1:Infinity(InfinityL,in 0)  bridge 13–12/Gingiva_upper_case1:Infinity(InfinityL,in 0)  bridge 22–23/Gingiva_upper_case1:Infinity(InfinityL,in 0)
+  bridge vs own bracket: 36 pairs; closest bridge 42–41/standard_41:0.1445(1.615L,in 0)  bridge 41–31/standard_41:0.1445(1.8L,in 0)  bridge 41–31/standard_31:0.1463(1.822L,in 0)
+  bridge vs wire: 18 pairs; closest bridge 31–32/wire:0.0038(0.047L,in 0)  bridge 41–31/wire:0.0058(0.073L,in 0)  bridge 33–34/wire:0.0065(0.058L,in 0)
+  module vs crown: 22 pairs; closest module 45/lower-right-second-premolar:0.2215(2.247L,in 0)  module 31/lower-left-central-incisor:0.2407(2.962L,in 0)  module 42/lower-right-lateral-incisor:0.2445(2.733L,in 0)
+  module vs gum: 6 pairs; closest module 45/Gingiva_lower_case1:Infinity(InfinityL,in 0)  module 44/Gingiva_lower_case1:Infinity(InfinityL,in 0)  module 32/Gingiva_lower_case1:Infinity(InfinityL,in 0)
+  module vs own bracket: 20 pairs; closest module 12/standard_12:0.0073(0.08L,in 0)  module 32/standard_32:0.0074(0.083L,in 0)  module 15/premolar_15:0.0077(0.082L,in 0)
+  module vs wire: 20 pairs; closest module 33/wire:0.0012(0.011L,in 0)  module 31/wire:0.0024(0.029L,in 0)  module 15/wire:0.0036(0.039L,in 0)
+  no chain vertex inside any nearby surface

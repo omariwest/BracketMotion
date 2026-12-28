@@ -1,0 +1,13 @@
+base http://localhost:5343 | renderer ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1920x1080 @1.5x | Chrome 159.0.8154.113
+case 0 (D6G): ready 2245, 1495, 1439 ms | heap 23.6 MB | live GL buffers 152
+  idle  off                     : 45.6 fps (median 16.7 ms, p95 33.6 ms, max 33.7 ms) | 62 draws, 976553 tris
+  orbit off                     : 43.3 fps (median 16.7 ms, p95 33.6 ms, max 66.8 ms) | 61 draws, 955437 tris
+  drag 11 off                   : not measured (crown point recorded at 1280×800 only)
+  idle  20 ligatures (blue/steel): 44.9 fps (median 16.7 ms, p95 33.6 ms, max 34 ms) | 81 draws, 1023846 tris
+  orbit 20 ligatures (blue/steel): 42.3 fps (median 16.7 ms, p95 33.6 ms, max 50 ms) | 81 draws, 1018438 tris
+case 1 (D6G): ready 1463, 1434, 1474 ms | heap 27 MB | live GL buffers 152
+  idle  off                     : 44.6 fps (median 16.7 ms, p95 33.5 ms, max 33.7 ms) | 61 draws, 956861 tris
+  orbit off                     : 43.4 fps (median 16.7 ms, p95 33.6 ms, max 49.8 ms) | 61 draws, 955808 tris
+  drag 11 off                   : not measured (crown point recorded at 1280×800 only)
+  idle  20 ligatures (blue/steel): 44.3 fps (median 16.7 ms, p95 33.6 ms, max 33.8 ms) | 81 draws, 1024721 tris
+  orbit 20 ligatures (blue/steel): 40 fps (median 33.1 ms, p95 33.6 ms, max 33.6 ms) | 81 draws, 1024647 tris

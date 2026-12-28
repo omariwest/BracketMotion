@@ -1,0 +1,2 @@
+Canine_Right.glb box x -11.72 11.72 14.31,-0.84,-3.34:outside  16.05,0.48,-2.95:outside  16.05,0.15,-2.96:outside  -14.31,-0.84,-3.34:outside  -16.05,0.48,-2.95:outside
+Canine_Left.glb box x -11.72 11.72 14.31,-0.84,-3.34:outside  16.05,0.48,-2.95:outside  16.05,0.15,-2.96:outside  -14.31,-0.84,-3.34:outside  -16.05,0.48,-2.95:outside

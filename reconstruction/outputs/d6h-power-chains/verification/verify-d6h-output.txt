@@ -1,0 +1,99 @@
+PASS  one chain mesh per arch (BM_PowerChain_upper/lower); ready 2684 ms
+PASS  default: no chain shown, no chain geometry built
+PASS  chain meshes never raycast (picking and the gizmo unaffected)
+PASS  trigger "Power chain"; accessible name "Power chain settings: Power chain (none)"
+PASS  idle, no chains: 60 draws/frame, 0 uploads, 0 links
+PASS  Enter on the trigger opens the Power chain settings dialog
+PASS  focus moves to the checked arch (Upper|true)
+PASS  empty draft status: "Choose the first and last tooth." (a prompt, not styled as an error)
+PASS  nothing chosen: Apply and Remove unavailable
+PASS  Tab reaches the first-tooth row at its first tooth (Tooth 15|false)
+PASS  arrow keys choose the first tooth (Tooth 13|true)
+PASS  Tab, then arrows, choose the last tooth (Tooth 23|true)
+PASS  proposed before applying: "Proposed · Upper · 13–23 · 6 brackets · Pearl"
+PASS  a proposal alone draws nothing
+PASS  Tab reaches the colours at one stop (Pearl|true)
+PASS  arrow keys move the colour and the proposal follows (Silver grey|true)
+PASS  Escape closes without applying and returns focus to the trigger
+PASS  Escape discarded the proposal: no chain
+PASS  ligatures: 18 blue O-ties, stainless steel on 13 and 23
+PASS  either direction: "Proposed · Upper · 13–23 · 6 brackets · Purple"
+PASS  Apply offered for a valid new chain
+PASS  after Apply: "Applied · Upper · 13–23 · 6 brackets · Purple"; Update unavailable until something changes
+PASS  upper chain: 6 modules + 5 bridges (19600 vertices), O-tie Purple material
+PASS  lower arch untouched: no chain
+PASS  the six chained brackets show the chain instead of their ligatures; the other 14 keep theirs, unrebuilt
+INFO  applying a 6-bracket chain: 3 buffer uploads, 0 program links
+PASS  trigger "Power chain 6"
+PASS  Ligatures, upper: "4 of 4 tied · Blue O-ties · 6 under power chain"
+PASS  Ligatures, both arches: "14 of 14 tied · Blue O-ties · 6 under power chain"
+PASS  Ligatures trigger counts the individually tied brackets: "Ligatures 14"
+PASS  bulk Teal on the upper arch changes only the 4 uncovered brackets
+PASS  covered tooth: "Tooth 13 is under the power chain; its stainless steel ligature returns when the chain is removed."
+PASS  covered tooth: steel and colours unavailable
+PASS  update in place: "Applied · Upper · 12–22 · 4 brackets · Purple"
+PASS  shortened chain rebuilt: 4 modules + 3 bridges
+PASS  13 and 23 show their stainless steel ligatures again, identical in shape
+PASS  colour change Purple -> Pink: same geometry, new material, 0 uploads
+PASS  lower Pink 43–33 applied; upper chain untouched
+PASS  different colours per arch use separate shared materials
+PASS  same tooth twice: "Choose two different teeth: a chain joins at least two brackets.", Apply unavailable
+PASS  invalid status styled as such (text, not colour alone)
+PASS  the applied 12–22 chain stays as it was
+PASS  molar picked: "Tooth 16 has a molar tube: chains run 15–25."
+PASS  two model picks: "Proposed · Upper · 14–24 · 8 brackets · Purple"
+PASS  a pick on the other arch switches to it and starts a span ("Choose the first and last tooth.")
+PASS  Escape: both applied chains unchanged
+PASS  reopening starts from the applied chain: "Applied · Lower · 43–33 · 6 brackets · Pink"
+INFO  click on the footer line: panel stays open
+PASS  camera orbit: no chain regeneration (0 uploads, 0 links)
+PASS  idle with two chains: 72 draws/frame (+12.0 vs none), 0 uploads, 0 links
+INFO  click on the upper chain bridge: selects the tooth behind it
+PASS  Brackets hidden: chains hidden
+PASS  Wire hidden: chains stay, same geometry
+PASS  Gums hidden: chains independent
+PASS  Upper view: upper shown, lower hidden
+PASS  Lower view: upper hidden, lower shown
+PASS  Right view: upper shown, lower shown
+PASS  Left view: upper shown, lower shown
+PASS  Front view: upper shown, lower shown
+PASS  hidden tooth 11 in 12–22: 3 modules, 1 bridge (21–22), nothing across the gap (7952 vertices)
+PASS  tooth 11 shown again: the identical 12–22 chain
+PASS  upper .019 × .025 SS: upper chain re-fitted, lower untouched
+PASS  material-only change (SS -> NiTi): no rebuild
+PASS  upper .014 SS: chain shown, re-fitted
+PASS  upper .018 SS: chain shown, re-fitted
+PASS  upper .016 × .022 SS: chain shown, re-fitted
+PASS  upper .017 × .025 SS: chain shown, re-fitted
+PASS  back to .016 NiTi: the identical chain
+PASS  translate 11: the upper chain follows its bracket (rebuilt, still 4 + 3), lower untouched
+PASS  rotate 11: the chain follows
+PASS  Reset tooth: the chain returns to its exact original shape
+PASS  Reset tooth: every ligature as before
+PASS  Remove upper: chain released and its geometry disposed
+PASS  every upper bracket shows its stored ligature again (blue O-ties, steel on 13 and 23), identical
+PASS  the lower chain stays
+PASS  Remove lower: all 20 ligatures exactly as stored
+PASS  trigger shows no count once both are removed
+PASS  brackets that had no ligature before a chain have none after it
+PASS  6 apply -> recolour -> shorten -> remove cycles on both arches: live GL buffers 236 -> 236
+PASS  switch to case 0: no chain carried over
+PASS  console clean (1280x800, case 1)
+PASS  case 0 opens with no chains
+PASS  case 0: both full arches, 10 modules + 9 bridges each
+PASS  case 0 idle, both full chains: 62 draws/frame, 0 uploads, 0 links
+PASS  case 0 lower-right 43–45: 3 modules + 2 bridges
+PASS  case 0: steel on both arches shows only on the brackets no chain covers
+PASS  console clean (1280x800, case 0)
+PASS  390px: panel 84..380 within 390, trigger within, page scroll width 390
+PASS  390px: panel bottom 463 within the viewport height 844
+INFO  390px: smallest panel button 24 x 28 px
+PASS  390px: applying a chain works
+PASS  console clean (390x844, case 1)
+PASS  768px: panel 462..758 within 768, trigger within, page scroll width 768
+PASS  768px: panel bottom 431 within the viewport height 1024
+INFO  768px: smallest panel button 24 x 28 px
+PASS  768px: applying a chain works
+PASS  console clean (768x1024, case 1)
+
+ALL CHECKS PASSED

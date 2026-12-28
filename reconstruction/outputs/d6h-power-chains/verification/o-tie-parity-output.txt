@@ -1,0 +1,1 @@
+O-tie parity vs D6G f5e8b28: 648 geometries compared byte for byte; 0 differences.
