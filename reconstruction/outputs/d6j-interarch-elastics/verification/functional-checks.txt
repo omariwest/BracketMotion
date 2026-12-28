@@ -1,0 +1,161 @@
+PASS case 1: off by default 
+PASS case 1: right off, left off visible 00 other side untouched true
+PASS case 1: right off, left class2 visible 01 other side untouched true
+PASS case 1: right off, left class3 visible 01 other side untouched true
+PASS case 1: right class2, left off visible 10 other side untouched true
+PASS case 1: right class2, left class2 visible 11 other side untouched true
+PASS case 1: right class2, left class3 visible 11 other side untouched true
+PASS case 1: right class3, left off visible 10 other side untouched true
+PASS case 1: right class3, left class2 visible 11 other side untouched true
+PASS case 1: right class3, left class3 visible 11 other side untouched true
+   status ["Class III 16–43 · shown","Class III 26–33 · shown"] missing-marked []
+PASS case 1: one mesh per side 
+PASS case 0: off by default 
+PASS case 0: right off, left off visible 00 other side untouched true
+PASS case 0: right off, left class2 visible 01 other side untouched true
+PASS case 0: right off, left class3 visible 01 other side untouched true
+PASS case 0: right class2, left off visible 10 other side untouched true
+PASS case 0: right class2, left class2 visible 11 other side untouched true
+PASS case 0: right class2, left class3 visible 11 other side untouched true
+PASS case 0: right class3, left off visible 00 other side untouched true
+PASS case 0: right class3, left class2 visible 01 other side untouched true
+PASS case 0: right class3, left class3 visible 01 other side untouched true
+   status ["Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand","Class III 26–33 · shown"] missing-marked ["Class III 16–43"]
+PASS case 0: one mesh per side 
+PASS console clean []
+configs ALL PASS
+
+PASS both shown 
+PASS orbit, pan, zoom: not rebuilt 
+PASS Upper isolation hides 
+    ["Class II 13–46 · kept, not shown: only the upper arch is in view","Class III 26–33 · kept, not shown: only the upper arch is in view"]
+PASS Lower isolation hides 
+    ["Class II 13–46 · kept, not shown: only the lower arch is in view","Class III 26–33 · kept, not shown: only the lower arch is in view"]
+PASS Front shows 
+PASS Right shows 
+PASS Left shows 
+PASS isolation and return: not rebuilt 
+PASS wire hidden keeps elastics 
+PASS wire hidden: not rebuilt 
+PASS wire shown: not rebuilt 
+PASS brackets hidden hides elastics 
+PASS brackets shown restores 
+PASS brackets: not rebuilt 
+PASS gums hidden keeps 
+PASS wire size change replans 
+PASS opens on the checked choice Class II 13–46
+PASS arrow moves to Class III 16-43 
+PASS Home is Off 
+PASS Tab goes to the left row 
+PASS Escape closes and returns focus 
+PASS outside click closes 
+PASS never picked 
+PASS console clean []
+views ALL PASS
+
+PASS 390px: panel inside, no overflow {"p":[84,380,110,309],"doc":390,"over":[]}
+PASS 768px: panel inside, no overflow {"p":[462,758,78,277],"doc":768,"over":[]}
+PASS console clean []
+narrow ALL PASS
+
+PASS 13: gizmo present with elastics on 
+PASS move 13: its side follows, the other side is untouched shown true
+PASS rotate 13: follows shown true
+PASS Reset 13: the original elastic returns 
+PASS Reset 13: every other appliance as before 
+PASS 46: gizmo present with elastics on 
+PASS move 46: its side follows, the other side is untouched shown true
+PASS rotate 46: follows shown true
+PASS Reset 46: the original elastic returns 
+PASS Reset 46: every other appliance as before 
+PASS 45: gizmo present with elastics on 
+PASS move 45: its side is planned again, the other side is untouched shown true
+PASS rotate 45: follows shown true
+PASS Reset 45: the original elastic returns 
+PASS Reset 45: every other appliance as before 
+PASS 26: gizmo present with elastics on 
+PASS move 26: its side follows, the other side is untouched shown true
+PASS rotate 26: follows shown true
+PASS Reset 26: the original elastic returns 
+PASS Reset 26: every other appliance as before 
+PASS 33: gizmo present with elastics on 
+PASS move 33: its side follows, the other side is untouched shown true
+PASS rotate 33: follows shown true
+PASS Reset 33: the original elastic returns 
+PASS Reset 33: every other appliance as before 
+   status ["Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand","Class III 26–33 · shown"]
+PASS Case 0, 16–43: assignment kept, nothing drawn, explained 
+PASS 43 brought out: the kept assignment is drawn, the left side untouched Class III 16–43 · shown
+PASS 43 back: not drawn, the choice stays selected 
+PASS 43 out again: the identical elastic 
+PASS 16 hidden: no floating elastic, left kept 
+PASS 16 shown: the identical elastic returns 
+INFO click on the band: selects the tooth or attachment behind it
+PASS case switch: both sides Off 
+PASS console clean []
+edit ALL PASS
+
+PASS case 1, O-ties, class2: elastics as with no other appliance 
+PASS case 1, O-ties, class2: no other appliance changed 
+PASS case 1, O-ties, class3: elastics as with no other appliance 
+PASS case 1, O-ties, class3: no other appliance changed 
+PASS case 1, O-ties: removed, everything else as before 
+PASS case 1, steel, class2: elastics as with no other appliance 
+PASS case 1, steel, class2: no other appliance changed 
+PASS case 1, steel, class3: elastics as with no other appliance 
+PASS case 1, steel, class3: no other appliance changed 
+PASS case 1, steel: removed, everything else as before 
+PASS case 1, chains 13–23, 43–33, class2: elastics as with no other appliance 
+PASS case 1, chains 13–23, 43–33, class2: no other appliance changed 
+PASS case 1, chains 13–23, 43–33, class3: elastics as with no other appliance 
+PASS case 1, chains 13–23, 43–33, class3: no other appliance changed 
+PASS case 1, chains 13–23, 43–33: removed, everything else as before 
+PASS case 1, coils 13–14, 43–44, class2: elastics as with no other appliance 
+PASS case 1, coils 13–14, 43–44, class2: no other appliance changed 
+PASS case 1, coils 13–14, 43–44, class3: elastics as with no other appliance 
+PASS case 1, coils 13–14, 43–44, class3: no other appliance changed 
+PASS case 1, coils 13–14, 43–44: removed, everything else as before 
+INFO chain 15–23 over the 13–14 spring: The upper coil spring sits on 13–14: a chain cannot run over it. Choose a span that leaves it. | spring shown true chain shown false
+PASS case 1: chain and spring never share an interval 
+PASS case 1: left elastic unchanged by that 
+PASS case 1: chain removed with elastics on, steel ligatures restored 
+PASS case 1: elastics still on 
+PASS console clean []
+coexist1 ALL PASS
+
+PASS case 0, O-ties, class2: elastics as with no other appliance 
+PASS case 0, O-ties, class2: no other appliance changed 
+PASS case 0, O-ties, class3: elastics as with no other appliance (16–43 unavailable in Case 0)
+PASS case 0, O-ties, class3: no other appliance changed 
+PASS case 0, O-ties: removed, everything else as before 
+PASS case 0, steel, class2: elastics as with no other appliance 
+PASS case 0, steel, class2: no other appliance changed 
+PASS case 0, steel, class3: elastics as with no other appliance (16–43 unavailable in Case 0)
+PASS case 0, steel, class3: no other appliance changed 
+PASS case 0, steel: removed, everything else as before 
+PASS case 0, chains 13–23, 43–33, class2: elastics as with no other appliance 
+PASS case 0, chains 13–23, 43–33, class2: no other appliance changed 
+PASS case 0, chains 13–23, 43–33, class3: elastics as with no other appliance (16–43 unavailable in Case 0)
+PASS case 0, chains 13–23, 43–33, class3: no other appliance changed 
+PASS case 0, chains 13–23, 43–33: removed, everything else as before 
+PASS case 0, coils 13–14, 43–44, class2: elastics as with no other appliance 
+PASS case 0, coils 13–14, 43–44, class2: no other appliance changed 
+PASS case 0, coils 13–14, 43–44, class3: elastics as with no other appliance (16–43 unavailable in Case 0)
+PASS case 0, coils 13–14, 43–44, class3: no other appliance changed 
+PASS case 0, coils 13–14, 43–44: removed, everything else as before 
+INFO chain 15–23 over the 13–14 spring: The upper coil spring sits on 13–14: a chain cannot run over it. Choose a span that leaves it. | spring shown true chain shown false
+PASS case 0: chain and spring never share an interval 
+PASS case 0: left elastic unchanged by that 
+PASS case 0: chain removed with elastics on, steel ligatures restored 
+PASS case 0: elastics still on 
+PASS console clean []
+coexist0 ALL PASS
+
+after 1, 5, 9 cycles [{"live":152,"links":2,"heap":33.5},{"live":152,"links":2,"heap":34},{"live":152,"links":2,"heap":34.2}]
+PASS live GL buffers do not grow over repeated change and removal 
+PASS no further shader programs 
+PASS heap steady 
+PASS idle: no geometry uploads 
+PASS orbit: no geometry uploads 
+PASS console clean []
+buffers ALL PASS

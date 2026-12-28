@@ -1,0 +1,19 @@
+turns -20 -15 -10 -5 5 10 15 20 degrees / moves -1.5 -1 -0.5 0.5 1 1.5 model units (a crown is about 7-10 wide)
+case 1 13-46, tooth 13: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 13-46, tooth 46: X xooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 16-43, tooth 43: X xooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 16-43, tooth 16: X ooooooox / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 23-36, tooth 23: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 23-36, tooth 36: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 26-33, tooth 33: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1 26-33, tooth 26: X ooooooox / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 1: 332 of 336 poses keep the elastic; console clean
+
+case 0 13-46, tooth 13: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0 13-46, tooth 46: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0 16-43: not shown at rest
+case 0 23-36, tooth 23: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0 23-36, tooth 36: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0 26-33, tooth 33: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0 26-33, tooth 26: X oooooooo / oooooo   Y oooooooo / oooooo   Z oooooooo / oooooo   restored exactly: true
+case 0: 252 of 252 poses keep the elastic; console clean

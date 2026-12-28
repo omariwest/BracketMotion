@@ -1,0 +1,85 @@
+case 1 · plain · class2  (67.2s)
+   right 13-46: wire gap 0.2173 | own hook/body 13 gap 0.0125 | appliance gap 0.0128 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | self gap 0.0154
+   left 23-36: wire gap 0.3366 | own hook/body 23 gap 0.0127 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | self gap 0.1081
+case 1 · plain · class3  (93.6s)
+   right 43-16: wire >0.06 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | self gap 0.1301
+   left 33-26: wire gap 0.2055 | appliance gap 0.0111 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | self gap 0.1263
+
+case 1 · ties · class2  (69.1s)
+   right 13-46: wire gap 0.2173 | own hook/body 13 gap 0.0125 | tie gap 0.1216 | appliance gap 0.0128 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | self gap 0.0154
+   left 23-36: wire gap 0.3524 | own hook/body 23 gap 0.0126 | tie gap 0.0315 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | self gap 0.1080
+case 1 · ties · class3  (71.3s)
+   right 43-16: wire >0.06 | appliance gap 0.0138 | tie gap 0.1714 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | self gap 0.1301
+   left 33-26: wire gap 0.2055 | appliance gap 0.0111 | tie gap 0.1497 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | self gap 0.1263
+
+case 1 · steel · class2  (70.8s)
+   right 13-46: wire gap 0.2173 | own hook/body 13 gap 0.0125 | tie >0.06 | appliance gap 0.0128 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | self gap 0.0154
+   left 23-36: wire gap 0.3366 | own hook/body 23 gap 0.0127 | tie >0.06 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | self gap 0.1081
+case 1 · steel · class3  (55.1s)
+   right 43-16: wire >0.06 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | tie >0.06 | self gap 0.1301
+   left 33-26: wire gap 0.2055 | appliance gap 0.0111 | tie gap 0.3764 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | self gap 0.1263
+
+case 1 · chains · class2  (58.7s)
+   right 13-46: wire gap 0.2173 | own hook/body 13 gap 0.0125 | appliance gap 0.0128 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | chain gap 0.1680 | self gap 0.0154
+   left 23-36: wire gap 0.3366 | own hook/body 23 gap 0.0127 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | chain gap 0.1820 | self gap 0.1081
+case 1 · chains · class3  (94.9s)
+   right 43-16: wire >0.06 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | chain >0.06 | self gap 0.1301
+   left 33-26: wire gap 0.2055 | appliance gap 0.0111 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | chain >0.06 | self gap 0.1263
+
+Applied · Upper · 13–14 / Applied · Lower · 43–44
+case 1 · coils · class2  (35.2s)
+   right 13-46: wire gap 0.3743 | own hook/body 13 gap 0.0125 | appliance gap 0.0923 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | coil gap 0.0072 | self gap 0.0157
+   left 23-36: wire gap 0.3366 | own hook/body 23 gap 0.0127 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | self gap 0.1081
+case 1 · coils · class3  (90.3s)
+   right 43-16: wire >0.06 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | coil >0.06 | self gap 0.1301
+   left 33-26: wire gap 0.2055 | appliance gap 0.0111 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | self gap 0.1263
+
+case 1 · rect · class2  (91.9s)
+   right 13-46: wire gap 0.1020 | own hook/body 13 gap 0.0125 | appliance gap 0.0128 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | self gap 0.0154
+   left 23-36: wire gap 0.2208 | own hook/body 23 gap 0.0127 | appliance gap 0.0127 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | self gap 0.1081
+case 1 · rect · class3  (98.6s)
+   right 43-16: wire gap 0.4504 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | self gap 0.1301
+   left 33-26: wire gap 0.0935 | appliance gap 0.0111 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | self gap 0.1263
+
+case 0 · plain · class2  (81.3s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | self gap 0.0445
+   left 23-36: wire gap 0.3611 | own hook/body 23 gap 0.0126 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | self gap 0.0192
+case 0 · plain · class3  (47.4s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | self gap 0.1273
+
+case 0 · ties · class2  (53.2s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | tie gap 0.0167 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | self gap 0.0445
+   left 23-36: wire gap 0.3611 | own hook/body 23 gap 0.0126 | tie gap 0.1218 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | self gap 0.0192
+case 0 · ties · class3  (41.9s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | tie gap 0.1195 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | self gap 0.1273
+
+case 0 · steel · class2  (72.7s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | tie gap 0.7651 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | self gap 0.0445
+   left 23-36: wire gap 0.3611 | own hook/body 23 gap 0.0126 | tie gap 0.4698 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | self gap 0.0192
+case 0 · steel · class3  (26.0s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | tie gap 0.2687 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | self gap 0.1273
+
+case 0 · chains · class2  (73.4s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | chain gap 0.1894 | self gap 0.0445
+   left 23-36: wire gap 0.3611 | own hook/body 23 gap 0.0126 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | chain gap 0.1740 | self gap 0.0192
+case 0 · chains · class3  (55.5s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | chain >0.06 | self gap 0.1273
+
+Applied · Upper · 13–14 / Applied · Lower · 43–44
+case 0 · coils · class2  (37.8s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | self gap 0.0445
+   left 23-36: wire gap 0.3611 | own hook/body 23 gap 0.0126 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | self gap 0.0192
+case 0 · coils · class3  (43.1s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | self gap 0.1273
+
+case 0 · rect · class2  (95.0s)
+   right 13-46: wire gap 0.2401 | own hook/body 13 gap 0.0126 | appliance gap 0.0130 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | self gap 0.0445
+   left 23-36: wire gap 0.2333 | own hook/body 23 gap 0.0126 | appliance gap 0.0115 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | self gap 0.0192
+case 0 · rect · class3  (48.6s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | self gap 0.1273

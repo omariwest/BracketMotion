@@ -1,0 +1,71 @@
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800@1x
+D6I case 1 | ready, 3 loads                     | 2044, 1242, 1189 ms
+D6I case 1 | idle, nothing applied              | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 60 draws | 0.0 uploads/frame
+D6I case 1 | orbit, nothing applied             | 60.0 fps (median 16.7, p95 16.8, max 16.9 ms) | 60 draws | 0.0 uploads/frame
+D6I case 1 | drag 13, nothing applied           | 59.4 fps (median 16.7, p95 16.8, max 49.8 ms) | 73 draws | 1.3 uploads/frame
+D6I case 1 | idle, steel+chain+coil             | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 87 draws | 0.0 uploads/frame
+D6I case 1 | orbit, steel+chain+coil            | 60.0 fps (median 16.7, p95 16.8, max 17.0 ms) | 88 draws | 0.0 uploads/frame
+
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800@1x
+D6J case 1 | ready, 3 loads                     | 2045, 1182, 1191 ms
+D6J case 1 | idle, nothing applied              | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 60 draws | 0.0 uploads/frame
+D6J case 1 | orbit, nothing applied             | 60.0 fps (median 16.7, p95 16.8, max 16.8 ms) | 60 draws | 0.0 uploads/frame
+D6J case 1 | drag 13, nothing applied           | 59.7 fps (median 16.7, p95 16.8, max 33.3 ms) | 73 draws | 1.3 uploads/frame
+D6J case 1 | apply right class2                 | 58.0 fps (median 16.7, p95 16.8, max 50.2 ms) | 69 draws | 0.1 uploads/frame
+D6J case 1 | apply left class2                  | 58.0 fps (median 16.7, p95 16.8, max 50.0 ms) | 70 draws | 0.1 uploads/frame
+D6J case 1 | apply right class3                 | 59.0 fps (median 16.7, p95 16.9, max 33.3 ms) | 70 draws | 0.1 uploads/frame
+D6J case 1 | idle, both sides Class II          | 60.0 fps (median 16.7, p95 16.8, max 16.8 ms) | 73 draws | 0.0 uploads/frame
+D6J case 1 | orbit, both sides Class II         | 60.0 fps (median 16.7, p95 16.8, max 16.9 ms) | 74 draws | 0.0 uploads/frame
+D6J case 1 | drag 13, elastic end               | 50.0 fps (median 16.7, p95 33.3, max 33.4 ms) | 73 draws | 1.6 uploads/frame
+D6J case 1 | drag 46, elastic end               | 51.0 fps (median 16.7, p95 33.3, max 33.4 ms) | 73 draws | 1.5 uploads/frame
+D6J case 1 | idle, steel+chain+coil+2 elastics  | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 89 draws | 0.0 uploads/frame
+D6J case 1 | orbit, steel+chain+coil+2 elastics | 60.0 fps (median 16.7, p95 16.8, max 17.0 ms) | 90 draws | 0.0 uploads/frame
+D6J case 1 | 8 more change/remove/apply cycles  | [live GL buffers, heap MB] [270,35.9] -> [270,36.1]
+
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800@1x
+D6I case 0 | ready, 3 loads                     | 2078, 1237, 1187 ms
+D6I case 0 | idle, nothing applied              | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 60 draws | 0.0 uploads/frame
+D6I case 0 | orbit, nothing applied             | 60.0 fps (median 16.7, p95 16.8, max 17.0 ms) | 60 draws | 0.0 uploads/frame
+D6I case 0 | drag 13, nothing applied           | 59.7 fps (median 16.7, p95 16.8, max 33.3 ms) | 73 draws | 1.3 uploads/frame
+D6I case 0 | idle, steel+chain+coil             | 60.0 fps (median 16.7, p95 16.8, max 16.9 ms) | 87 draws | 0.0 uploads/frame
+D6I case 0 | orbit, steel+chain+coil            | 60.0 fps (median 16.7, p95 16.7, max 16.9 ms) | 88 draws | 0.0 uploads/frame
+
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1280x800@1x
+D6J case 0 | ready, 3 loads                     | 2030, 1228, 1191 ms
+D6J case 0 | idle, nothing applied              | 60.0 fps (median 16.7, p95 16.8, max 16.9 ms) | 60 draws | 0.0 uploads/frame
+D6J case 0 | orbit, nothing applied             | 60.0 fps (median 16.7, p95 16.8, max 16.9 ms) | 60 draws | 0.0 uploads/frame
+D6J case 0 | drag 13, nothing applied           | 59.7 fps (median 16.7, p95 16.8, max 33.4 ms) | 73 draws | 1.3 uploads/frame
+D6J case 0 | apply right class2                 | 58.0 fps (median 16.7, p95 16.8, max 50.1 ms) | 69 draws | 0.1 uploads/frame
+D6J case 0 | apply left class2                  | 57.0 fps (median 16.7, p95 16.8, max 66.6 ms) | 70 draws | 0.1 uploads/frame
+D6J case 0 | apply right class3                 | 57.0 fps (median 16.7, p95 16.8, max 66.6 ms) | 69 draws | 0.0 uploads/frame
+D6J case 0 | idle, both sides Class II          | 59.7 fps (median 16.7, p95 16.9, max 33.4 ms) | 73 draws | 0.0 uploads/frame
+D6J case 0 | orbit, both sides Class II         | 60.0 fps (median 16.7, p95 16.7, max 16.8 ms) | 74 draws | 0.0 uploads/frame
+D6J case 0 | drag 13, elastic end               | 48.4 fps (median 16.7, p95 33.3, max 66.5 ms) | 75 draws | 1.6 uploads/frame
+D6J case 0 | drag 46, elastic end               | 49.0 fps (median 16.7, p95 33.3, max 33.4 ms) | 73 draws | 1.6 uploads/frame
+D6J case 0 | idle, steel+chain+coil+2 elastics  | 60.0 fps (median 16.7, p95 16.8, max 17.0 ms) | 89 draws | 0.0 uploads/frame
+D6J case 0 | orbit, steel+chain+coil+2 elastics | 60.0 fps (median 16.7, p95 16.8, max 16.8 ms) | 90 draws | 0.0 uploads/frame
+D6J case 0 | 8 more change/remove/apply cycles  | [live GL buffers, heap MB] [270,35.8] -> [270,35.9]
+
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1920x1080@1.5x
+D6I case 1 | ready, 3 loads                     | 2295, 1535, 1423 ms
+D6I case 1 | idle, nothing applied              | 44.3 fps (median 16.7, p95 33.6, max 33.9 ms) | 60 draws | 0.0 uploads/frame
+D6I case 1 | orbit, nothing applied             | 43.0 fps (median 16.8, p95 33.6, max 66.7 ms) | 60 draws | 0.0 uploads/frame
+D6I case 1 | drag 13, nothing applied           | 45.2 fps (median 16.7, p95 33.6, max 49.9 ms) | 73 draws | 1.1 uploads/frame
+D6I case 1 | idle, steel+chain+coil             | 43.1 fps (median 16.7, p95 33.6, max 33.7 ms) | 87 draws | 0.0 uploads/frame
+D6I case 1 | orbit, steel+chain+coil            | 41.7 fps (median 16.7, p95 33.6, max 33.8 ms) | 88 draws | 0.0 uploads/frame
+
+ANGLE (Intel, Intel(R) UHD Graphics (0x00009B41) Direct3D11 vs_5_0 ps_5_0, D3D11) | 1920x1080@1.5x
+D6J case 1 | ready, 3 loads                     | 2307, 1469, 1411 ms
+D6J case 1 | idle, nothing applied              | 44.6 fps (median 16.7, p95 33.6, max 33.9 ms) | 60 draws | 0.0 uploads/frame
+D6J case 1 | orbit, nothing applied             | 43.5 fps (median 16.7, p95 33.6, max 66.7 ms) | 60 draws | 0.0 uploads/frame
+D6J case 1 | drag 13, nothing applied           | 46.2 fps (median 16.7, p95 33.6, max 49.9 ms) | 73 draws | 1.1 uploads/frame
+D6J case 1 | apply right class2                 | 41.7 fps (median 16.8, p95 33.6, max 99.8 ms) | 69 draws | 0.1 uploads/frame
+D6J case 1 | apply left class2                  | 40.0 fps (median 16.8, p95 33.8, max 66.7 ms) | 70 draws | 0.1 uploads/frame
+D6J case 1 | apply right class3                 | 40.7 fps (median 16.7, p95 33.7, max 99.9 ms) | 70 draws | 0.1 uploads/frame
+D6J case 1 | idle, both sides Class II          | 43.3 fps (median 16.7, p95 33.6, max 33.8 ms) | 73 draws | 0.0 uploads/frame
+D6J case 1 | orbit, both sides Class II         | 42.0 fps (median 16.7, p95 33.6, max 34.1 ms) | 74 draws | 0.0 uploads/frame
+D6J case 1 | drag 13, elastic end               | 40.2 fps (median 16.7, p95 66.3, max 83.4 ms) | 75 draws | 1.3 uploads/frame
+D6J case 1 | drag 46, elastic end               | 41.7 fps (median 16.7, p95 66.4, max 83.2 ms) | 75 draws | 1.3 uploads/frame
+D6J case 1 | idle, steel+chain+coil+2 elastics  | 41.2 fps (median 16.8, p95 33.6, max 34.1 ms) | 89 draws | 0.0 uploads/frame
+D6J case 1 | orbit, steel+chain+coil+2 elastics | 38.1 fps (median 33.2, p95 33.6, max 49.9 ms) | 90 draws | 0.0 uploads/frame
+D6J case 1 | 8 more change/remove/apply cycles  | [live GL buffers, heap MB] [270,39.1] -> [270,39.3]

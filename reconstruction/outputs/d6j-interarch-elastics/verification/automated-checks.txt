@@ -1,0 +1,24 @@
+D6J repository checks on the source committed as 21ba521. Windows 11, Node v24.16.0, Python 3.14.5, 29 December 2026 (Manila).
+Output trimmed to results.
+
+PASS npm run validate:v1 (1.6s) BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, AI photo contract, ceph groups, and PWA invariants.
+PASS npm run test:gingiva (2.2s) tests 7, pass 7, fail 0
+PASS npm run test:archwire (2.6s) tests 12, pass 12, fail 0
+PASS npm run test:o-ties (10.7s) tests 14, pass 14, fail 0
+PASS npm run test:steel-ligatures (8.0s) tests 18, pass 18, fail 0
+PASS npm run test:power-chains (10.4s) tests 20, pass 20, fail 0
+PASS npm run test:coil-springs (31.7s) tests 16, pass 16, fail 0
+PASS npm run test:interarch-elastics (10.4s) tests 18, pass 18, fail 0
+PASS ./node_modules/.bin/tsc -b (15.4s)
+
+## npm run build   exit 0 (the chunk-size warning is pre-existing)
+dist/assets/ClinicalViewer-DA6ykUhQ.js                    173.09 kB │ gzip:    56.19 kB
+dist/assets/index-CcvqnNnh.js                             557.30 kB │ gzip:   160.05 kB
+dist/assets/OrbitControls-gCtu4PYt.js                     944.93 kB │ gzip:   253.07 kB
+✓ built in 12.14s
+
+## python -m unittest discover -s reconstruction -p "test_*.py"
+Ran 23 tests: 22 pass, 1 error.
+ERROR: test_real_case_pairs_pass_geometric_binding
+appliance_frames.FrameValidationError: Frame manifest does not match the landmark dataset
+-> The known Windows CRLF failure recorded in the Bug Fix Plan. No reconstruction source changed in D6J; not repaired here.
