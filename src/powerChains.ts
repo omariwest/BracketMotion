@@ -64,7 +64,8 @@ const ARCH_LABEL: Record<PowerChainArch, string> = { upper: "Upper", lower: "Low
 
 export type PowerChainRange =
   | { ok: true; arch: PowerChainArch; start: string; end: string; teeth: string[] }
-  | { ok: false; message: string };
+  // `incomplete`: an end is still to be chosen (a prompt, not an error).
+  | { ok: false; message: string; incomplete?: true };
 
 // The brackets a chain between two chosen end teeth engages: both ends and
 // every eligible bracket between them, in arch order. The ends may be chosen
@@ -75,14 +76,16 @@ export function powerChainRange(
   second: string | null,
   bracketed: readonly string[],
 ): PowerChainRange {
-  if (!first || !second) return { ok: false, message: "Choose the first and last tooth." };
   const sequence = POWER_CHAIN_SEQUENCE[arch];
+  // An end already chosen is explained first, even before the other is.
   for (const fdi of [first, second]) {
+    if (!fdi) continue;
     if (/^[1-4][6-8]$/.test(fdi)) {
       return { ok: false, message: `Tooth ${fdi} has a molar tube: chains run ${sequence[0]}–${sequence[sequence.length - 1]}.` };
     }
     if (!sequence.includes(fdi)) return { ok: false, message: `Tooth ${fdi} is not on the ${arch} arch.` };
   }
+  if (!first || !second) return { ok: false, message: "Choose the first and last tooth.", incomplete: true };
   if (first === second) return { ok: false, message: "Choose two different teeth: a chain joins at least two brackets." };
   const [from, to] = [sequence.indexOf(first), sequence.indexOf(second)].sort((a, b) => a - b);
   const teeth = sequence.slice(from, to + 1);
@@ -168,13 +171,14 @@ export const POWER_CHAIN_PATHS: Record<OTieFamily, OTiePath> = {
 
 // The bridge, in bracket-local units at each end. It leaves a module leg as a
 // wide web following the leg's own profile, fillets (quarter ellipse) into a
-// narrow waist and rides facial to the archwire. `rootThickness` stays inside
-// the leg's 1.55 depth, so the web emerges from the leg with no step.
+// narrow waist and rides facial to the archwire. `rootThickness` stays just
+// inside the leg's 1.55 depth, so the web's faces leave the leg nearly
+// tangentially (no step, no crease) and never poke through it.
 export const POWER_CHAIN_BRIDGE = {
   rootHalfWidth: 5.0,
   waistHalfWidth: 2.0,
   flareLength: 5.5, // measured from the leg's outer face
-  rootThickness: 1.45,
+  rootThickness: 1.53,
   thickness: 1.25,
   thicknessLength: 3.0,
   wireGap: 0.04,
@@ -387,10 +391,8 @@ type Part = { positions: number[]; normals: number[]; index: number[] };
 // itself (so the root lies inside the leg tube) and flattens toward the
 // waist. The centre rides facial to the wire by the wire's half-depth, a gap
 // and h, and is blended onto each leg's attachment point.
-function buildBridge(from: PowerChainLink, to: PowerChainLink, curve: CurveLike, wireHalfDepth: number): Part {
+function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): Part {
   const B = POWER_CHAIN_BRIDGE;
-  const a = bridgeEnd(from, to, curve);
-  const b = bridgeEnd(to, from, curve);
   // Brackets of one arch share their axis senses; guard the blend anyway.
   const flipB = b.height.dot(a.height) < 0 ? -1 : 1;
   const heightB = b.height.clone().multiplyScalar(flipB);
@@ -514,40 +516,92 @@ function buildBridge(from: PowerChainLink, to: PowerChainLink, curve: CurveLike,
   return { positions, normals, index };
 }
 
+// Bridges already built, by everything a bridge depends on, so editing one
+// tooth rebuilds only the bridges next to it.
+export type PowerChainBridgeCache = Map<string, Part>;
+
+// A bridge reads its two ends (pose, the facing module leg, the height on it
+// and the wire parameter there), the wire section and the archwire between
+// the two anchors. A leg is sampled from its whole ring, so the module key
+// stands for it. The archwire is a centripetal Catmull-Rom through every
+// anchor, so that stretch is fixed by the two anchors (set by the poses) and
+// their outer neighbours, read back from the curve one anchor step beyond
+// each end.
+function bridgeKey(from: PowerChainLink, to: PowerChainLink, a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): string {
+  const step = to.wireT - from.wireT;
+  const outer = [Math.max(0, from.wireT - step), Math.min(1, to.wireT + step)]
+    .flatMap((t) => curve.getPoint(t, new Vector3()).toArray());
+  const side = (link: PowerChainLink, end: BridgeEnd) => (end.leg === link.module.legs.plus ? "+" : "-");
+  return [
+    wireHalfDepth, from.wireT, to.wireT, from.module.key, side(from, a), to.module.key, side(to, b),
+    a.y, a.halfWidth, a.t, b.y, b.halfWidth, b.t,
+    ...from.matrix.elements, ...to.matrix.elements, ...outer,
+  ].join(",");
+}
+
 // The chain of one arch as one mesh in world space: every link's module, put
 // in place by its bracket's live matrix, and a bridge between each pair of
 // linked neighbours. With no wire curve (fewer than two anchors) there are no
 // bridges.
-export function buildPowerChainGeometry(links: readonly PowerChainLink[], curve: CurveLike | null, wireHalfDepth: number): BufferGeometry {
-  const parts: Part[] = [];
-  const normalMatrix = new Matrix3();
-  const p = new Vector3();
-  for (const link of links) {
-    normalMatrix.getNormalMatrix(link.matrix);
-    const { positions, normals, index } = link.module;
-    const out: Part = { positions: new Array(positions.length), normals: new Array(normals.length), index: Array.from(index) };
-    for (let k = 0; k < positions.length; k += 3) {
-      p.set(positions[k], positions[k + 1], positions[k + 2]).applyMatrix4(link.matrix);
-      out.positions[k] = p.x; out.positions[k + 1] = p.y; out.positions[k + 2] = p.z;
-      p.set(normals[k], normals[k + 1], normals[k + 2]).applyMatrix3(normalMatrix).normalize();
-      out.normals[k] = p.x; out.normals[k + 1] = p.y; out.normals[k + 2] = p.z;
-    }
-    parts.push(out);
-  }
+export function buildPowerChainGeometry(
+  links: readonly PowerChainLink[],
+  curve: CurveLike | null,
+  wireHalfDepth: number,
+  cache?: PowerChainBridgeCache,
+): BufferGeometry {
+  const bridges: Part[] = [];
+  const kept: PowerChainBridgeCache = new Map();
   if (curve) {
     links.forEach((link, i) => {
-      if (i > 0 && link.linked) parts.push(buildBridge(links[i - 1], link, curve, wireHalfDepth));
+      if (i === 0 || !link.linked) return;
+      const from = links[i - 1];
+      const a = bridgeEnd(from, link, curve);
+      const b = bridgeEnd(link, from, curve);
+      const key = bridgeKey(from, link, a, b, curve, wireHalfDepth);
+      const part = cache?.get(key) ?? buildBridge(a, b, curve, wireHalfDepth);
+      kept.set(key, part);
+      bridges.push(part);
     });
+  }
+  // The cache keeps only the bridges of this build.
+  if (cache) {
+    cache.clear();
+    kept.forEach((part, key) => cache.set(key, part));
   }
   let vertices = 0;
   let indices = 0;
-  for (const part of parts) { vertices += part.positions.length / 3; indices += part.index.length; }
+  for (const { module } of links) { vertices += module.positions.length / 3; indices += module.index.length; }
+  for (const part of bridges) { vertices += part.positions.length / 3; indices += part.index.length; }
   const positions = new Float32Array(vertices * 3);
   const normals = new Float32Array(vertices * 3);
   const index = new Uint32Array(indices);
   let v = 0;
   let n = 0;
-  for (const part of parts) {
+  // Modules: each placed by its bracket's matrix (affine: rotation x uniform
+  // scale + translation), written straight into the merged arrays.
+  const normalMatrix = new Matrix3();
+  for (const link of links) {
+    const e = link.matrix.elements;
+    const m = normalMatrix.getNormalMatrix(link.matrix).elements;
+    const { positions: p, normals: q, index: local } = link.module;
+    const o = v * 3;
+    for (let k = 0; k < p.length; k += 3) {
+      const x = p[k], y = p[k + 1], z = p[k + 2];
+      positions[o + k] = e[0] * x + e[4] * y + e[8] * z + e[12];
+      positions[o + k + 1] = e[1] * x + e[5] * y + e[9] * z + e[13];
+      positions[o + k + 2] = e[2] * x + e[6] * y + e[10] * z + e[14];
+      const a = q[k], b = q[k + 1], c = q[k + 2];
+      const nx = m[0] * a + m[3] * b + m[6] * c;
+      const ny = m[1] * a + m[4] * b + m[7] * c;
+      const nz = m[2] * a + m[5] * b + m[8] * c;
+      const s = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
+      normals[o + k] = nx * s; normals[o + k + 1] = ny * s; normals[o + k + 2] = nz * s;
+    }
+    for (let k = 0; k < local.length; k++) index[n + k] = local[k] + v;
+    v += p.length / 3;
+    n += local.length;
+  }
+  for (const part of bridges) {
     positions.set(part.positions, v * 3);
     normals.set(part.normals, v * 3);
     for (let k = 0; k < part.index.length; k++) index[n + k] = part.index[k] + v;

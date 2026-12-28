@@ -234,6 +234,12 @@ test("invalid ranges explain themselves", () => {
   };
   assert.equal(msg("upper", null, "21"), "Choose the first and last tooth.");
   assert.equal(msg("upper", "13", null), "Choose the first and last tooth.");
+  assert.equal(powerChainRange("upper", null, null, BRACKETED).incomplete, true, "an unchosen end is a prompt, not an error");
+  assert.equal(powerChainRange("upper", "13", "13", BRACKETED).incomplete, undefined);
+  // An end already chosen is explained before the other end is chosen.
+  assert.equal(msg("upper", "16", null), "Tooth 16 has a molar tube: chains run 15–25.");
+  assert.equal(powerChainRange("upper", "16", null, BRACKETED).incomplete, undefined);
+  assert.equal(msg("upper", null, "43"), "Tooth 43 is not on the upper arch.");
   assert.equal(msg("upper", "13", "13"), "Choose two different teeth: a chain joins at least two brackets.");
   assert.equal(msg("upper", "16", "13"), "Tooth 16 has a molar tube: chains run 15–25.");
   assert.equal(msg("lower", "43", "37"), "Tooth 37 has a molar tube: chains run 45–35.");
@@ -521,6 +527,33 @@ test("modules follow their brackets: translate, rotate and reset", () => {
   assert.deepEqual(Array.from(again.geometry.getAttribute("position").array), Array.from(base.geometry.getAttribute("position").array));
   base.geometry.dispose();
   again.geometry.dispose();
+});
+
+test("dragging a tooth inside a chain rebuilds only the bridges it reaches, bit-identical to a fresh build", () => {
+  const teeth = span("upper", "15", "25");
+  const cache = new Map();
+  const rest = caseArch(1, "upper");
+  const before = assemble(rest, teeth);
+  buildPowerChainGeometry(before.links, before.curve, before.halfDepth, cache).dispose();
+  assert.equal(cache.size, 9, "one cached bridge per connection");
+  const parts = new Set(cache.values());
+  const move = (m) => m.premultiply(new Matrix4().makeTranslation(0.4, 0.2, -0.1));
+  // The viewer sizes the wire from the rest anchors, so a drag keeps the section.
+  const after = assemble({ ...caseArch(1, "upper", { edit: { "11": move } }), section: rest.section }, teeth);
+  const cached = buildPowerChainGeometry(after.links, after.curve, after.halfDepth, cache);
+  assert.deepEqual(Array.from(cached.getAttribute("position").array), Array.from(after.geometry.getAttribute("position").array));
+  assert.deepEqual(Array.from(cached.getAttribute("normal").array), Array.from(after.geometry.getAttribute("normal").array));
+  // 15-14 ... 24-25: the moved 11 reaches its own bridges, the wire spans next
+  // to them and (through their modules) the next legs, never the chain's ends.
+  const reused = [...cache.values()].map((part) => parts.has(part));
+  assert.equal(cache.size, 9, "the cache holds only the current chain");
+  assert.ok(reused[0] && reused[8], "bridges far from the moved tooth are reused");
+  assert.ok(reused.filter((r) => !r).length <= 7, `bridges rebuilt for one moved tooth: ${reused.filter((r) => !r).length}`);
+  // Unchanged poses reuse every bridge.
+  const kept = new Set(cache.values());
+  buildPowerChainGeometry(after.links, after.curve, after.halfDepth, cache).dispose();
+  assert.ok([...cache.values()].every((part) => kept.has(part)));
+  [before.geometry, after.geometry, cached].forEach((g) => g.dispose());
 });
 
 test("wire size and material: rectangular wires keep the bridge facial, gauge changes rebuild", () => {

@@ -83,6 +83,7 @@ import {
   powerChainModuleKey,
   visibleLigatures,
   type PowerChainAssignments,
+  type PowerChainBridgeCache,
   type PowerChainLayout,
   type PowerChainModule,
 } from "./powerChains";
@@ -691,7 +692,7 @@ type PlacedTie = {
   module: PowerChainModule | null; // D6H power-chain module in this bracket's frame, kept while chained
 };
 // What one arch's power-chain mesh was last built from.
-type ChainBuild = { range: string; pathKey: string; poses: Matrix4[] };
+type ChainBuild = { range: string; pathKey: string; poses: Matrix4[]; bridges: PowerChainBridgeCache };
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -730,7 +731,7 @@ function releaseChain(setup: ApplianceSetup, arch: GingivaArch) {
   if (!build.range) return;
   mesh.geometry.dispose();
   mesh.geometry = new BufferGeometry();
-  setup.chainBuilds[arch] = { range: "", pathKey: "", poses: [] };
+  setup.chainBuilds[arch] = { range: "", pathKey: "", poses: [], bridges: new Map() };
   setup.appliances.forEach((item) => { if (item.arch === arch && item.tie) item.tie.module = null; });
 }
 
@@ -1066,7 +1067,10 @@ function ApplianceIllustration({
     return {
       group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
       tieMaterials: new Map(), chains,
-      chainBuilds: { upper: { range: "", pathKey: "", poses: [] }, lower: { range: "", pathKey: "", poses: [] } },
+      chainBuilds: {
+        upper: { range: "", pathKey: "", poses: [], bridges: new Map() },
+        lower: { range: "", pathKey: "", poses: [], bridges: new Map() },
+      },
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1225,10 +1229,10 @@ function ApplianceIllustration({
             chain.teeth.indexOf(item.id) - chain.teeth.indexOf(previous.id) === 1,
         };
       });
-      const next = buildPowerChainGeometry(chainLinks, curve, wireHalfDepth);
+      const next = buildPowerChainGeometry(chainLinks, curve, wireHalfDepth, build.bridges);
       chainMesh.geometry.dispose();
       chainMesh.geometry = next;
-      setup.chainBuilds[arch] = { range, pathKey: key, poses: links.map((item) => item.model.matrix.clone()) };
+      setup.chainBuilds[arch] = { range, pathKey: key, poses: links.map((item) => item.model.matrix.clone()), bridges: build.bridges };
     }
   });
 

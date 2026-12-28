@@ -67,7 +67,10 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
     const previous = lastPick.current;
     lastPick.current = selectedFdi;
     if (!open || !selectedFdi || selectedFdi === previous) return;
-    const toothArch = powerChainArchOf(selectedFdi);
+    // A molar is taken as an end too, so the status explains that it has a
+    // tube and Apply stays unavailable.
+    const toothArch = powerChainArchOf(selectedFdi)
+      ?? (/^[12][6-8]$/.test(selectedFdi) ? "upper" : /^[34][6-8]$/.test(selectedFdi) ? "lower" : null);
     if (!toothArch) return;
     if (toothArch !== arch) {
       setArch(toothArch);
@@ -171,7 +174,7 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
               </button>
             ))}
           </div>
-          <p className={`clinical-viewer__chain-status${range.ok ? "" : " is-invalid"}`} role="status">{status}</p>
+          <p className={`clinical-viewer__chain-status${range.ok || range.incomplete ? "" : " is-invalid"}`} role="status">{status}</p>
           <div className="clinical-viewer__chain-actions">
             <button type="button" className="clinical-viewer__chain-apply"
               disabled={!proposed || unchanged}
