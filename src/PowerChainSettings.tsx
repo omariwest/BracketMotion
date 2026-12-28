@@ -16,6 +16,7 @@ import {
   type PowerChainArch,
   type PowerChainAssignments,
 } from "./powerChains";
+import { NO_COIL_SPRINGS, chainSpringConflict, type CoilSpringAssignments } from "./coilSprings";
 import { Choice, useViewerPopover } from "./ViewerPopover";
 
 type Draft = { first: string | null; last: string | null; colour: OTieColour };
@@ -31,12 +32,14 @@ const draftFor = (value: PowerChainAssignments, arch: PowerChainArch, colour: OT
 // in the model) and a colour; the proposed span and its bracket count are
 // stated before Apply. Each arch holds one segment, changed in place by
 // Update or taken off by Remove; the other arch is never touched. An invalid
-// choice is explained and leaves the applied chain as it was.
-export default function PowerChainSettings({ value, onChange, bracketed, selectedFdi }: {
+// choice is explained and leaves the applied chain as it was. A span over the
+// arch's open-coil spring is refused, keeping both (D6I).
+export default function PowerChainSettings({ value, onChange, bracketed, selectedFdi, springs = NO_COIL_SPRINGS }: {
   value: PowerChainAssignments;
   onChange: (next: PowerChainAssignments) => void;
   bracketed: readonly string[];
   selectedFdi: string | null;
+  springs?: CoilSpringAssignments;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -85,10 +88,11 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
 
   const range = powerChainRange(arch, draft.first, draft.last, bracketed);
   const applied = value[arch];
-  const proposed = range.ok ? { start: range.start, end: range.end, colour: draft.colour } : null;
+  const conflict = range.ok ? chainSpringConflict(arch, { start: range.start, end: range.end, colour: draft.colour }, springs) : null;
+  const proposed = range.ok && !conflict ? { start: range.start, end: range.end, colour: draft.colour } : null;
   const unchanged = Boolean(proposed && samePowerChain(applied, proposed));
   const status = !range.ok ? range.message
-    : `${unchanged ? "Applied" : "Proposed"} · ${powerChainLabel(arch, range.teeth, draft.colour)}`;
+    : conflict ?? `${unchanged ? "Applied" : "Proposed"} · ${powerChainLabel(arch, range.teeth, draft.colour)}`;
 
   const inRange = new Set(range.ok ? range.teeth : []);
   const teeth = POWER_CHAIN_SEQUENCE[arch].map((fdi) => {
@@ -174,7 +178,7 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
               </button>
             ))}
           </div>
-          <p className={`clinical-viewer__chain-status${range.ok || range.incomplete ? "" : " is-invalid"}`} role="status">{status}</p>
+          <p className={`clinical-viewer__chain-status${(range.ok && !conflict) || (!range.ok && range.incomplete) ? "" : " is-invalid"}`} role="status">{status}</p>
           <div className="clinical-viewer__chain-actions">
             <button type="button" className="clinical-viewer__chain-apply"
               disabled={!proposed || unchanged}

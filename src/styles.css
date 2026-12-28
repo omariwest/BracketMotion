@@ -3137,12 +3137,14 @@ a {
    viewer). */
 .clinical-viewer__wire,
 .clinical-viewer__ties,
-.clinical-viewer__chain {
+.clinical-viewer__chain,
+.clinical-viewer__coil {
   display: contents;
 }
 .clinical-viewer__toolbar .clinical-viewer__wire-trigger,
 .clinical-viewer__toolbar .clinical-viewer__ties-trigger,
-.clinical-viewer__toolbar .clinical-viewer__chain-trigger {
+.clinical-viewer__toolbar .clinical-viewer__chain-trigger,
+.clinical-viewer__toolbar .clinical-viewer__coil-trigger {
   display: inline-flex;
   align-items: center;
   gap: 4px;
@@ -3151,12 +3153,14 @@ a {
 }
 .clinical-viewer__toolbar .clinical-viewer__wire-trigger.is-open,
 .clinical-viewer__toolbar .clinical-viewer__ties-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__chain-trigger.is-open {
+.clinical-viewer__toolbar .clinical-viewer__chain-trigger.is-open,
+.clinical-viewer__toolbar .clinical-viewer__coil-trigger.is-open {
   border-color: #baa9ee;
 }
 .clinical-viewer__wire-trigger svg,
 .clinical-viewer__ties-trigger svg,
-.clinical-viewer__chain-trigger svg {
+.clinical-viewer__chain-trigger svg,
+.clinical-viewer__coil-trigger svg {
   width: 12px;
   height: 12px;
   fill: none;
@@ -3167,7 +3171,8 @@ a {
 }
 .clinical-viewer__wire-trigger.is-open svg,
 .clinical-viewer__ties-trigger.is-open svg,
-.clinical-viewer__chain-trigger.is-open svg {
+.clinical-viewer__chain-trigger.is-open svg,
+.clinical-viewer__coil-trigger.is-open svg {
   transform: rotate(180deg);
 }
 .clinical-viewer__sr-only {
@@ -3181,7 +3186,8 @@ a {
 }
 .clinical-viewer__wire-panel,
 .clinical-viewer__ties-panel,
-.clinical-viewer__chain-panel {
+.clinical-viewer__chain-panel,
+.clinical-viewer__coil-panel {
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -3341,16 +3347,19 @@ a {
 /* Power chain: arch, the first and last tooth in arch order (patient right to
    left, a gap at the midline), a colour, then the stated span and Apply or
    Remove. The span's teeth are tinted; its ends are marked like any choice. */
-.clinical-viewer__chain-arch {
+.clinical-viewer__chain-arch,
+.clinical-viewer__coil-arch {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4px;
 }
-.clinical-viewer__chain-end {
+.clinical-viewer__chain-end,
+.clinical-viewer__coil-between {
   display: grid;
   gap: 3px;
 }
-.clinical-viewer__chain-end .clinical-viewer__ties-heading {
+.clinical-viewer__chain-end .clinical-viewer__ties-heading,
+.clinical-viewer__coil-between .clinical-viewer__ties-heading {
   margin-bottom: 0;
 }
 .clinical-viewer__chain-teeth {
@@ -3378,26 +3387,59 @@ a {
 .clinical-viewer__toolbar .clinical-viewer__chain-teeth button.is-missing {
   text-decoration: line-through;
 }
-.clinical-viewer__chain-status {
+.clinical-viewer__chain-status,
+.clinical-viewer__coil-status {
   margin: 0;
   color: #4f5866;
   font-size: 0.6rem;
   font-weight: 700;
   line-height: 1.35;
 }
-.clinical-viewer__chain-status.is-invalid {
+.clinical-viewer__chain-status.is-invalid,
+.clinical-viewer__coil-status.is-invalid {
   color: #8a3b3b;
   font-weight: 600;
 }
-.clinical-viewer__chain-actions {
+.clinical-viewer__chain-actions,
+.clinical-viewer__coil-actions {
   display: flex;
   justify-content: flex-end;
   gap: 6px;
 }
-.clinical-viewer__toolbar .clinical-viewer__chain-apply:not(:disabled) {
+.clinical-viewer__toolbar .clinical-viewer__chain-apply:not(:disabled),
+.clinical-viewer__toolbar .clinical-viewer__coil-apply:not(:disabled) {
   color: #ffffff;
   border-color: #6d52cc;
   background: #6d52cc;
+}
+/* Coil spring: the nine neighbouring pairs of the arch in archwire order
+   (patient right to left, midline pair fifth). The chosen pair is filled; the
+   applied one carries an underline bar and says so in its name. */
+.clinical-viewer__coil-pairs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 3px;
+}
+.clinical-viewer__toolbar .clinical-viewer__coil-pairs button {
+  min-width: 0;
+  padding-inline: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.clinical-viewer__toolbar .clinical-viewer__coil-pairs button.is-in-range {
+  border-color: #d3c8f4;
+  background: #f7f4ff;
+}
+.clinical-viewer__toolbar .clinical-viewer__coil-pairs button.is-applied {
+  box-shadow: inset 0 -3px 0 #8c76dc;
+}
+.clinical-viewer__toolbar .clinical-viewer__coil-pairs button.is-active {
+  color: #ffffff;
+  border-color: #6d52cc;
+  background: #6d52cc;
+}
+.clinical-viewer__toolbar .clinical-viewer__coil-pairs button.is-missing {
+  text-decoration: line-through;
 }
 
 .clinical-viewer__controls {

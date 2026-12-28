@@ -88,6 +88,25 @@ import {
   type PowerChainModule,
 } from "./powerChains";
 import PowerChainSettings from "./PowerChainSettings";
+import {
+  COIL_SPRING_FINISH,
+  NO_COIL_SPRINGS,
+  attachmentSurfacePoints,
+  buildCoilSpringGeometry,
+  coilSpringDimensions,
+  coilSpringFitKey,
+  coilSpringLayout,
+  planCoilSpring,
+  wireEnvelopeRadius,
+  type CoilSpring,
+  type CoilSpringArch,
+  type CoilSpringAssignments,
+  type CoilSpringDimensions,
+  type CoilSpringEnd,
+  type CoilSpringFitReport,
+  type CoilSpringFitState,
+} from "./coilSprings";
+import CoilSpringSettings from "./CoilSpringSettings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 const MODEL_URL =
@@ -130,6 +149,8 @@ type Props = {
   onLigaturesChange?: (next: LigatureAssignments) => void; // Shows the ligature settings
   powerChains?: PowerChainAssignments; // One short-link chain segment per arch; default none
   onPowerChainsChange?: (next: PowerChainAssignments) => void; // Shows the power chain settings
+  coilSprings?: CoilSpringAssignments; // One open-coil spring per arch between neighbouring brackets; default none
+  onCoilSpringsChange?: (next: CoilSpringAssignments) => void; // Shows the coil spring settings
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -693,6 +714,11 @@ type PlacedTie = {
 };
 // What one arch's power-chain mesh was last built from.
 type ChainBuild = { range: string; pathKey: string; poses: Matrix4[]; bridges: PowerChainBridgeCache };
+// What a D6I spring (or the proposal being checked) was last evaluated from:
+// the pair, the wire path, both end brackets' poses and what is shown at
+// each end. `fit` is null until evaluated.
+type CoilBuild = { pair: string; pathKey: string; poses: [Matrix4, Matrix4]; ends: string; fit: CoilSpringFitState | null };
+const emptyCoilBuild = (): CoilBuild => ({ pair: "", pathKey: "", poses: [new Matrix4(), new Matrix4()], ends: "", fit: null });
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -704,6 +730,7 @@ type PlacedAppliance = {
   slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
   restSlot: Vector3; // slot anchor with the tooth at its original position
   tie: PlacedTie | null; // twin brackets only; molar tubes take no ligature
+  outline: Float32Array; // the frozen appliance's surface points in its own frame (D6I spring seating)
 };
 type ApplianceSetup = {
   group: Group;
@@ -721,8 +748,52 @@ type ApplianceSetup = {
   // drawn in the shared elastomer colours.
   chains: Record<GingivaArch, Mesh>;
   chainBuilds: Record<GingivaArch, ChainBuild>;
+  // D6I: one open-coil spring mesh per arch (world space) in its own satin
+  // spring finish, its nominal size fixed per arch from that arch's gauge,
+  // and the last evaluation of each applied spring and of the proposal.
+  coils: Record<GingivaArch, Mesh>;
+  coilMaterial: MeshStandardMaterial;
+  coilDims: Record<GingivaArch, CoilSpringDimensions>;
+  coilBuilds: Record<GingivaArch, CoilBuild>;
+  coilProbe: CoilBuild;
   diagnosticError: string | null;
 };
+
+function releaseCoil(setup: ApplianceSetup, arch: GingivaArch) {
+  const mesh = setup.coils[arch];
+  mesh.visible = false;
+  if (!setup.coilBuilds[arch].pair) return;
+  mesh.geometry.dispose();
+  mesh.geometry = new BufferGeometry();
+  setup.coilBuilds[arch] = emptyCoilBuild();
+}
+
+function makeCoil(arch: GingivaArch, material: MeshStandardMaterial): Mesh {
+  const mesh = new Mesh(new BufferGeometry(), material);
+  mesh.name = "BM_CoilSpring_" + arch;
+  mesh.visible = false;
+  mesh.matrixAutoUpdate = false;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
+// The frozen appliance's surface in its own frame (hooks included), for
+// seating a spring's end turns against it.
+function applianceOutline(source: Group): Float32Array {
+  source.updateWorldMatrix(true, true);
+  const parts: Float32Array[] = [];
+  source.traverse((child) => {
+    if (!(child instanceof Mesh)) return;
+    const geometry = child.geometry.clone().applyMatrix4(child.matrixWorld);
+    const index = geometry.getIndex();
+    parts.push(attachmentSurfacePoints(geometry.getAttribute("position").array, index ? index.array : null));
+    geometry.dispose();
+  });
+  const merged = new Float32Array(parts.reduce((total, part) => total + part.length, 0));
+  let offset = 0;
+  for (const part of parts) { merged.set(part, offset); offset += part.length; }
+  return merged;
+}
 
 function releaseChain(setup: ApplianceSetup, arch: GingivaArch) {
   const mesh = setup.chains[arch];
@@ -773,7 +844,8 @@ function byArchSequence(arch: GingivaArch) {
 }
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, wireSpecs, ligatures, chains, researchModel, frameManifest, onDiagnostic,
+  model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, springProbe, onSpringFit,
+  researchModel, frameManifest, onDiagnostic,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
@@ -782,6 +854,9 @@ function ApplianceIllustration({
   wireSpecs: ArchwireSelection;
   ligatures: LigatureAssignments; // shown individual ligatures: none on chain-covered brackets
   chains: PowerChainLayout["arches"];
+  springs: Partial<Record<CoilSpringArch, CoilSpring>>; // applied springs whose brackets are present
+  springProbe: { arch: CoilSpringArch; spring: CoilSpring } | null; // proposal to check for room
+  onSpringFit?: (report: CoilSpringFitReport) => void;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -846,7 +921,9 @@ function ApplianceIllustration({
     // at the rim, NOT at the bonding center; placing that rim at the central
     // enamel hit leaves the center visibly floating above the crown.
     const bondingDepth = new Map<ApplianceKey, number>();
+    const outlines = new Map<ApplianceKey, Float32Array>();
     for (const key of APPLIANCE_KEYS) {
+      outlines.set(key, key.startsWith("molar") ? new Float32Array(0) : applianceOutline(library[key]));
       const source = library[key];
       source.updateWorldMatrix(true, true);
       const bounds = new Box3().setFromObject(source);
@@ -1044,6 +1121,7 @@ function ApplianceIllustration({
         slotWorld: new Vector3(), slotAxis: new Vector3(),
         restSlot: slotLocal.clone().applyMatrix4(world),
         tie,
+        outline: outlines.get(sourceKey)!,
       });
     }
     // Each arch's nominal .016 gauge comes from its original arrangement and
@@ -1064,6 +1142,10 @@ function ApplianceIllustration({
     // Never picked; shown with the brackets once a chain is assigned.
     const chains = { upper: makeChain("upper", applianceMaterial), lower: makeChain("lower", applianceMaterial) };
     group.add(chains.upper, chains.lower);
+    // D6I: never picked; shown with both its brackets and the wire.
+    const coilMaterial = new MeshStandardMaterial(COIL_SPRING_FINISH);
+    const coils = { upper: makeCoil("upper", coilMaterial), lower: makeCoil("lower", coilMaterial) };
+    group.add(coils.upper, coils.lower);
     return {
       group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
       tieMaterials: new Map(), chains,
@@ -1071,6 +1153,10 @@ function ApplianceIllustration({
         upper: { range: "", pathKey: "", poses: [], bridges: new Map() },
         lower: { range: "", pathKey: "", poses: [], bridges: new Map() },
       },
+      coils, coilMaterial,
+      coilDims: { upper: coilSpringDimensions(wireReference.upper), lower: coilSpringDimensions(wireReference.lower) },
+      coilBuilds: { upper: emptyCoilBuild(), lower: emptyCoilBuild() },
+      coilProbe: emptyCoilBuild(),
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1084,6 +1170,9 @@ function ApplianceIllustration({
     setup.appliances.forEach((item) => item.tie?.mesh.geometry.dispose());
     setup.chains.upper.geometry.dispose();
     setup.chains.lower.geometry.dispose();
+    setup.coils.upper.geometry.dispose();
+    setup.coils.lower.geometry.dispose();
+    setup.coilMaterial.dispose();
     setup.tieMaterials.forEach((material) => material.dispose());
     setup.applianceMaterial.dispose();
   }, [setup]);
@@ -1104,11 +1193,18 @@ function ApplianceIllustration({
   };
   const toLocal = useMemo(() => new Matrix4(), []);
   const column = useMemo(() => new Vector3(), []);
+  // D6I: spring fit is reported to the controls only when it changes.
+  const springFit = useRef(onSpringFit);
+  useEffect(() => { springFit.current = onSpringFit; }, [onSpringFit]);
+  const springReport = useRef("");
+  useEffect(() => { springReport.current = ""; }, [setup]);
 
   useFrame(() => {
     if (!setup) return;
     model.updateWorldMatrix(true, true);
     const slotRows = { upper: [] as PlacedAppliance[], lower: [] as PlacedAppliance[] };
+    // Each arch's shown anchors and wire path, kept for the D6I springs below.
+    const wirePaths: Partial<Record<GingivaArch, { ordered: PlacedAppliance[]; points: Vector3[]; key: string; radius: number }>> = {};
     for (const attachment of setup.appliances) {
       const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
       attachment.model.visible = brackets && visible;
@@ -1136,6 +1232,7 @@ function ApplianceIllustration({
       const points = ordered.map((item) => item.slotWorld);
       const axes = ordered.map((item) => item.slotAxis);
       const key = archwireGeometryKey(section, points, axes);
+      wirePaths[arch] = { ordered, points, key, radius: wireEnvelopeRadius(section) };
       if (wire.visible && wire.userData.pathKey !== key) {
         wire.userData.pathKey = key;
         const next = buildArchwireGeometry(points, axes, section);
@@ -1233,6 +1330,70 @@ function ApplianceIllustration({
       chainMesh.geometry.dispose();
       chainMesh.geometry = next;
       setup.chainBuilds[arch] = { range, pathKey: key, poses: links.map((item) => item.model.matrix.clone()), bridges: build.bridges };
+    }
+
+    // D6I open-coil springs, after the ligatures and chain modules they seat
+    // against. An applied spring (or the proposal being checked) is evaluated
+    // again only when its pair, the wire path, either end bracket's pose or
+    // what is shown at either end changes. It is drawn with its brackets and
+    // the wire. Too little room keeps the assignment but draws nothing until
+    // the room returns; a hidden end bracket leaves it unevaluated.
+    const shownAt = (arch: GingivaArch, item: PlacedAppliance) => {
+      const tie = item.tie;
+      if (!tie) return { key: "-", points: null };
+      if (chains[arch]?.teeth.includes(item.id)) return { key: "c" + (tie.module?.key ?? ""), points: tie.module?.positions ?? null };
+      if (ligatures[item.id] && tie.key) return { key: "t" + tie.key, points: tie.mesh.geometry.getAttribute("position").array };
+      return { key: "-", points: null };
+    };
+    const evaluate = (arch: GingivaArch, spring: CoilSpring, build: CoilBuild, mesh: Mesh | null) => {
+      const path = wirePaths[arch];
+      const ordered = path?.ordered ?? [];
+      const ia = ordered.findIndex((item) => item.id === spring.start);
+      const ib = ordered.findIndex((item) => item.id === spring.end);
+      if (!path || ia < 0 || ib !== ia + 1) return null;
+      const ends = [ordered[ia], ordered[ib]] as const;
+      const shown = ends.map((item) => shownAt(arch, item));
+      const pair = `${spring.start}-${spring.end}`;
+      const endsKey = shown.map((end) => end.key).join("|");
+      if (build.fit && build.pair === pair && build.pathKey === path.key && build.ends === endsKey &&
+          build.poses[0].equals(ends[0].model.matrix) && build.poses[1].equals(ends[1].model.matrix)) return build.fit;
+      const end = (item: PlacedAppliance, points: ArrayLike<number> | null): CoilSpringEnd =>
+        ({ matrix: item.model.matrix, obstacles: points ? [item.outline, points] : [item.outline] });
+      const last = Math.max(1, ordered.length - 1);
+      const result = planCoilSpring(archwireCurve(path.points), ia / last, ib / last,
+        end(ends[0], shown[0].points), end(ends[1], shown[1].points), setup.coilDims[arch], path.radius);
+      if (mesh) {
+        mesh.geometry.dispose();
+        mesh.geometry = result.ok ? buildCoilSpringGeometry(result.plan) : new BufferGeometry();
+      }
+      build.pair = pair;
+      build.pathKey = path.key;
+      build.ends = endsKey;
+      build.poses[0].copy(ends[0].model.matrix);
+      build.poses[1].copy(ends[1].model.matrix);
+      build.fit = result.ok ? "fits" : "room";
+      return build.fit;
+    };
+    const report: Record<string, CoilSpringFitState> = {};
+    for (const arch of ["upper", "lower"] as const) {
+      const spring = springs[arch];
+      const fitState = spring ? evaluate(arch, spring, setup.coilBuilds[arch], setup.coils[arch]) : null;
+      if (!spring || !fitState) {
+        releaseCoil(setup, arch);
+        continue;
+      }
+      report[coilSpringFitKey(arch, spring)] = fitState;
+      setup.coils[arch].visible = brackets && archwire && fitState === "fits";
+    }
+    if (springProbe && !(springs[springProbe.arch]?.start === springProbe.spring.start &&
+        springs[springProbe.arch]?.end === springProbe.spring.end)) {
+      const fitState = evaluate(springProbe.arch, springProbe.spring, setup.coilProbe, null);
+      if (fitState) report[coilSpringFitKey(springProbe.arch, springProbe.spring)] = fitState;
+    }
+    const reported = JSON.stringify(report);
+    if (reported !== springReport.current) {
+      springReport.current = reported;
+      springFit.current?.(report);
     }
   });
 
@@ -1507,6 +1668,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     onToggleLayer, archwires = DEFAULT_ARCHWIRES, onArchwireChange,
     ligatures = NO_LIGATURES, onLigaturesChange,
     powerChains = NO_POWER_CHAINS, onPowerChainsChange,
+    coilSprings = NO_COIL_SPRINGS, onCoilSpringsChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -1743,6 +1905,12 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const chainLayout = useMemo(() => powerChainLayout(powerChains, bracketedFdis), [powerChains, bracketedFdis]);
     const shownLigatures = useMemo(() => visibleLigatures(ligatures, chainLayout.covered), [ligatures, chainLayout]);
     const coveredFdis = useMemo(() => bracketedFdis.filter((fdi) => chainLayout.covered.has(fdi)), [bracketedFdis, chainLayout]);
+    // D6I: springs whose two brackets are present, the proposal the open
+    // control is checking, and what the scene found room for.
+    const springLayout = useMemo(() => coilSpringLayout(coilSprings, bracketedFdis), [coilSprings, bracketedFdis]);
+    const [springProbe, setSpringProbe] = useState<{ arch: CoilSpringArch; spring: CoilSpring } | null>(null);
+    const [springFit, setSpringFit] = useState<CoilSpringFitReport>({});
+    useEffect(() => { setSpringFit({}); }, [model]);
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -1841,6 +2009,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
                 ligatures={shownLigatures} chains={chainLayout.arches}
+                springs={springLayout} springProbe={springProbe} onSpringFit={setSpringFit}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -1897,7 +2066,12 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   )}
                   {onPowerChainsChange && (
                     <PowerChainSettings value={powerChains} onChange={onPowerChainsChange}
-                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} />
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} springs={coilSprings} />
+                  )}
+                  {onCoilSpringsChange && (
+                    <CoilSpringSettings value={coilSprings} onChange={onCoilSpringsChange}
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} chains={powerChains}
+                      fit={springFit} onProbe={setSpringProbe} />
                   )}
                 </div>
               )}

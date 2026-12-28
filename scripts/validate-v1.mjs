@@ -284,6 +284,48 @@ for (const [failed, reason] of [
   if (failed) throw new Error("D6H validation failed: " + reason + ".");
 }
 
+// D6I: at most one illustrative open-coil spring per arch, between two
+// neighbouring twin brackets, session-local and off by default. It is a
+// continuous metallic helix around the live wire, seated against the facing
+// attachments, never sharing an interval with a power chain (refused in both
+// panels), never picked, hidden with its brackets or wire, and rebuilt only
+// when its pair, the wire path, the attachments shown or a bracket pose change.
+const coilSprings = read("../src/coilSprings.ts");
+const coilSpringSettings = read("../src/CoilSpringSettings.tsx");
+for (const [source, required] of [
+  [coilSprings, "export const NO_COIL_SPRINGS: CoilSpringAssignments = Object.freeze({});"],
+  [coilSprings, "a spring needs its own interval."],
+  [coilSprings, "a chain cannot run over it."],
+  [coilSprings, "export function planCoilSpring("],
+  [coilSprings, "export function buildCoilSpringGeometry("],
+  [coilSprings, 'name: "BM_Open_Coil_Spring"'],
+  [genericViewer, "coilSprings = NO_COIL_SPRINGS"],
+  [genericViewer, 'mesh.name = "BM_CoilSpring_" + arch;'],
+  [genericViewer, "new MeshStandardMaterial(COIL_SPRING_FINISH)"],
+  [genericViewer, 'setup.coils[arch].visible = brackets && archwire && fitState === "fits";'],
+  [genericViewer, "build.poses[1].equals(ends[1].model.matrix)) return build.fit;"],
+  [genericViewer, "<CoilSpringSettings value={coilSprings} onChange={onCoilSpringsChange}"],
+  [app, 'import type { CoilSpringAssignments } from "./coilSprings";'],
+  [app, "useState<CoilSpringAssignments>({})"],
+  [coilSpringSettings, 'role="dialog" aria-label="Coil spring settings"'],
+  [coilSpringSettings, "Illustrative open-coil spring · no force or activation implied"],
+  [powerChainSettings, "chainSpringConflict("],
+]) {
+  if (!source.includes(required)) throw new Error("D6I validation failed: missing open-coil spring contract " + required);
+}
+for (const [failed, reason] of [
+  [/from "\.\/coilSprings"/.test(app.replace('import type { CoilSpringAssignments } from "./coilSprings";', "")),
+    "the main App bundle must stay free of three.js (type-only coilSprings import)"],
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(coilSprings),
+    "the spring must not conceal intersections by render order, depth or transparency"],
+  [/localStorage|sessionStorage|indexedDB/.test(coilSprings + coilSpringSettings),
+    "coil springs are session-local, never persisted"],
+  [/force\s*[:=]|activation\s*[:=]|\bnewtons?\b|\bgrams?\b/i.test(coilSprings.replace(/\/\/.*$/gm, "")),
+    "no force or activation is computed"],
+]) {
+  if (failed) throw new Error("D6I validation failed: " + reason + ".");
+}
+
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.

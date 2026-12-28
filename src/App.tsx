@@ -30,6 +30,7 @@ import type { ViewerLayer } from "./ClinicalViewer";
 import type { ArchwireSelection } from "./archwire";
 import type { LigatureAssignments } from "./oTies";
 import type { PowerChainAssignments } from "./powerChains";
+import type { CoilSpringAssignments } from "./coilSprings";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4118,6 +4119,9 @@ function ApplianceQuickPreview() {
   // Session-local power chains, at most one segment per arch; none by
   // default. They cover, never change, the ligature choices above.
   const [powerChains, setPowerChains] = useState<PowerChainAssignments>({});
+  // Session-local open-coil springs, at most one per arch between two
+  // neighbouring brackets; none by default. Never on a chain's interval.
+  const [coilSprings, setCoilSprings] = useState<CoilSpringAssignments>({});
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4161,6 +4165,8 @@ function ApplianceQuickPreview() {
           onLigaturesChange={setLigatures}
           powerChains={powerChains}
           onPowerChainsChange={setPowerChains}
+          coilSprings={coilSprings}
+          onCoilSpringsChange={setCoilSprings}
         />
       </Suspense>
     </main>
