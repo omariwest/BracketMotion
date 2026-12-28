@@ -362,6 +362,9 @@ for (const [failed, reason] of [
     "elastics are session-local, never persisted"],
   [/force\s*[:=]|activation\s*[:=]|\bnewtons?\b|\bgrams?\b|\bounces?\b/i.test(interarchElastics.replace(/\/\/.*$/gm, "")),
     "no elastic force or activation is computed"],
+  // D6K: a chain or spring mesh is remade by any edit in its arch.
+  [/setup\.(chains|coils)\[arch\]\.geometry\.id/.test(genericViewer),
+    "editing one side must not plan the other side's elastic again"],
 ]) {
   if (failed) throw new Error("D6J validation failed: " + reason + ".");
 }

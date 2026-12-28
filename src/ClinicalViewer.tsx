@@ -1535,10 +1535,14 @@ function ApplianceIllustration({
       if (!assigned && !elasticProbe) continue;
       const nearby = (["upper", "lower"] as const).flatMap((arch) => (wirePaths[arch]?.ordered ?? [])
         .filter((item) => (item.id[0] === "1" || item.id[0] === "4") === (side === "right")));
+      // A chain or spring mesh is remade by any edit in its arch, so it is known
+      // here by its span or pair: its shape on this side then follows from the
+      // chain modules, ligatures and poses here.
       const layout = [
         wirePaths.upper?.radius, wirePaths.upper?.ordered.length, wirePaths.lower?.radius, wirePaths.lower?.ordered.length,
-        ...nearby.map((item) => item.id + (item.tie && ligatures[item.id] ? ":" + item.tie.mesh.geometry.id : "")),
-        ...(["upper", "lower"] as const).flatMap((arch) => [setup.chains[arch].geometry.id, setup.coils[arch].geometry.id]),
+        ...nearby.map((item) => [item.id, item.tie && ligatures[item.id] ? item.tie.mesh.geometry.id : "", item.tie?.module?.key ?? ""].join(":")),
+        ...(["upper", "lower"] as const).flatMap((arch) =>
+          [setup.chainBuilds[arch].range, setup.coilBuilds[arch].pair, setup.coilBuilds[arch].fit]),
       ].join("|");
       const plan = (elastic: ElasticClass, build: ElasticBuild) => {
         const ends = INTERARCH_ELASTIC_ENDS[side][elastic];
