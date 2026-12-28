@@ -1,0 +1,18 @@
+Closest approach of each drawn elastic to everything else, world space, demanding configuration (model units, uncalibrated).
+Negative or OVERLAP on its own molar hook is the documented seating contact.
+
+## clearance-demanding-case0
+case 0 · demanding · class2  (56.5s)
+   right 13-46: wire >0.06 | own hook/body 13 gap 0.0126 | appliance gap 0.0130 | tie gap 0.0137 | own hook/body 46 OVERLAP 0.0084 (0.08L at 6.8,-7.7,-6.5) | chain gap 0.1755 | self gap 0.0456
+   left 23-36: wire gap 0.2333 | own hook/body 23 gap 0.0126 | appliance gap 0.0115 | tie gap 0.3868 | own hook/body 36 OVERLAP 0.0103 (0.09L at -6.9,-7.7,-6.5) | chain gap 0.1699 | self gap 0.0192
+case 0 · demanding · class3  (30.1s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire >0.06 | appliance gap 0.0128 | tie gap 0.0311 | own hook/body 26 OVERLAP 0.0097 (0.09L at 7.3,-7.7,-6.5) | own hook/body 33 gap 0.0131 | chain >0.06 | self gap 0.1273
+
+## clearance-demanding-case1
+case 1 · demanding · class2  (53.7s)
+   right 13-46: wire gap 0.2524 | own hook/body 13 gap 0.0125 | appliance gap 0.0964 | tie gap 0.1115 | own hook/body 46 OVERLAP 0.0306 (0.28L at 9.8,-10.9,-8.6) | chain gap 0.1753 | coil gap 0.0058 | self gap 0.0157
+   left 23-36: wire gap 0.2208 | own hook/body 23 gap 0.0127 | appliance gap 0.0127 | tie gap 0.1456 | own hook/body 36 OVERLAP 0.0083 (0.08L at -6.6,-7.6,-6.5) | chain gap 0.2021 | self gap 0.1081
+case 1 · demanding · class3  (61.9s)
+   right 43-16: wire gap 0.4504 | appliance gap 0.0138 | own hook/body 16 OVERLAP 0.0134 (0.12L at -6.8,-7.6,-6.4) | own hook/body 43 gap 0.0133 | tie >0.06 | chain >0.06 | coil >0.06 | self gap 0.1301
+   left 33-26: wire gap 0.0935 | appliance gap 0.0111 | tie gap 0.7822 | own hook/body 26 OVERLAP 0.0143 (0.13L at 7.4,-7.7,-6.4) | own hook/body 33 gap 0.0129 | chain gap 0.1961 | self gap 0.1263

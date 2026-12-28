@@ -1,0 +1,171 @@
+The one correction made in D6K: an elastic was planned again by edits on the other side of the mouth.
+
+# Before: D6J source (224eb49)
+PASS case 1 · elastics only, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+FAIL case 1 · + upper chain 13–23, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 1 · + upper spring 13–14, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 1 · demanding, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 1 · demanding, dragging 24: left elastic rebuilt 24×; right elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 1 · demanding, dragging 34: left elastic rebuilt 24×; right elastic rebuilt 24× (shape actually changed 0×)
+PASS case 1 · no blank frame, lost context, GL error, bad vertex or console message (1220 frames read back)
+5 FAILED
+
+PASS case 0 · elastics only, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+FAIL case 0 · + upper chain 13–23, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 0 · + upper spring 13–14, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 0 · demanding, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 0 · demanding, dragging 24: left elastic rebuilt 24×; right elastic rebuilt 24× (shape actually changed 0×)
+FAIL case 0 · demanding, dragging 34: left elastic rebuilt 24×; right elastic rebuilt 24× (shape actually changed 0×)
+PASS case 0 · no blank frame, lost context, GL error, bad vertex or console message (1225 frames read back)
+5 FAILED
+
+# After: corrected source
+## replan-case0
+PASS case 0 · elastics only, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · + upper chain 13–23, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · + upper spring 13–14, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · demanding, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · demanding, dragging 24: left elastic rebuilt 24×; right elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · demanding, dragging 34: left elastic rebuilt 24×; right elastic rebuilt 0× (shape actually changed 0×)
+PASS case 0 · no blank frame, lost context, GL error, bad vertex or console message (1142 frames read back)
+all passed
+
+## replan-case1
+PASS case 1 · elastics only, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · + upper chain 13–23, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · + upper spring 13–14, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · demanding, dragging 14: right elastic rebuilt 24×; left elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · demanding, dragging 24: left elastic rebuilt 24×; right elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · demanding, dragging 34: left elastic rebuilt 24×; right elastic rebuilt 0× (shape actually changed 0×)
+PASS case 1 · no blank frame, lost context, GL error, bad vertex or console message (1180 frames read back)
+all passed
+
+# Never out of date: after each change the drawn elastics are compared, vertex by vertex, with ones planned from nothing in the same scene (0 = identical)
+## fresh-a-case0
+PASS case 0 · upper chain 13–23 added: right 0, left 0 from a fresh plan
+PASS case 0 · chain extended to 15: right 0, left 0 from a fresh plan
+PASS case 0 · chain changed to 12–25: right 0, left 0 from a fresh plan
+PASS case 0 · chain colour changed: right 0, left 0 from a fresh plan
+PASS case 0 · lower chain 45–35 added: right 0, left 0 from a fresh plan
+PASS case 0 · upper chain removed: right 0, left 0 from a fresh plan
+PASS case 0 · upper spring 13–14 added: right 0, left 0 from a fresh plan
+PASS case 0 · spring changed to 24–25: right 0, left 0 from a fresh plan
+PASS case 0 · spring changed to 22–23: right 0, left 0 from a fresh plan
+PASS case 0 · spring removed: right 0, left 0 from a fresh plan
+PASS case 0 · lower chain removed: right 0, left 0 from a fresh plan
+PASS case 0 · 2741 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+11 changes checked, largest difference 0; 0 failed
+
+## fresh-a-case1
+PASS case 1 · upper chain 13–23 added: right 0, left 0 from a fresh plan
+PASS case 1 · chain extended to 15: right 0, left 0 from a fresh plan
+PASS case 1 · chain changed to 12–25: right 0, left 0 from a fresh plan
+PASS case 1 · chain colour changed: right 0, left 0 from a fresh plan
+PASS case 1 · lower chain 45–35 added: right 0, left 0 from a fresh plan
+PASS case 1 · upper chain removed: right 0, left 0 from a fresh plan
+PASS case 1 · upper spring 13–14 added: right 0, left 0 from a fresh plan
+PASS case 1 · spring changed to 24–25: right 0, left 0 from a fresh plan
+PASS case 1 · spring changed to 22–23: right 0, left 0 from a fresh plan
+PASS case 1 · spring removed: right 0, left 0 from a fresh plan
+PASS case 1 · lower chain removed: right 0, left 0 from a fresh plan
+PASS case 1 · 2748 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+11 changes checked, largest difference 0; 0 failed
+
+## fresh-b-case0
+PASS case 0 · O-ties under and beside a chain and spring: right 0, left 0 from a fresh plan
+PASS case 0 · upper steel: right 0, left 0 from a fresh plan
+PASS case 0 · both wires .019 × .025: right 0, left 0 from a fresh plan
+PASS case 0 · lower wire .014: right 0, left 0 from a fresh plan
+PASS case 0 · upper arch isolated and back: right 0, left 0 from a fresh plan
+PASS case 0 · brackets hidden and back: right 0, left 0 from a fresh plan
+PASS case 0 · lower ligatures removed while the wire was hidden: right 0, left 0 from a fresh plan
+PASS case 0 · left Class III: right 0, left 0 from a fresh plan
+PASS case 0 · lower chain 42–33 beside it: right 0, left 0 from a fresh plan
+PASS case 0 · lower spring removed while isolated: right 0, left 0 from a fresh plan
+PASS case 0 · 2594 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+10 changes checked, largest difference 0; 0 failed
+
+## fresh-b-case1
+PASS case 1 · O-ties under and beside a chain and spring: right 0, left 0 from a fresh plan
+PASS case 1 · upper steel: right 0, left 0 from a fresh plan
+PASS case 1 · both wires .019 × .025: right 0, left 0 from a fresh plan
+PASS case 1 · lower wire .014: right 0, left 0 from a fresh plan
+PASS case 1 · upper arch isolated and back: right 0, left 0 from a fresh plan
+PASS case 1 · brackets hidden and back: right 0, left 0 from a fresh plan
+PASS case 1 · lower ligatures removed while the wire was hidden: right 0, left 0 from a fresh plan
+PASS case 1 · left Class III: right 0, left 0 from a fresh plan
+PASS case 1 · lower chain 42–33 beside it: right 0, left 0 from a fresh plan
+PASS case 1 · lower spring removed while isolated: right 0, left 0 from a fresh plan
+PASS case 1 · 2652 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+10 changes checked, largest difference 0; 0 failed
+
+## fresh-c-case0
+PASS case 0 · moved 14, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · turned 24, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · moved 11, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · moved 22, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · turned 12, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · moved 41, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · moved 34, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 0 · reset 11: right 0, left 0 from a fresh plan
+PASS case 0 · reset 14: right 0, left 0 from a fresh plan
+PASS case 0 · 3046 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+9 changes checked, largest difference 0; 0 failed
+
+## fresh-c-case1
+PASS case 1 · moved 14, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · turned 24, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · moved 11, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · moved 22, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · turned 12, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · moved 41, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · moved 34, earlier edits kept: right 0, left 0 from a fresh plan
+PASS case 1 · reset 11: right 0, left 0 from a fresh plan
+PASS case 1 · reset 14: right 0, left 0 from a fresh plan
+PASS case 1 · 3195 frames read back: 0 blank, 0 contexts lost, 0 GL errors; console clean
+9 changes checked, largest difference 0; 0 failed
+
+# Where the time goes in one drag step, before the correction (dev build with a sampling profiler, slower than production)
+nothing            drag 14: 53.3 fps, longest 416 ms, p90 17 ms, 40 pointer steps
+  total ms: buildArchwireGeometry 185, (garbage collector) 28
+  self ms:  jsxDEV 508, generateSegment 80, jsx 75, updateMatrixWorld 71, multiplyMatrices 66, (anon) 56, setProgram 53
+
+ligatures          drag 14: 59.6 fps, longest 33 ms, p90 17 ms, 40 pointer steps
+  total ms: buildOTieGeometry 380, buildArchwireGeometry 151, buildSteelLigatureGeometry 72, (garbage collector) 32
+  self ms:  jsxDEV 436, buildOTieGeometry 144, multiplyMatrices 109, updateMatrixWorld 106, jsx 76, (anon) 74, setProgram 74
+
+chains             drag 14: 51.1 fps, longest 300 ms, p90 33 ms, 40 pointer steps
+  total ms: buildPowerChainGeometry 602, buildPowerChainModule 329, buildArchwireGeometry 185, (garbage collector) 39
+  self ms:  jsxDEV 528, (anon) 144, multiplyMatrices 139, buildPowerChainGeometry 124, buildPowerChainModule 122, updateMatrixWorld 107, setup 73
+
+springs            drag 14: 51.9 fps, longest 50 ms, p90 33 ms, 40 pointer steps
+  total ms: planCoilSpring 1045, buildCoilSpringGeometry 220, buildArchwireGeometry 147, (garbage collector) 17
+  self ms:  envelopeReach 785, jsxDEV 377, planCoilSpring 195, toArray 160, updateMatrixWorld 88, multiplyMatrices 86, (anon) 74
+
+elastics           drag 14: 44.8 fps, longest 150 ms, p90 50 ms, 40 pointer steps
+  total ms: planInterarchElastic 1140, buildInterarchElasticGeometry 537, buildArchwireGeometry 166, (garbage collector) 48
+  self ms:  planInterarchElastic 505, toArray 410, jsxDEV 376, run 194, closest 171, push 170, (anon) 141
+
+ligatures+chains   drag 14: 50.8 fps, longest 67 ms, p90 33 ms, 40 pointer steps
+  total ms: buildPowerChainGeometry 542, buildPowerChainModule 308, buildArchwireGeometry 175, buildOTieGeometry 174, buildSteelLigatureGeometry 88, (garbage collector) 60
+  self ms:  jsxDEV 451, (anon) 179, buildPowerChainGeometry 115, updateMatrixWorld 115, buildPowerChainModule 114, multiplyMatrices 108, getPoint 91
+
+chains+elastics    drag 14: 27.2 fps, longest 233 ms, p90 100 ms, 40 pointer steps
+  total ms: planInterarchElastic 1903, buildPowerChainGeometry 604, buildPowerChainModule 315, buildArchwireGeometry 149, buildInterarchElasticGeometry 134, (garbage collector) 50, findOTieWireCrossings 8
+  self ms:  planInterarchElastic 1167, plan 968, closest 355, jsxDEV 337, push 218, (anon) 176, buildPowerChainGeometry 121
+
+springs+elastics   drag 14: 31.0 fps, longest 200 ms, p90 100 ms, 40 pointer steps
+  total ms: planInterarchElastic 1813, planCoilSpring 1055, buildCoilSpringGeometry 231, buildArchwireGeometry 155, buildInterarchElasticGeometry 132, (garbage collector) 33
+  self ms:  planInterarchElastic 802, envelopeReach 789, jsxDEV 367, run 343, closest 340, plan 336, toArray 231
+
+all but elastics   drag 14: 42.7 fps, longest 83 ms, p90 50 ms, 40 pointer steps
+  total ms: planCoilSpring 925, buildPowerChainGeometry 526, buildPowerChainModule 279, buildCoilSpringGeometry 196, buildOTieGeometry 142, buildArchwireGeometry 113, buildSteelLigatureGeometry 87, (garbage collector) 63, findOTieWireCrossings 9
+  self ms:  envelopeReach 858, jsxDEV 429, (anon) 165, toArray 146, multiplyMatrices 112, buildPowerChainModule 103, buildPowerChainGeometry 97
+
+all, round .016    drag 14: 23.1 fps, longest 200 ms, p90 150 ms, 40 pointer steps
+  total ms: planInterarchElastic 1906, planCoilSpring 958, buildPowerChainGeometry 545, buildInterarchElasticGeometry 497, buildPowerChainModule 299, buildCoilSpringGeometry 197, buildArchwireGeometry 157, buildOTieGeometry 155, (garbage collector) 88, buildSteelLigatureGeometry 78, findOTieWireCrossings 11
+  self ms:  planInterarchElastic 962, envelopeReach 890, plan 541, toArray 458, closest 373, jsxDEV 357, push 224
+
+all (demanding)    drag 14: 23.0 fps, longest 200 ms, p90 133 ms, 40 pointer steps
+  total ms: planInterarchElastic 1918, planCoilSpring 967, buildPowerChainGeometry 531, buildInterarchElasticGeometry 525, buildPowerChainModule 303, buildCoilSpringGeometry 201, buildOTieGeometry 160, buildArchwireGeometry 92, (garbage collector) 84, buildSteelLigatureGeometry 69, findOTieWireCrossings 10
+  self ms:  planInterarchElastic 939, envelopeReach 902, toArray 515, plan 476, closest 383, jsxDEV 346, push 257

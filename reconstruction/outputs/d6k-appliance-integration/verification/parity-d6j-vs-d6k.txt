@@ -1,0 +1,22 @@
+D6J (224eb49) and the corrected source, the same clicks and views at 1280 x 800; whole window compared.
+
+PASS case 1 · default Front: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · default Right: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · default Left: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · default Upper: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · default Lower: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · demanding Front: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · demanding Right: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · demanding Left: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · demanding Upper: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 1 · demanding Lower: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · default Front: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · default Right: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · default Left: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · default Upper: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · default Lower: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · demanding Front: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · demanding Right: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · demanding Left: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · demanding Upper: 0 channel values differ between D6J (224eb49) and D6K, whole window
+PASS case 0 · demanding Lower: 0 channel values differ between D6J (224eb49) and D6K, whole window

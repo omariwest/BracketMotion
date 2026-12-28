@@ -1,0 +1,889 @@
+D6K browser checks on the corrected source. Real controls, picking and gizmo; Chrome, hardware WebGL, Vite dev server.
+Except in the ui and smoke runs, every rendered frame is read back, so a blank frame, a lost context, a GL error or a non-finite vertex fails the run. "drawn" counts the frames since the last page load.
+
+cross-a-case0                 13 pass  0 fail
+cross-a-case1                 13 pass  0 fail
+cross-b-case0                 11 pass  0 fail
+cross-b-case1                 11 pass  0 fail
+cross-c-case1                 14 pass  0 fail
+smoke                         15 pass  0 fail
+ui-1280                       23 pass  0 fail
+ui-1920                       23 pass  0 fail
+ui-390                        23 pass  0 fail
+ui-768                        23 pass  0 fail
+verify-build-case0            20 pass  0 fail
+verify-build-case1            20 pass  0 fail
+verify-cases-case0             9 pass  0 fail
+verify-cases-case1             9 pass  0 fail
+verify-conflicts-case0        45 pass  0 fail
+verify-conflicts-case1        45 pass  0 fail
+verify-edits-case0            55 pass  0 fail
+verify-edits-case1            71 pass  0 fail
+verify-elastics-case0         33 pass  0 fail
+verify-elastics-case1         33 pass  0 fail
+verify-layers-case0           14 pass  0 fail
+verify-layers-case1           14 pass  0 fail
+verify-ligs-case0             31 pass  0 fail
+verify-ligs-case1             31 pass  0 fail
+verify-wires-case0            71 pass  0 fail
+verify-wires-case1            71 pass  0 fail
+walk-case0-seed3               5 pass  0 fail
+walk-case1-seed1               5 pass  0 fail
+walk-case1-seed2               5 pass  0 fail
+TOTAL                        756 pass  0 fail
+
+## cross-a-case0
+PASS case 0 · 13 moved in the Upper view {"moved":3.2966,"turned":0}
+PASS case 0 · still consistent while isolated 
+PASS case 0 · back in Front: every appliance returns 
+PASS case 0 · the elastic follows the edit made while it was hidden shown true
+PASS case 0 · and equals a freshly applied one 
+PASS case 0 · 13 is still selected after leaving isolation 
+PASS case 0 · isolating the other arch lets go of 13 
+PASS case 0 · Reset 13: everything exactly as at the start 
+PASS case 0 · 46 moved with brackets and wire hidden: its neighbours' ligatures follow and all are shown again Wire b,OTie 44,OTie 45,InterarchElastic right
+PASS case 0 · the spring 43-44 equals one freshly applied in that pose changed by the move: false; 
+PASS case 0 · Reset 46: exactly as at the start 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2134,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":254,"tex":5,"links":4}
+PASS case 0 · console clean []
+cross a case 0: 13 passed, 0 failed
+
+## cross-a-case1
+PASS case 1 · 13 moved in the Upper view {"moved":3.4618,"turned":0}
+PASS case 1 · still consistent while isolated 
+PASS case 1 · back in Front: every appliance returns 
+PASS case 1 · the elastic follows the edit made while it was hidden shown true
+PASS case 1 · and equals a freshly applied one 
+PASS case 1 · 13 is still selected after leaving isolation 
+PASS case 1 · isolating the other arch lets go of 13 
+PASS case 1 · Reset 13: everything exactly as at the start 
+PASS case 1 · 46 moved with brackets and wire hidden: its neighbours' ligatures follow and all are shown again Wire b,OTie 44,OTie 45,CoilSpring lower,InterarchElastic right
+PASS case 1 · the spring 43-44 equals one freshly applied in that pose changed by the move: true; 
+PASS case 1 · Reset 46: exactly as at the start 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2148,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":254,"tex":5,"links":4}
+PASS case 1 · console clean []
+cross a case 1: 13 passed, 0 failed
+
+## cross-b-case0
+INFO 14 reached {"moved":4.7148,"turned":0} (edit limit) with the spring still fitting
+PASS case 0 · Reset 14: spring, chain and elastic exactly as at the start 
+PASS case 0 · extreme pose of 13: the panel agrees with the view, the left side is untouched {"moved":3.1111,"turned":31.51} drawn true · Class II 13–46 · shown
+PASS case 0 · Reset 13: exactly as at the start 
+PASS case 0 · extreme pose of 46: the panel agrees with the view, the left side is untouched {"moved":2.9218,"turned":48.58} drawn true · Class II 13–46 · shown
+PASS case 0 · Reset 46: exactly as at the start 
+PASS case 0 · everything applied again after removal: identical 
+PASS case 0 · removed elastic → spring → chain → ligatures: nothing left 
+PASS case 0 · removed ligatures first: only the brackets then under a chain keep their own ligature, as designed OTie 11,OTie 12,OTie 13,OTie 21,OTie 22,OTie 23,OTie 31,OTie 32,OTie 33,OTie 41,OTie 42,OTie 43
+PASS case 0 · one more Remove leaves bare brackets 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":4405,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":119,"live":227,"tex":5,"links":4}
+PASS case 0 · console clean []
+cross b case 0: 11 passed, 0 failed
+
+## cross-b-case1
+INFO 14 reached {"moved":3.5266,"turned":0} (edit limit) with the spring still fitting
+PASS case 1 · Reset 14: spring, chain and elastic exactly as at the start 
+PASS case 1 · extreme pose of 13: the panel agrees with the view, the left side is untouched {"moved":3.4618,"turned":31.51} drawn true · Class II 13–46 · shown
+PASS case 1 · Reset 13: exactly as at the start 
+PASS case 1 · extreme pose of 46: the panel agrees with the view, the left side is untouched {"moved":2.923,"turned":48.58} drawn true · Class II 13–46 · shown
+PASS case 1 · Reset 46: exactly as at the start 
+PASS case 1 · everything applied again after removal: identical 
+PASS case 1 · removed elastic → spring → chain → ligatures: nothing left 
+PASS case 1 · removed ligatures first: only the brackets then under a chain keep their own ligature, as designed OTie 11,OTie 12,OTie 13,OTie 21,OTie 22,OTie 23,OTie 31,OTie 32,OTie 33,OTie 41,OTie 42,OTie 43
+PASS case 1 · one more Remove leaves bare brackets 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":4393,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":119,"live":227,"tex":5,"links":4}
+PASS case 1 · console clean []
+cross b case 1: 11 passed, 0 failed
+
+## cross-c-case1
+PASS case 1 · 14 brought up to 13 step by step: the spring has no room {"moved":4.7882,"turned":0}
+PASS case 1 · its assignment is kept and explained Applied · Upper · 13–14 · not shown: too little room between the attachments
+PASS case 1 · chain, ligatures, wire and the lower spring stay 
+PASS case 1 · Reset 14: spring, chain and elastic exactly as at the start 
+PASS case 1 · class2, 13 tipped 31.51°: hidden, kept and explained; left side shown Class II 13–46 · kept, not shown: no clear path between its hooks with the teeth as they stand
+PASS case 1 · Reset 13: the identical elastic returns 
+PASS case 1 · class3, 16 tipped 31.51°: hidden, kept and explained; left side shown Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand
+PASS case 1 · Reset 16: the identical elastic returns 
+PASS case 1 · class3, 16 tipped 31.51°: hidden, kept and explained; left side shown Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand
+PASS case 1 · Reset 16: the identical elastic returns 
+PASS case 1 · class3, 43 tipped 31.6°: hidden, kept and explained; left side shown Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand
+PASS case 1 · Reset 43: the identical elastic returns 
+INFO tips that hid an elastic: 4
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":7285,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":273,"tex":5,"links":4}
+PASS case 1 · console clean []
+cross c case 1: 14 passed, 0 failed
+
+## smoke
+PASS /: same text and pixels as D6J 0 pixels differ
+PASS /: no appliance controls 
+PASS /app: same text and pixels as D6J 0 pixels differ
+PASS /app: no appliance controls 
+PASS /research-correction: same text and pixels as D6J 0 pixels differ
+PASS /research-correction: no appliance controls 
+PASS /research-landmark-picker: same text and pixels as D6J 0 pixels differ
+PASS /research-landmark-picker: no appliance controls 
+PASS ordinary routes: console clean []
+PASS touch: O-ties applied 
+PASS touch: tapping another control swaps the panel 
+PASS touch: chain, spring and elastic applied Ligature settings: Ligatures 14 of 14 brackets tied | Power chain settings: Power chain 6 brackets engaged | Coil spring settings: Coil spring 1 applied | Interarch elastic settings: Elastics 1 applied | Off | Class II 13–46 | Class III 16–43 | Off | Class II 23–36 | Class III 26–33
+PASS touch: tapping away closes the panel 
+PASS touch: tapping a crown selects it 
+PASS touch: console clean []
+smoke: 15 passed, 0 failed
+
+## ui-1280
+PASS 1280×800 · full configuration: nothing clipped, covered or overflowing {"faults":[],"scroll":[1280,800],"toolbar":38,"smallest":[39,28]}
+PASS 1280×800 · Archwire panel: inside the window, every control reachable {"n":1,"box":[974,44,1270,296],"miss":[],"scrolls":false,"trigger":[624,38],"sideways":false,"small":[33,28]}
+PASS 1280×800 · Ligature panel: inside the window, every control reachable {"n":1,"box":[974,44,1270,323],"miss":[],"scrolls":false,"trigger":[828,38],"sideways":false,"small":[56,28]}
+PASS 1280×800 · Power chain panel: inside the window, every control reachable {"n":1,"box":[974,44,1270,397],"miss":[],"scrolls":false,"trigger":[946,38],"sideways":false,"small":[24,28]}
+PASS 1280×800 · Coil spring panel: inside the window, every control reachable {"n":1,"box":[974,44,1270,259],"miss":[],"scrolls":false,"trigger":[1081,38],"sideways":false,"small":[52,28]}
+PASS 1280×800 · Interarch elastic panel: inside the window, every control reachable {"n":1,"box":[974,44,1270,243],"miss":[],"scrolls":false,"trigger":[1185,38],"sideways":false,"small":[50,28]}
+PASS 1280×800 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 1280×800 · tooth selected and edited, notice shown {"faults":[],"scroll":[1280,800],"toolbar":69,"smallest":[39,28]}
+PASS 1280×800 · Archwire panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[974,75,1270,327],"miss":[],"scrolls":false,"trigger":[624,38],"sideways":false,"small":[33,28]}
+PASS 1280×800 · Ligature panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[974,75,1270,354],"miss":[],"scrolls":false,"trigger":[828,38],"sideways":false,"small":[56,28]}
+PASS 1280×800 · Power chain panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[974,75,1270,428],"miss":[],"scrolls":false,"trigger":[946,38],"sideways":false,"small":[24,28]}
+PASS 1280×800 · Coil spring panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[974,75,1270,290],"miss":[],"scrolls":false,"trigger":[1081,38],"sideways":false,"small":[52,28]}
+PASS 1280×800 · Interarch elastic panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[974,75,1270,274],"miss":[],"scrolls":false,"trigger":[1185,38],"sideways":false,"small":[50,28]}
+PASS 1280×800 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 1280×800 · Tab reaches all five controls Front > Right > Left > Upper > Lower > Gums > Brackets > Wire > wire-trigger > ties-trigger > chain-trigger > coil-trigger > elastic-trigger > Move
+PASS 1280×800 · Archwire: Enter opens, Escape closes and returns focus 
+PASS 1280×800 · Ligature: Enter opens, Escape closes and returns focus 
+PASS 1280×800 · Power chain: Enter opens, Escape closes and returns focus 
+PASS 1280×800 · Coil spring: Enter opens, Escape closes and returns focus 
+PASS 1280×800 · Interarch elastic: Enter opens, Escape closes and returns focus 
+PASS 1280×800 · tabbing out of a panel closes it 
+PASS 1280×800 · WebGL healthy {"drawn":0,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":252,"tex":5,"links":4}
+PASS 1280×800 · console clean []
+1280×800: 23 passed, 0 failed
+
+## ui-1920
+PASS 1920×1080 · full configuration: nothing clipped, covered or overflowing {"faults":[],"scroll":[1920,1080],"toolbar":38,"smallest":[39,28]}
+PASS 1920×1080 · Archwire panel: inside the window, every control reachable {"n":1,"box":[1614,44,1910,296],"miss":[],"scrolls":false,"trigger":[1264,38],"sideways":false,"small":[33,28]}
+PASS 1920×1080 · Ligature panel: inside the window, every control reachable {"n":1,"box":[1614,44,1910,323],"miss":[],"scrolls":false,"trigger":[1468,38],"sideways":false,"small":[56,28]}
+PASS 1920×1080 · Power chain panel: inside the window, every control reachable {"n":1,"box":[1614,44,1910,397],"miss":[],"scrolls":false,"trigger":[1586,38],"sideways":false,"small":[24,28]}
+PASS 1920×1080 · Coil spring panel: inside the window, every control reachable {"n":1,"box":[1614,44,1910,259],"miss":[],"scrolls":false,"trigger":[1721,38],"sideways":false,"small":[52,28]}
+PASS 1920×1080 · Interarch elastic panel: inside the window, every control reachable {"n":1,"box":[1614,44,1910,243],"miss":[],"scrolls":false,"trigger":[1825,38],"sideways":false,"small":[50,28]}
+PASS 1920×1080 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 1920×1080 · tooth selected and edited, notice shown {"faults":[],"scroll":[1920,1080],"toolbar":69,"smallest":[39,28]}
+PASS 1920×1080 · Archwire panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[1614,75,1910,327],"miss":[],"scrolls":false,"trigger":[1264,38],"sideways":false,"small":[33,28]}
+PASS 1920×1080 · Ligature panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[1614,75,1910,354],"miss":[],"scrolls":false,"trigger":[1468,38],"sideways":false,"small":[56,28]}
+PASS 1920×1080 · Power chain panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[1614,75,1910,428],"miss":[],"scrolls":false,"trigger":[1586,38],"sideways":false,"small":[24,28]}
+PASS 1920×1080 · Coil spring panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[1614,75,1910,290],"miss":[],"scrolls":false,"trigger":[1721,38],"sideways":false,"small":[52,28]}
+PASS 1920×1080 · Interarch elastic panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[1614,75,1910,274],"miss":[],"scrolls":false,"trigger":[1825,38],"sideways":false,"small":[50,28]}
+PASS 1920×1080 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 1920×1080 · Tab reaches all five controls Front > Right > Left > Upper > Lower > Gums > Brackets > Wire > wire-trigger > ties-trigger > chain-trigger > coil-trigger > elastic-trigger > Move
+PASS 1920×1080 · Archwire: Enter opens, Escape closes and returns focus 
+PASS 1920×1080 · Ligature: Enter opens, Escape closes and returns focus 
+PASS 1920×1080 · Power chain: Enter opens, Escape closes and returns focus 
+PASS 1920×1080 · Coil spring: Enter opens, Escape closes and returns focus 
+PASS 1920×1080 · Interarch elastic: Enter opens, Escape closes and returns focus 
+PASS 1920×1080 · tabbing out of a panel closes it 
+PASS 1920×1080 · WebGL healthy {"drawn":0,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":252,"tex":5,"links":4}
+PASS 1920×1080 · console clean []
+1920×1080: 23 passed, 0 failed
+
+## ui-390
+PASS 390×844 · full configuration: nothing clipped, covered or overflowing {"faults":[],"scroll":[390,844],"toolbar":136,"smallest":[39,28]}
+PASS 390×844 · Archwire panel: inside the window, every control reachable {"n":1,"box":[84,142,380,394],"miss":[],"scrolls":false,"trigger":[177,72],"sideways":false,"small":[33,28]}
+PASS 390×844 · Ligature panel: inside the window, every control reachable {"n":1,"box":[84,142,380,421],"miss":[],"scrolls":false,"trigger":[10,104],"sideways":false,"small":[56,28]}
+PASS 390×844 · Power chain panel: inside the window, every control reachable {"n":1,"box":[84,142,380,495],"miss":[],"scrolls":false,"trigger":[129,104],"sideways":false,"small":[24,28]}
+PASS 390×844 · Coil spring panel: inside the window, every control reachable {"n":1,"box":[84,142,380,357],"miss":[],"scrolls":false,"trigger":[264,104],"sideways":false,"small":[52,28]}
+PASS 390×844 · Interarch elastic panel: inside the window, every control reachable {"n":1,"box":[84,142,380,341],"miss":[],"scrolls":false,"trigger":[10,136],"sideways":false,"small":[50,28]}
+PASS 390×844 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 390×844 · tooth selected and edited, notice shown {"faults":[],"scroll":[390,844],"toolbar":181,"smallest":[39,28]}
+PASS 390×844 · Archwire panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[84,187,380,439],"miss":[],"scrolls":false,"trigger":[177,72],"sideways":false,"small":[33,28]}
+PASS 390×844 · Ligature panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[84,187,380,466],"miss":[],"scrolls":false,"trigger":[10,104],"sideways":false,"small":[56,28]}
+PASS 390×844 · Power chain panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[84,187,380,540],"miss":[],"scrolls":false,"trigger":[129,104],"sideways":false,"small":[24,28]}
+PASS 390×844 · Coil spring panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[84,187,380,402],"miss":[],"scrolls":false,"trigger":[264,104],"sideways":false,"small":[52,28]}
+PASS 390×844 · Interarch elastic panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[84,187,380,386],"miss":[],"scrolls":false,"trigger":[10,136],"sideways":false,"small":[50,28]}
+PASS 390×844 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 390×844 · Tab reaches all five controls Front > Right > Left > Upper > Lower > Gums > Brackets > Wire > wire-trigger > ties-trigger > chain-trigger > coil-trigger > elastic-trigger > Move
+PASS 390×844 · Archwire: Enter opens, Escape closes and returns focus 
+PASS 390×844 · Ligature: Enter opens, Escape closes and returns focus 
+PASS 390×844 · Power chain: Enter opens, Escape closes and returns focus 
+PASS 390×844 · Coil spring: Enter opens, Escape closes and returns focus 
+PASS 390×844 · Interarch elastic: Enter opens, Escape closes and returns focus 
+PASS 390×844 · tabbing out of a panel closes it 
+PASS 390×844 · WebGL healthy {"drawn":0,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":233,"tex":5,"links":4}
+PASS 390×844 · console clean []
+390×844: 23 passed, 0 failed
+
+## ui-768
+PASS 768×1024 · full configuration: nothing clipped, covered or overflowing {"faults":[],"scroll":[768,1024],"toolbar":104,"smallest":[39,28]}
+PASS 768×1024 · Archwire panel: inside the window, every control reachable {"n":1,"box":[462,110,758,362],"miss":[],"scrolls":false,"trigger":[177,72],"sideways":false,"small":[33,28]}
+PASS 768×1024 · Ligature panel: inside the window, every control reachable {"n":1,"box":[462,110,758,389],"miss":[],"scrolls":false,"trigger":[381,72],"sideways":false,"small":[56,28]}
+PASS 768×1024 · Power chain panel: inside the window, every control reachable {"n":1,"box":[462,110,758,463],"miss":[],"scrolls":false,"trigger":[500,72],"sideways":false,"small":[24,28]}
+PASS 768×1024 · Coil spring panel: inside the window, every control reachable {"n":1,"box":[462,110,758,325],"miss":[],"scrolls":false,"trigger":[634,72],"sideways":false,"small":[52,28]}
+PASS 768×1024 · Interarch elastic panel: inside the window, every control reachable {"n":1,"box":[462,110,758,309],"miss":[],"scrolls":false,"trigger":[10,104],"sideways":false,"small":[50,28]}
+PASS 768×1024 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 768×1024 · tooth selected and edited, notice shown {"faults":[],"scroll":[768,1024],"toolbar":135,"smallest":[39,28]}
+PASS 768×1024 · Archwire panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[462,141,758,393],"miss":[],"scrolls":false,"trigger":[177,72],"sideways":false,"small":[33,28]}
+PASS 768×1024 · Ligature panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[462,141,758,420],"miss":[],"scrolls":false,"trigger":[381,72],"sideways":false,"small":[56,28]}
+PASS 768×1024 · Power chain panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[462,141,758,494],"miss":[],"scrolls":false,"trigger":[500,72],"sideways":false,"small":[24,28]}
+PASS 768×1024 · Coil spring panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[462,141,758,356],"miss":[],"scrolls":false,"trigger":[634,72],"sideways":false,"small":[52,28]}
+PASS 768×1024 · Interarch elastic panel, tooth edited and notice shown: inside the window, every control reachable {"n":1,"box":[462,141,758,340],"miss":[],"scrolls":false,"trigger":[10,104],"sideways":false,"small":[50,28]}
+PASS 768×1024 · going from one control to the next leaves one panel open; Escape closes the last 
+PASS 768×1024 · Tab reaches all five controls Front > Right > Left > Upper > Lower > Gums > Brackets > Wire > wire-trigger > ties-trigger > chain-trigger > coil-trigger > elastic-trigger > Move
+PASS 768×1024 · Archwire: Enter opens, Escape closes and returns focus 
+PASS 768×1024 · Ligature: Enter opens, Escape closes and returns focus 
+PASS 768×1024 · Power chain: Enter opens, Escape closes and returns focus 
+PASS 768×1024 · Coil spring: Enter opens, Escape closes and returns focus 
+PASS 768×1024 · Interarch elastic: Enter opens, Escape closes and returns focus 
+PASS 768×1024 · tabbing out of a panel closes it 
+PASS 768×1024 · WebGL healthy {"drawn":0,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":252,"tex":5,"links":4}
+PASS 768×1024 · console clean []
+768×1024: 23 passed, 0 failed
+
+## verify-build-case0
+PASS case 0 · defaults: no optional appliance is drawn 
+PASS case 0 · defaults in Front 
+PASS case 0 · defaults in Right 
+PASS case 0 · defaults in Left 
+PASS case 0 · defaults in Upper 
+PASS case 0 · defaults in Lower 
+PASS case 0 · readable configuration: everything applied is drawn once, nothing else 
+PASS case 0 · readable in Front 
+PASS case 0 · readable in Right 
+PASS case 0 · readable in Left 
+PASS case 0 · readable in Upper 
+PASS case 0 · readable in Lower 
+PASS case 0 · demanding configuration: everything applied is drawn once, nothing else 
+PASS case 0 · demanding in Front 
+PASS case 0 · demanding in Right 
+PASS case 0 · demanding in Left 
+PASS case 0 · demanding in Upper 
+PASS case 0 · demanding in Lower 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1361,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":131,"live":220,"tex":5,"links":3}
+PASS case 0 · console clean []
+build case 0: 20 passed, 0 failed
+
+## verify-build-case1
+PASS case 1 · defaults: no optional appliance is drawn 
+PASS case 1 · defaults in Front 
+PASS case 1 · defaults in Right 
+PASS case 1 · defaults in Left 
+PASS case 1 · defaults in Upper 
+PASS case 1 · defaults in Lower 
+PASS case 1 · readable configuration: everything applied is drawn once, nothing else 
+PASS case 1 · readable in Front 
+PASS case 1 · readable in Right 
+PASS case 1 · readable in Left 
+PASS case 1 · readable in Upper 
+PASS case 1 · readable in Lower 
+PASS case 1 · demanding configuration: everything applied is drawn once, nothing else 
+PASS case 1 · demanding in Front 
+PASS case 1 · demanding in Right 
+PASS case 1 · demanding in Left 
+PASS case 1 · demanding in Upper 
+PASS case 1 · demanding in Lower 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1380,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":131,"live":220,"tex":5,"links":3}
+PASS case 1 · console clean []
+build case 1: 20 passed, 0 failed
+
+## verify-cases-case0
+PASS case 0 · demanding configuration 
+PASS case 0 · switched to case 1: nothing carried over 
+   toolbar: Gums | Brackets | Wire | Archwire settings: U .016 NiTi · L .016 NiTi | Ligature settings: Ligatures(none) | Power chain settings: Power chain(none) | Coil spring settings: Coil spring(none) | Interarch elastic settings: Elastics(none)
+PASS case 0 · no tooth selected after the switch 
+PASS case 0 · gums shown after the switch 
+PASS case 0 · case 1 takes its own choice 
+PASS case 0 · back to case 0: documented fresh session 
+PASS case 0 · case 0 rebuilt after returning 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1149,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":226,"tex":5,"links":3}
+PASS case 0 · console clean []
+cases case 0: 9 passed, 0 failed
+
+## verify-cases-case1
+PASS case 1 · demanding configuration 
+PASS case 1 · switched to case 0: nothing carried over 
+   toolbar: Gums | Brackets | Wire | Archwire settings: U .016 NiTi · L .016 NiTi | Ligature settings: Ligatures(none) | Power chain settings: Power chain(none) | Coil spring settings: Coil spring(none) | Interarch elastic settings: Elastics(none)
+PASS case 1 · no tooth selected after the switch 
+PASS case 1 · gums shown after the switch 
+PASS case 1 · case 0 takes its own choice 
+PASS case 1 · back to case 1: documented fresh session 
+PASS case 1 · case 1 rebuilt after returning 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1170,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":226,"tex":5,"links":3}
+PASS case 1 · console clean []
+cases case 1: 9 passed, 0 failed
+
+## verify-conflicts-case0
+PASS case 0 · upper: chain 13–23 
+PASS case 0 · upper: spring 12–13 inside the chain is refused 
+PASS case 0 · upper: refusal is explained, nothing changed The upper power chain 13–23 already runs over 12–13: a spring needs its own interval.
+PASS case 0 · upper: spring 13–14 sharing the chain's end bracket is accepted 
+PASS case 0 · upper: a refused move keeps the applied spring 
+PASS case 0 · upper: applied spring identical after the refusal 
+PASS case 0 · upper: extending the chain to 15–23 over the spring is refused 
+PASS case 0 · upper: applied chain identical after the refusal 
+PASS case 0 · upper: the refusal names the spring and Apply stays off The upper coil spring sits on 13–14: a chain cannot run over it. Choose a span that leaves it.
+PASS case 0 · upper: reopening shows the chain that is really applied Applied · Upper · 13–23 · 6 brackets · Pink
+PASS case 0 · upper: chain with its ends reversed 
+PASS case 0 · upper: reversing the ends changes nothing drawn 
+PASS case 0 · upper: chain removed, spring kept 
+PASS case 0 · upper: spring first, overlapping chain refused 
+PASS case 0 · upper: spring first, chain to the shared bracket accepted 
+PASS case 0 · upper: either order gives the identical result 
+PASS case 0 · upper: spring moved to 24–25 
+PASS case 0 · upper: spring moved back 
+PASS case 0 · upper: identical after moving away and back 
+PASS case 0 · lower: chain 43–33 
+PASS case 0 · lower: spring 42–43 inside the chain is refused 
+PASS case 0 · lower: refusal is explained, nothing changed The lower power chain 43–33 already runs over 42–43: a spring needs its own interval.
+PASS case 0 · lower: spring 43–44 sharing the chain's end bracket is accepted 
+PASS case 0 · lower: a refused move keeps the applied spring 
+PASS case 0 · lower: applied spring identical after the refusal 
+PASS case 0 · lower: extending the chain to 44–33 over the spring is refused 
+PASS case 0 · lower: applied chain identical after the refusal 
+PASS case 0 · lower: the refusal names the spring and Apply stays off The lower coil spring sits on 43–44: a chain cannot run over it. Choose a span that leaves it.
+PASS case 0 · lower: reopening shows the chain that is really applied Applied · Lower · 43–33 · 6 brackets · Pink
+PASS case 0 · lower: chain with its ends reversed 
+PASS case 0 · lower: reversing the ends changes nothing drawn 
+PASS case 0 · lower: chain removed, spring kept 
+PASS case 0 · lower: spring first, overlapping chain refused 
+PASS case 0 · lower: spring first, chain to the shared bracket accepted 
+PASS case 0 · lower: either order gives the identical result 
+PASS case 0 · lower: spring moved to 34–35 
+PASS case 0 · lower: spring moved back 
+PASS case 0 · lower: identical after moving away and back 
+PASS case 0 · upper spring removed 
+PASS case 0 · removing the upper spring leaves the lower arch identical 
+PASS case 0 · a molar end picked in the model is refused with the reason Tooth 16 has a molar tube: chains run 15–25.
+PASS case 0 · a non-neighbouring spring pair is refused 13 and 15 are not neighbours: a spring sits between two adjacent brackets.
+PASS case 0 · applied assignments survive refused picks 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2233,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":132,"live":237,"tex":5,"links":3}
+PASS case 0 · console clean []
+conflicts case 0: 45 passed, 0 failed
+
+## verify-conflicts-case1
+PASS case 1 · upper: chain 13–23 
+PASS case 1 · upper: spring 12–13 inside the chain is refused 
+PASS case 1 · upper: refusal is explained, nothing changed The upper power chain 13–23 already runs over 12–13: a spring needs its own interval.
+PASS case 1 · upper: spring 13–14 sharing the chain's end bracket is accepted 
+PASS case 1 · upper: a refused move keeps the applied spring 
+PASS case 1 · upper: applied spring identical after the refusal 
+PASS case 1 · upper: extending the chain to 15–23 over the spring is refused 
+PASS case 1 · upper: applied chain identical after the refusal 
+PASS case 1 · upper: the refusal names the spring and Apply stays off The upper coil spring sits on 13–14: a chain cannot run over it. Choose a span that leaves it.
+PASS case 1 · upper: reopening shows the chain that is really applied Applied · Upper · 13–23 · 6 brackets · Pink
+PASS case 1 · upper: chain with its ends reversed 
+PASS case 1 · upper: reversing the ends changes nothing drawn 
+PASS case 1 · upper: chain removed, spring kept 
+PASS case 1 · upper: spring first, overlapping chain refused 
+PASS case 1 · upper: spring first, chain to the shared bracket accepted 
+PASS case 1 · upper: either order gives the identical result 
+PASS case 1 · upper: spring moved to 24–25 
+PASS case 1 · upper: spring moved back 
+PASS case 1 · upper: identical after moving away and back 
+PASS case 1 · lower: chain 43–33 
+PASS case 1 · lower: spring 42–43 inside the chain is refused 
+PASS case 1 · lower: refusal is explained, nothing changed The lower power chain 43–33 already runs over 42–43: a spring needs its own interval.
+PASS case 1 · lower: spring 43–44 sharing the chain's end bracket is accepted 
+PASS case 1 · lower: a refused move keeps the applied spring 
+PASS case 1 · lower: applied spring identical after the refusal 
+PASS case 1 · lower: extending the chain to 44–33 over the spring is refused 
+PASS case 1 · lower: applied chain identical after the refusal 
+PASS case 1 · lower: the refusal names the spring and Apply stays off The lower coil spring sits on 43–44: a chain cannot run over it. Choose a span that leaves it.
+PASS case 1 · lower: reopening shows the chain that is really applied Applied · Lower · 43–33 · 6 brackets · Pink
+PASS case 1 · lower: chain with its ends reversed 
+PASS case 1 · lower: reversing the ends changes nothing drawn 
+PASS case 1 · lower: chain removed, spring kept 
+PASS case 1 · lower: spring first, overlapping chain refused 
+PASS case 1 · lower: spring first, chain to the shared bracket accepted 
+PASS case 1 · lower: either order gives the identical result 
+PASS case 1 · lower: spring moved to 34–35 
+PASS case 1 · lower: spring moved back 
+PASS case 1 · lower: identical after moving away and back 
+PASS case 1 · upper spring removed 
+PASS case 1 · removing the upper spring leaves the lower arch identical 
+PASS case 1 · a molar end picked in the model is refused with the reason Tooth 16 has a molar tube: chains run 15–25.
+PASS case 1 · a non-neighbouring spring pair is refused 13 and 15 are not neighbours: a spring sits between two adjacent brackets.
+PASS case 1 · applied assignments survive refused picks 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2262,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":132,"live":237,"tex":5,"links":3}
+PASS case 1 · console clean []
+conflicts case 1: 45 passed, 0 failed
+
+## verify-edits-case0
+PASS case 0 · demanding configuration 
+PASS case 0 · Move 12 (inside the chain): appliances follow 0.7491 units, 0° · changed: Wire a, OTie 14, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Move 12: the other arch is untouched 
+PASS case 0 · Move 12: no loss, duplicate or leftover 
+PASS case 0 · Rotate 12 (inside the chain): appliances follow 0.7491 units, 23.12° · changed: Wire a, OTie 14, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Rotate 12: the other arch is untouched 
+PASS case 0 · Rotate 12: no loss, duplicate or leftover 
+PASS case 0 · Reset 12: everything exactly as before the edit 
+PASS case 0 · Reset 12: gums return 
+PASS case 0 · Move 14 (spring end): appliances follow 0.7496 units, 0° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Move 14: the other arch is untouched 
+PASS case 0 · Move 14: no loss, duplicate or leftover 
+PASS case 0 · Rotate 14 (spring end): appliances follow 0.7496 units, 23.1° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Rotate 14: the other arch is untouched 
+PASS case 0 · Rotate 14: no loss, duplicate or leftover 
+PASS case 0 · edited 14: what followed the edit equals a rebuild at that pose 
+PASS case 0 · Reset 14: everything exactly as before the edit 
+PASS case 0 · Reset 14: gums return 
+PASS case 0 · Move 13 (chain, spring and elastic end): appliances follow 0.7778 units, 0° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Move 13: the other arch is untouched 
+PASS case 0 · Move 13: no loss, duplicate or leftover 
+PASS case 0 · Rotate 13 (chain, spring and elastic end): appliances follow 0.7778 units, 22.79° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 0 · Rotate 13: the other arch is untouched 
+PASS case 0 · Rotate 13: no loss, duplicate or leftover 
+PASS case 0 · edited 13: what followed the edit equals a rebuild at that pose 
+PASS case 0 · Reset 13: everything exactly as before the edit 
+PASS case 0 · Reset 13: gums return 
+PASS case 0 · Move 46 (elastic end (tube)): appliances follow 0.7305 units, 0° · changed: Wire b, OTie 44, OTie 45, InterarchElastic right
+PASS case 0 · Move 46: the other arch is untouched 
+PASS case 0 · Move 46: no loss, duplicate or leftover 
+PASS case 0 · Rotate 46 (elastic end (tube)): appliances follow 0.7305 units, 23.47° · changed: Wire b, OTie 44, OTie 45, InterarchElastic right
+PASS case 0 · Rotate 46: the other arch is untouched 
+PASS case 0 · Rotate 46: no loss, duplicate or leftover 
+PASS case 0 · edited 46: what followed the edit equals a rebuild at that pose 
+PASS case 0 · Reset 46: everything exactly as before the edit 
+PASS case 0 · Reset 46: gums return 
+PASS case 0 · Move 24 (individual steel ligature): appliances follow 0.7811 units, 0° · changed: Wire a, OTie 24, OTie 25, PowerChain upper, InterarchElastic left
+PASS case 0 · Move 24: the other arch is untouched 
+PASS case 0 · Move 24: no loss, duplicate or leftover 
+PASS case 0 · Rotate 24 (individual steel ligature): appliances follow 0.7811 units, 23.21° · changed: Wire a, OTie 24, OTie 25, PowerChain upper, InterarchElastic left
+PASS case 0 · Rotate 24: the other arch is untouched 
+PASS case 0 · Rotate 24: no loss, duplicate or leftover 
+PASS case 0 · Reset 24: everything exactly as before the edit 
+PASS case 0 · Reset 24: gums return 
+PASS case 0 · Move 11 (midline, inside the chain): appliances follow 0.7413 units, 0° · changed: Wire a, PowerChain upper, CoilSpring upper
+PASS case 0 · Move 11: the other arch is untouched 
+PASS case 0 · Move 11: no loss, duplicate or leftover 
+PASS case 0 · Rotate 11 (midline, inside the chain): appliances follow 0.7413 units, 23.42° · changed: Wire a, PowerChain upper, CoilSpring upper
+PASS case 0 · Rotate 11: the other arch is untouched 
+PASS case 0 · Rotate 11: no loss, duplicate or leftover 
+PASS case 0 · Reset 11: everything exactly as before the edit 
+PASS case 0 · Reset 11: gums return 
+PASS case 0 · 14 and 46 edited together, reset in the same order they were edited: exactly as before 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":5894,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":273,"tex":5,"links":4}
+PASS case 0 · console clean []
+edits case 0: 55 passed, 0 failed
+
+## verify-edits-case1
+PASS case 1 · demanding configuration 
+PASS case 1 · Move 12 (inside the chain): appliances follow 0.7632 units, 0° · changed: Wire a, OTie 14, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Move 12: the other arch is untouched 
+PASS case 1 · Move 12: no loss, duplicate or leftover 
+PASS case 1 · Rotate 12 (inside the chain): appliances follow 0.7632 units, 23.2° · changed: Wire a, OTie 14, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Rotate 12: the other arch is untouched 
+PASS case 1 · Rotate 12: no loss, duplicate or leftover 
+PASS case 1 · Reset 12: everything exactly as before the edit 
+PASS case 1 · Reset 12: gums return 
+PASS case 1 · Move 14 (spring end): appliances follow 0.7716 units, 0° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Move 14: the other arch is untouched 
+PASS case 1 · Move 14: no loss, duplicate or leftover 
+PASS case 1 · Rotate 14 (spring end): appliances follow 0.7716 units, 23.29° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Rotate 14: the other arch is untouched 
+PASS case 1 · Rotate 14: no loss, duplicate or leftover 
+PASS case 1 · edited 14: what followed the edit equals a rebuild at that pose  (within the ligature reuse step, measured in lag.mjs: PowerChain upper)
+PASS case 1 · Reset 14: everything exactly as before the edit 
+PASS case 1 · Reset 14: gums return 
+PASS case 1 · Move 13 (chain, spring and elastic end): appliances follow 0.7962 units, 0° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Move 13: the other arch is untouched 
+PASS case 1 · Move 13: no loss, duplicate or leftover 
+PASS case 1 · Rotate 13 (chain, spring and elastic end): appliances follow 0.7962 units, 22.94° · changed: Wire a, OTie 14, OTie 15, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Rotate 13: the other arch is untouched 
+PASS case 1 · Rotate 13: no loss, duplicate or leftover 
+PASS case 1 · edited 13: what followed the edit equals a rebuild at that pose  (within the ligature reuse step, measured in lag.mjs: PowerChain upper)
+PASS case 1 · Reset 13: everything exactly as before the edit 
+PASS case 1 · Reset 13: gums return 
+PASS case 1 · Move 46 (elastic end (tube)): appliances follow 0.7307 units, 0° · changed: Wire b, OTie 44, OTie 45, CoilSpring lower, InterarchElastic right
+PASS case 1 · Move 46: the other arch is untouched 
+PASS case 1 · Move 46: no loss, duplicate or leftover 
+PASS case 1 · Rotate 46 (elastic end (tube)): appliances follow 0.7307 units, 5.42° · changed: Wire b, OTie 44, OTie 45, CoilSpring lower, InterarchElastic right
+PASS case 1 · Rotate 46: the other arch is untouched 
+PASS case 1 · Rotate 46: no loss, duplicate or leftover 
+PASS case 1 · edited 46: what followed the edit equals a rebuild at that pose 
+PASS case 1 · Reset 46: everything exactly as before the edit 
+PASS case 1 · Reset 46: gums return 
+PASS case 1 · Move 45 (between the elastic's ends, steel ligature): appliances follow 0.7701 units, 0° · changed: Wire b, OTie 44, OTie 45, PowerChain lower, CoilSpring lower
+PASS case 1 · Move 45: the other arch is untouched 
+PASS case 1 · Move 45: no loss, duplicate or leftover 
+PASS case 1 · Rotate 45 (between the elastic's ends, steel ligature): appliances follow 0.7701 units, 23.34° · changed: Wire b, OTie 44, OTie 45, PowerChain lower, CoilSpring lower
+PASS case 1 · Rotate 45: the other arch is untouched 
+PASS case 1 · Rotate 45: no loss, duplicate or leftover 
+PASS case 1 · Reset 45: everything exactly as before the edit 
+PASS case 1 · Reset 45: gums return 
+PASS case 1 · Move 24 (individual steel ligature): appliances follow 0.7629 units, 0° · changed: Wire a, OTie 24, OTie 25, PowerChain upper, InterarchElastic left
+PASS case 1 · Move 24: the other arch is untouched 
+PASS case 1 · Move 24: no loss, duplicate or leftover 
+PASS case 1 · Rotate 24 (individual steel ligature): appliances follow 0.7629 units, 23.24° · changed: Wire a, OTie 24, OTie 25, PowerChain upper, InterarchElastic left
+PASS case 1 · Rotate 24: the other arch is untouched 
+PASS case 1 · Rotate 24: no loss, duplicate or leftover 
+PASS case 1 · Reset 24: everything exactly as before the edit 
+PASS case 1 · Reset 24: gums return 
+PASS case 1 · Move 43 (lower chain and spring end): appliances follow 0.8303 units, 0° · changed: Wire b, OTie 44, OTie 45, PowerChain lower, CoilSpring lower
+PASS case 1 · Move 43: the other arch is untouched 
+PASS case 1 · Move 43: no loss, duplicate or leftover 
+PASS case 1 · Rotate 43 (lower chain and spring end): appliances follow 0.8303 units, 22.83° · changed: Wire b, OTie 44, OTie 45, PowerChain lower, CoilSpring lower
+PASS case 1 · Rotate 43: the other arch is untouched 
+PASS case 1 · Rotate 43: no loss, duplicate or leftover 
+PASS case 1 · Reset 43: everything exactly as before the edit 
+PASS case 1 · Reset 43: gums return 
+PASS case 1 · Move 11 (midline, inside the chain): appliances follow 0.7465 units, 0° · changed: Wire a, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Move 11: the other arch is untouched 
+PASS case 1 · Move 11: no loss, duplicate or leftover 
+PASS case 1 · Rotate 11 (midline, inside the chain): appliances follow 0.7465 units, 23.43° · changed: Wire a, PowerChain upper, CoilSpring upper, InterarchElastic right
+PASS case 1 · Rotate 11: the other arch is untouched 
+PASS case 1 · Rotate 11: no loss, duplicate or leftover 
+PASS case 1 · Reset 11: everything exactly as before the edit 
+PASS case 1 · Reset 11: gums return 
+PASS case 1 · 14 and 46 edited together, reset in the same order they were edited: exactly as before 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":6681,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":273,"tex":5,"links":4}
+PASS case 1 · console clean []
+edits case 1: 71 passed, 0 failed
+
+## verify-elastics-case0
+PASS case 0 · demanding configuration 
+PASS case 0 · right off, left off 
+PASS case 0 · right off, left off: no other appliance changed 
+PASS case 0 · right off, left class2 
+PASS case 0 · right off, left class2: no other appliance changed 
+PASS case 0 · right off, left class3 
+PASS case 0 · right off, left class3: no other appliance changed 
+PASS case 0 · right class2, left off 
+PASS case 0 · right class2, left off: no other appliance changed 
+PASS case 0 · right class2, left class2 
+PASS case 0 · right class2, left class2: no other appliance changed 
+PASS case 0 · right class2, left class3 
+PASS case 0 · right class2, left class3: no other appliance changed 
+PASS case 0 · right class3, left off 
+PASS case 0 · right class3, left off: no other appliance changed 
+PASS case 0 · right class3, left class2 
+PASS case 0 · right class3, left class2: no other appliance changed 
+PASS case 0 · right class3, left class3 
+PASS case 0 · right class3, left class3: no other appliance changed 
+PASS case 0 · each side's shape never depends on the other side {"rightoff":1,"leftoff":1,"leftclass2":1,"leftclass3":1,"rightclass2":1,"rightclass3":1}
+   shown state: ["Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand","Class III 26–33 · shown"]
+PASS case 0 · blocked right side says there is no clear path; left side shown 
+PASS case 0 · brackets off hides everything carried by brackets 
+   brackets off: ["Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand","Class III 26–33 · kept, not shown: brackets are hidden"]
+PASS case 0 · hidden brackets are named as the reason, a blocked path keeps its own 
+PASS case 0 · wire off: springs go with it, elastics, chains and ties stay 
+PASS case 0 · wire off: left elastic still reported as shown Class III 26–33 · shown
+PASS case 0 · Upper isolation 
+   Upper: ["Class III 16–43 · kept, not shown: only the upper arch is in view","Class III 26–33 · kept, not shown: only the upper arch is in view"]
+PASS case 0 · Upper: isolation is named as the reason 
+PASS case 0 · Lower isolation 
+   Lower: ["Class III 16–43 · kept, not shown: only the lower arch is in view","Class III 26–33 · kept, not shown: only the lower arch is in view"]
+PASS case 0 · Lower: isolation is named as the reason 
+PASS case 0 · back to Front 
+PASS case 0 · after hiding and isolating, every other appliance is identical 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2330,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":132,"live":223,"tex":5,"links":3}
+PASS case 0 · console clean []
+elastics case 0: 33 passed, 0 failed
+
+## verify-elastics-case1
+PASS case 1 · demanding configuration 
+PASS case 1 · right off, left off 
+PASS case 1 · right off, left off: no other appliance changed 
+PASS case 1 · right off, left class2 
+PASS case 1 · right off, left class2: no other appliance changed 
+PASS case 1 · right off, left class3 
+PASS case 1 · right off, left class3: no other appliance changed 
+PASS case 1 · right class2, left off 
+PASS case 1 · right class2, left off: no other appliance changed 
+PASS case 1 · right class2, left class2 
+PASS case 1 · right class2, left class2: no other appliance changed 
+PASS case 1 · right class2, left class3 
+PASS case 1 · right class2, left class3: no other appliance changed 
+PASS case 1 · right class3, left off 
+PASS case 1 · right class3, left off: no other appliance changed 
+PASS case 1 · right class3, left class2 
+PASS case 1 · right class3, left class2: no other appliance changed 
+PASS case 1 · right class3, left class3 
+PASS case 1 · right class3, left class3: no other appliance changed 
+PASS case 1 · each side's shape never depends on the other side {"rightoff":1,"leftoff":1,"leftclass2":1,"leftclass3":1,"rightclass2":1,"rightclass3":1}
+   shown state: ["Class III 16–43 · shown","Class III 26–33 · shown"]
+PASS case 1 · both sides reported as shown 
+PASS case 1 · brackets off hides everything carried by brackets 
+   brackets off: ["Class III 16–43 · kept, not shown: brackets are hidden","Class III 26–33 · kept, not shown: brackets are hidden"]
+PASS case 1 · hidden brackets are named as the reason, a blocked path keeps its own 
+PASS case 1 · wire off: springs go with it, elastics, chains and ties stay 
+PASS case 1 · wire off: left elastic still reported as shown Class III 26–33 · shown
+PASS case 1 · Upper isolation 
+   Upper: ["Class III 16–43 · kept, not shown: only the upper arch is in view","Class III 26–33 · kept, not shown: only the upper arch is in view"]
+PASS case 1 · Upper: isolation is named as the reason 
+PASS case 1 · Lower isolation 
+   Lower: ["Class III 16–43 · kept, not shown: only the lower arch is in view","Class III 26–33 · kept, not shown: only the lower arch is in view"]
+PASS case 1 · Lower: isolation is named as the reason 
+PASS case 1 · back to Front 
+PASS case 1 · after hiding and isolating, every other appliance is identical 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":2219,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":226,"tex":5,"links":3}
+PASS case 1 · console clean []
+elastics case 1: 33 passed, 0 failed
+
+## verify-layers-case0
+PASS case 0 · demanding configuration 
+PASS case 0 · brackets on, wire on, gums on 
+PASS case 0 · brackets on, wire on, gums off 
+PASS case 0 · brackets on, wire off, gums on 
+PASS case 0 · brackets on, wire off, gums off 
+PASS case 0 · brackets off, wire on, gums on 
+PASS case 0 · brackets off, wire on, gums off 
+PASS case 0 · brackets off, wire off, gums on 
+PASS case 0 · brackets off, wire off, gums off 
+PASS case 0 · changes made with layers hidden and one arch isolated all appear 
+PASS case 0 · and equal the same configuration built in full view 
+PASS case 0 · orbit, pan, zoom and preset changes rebuild nothing 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1349,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":135,"live":233,"tex":5,"links":3}
+PASS case 0 · console clean []
+layers case 0: 14 passed, 0 failed
+
+## verify-layers-case1
+PASS case 1 · demanding configuration 
+PASS case 1 · brackets on, wire on, gums on 
+PASS case 1 · brackets on, wire on, gums off 
+PASS case 1 · brackets on, wire off, gums on 
+PASS case 1 · brackets on, wire off, gums off 
+PASS case 1 · brackets off, wire on, gums on 
+PASS case 1 · brackets off, wire on, gums off 
+PASS case 1 · brackets off, wire off, gums on 
+PASS case 1 · brackets off, wire off, gums off 
+PASS case 1 · changes made with layers hidden and one arch isolated all appear 
+PASS case 1 · and equal the same configuration built in full view 
+PASS case 1 · orbit, pan, zoom and preset changes rebuild nothing 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1376,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":135,"live":233,"tex":5,"links":3}
+PASS case 1 · console clean []
+layers case 1: 14 passed, 0 failed
+
+## verify-ligs-case0
+PASS case 0 · blue O-ties on both arches 
+PASS case 0 · tooth 13 → steel 
+PASS case 0 · tooth 13 → steel: the other 19 brackets are untouched 
+PASS case 0 · tooth 34 → Red 
+PASS case 0 · tooth 34 → Red: the other 19 brackets are untouched 
+PASS case 0 · tooth 21 → steel 
+PASS case 0 · tooth 21 → steel: the other 19 brackets are untouched 
+PASS case 0 · tooth 21 → Pearl 
+PASS case 0 · tooth 21 → Pearl: the other 19 brackets are untouched 
+PASS case 0 · tooth 44 → removed 
+PASS case 0 · tooth 44 → removed: the other 19 brackets are untouched 
+PASS case 0 · tooth 44 → steel 
+PASS case 0 · tooth 44 → steel: the other 19 brackets are untouched 
+PASS case 0 · tooth 13 → Teal 
+PASS case 0 · tooth 13 → Teal: the other 19 brackets are untouched 
+PASS case 0 · tooth 34 → removed 
+PASS case 0 · tooth 34 → removed: the other 19 brackets are untouched 
+PASS case 0 · steel on the whole lower arch keeps the upper mixture 
+PASS case 0 · upper chain 13–23 over the mixture 
+PASS case 0 · chain 13–23: every uncovered ligature is exactly the original 
+PASS case 0 · upper chain 15–25 over the mixture 
+PASS case 0 · chain 15–25: every uncovered ligature is exactly the original 
+PASS case 0 · upper chain 12–21 over the mixture 
+PASS case 0 · chain 12–21: every uncovered ligature is exactly the original 
+PASS case 0 · upper chain 22–11 over the mixture 
+PASS case 0 · chain 22–11: every uncovered ligature is exactly the original 
+PASS case 0 · arch-wide change while chained reaches only the free brackets 
+PASS case 0 · chain removed: covered brackets carry their own ligatures again 
+PASS case 0 · restored ligatures are identical to the originals 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1519,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":141,"live":264,"tex":5,"links":3}
+PASS case 0 · console clean []
+ligs case 0: 31 passed, 0 failed
+
+## verify-ligs-case1
+PASS case 1 · blue O-ties on both arches 
+PASS case 1 · tooth 13 → steel 
+PASS case 1 · tooth 13 → steel: the other 19 brackets are untouched 
+PASS case 1 · tooth 34 → Red 
+PASS case 1 · tooth 34 → Red: the other 19 brackets are untouched 
+PASS case 1 · tooth 21 → steel 
+PASS case 1 · tooth 21 → steel: the other 19 brackets are untouched 
+PASS case 1 · tooth 21 → Pearl 
+PASS case 1 · tooth 21 → Pearl: the other 19 brackets are untouched 
+PASS case 1 · tooth 44 → removed 
+PASS case 1 · tooth 44 → removed: the other 19 brackets are untouched 
+PASS case 1 · tooth 44 → steel 
+PASS case 1 · tooth 44 → steel: the other 19 brackets are untouched 
+PASS case 1 · tooth 13 → Teal 
+PASS case 1 · tooth 13 → Teal: the other 19 brackets are untouched 
+PASS case 1 · tooth 34 → removed 
+PASS case 1 · tooth 34 → removed: the other 19 brackets are untouched 
+PASS case 1 · steel on the whole lower arch keeps the upper mixture 
+PASS case 1 · upper chain 13–23 over the mixture 
+PASS case 1 · chain 13–23: every uncovered ligature is exactly the original 
+PASS case 1 · upper chain 15–25 over the mixture 
+PASS case 1 · chain 15–25: every uncovered ligature is exactly the original 
+PASS case 1 · upper chain 12–21 over the mixture 
+PASS case 1 · chain 12–21: every uncovered ligature is exactly the original 
+PASS case 1 · upper chain 22–11 over the mixture 
+PASS case 1 · chain 22–11: every uncovered ligature is exactly the original 
+PASS case 1 · arch-wide change while chained reaches only the free brackets 
+PASS case 1 · chain removed: covered brackets carry their own ligatures again 
+PASS case 1 · restored ligatures are identical to the originals 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1546,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":141,"live":264,"tex":5,"links":3}
+PASS case 1 · console clean []
+ligs case 1: 31 passed, 0 failed
+
+## verify-wires-case0
+PASS case 0 · demanding configuration 
+PASS case 0 · upper niti .014 
+PASS case 0 · upper niti .014: the other arch is untouched 
+PASS case 0 · upper niti .016 
+PASS case 0 · upper niti .016: the other arch is untouched 
+PASS case 0 · upper niti .018 
+PASS case 0 · upper niti .018: the other arch is untouched 
+PASS case 0 · upper niti .016 × .022 
+PASS case 0 · upper niti .016 × .022: the other arch is untouched 
+PASS case 0 · upper niti .017 × .025 
+PASS case 0 · upper niti .017 × .025: the other arch is untouched 
+PASS case 0 · upper niti .019 × .025 
+PASS case 0 · upper niti .019 × .025: the other arch is untouched 
+PASS case 0 · upper ss .014 
+PASS case 0 · upper ss .014: the other arch is untouched 
+PASS case 0 · upper ss .016 
+PASS case 0 · upper ss .016: the other arch is untouched 
+PASS case 0 · upper ss .018 
+PASS case 0 · upper ss .018: the other arch is untouched 
+PASS case 0 · upper ss .016 × .022 
+PASS case 0 · upper ss .016 × .022: the other arch is untouched 
+PASS case 0 · upper ss .017 × .025 
+PASS case 0 · upper ss .017 × .025: the other arch is untouched 
+PASS case 0 · upper ss .019 × .025 
+PASS case 0 · upper ss .019 × .025: the other arch is untouched 
+PASS case 0 · upper .014: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper .016: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper .018: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper .016 × .022: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper .017 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper .019 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · upper: six distinct wire shapes 
+PASS case 0 · upper: spring present at every size 
+PASS case 0 · upper: back at .019 × .025 SS everything is exactly as before 
+PASS case 0 · lower niti .014 
+PASS case 0 · lower niti .014: the other arch is untouched 
+PASS case 0 · lower niti .016 
+PASS case 0 · lower niti .016: the other arch is untouched 
+PASS case 0 · lower niti .018 
+PASS case 0 · lower niti .018: the other arch is untouched 
+PASS case 0 · lower niti .016 × .022 
+PASS case 0 · lower niti .016 × .022: the other arch is untouched 
+PASS case 0 · lower niti .017 × .025 
+PASS case 0 · lower niti .017 × .025: the other arch is untouched 
+PASS case 0 · lower niti .019 × .025 
+PASS case 0 · lower niti .019 × .025: the other arch is untouched 
+PASS case 0 · lower ss .014 
+PASS case 0 · lower ss .014: the other arch is untouched 
+PASS case 0 · lower ss .016 
+PASS case 0 · lower ss .016: the other arch is untouched 
+PASS case 0 · lower ss .018 
+PASS case 0 · lower ss .018: the other arch is untouched 
+PASS case 0 · lower ss .016 × .022 
+PASS case 0 · lower ss .016 × .022: the other arch is untouched 
+PASS case 0 · lower ss .017 × .025 
+PASS case 0 · lower ss .017 × .025: the other arch is untouched 
+PASS case 0 · lower ss .019 × .025 
+PASS case 0 · lower ss .019 × .025: the other arch is untouched 
+PASS case 0 · lower .014: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower .016: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower .018: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower .016 × .022: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower .017 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower .019 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 0 · lower: six distinct wire shapes 
+PASS case 0 · lower: spring present at every size 
+PASS case 0 · lower: back at .019 × .025 SS everything is exactly as before 
+PASS case 0 · six round/rectangular changes on both arches: identical shapes, no duplicates 
+PASS case 0 · equals the same configuration built from nothing (no stale geometry) 
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1151,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":228,"tex":5,"links":3}
+PASS case 0 · console clean []
+wires case 0: 71 passed, 0 failed
+
+## verify-wires-case1
+PASS case 1 · demanding configuration 
+PASS case 1 · upper niti .014 
+PASS case 1 · upper niti .014: the other arch is untouched 
+PASS case 1 · upper niti .016 
+PASS case 1 · upper niti .016: the other arch is untouched 
+PASS case 1 · upper niti .018 
+PASS case 1 · upper niti .018: the other arch is untouched 
+PASS case 1 · upper niti .016 × .022 
+PASS case 1 · upper niti .016 × .022: the other arch is untouched 
+PASS case 1 · upper niti .017 × .025 
+PASS case 1 · upper niti .017 × .025: the other arch is untouched 
+PASS case 1 · upper niti .019 × .025 
+PASS case 1 · upper niti .019 × .025: the other arch is untouched 
+PASS case 1 · upper ss .014 
+PASS case 1 · upper ss .014: the other arch is untouched 
+PASS case 1 · upper ss .016 
+PASS case 1 · upper ss .016: the other arch is untouched 
+PASS case 1 · upper ss .018 
+PASS case 1 · upper ss .018: the other arch is untouched 
+PASS case 1 · upper ss .016 × .022 
+PASS case 1 · upper ss .016 × .022: the other arch is untouched 
+PASS case 1 · upper ss .017 × .025 
+PASS case 1 · upper ss .017 × .025: the other arch is untouched 
+PASS case 1 · upper ss .019 × .025 
+PASS case 1 · upper ss .019 × .025: the other arch is untouched 
+PASS case 1 · upper .014: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper .016: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper .018: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper .016 × .022: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper .017 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper .019 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · upper: six distinct wire shapes 
+PASS case 1 · upper: spring present at every size 
+PASS case 1 · upper: back at .019 × .025 SS everything is exactly as before 
+PASS case 1 · lower niti .014 
+PASS case 1 · lower niti .014: the other arch is untouched 
+PASS case 1 · lower niti .016 
+PASS case 1 · lower niti .016: the other arch is untouched 
+PASS case 1 · lower niti .018 
+PASS case 1 · lower niti .018: the other arch is untouched 
+PASS case 1 · lower niti .016 × .022 
+PASS case 1 · lower niti .016 × .022: the other arch is untouched 
+PASS case 1 · lower niti .017 × .025 
+PASS case 1 · lower niti .017 × .025: the other arch is untouched 
+PASS case 1 · lower niti .019 × .025 
+PASS case 1 · lower niti .019 × .025: the other arch is untouched 
+PASS case 1 · lower ss .014 
+PASS case 1 · lower ss .014: the other arch is untouched 
+PASS case 1 · lower ss .016 
+PASS case 1 · lower ss .016: the other arch is untouched 
+PASS case 1 · lower ss .018 
+PASS case 1 · lower ss .018: the other arch is untouched 
+PASS case 1 · lower ss .016 × .022 
+PASS case 1 · lower ss .016 × .022: the other arch is untouched 
+PASS case 1 · lower ss .017 × .025 
+PASS case 1 · lower ss .017 × .025: the other arch is untouched 
+PASS case 1 · lower ss .019 × .025 
+PASS case 1 · lower ss .019 × .025: the other arch is untouched 
+PASS case 1 · lower .014: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower .016: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower .018: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower .016 × .022: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower .017 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower .019 × .025: NiTi and SS give the same shapes, arriving from different sizes 
+PASS case 1 · lower: six distinct wire shapes 
+PASS case 1 · lower: spring present at every size 
+PASS case 1 · lower: back at .019 × .025 SS everything is exactly as before 
+PASS case 1 · six round/rectangular changes on both arches: identical shapes, no duplicates 
+PASS case 1 · equals the same configuration built from nothing (no stale geometry) 
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1125,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":133,"live":228,"tex":5,"links":3}
+PASS case 1 · console clean []
+wires case 1: 71 passed, 0 failed
+
+## walk-case0-seed3
+PASS case 0 · after 30 random steps: identical to the same state built from nothing 
+PASS case 0 · after 60 random steps: identical to the same state built from nothing 
+PASS case 0 · random session seed 3: 60 steps view Right > view Upper > view Upper > wire lower ss .016 > wire upper ss .018 > ligatures Lower Pink > ligatures Upper Purple > wire upper ss .018 > wire upper ss .018 > ligatures Lower Teal > view Left > spring upper 11-21 > toggle Wire > spring upper 23-24 > chain lower 41-31 Red > remove chain upper > wire upper ss .018 > view Lower > spring lower 45-44 > spring upper 23-24 > ligatures Both arches Pink > wire lower ss .017 × .025 > remove chain upper > elastic right class3 > ligatures Lower Purple > ligatures Both arches Red > remove spring lower > view Lower > chain upper 11-22 Teal > spring lower 33-34 > view Front > elastic right off > elastic right off > spring lower 33-34 > wire upper ss .016 × .022 > chain upper 23-14 Teal > ligatures Lower Purple > view Front > remove chain upper > spring upper 14-13 > elastic left class2 > remove chain upper > elastic right class3 > chain lower 31-34 Purple > chain lower 33-42 Red > remove chain lower > spring lower 42-41 > view Right > toggle Gums > ligatures Lower steel > view Right > spring upper 21-22 > view Left > elastic left class3 > remove spring upper > ligatures Lower Pearl > wire upper niti .016 > wire lower ss .014 > ligatures Lower steel > wire lower niti .017 × .025
+PASS case 0 · no blank frame, lost context, GL error or non-finite vertex {"drawn":374,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":141,"live":217,"tex":5,"links":2}
+PASS case 0 · console clean []
+walk case 0: 5 passed, 0 failed
+
+## walk-case1-seed1
+PASS case 1 · after 30 random steps: identical to the same state built from nothing 
+PASS case 1 · after 60 random steps: identical to the same state built from nothing 
+PASS case 1 · random session seed 1: 60 steps spring upper 14-13 > wire upper ss .016 × .022 > wire lower ss .016 > wire lower niti .014 > ligatures Upper steel > view Right > remove chain lower > remove chain lower > elastic right class3 > ligatures Lower Pearl > spring upper 13-12 > toggle Brackets > ligatures Both arches Pink > remove spring lower > view Front > remove chain lower > remove spring lower > elastic right class2 > toggle Brackets > view Front > remove spring lower > view Left > chain lower 42-41 Pink > elastic right off > elastic left off > ligatures Both arches Pearl > wire lower ss .018 > remove chain upper > view Right > chain upper 24-14 Red > chain upper 25-21 Black > chain upper 23-25 Purple > view Left > toggle Gums > spring upper 21-22 > spring lower 41-31 > elastic right off > ligatures Upper null > ligatures Upper Pink > chain lower 43-31 Red > ligatures Lower steel > chain lower 42-35 Blue > view Lower > chain upper 25-24 Red > toggle Wire > wire upper ss .018 > chain upper 25-24 Teal > spring lower 44-43 > chain lower 34-43 Black > spring lower 33-34 > remove spring upper > elastic left class3 > view Front > spring upper 13-12 > elastic left class2 > elastic right class2 > view Left > chain upper 25-22 Teal > remove chain lower > chain upper 12-25 Pearl
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":1164,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":137,"live":256,"tex":5,"links":3}
+PASS case 1 · console clean []
+walk case 1: 5 passed, 0 failed
+
+## walk-case1-seed2
+PASS case 1 · after 30 random steps: identical to the same state built from nothing 
+PASS case 1 · after 60 random steps: identical to the same state built from nothing 
+PASS case 1 · random session seed 2: 60 steps wire lower niti .018 > ligatures Lower steel > elastic left class3 > elastic right class2 > view Lower > ligatures Both arches Black > chain upper 21-14 Pink > chain upper 24-25 Teal > wire lower niti .017 × .025 > spring lower 33-34 > chain upper 25-23 Silver grey > remove spring lower > wire upper niti .016 > ligatures Lower Purple > chain lower 34-42 Red > remove spring upper > wire lower ss .018 > spring upper 11-21 > elastic left class3 > elastic left class3 > chain lower 35-33 Black > spring lower 31-32 > chain upper 15-24 Pearl > remove chain upper > wire upper niti .019 × .025 > ligatures Both arches null > elastic left class2 > wire lower niti .016 × .022 > elastic right class3 > chain lower 35-34 Pearl > view Right > spring upper 15-14 > ligatures Both arches Purple > ligatures Both arches Teal > ligatures Upper Blue > remove chain lower > view Right > remove chain upper > spring lower 45-44 > chain upper 11-12 Pearl > toggle Wire > chain lower 43-45 Pink > view Upper > wire upper niti .016 × .022 > ligatures Both arches Purple > elastic right class3 > toggle Wire > remove chain lower > wire upper ss .016 × .022 > remove spring upper > remove spring upper > wire lower niti .016 > spring lower 43-42 > wire upper niti .018 > view Upper > chain upper 25-21 Pearl > elastic right class2 > elastic left off > remove chain lower > wire lower ss .018
+PASS case 1 · no blank frame, lost context, GL error or non-finite vertex {"drawn":622,"blank":0,"firstBlank":null,"lost":0,"glErrors":0,"notFinite":[],"meshes":137,"live":240,"tex":5,"links":3}
+PASS case 1 · console clean []
+walk case 1: 5 passed, 0 failed

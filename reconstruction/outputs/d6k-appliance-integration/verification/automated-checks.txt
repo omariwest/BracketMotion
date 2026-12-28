@@ -1,0 +1,22 @@
+D6K repository checks on the source committed as 40b9fe2. Windows 11, Node v24.16.0, Python 3.14.5, 29 December 2026 (Manila).
+Output trimmed to results.
+
+PASS npm run validate:v1  
+PASS npm run test:gingiva  tests 7, pass 7, fail 0
+PASS npm run test:archwire  tests 12, pass 12, fail 0
+PASS npm run test:o-ties  tests 14, pass 14, fail 0
+PASS npm run test:steel-ligatures  tests 18, pass 18, fail 0
+PASS npm run test:power-chains  tests 20, pass 20, fail 0
+PASS npm run test:coil-springs  tests 16, pass 16, fail 0
+PASS npm run test:interarch-elastics  tests 18, pass 18, fail 0
+PASS tsc -b
+PASS npm run build (the chunk-size warning is pre-existing)
+  dist/assets/ClinicalViewer-CFVQyUW1.js                    173.14 kB │ gzip:    56.21 kB
+  dist/assets/index-C5EvJUk8.js                             557.30 kB │ gzip:   160.05 kB
+  ✓ built in 25.62s
+
+python -m unittest discover -s reconstruction -p "test_*.py"
+Ran 23 tests: 22 pass, 1 error.
+ERROR: test_real_case_pairs_pass_geometric_binding
+appliance_frames.FrameValidationError: Frame manifest does not match the landmark dataset
+-> The known Windows CRLF failure recorded in the Bug Fix Plan. No reconstruction source changed in D6K; not repaired here.

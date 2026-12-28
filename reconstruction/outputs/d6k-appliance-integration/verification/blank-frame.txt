@@ -1,0 +1,7 @@
+D6I observation: one blank viewer frame while translating tooth 14 with a 13-14 spring. Repeated here with every frame read back.
+
+coil case 1 @1.5x, D6I close camera, red 45 px then ring | 14 translate/reset cycles of 14 in 324 s | 4879 frames read back, 0 blank | 42 captures, 0 blank, least filled 62.8% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean
+
+full case 1 @1.5x, D6I close camera, red 45 px then ring | 14 translate/reset cycles of 14 in 366 s | 4989 frames read back, 0 blank | 42 captures, 0 blank, least filled 63.2% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean
+
+coil case 1 @1x, Right preset | 25 translate/reset cycles of 14 in 135 s | 4144 frames read back, 0 blank | 50 captures, 0 blank, least filled 17.2% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean
