@@ -112,12 +112,11 @@ if (genericViewer.includes("const distance = vertex.dot(localX);")) {
 // D6B-4: the existing anchored wire must read as a smooth, restrained NiTi
 // archwire rather than a dark generic tube. Routing/anchors remain unchanged.
 // D6E moved the wire catalogue and centreline into src/archwire.ts; the
-// approved finish, curve and round tube are asserted there and exercised by
-// scripts/test-archwire.mjs.
+// approved finish, gauge and round tube are asserted there and exercised by
+// scripts/test-archwire.mjs. BFP-1 replaced its single-point curve; see below.
 for (const required of [
   'finish: { name: "BM_NiTi_Archwire", color: "#e2e6ea", metalness: 0.92, roughness: 0.1 }',
-  'new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal")',
-  "new TubeGeometry(curve, Math.max(40, points.length * 12), section.radius, 12, false)",
+  "new TubeGeometry(curve, seats.length * ARCHWIRE_STEPS_PER_SPAN, section.radius, 12, false)",
   "return Math.max(0.002, Math.min(0.16, avgSpacing * 0.017));",
 ]) {
   if (!archwire.includes(required)) {
@@ -136,8 +135,9 @@ for (const [source, required] of [
   [genericViewer, "wireReference[arch] = archwireReferenceRadius(appliances"],
   [genericViewer, ".sort(byArchSequence(arch)).map((item) => item.restSlot)"],
   [genericViewer, "archwireSection(spec.size, setup.wireReference[arch])"],
-  [genericViewer, "attachment.slotAxis.setFromMatrixColumn(attachment.model.matrix, 1).normalize();"],
-  [genericViewer, "const key = archwireGeometryKey(section, points, axes);"],
+  [genericViewer, "const seats = ordered.map((item) => archwireSeat(item.family, item.model.matrix, section));"],
+  [genericViewer, "const key = archwireGeometryKey(section, seats);"],
+  [archwire, "axis: new Vector3().setFromMatrixColumn(matrix, 1).normalize(),"],
   [genericViewer, "if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);"],
   [genericViewer, "setup.wireMaterials[arch].dispose();"],
   [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} />"],
@@ -166,6 +166,27 @@ for (const [failed, reason] of [
   [/\.envMap\b|envMap:|\.environment\b/.test(archwire), "wire finishes receive no environment"],
 ]) {
   if (failed) throw new Error("D6E validation failed: " + reason + ".");
+}
+
+// BFP-1: the wire's whole section is seated on the frozen slot's floor (or
+// centred in the tube) and runs straight through every slot, for every tooth
+// and case by one rule; ligatures, chains, springs and elastics read the same
+// curve. scripts/test-archwire.mjs checks it against the frozen meshes.
+for (const required of [
+  'standard: { kind: "floor", z: -4.8, reach: 10.35 },',
+  'canine: { kind: "floor", z: -4.8, reach: 9.4 },',
+  'premolar: { kind: "floor", z: -4.608, reach: 9.45 },',
+  'molar: { kind: "lumen", z: -6.8, reach: 18.75 },',
+  "slot.z - ARCHWIRE_SEAT_GAP - halfDepth / scale",
+  "export class ArchwireCurve extends Curve<Vector3>",
+]) {
+  if (!archwire.includes(required)) throw new Error("BFP-1 validation failed: missing seated archwire contract " + required);
+}
+for (const [failed, reason] of [
+  [/CatmullRom/.test(archwire + genericViewer), "a curve through single points crosses rotated slots and cuts their metal"],
+  [/["'][1-4][1-7]["']|caseId/.test(archwire), "the wire takes no tooth- or case-specific terms"],
+]) {
+  if (failed) throw new Error("BFP-1 validation failed: " + reason + ".");
 }
 
 // D6F: elastomeric O-ties on the 20 twin brackets only (never molar tubes),

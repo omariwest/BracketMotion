@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { BufferAttribute, BufferGeometry, Matrix4, Mesh, MeshBasicMaterial, DoubleSide, Raycaster, Vector3 } from "three";
-import { ARCHWIRE_SIZE_ORDER, archwireCurve, archwireReferenceRadius, archwireSection } from "../src/archwire.ts";
+import { ARCHWIRE_SIZE_ORDER, archwireCurve, archwireReferenceRadius, archwireSeat, archwireSection } from "../src/archwire.ts";
 import { buildOTieGeometry, findOTieWireCrossings, oTieCrossingPlanes, oTieWireSection } from "../src/oTies.ts";
 import { buildSteelLigatureGeometry, steelCrossingPlanes, steelLigatureRadius } from "../src/steelLigatures.ts";
 import { buildPowerChainModule, powerChainCrossingPlanes } from "../src/powerChains.ts";
@@ -109,6 +109,8 @@ function caseArch(caseId, arch, size = "016") {
   const reference = archwireReferenceRadius(brackets.map((b) => b.slot));
   return { brackets, reference, section: archwireSection(size, reference) };
 }
+// The live wire: seated by its own section in every slot and tube.
+const wireOf = ({ brackets, section }) => archwireCurve(brackets.map((b) => archwireSeat(familyOf(b.fdi), b.matrix, section)));
 
 // What the viewer seats against at one end: the bracket and, if any, the
 // shown ligature or chain module (as ClinicalViewer's shownAt).
@@ -139,7 +141,7 @@ const rightHanded = (fdi) => !leftSide(fdi);
 
 function plan(caseId, arch, a, b, { size = "016", ends = [null, null] } = {}) {
   const set = caseArch(caseId, arch, size);
-  const curve = archwireCurve(set.brackets.map((x) => x.slot));
+  const curve = wireOf(set);
   const ia = set.brackets.findIndex((x) => x.fdi === a);
   const ib = set.brackets.findIndex((x) => x.fdi === b);
   const last = set.brackets.length - 1;
@@ -425,7 +427,7 @@ test("seating: ligatures and chain modules at an end push the end turn outward, 
       const strand = strandPoints(tied.plan);
       for (const fdi of [a, b]) {
         const bracket = set.brackets.find((x) => x.fdi === fdi);
-        const curve = archwireCurve(set.brackets.map((x) => x.slot));
+        const curve = wireOf(set);
         const points = attachment(set, bracket, curve, kind).obstacles[1];
         let closest = Infinity;
         const v = new Vector3();

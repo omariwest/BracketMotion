@@ -5,7 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { Matrix4, Quaternion, Vector3 } from "three";
-import { archwireCurve } from "../src/archwire.ts";
+import { ARCHWIRE_SIZE_ORDER, archwireObstacle, archwireReferenceRadius, archwireSeat, archwireSection, buildArchwireGeometry } from "../src/archwire.ts";
 import {
   ELASTIC_CLASSES,
   ELASTIC_HOOK_SEATS,
@@ -23,6 +23,7 @@ import {
   setInterarchElastic,
   surfacePoints,
 } from "../src/interarchElastics.ts";
+import { buildSteelLigatureGeometry } from "../src/steelLigatures.ts";
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 // World matrices of all 28 appliances at rest, read from the live viewer.
@@ -119,7 +120,15 @@ function bodyWithoutHook(key, family) {
   }
   return new Float32Array(kept);
 }
-function obstaclesOf(set, side, ends) {
+// One arch's live wire: its seats at the poses shown, its gauge from the rest poses.
+function wireOf(set, arch, size) {
+  const order = [7, 6, 5, 4, 3, 2, 1].map((d) => arch[0] + d).concat([1, 2, 3, 4, 5, 6, 7].map((d) => arch[1] + d));
+  const section = archwireSection(size, archwireReferenceRadius(order.map((fdi) =>
+    new Vector3(0, 0, familyOf(fdi) === "molar" ? -6.8 : -4.8).applyMatrix4(set.rest[fdi]))));
+  return { section, seats: order.map((fdi) => archwireSeat(familyOf(fdi), set.poses[fdi], section)) };
+}
+const ARCHES = [["1", "2"], ["4", "3"]];
+function obstaclesOf(set, side, ends, size) {
   const quadrants = side === "right" ? ["1", "4"] : ["2", "3"];
   const list = [];
   for (const q of quadrants) {
@@ -136,17 +145,16 @@ function obstaclesOf(set, side, ends) {
       list.push({ points: crownPoints.get(name), matrix: set.moves[fdi] ?? null });
     }
   }
-  for (const arch of [["1", "2"], ["4", "3"]]) {
-    const order = [7, 6, 5, 4, 3, 2, 1].map((d) => arch[0] + d).concat([1, 2, 3, 4, 5, 6, 7].map((d) => arch[1] + d));
-    const slots = order.map((fdi) => new Vector3(0, 0, familyOf(fdi) === "molar" ? -6.8 : -4.8).applyMatrix4(set.poses[fdi]));
-    list.push({ points: archwireCurve(slots).getPoints(400).flatMap((p) => p.toArray()), matrix: null, radius: 0.05 });
+  for (const arch of ARCHES) {
+    const { seats, section } = wireOf(set, arch, size);
+    list.push({ ...archwireObstacle(seats, section), matrix: null });
   }
   return list;
 }
-function fitFor(c, side, elastic, move, more = []) {
+function fitFor(c, side, elastic, move, more = [], size = "016") {
   const set = scene(c, move);
   const ends = INTERARCH_ELASTIC_ENDS[side][elastic];
-  const obstacles = [...obstaclesOf(set, side, ends), ...more];
+  const obstacles = [...obstaclesOf(set, side, ends, size), ...more];
   return { set, ends, obstacles, fit: planInterarchElastic(hookOf(set, ends.canine), hookOf(set, ends.molar), obstacles) };
 }
 const rest = new Map();
@@ -399,6 +407,31 @@ test("the route clears every tooth, attachment and wire, checked point by point"
   }
 });
 
+test("BFP-1: every wire size offers the same elastics, each clear of the wire as drawn", () => {
+  for (const size of ARCHWIRE_SIZE_ORDER) for (const [c, side, elastic] of drawn) {
+    const label = `case ${c} ${side} ${elastic}, ${size} wires`;
+    const { set, fit } = fitFor(c, side, elastic, undefined, [], size);
+    assert.ok(fit.ok, `${label}: ${fit.ok || fit.reason}`);
+    // The drawn wire's own surface against the loop's elliptical section.
+    const line = stations(fit.plan);
+    const wide = stations({ centreline: fit.plan.widthAxis });
+    const o = new Vector3();
+    for (const arch of ARCHES) {
+      const { seats, section } = wireOf(set, arch, size);
+      const wire = buildArchwireGeometry(seats, section).getAttribute("position");
+      for (let i = 0; i < wire.count; i++) {
+        const at = o.fromBufferAttribute(wire, i).clone();
+        let k = 0, best = Infinity;
+        line.forEach((q, j) => { const d = q.distanceToSquared(at); if (d < best) { best = d; k = j; } });
+        at.sub(line[k]);
+        const across = at.dot(wide[k]);
+        const rest = Math.sqrt(Math.max(0, at.lengthSq() - across * across));
+        assert.ok(Math.hypot(across / fit.plan.halfWidth, rest / fit.plan.halfThickness) > 0.7, `${label}: wire inside the elastic`);
+      }
+    }
+  }
+});
+
 test("Case 0 16–43 is reported, not drawn: 44 stands facial to 43's hook", () => {
   const { set, fit } = atRest("0", "right", "class3");
   assert.deepEqual(fit, { ok: false, reason: "blocked" });
@@ -423,6 +456,35 @@ test("an attachment standing in the way is passed over, not through", () => {
   assert.ok(next.ok);
   assert.ok(next.plan.clearance > -0.015);
   assert.ok(stations(next.plan)[150].clone().sub(mid).dot(facial) > 0.3);
+});
+
+test("BFP-1: a steel tie blocks along its whole strand, not only at its vertices", () => {
+  for (const family of ["canine", "premolar"]) {
+    const { attributes, index } = buildSteelLigatureGeometry(family, false, 0.6, { plus: null, minus: null });
+    const vertices = attributes.position.array;
+    const seen = surfacePoints(vertices, index.array, 0.5);
+    // The widest stretch of drawn strand an obstacle point does not reach.
+    const gap = (points) => {
+      let widest = 0;
+      const at = new Vector3();
+      for (let t = 0; t < index.count; t += 3) {
+        const [a, b, c] = [0, 1, 2].map((k) => new Vector3().fromBufferAttribute(attributes.position, index.getX(t + k)));
+        if (Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)) < 1) continue;
+        at.copy(a).add(b).add(c).divideScalar(3);
+        let near = Infinity;
+        for (let i = 0; i < points.length; i += 3) near = Math.min(near, Math.hypot(points[i] - at.x, points[i + 1] - at.y, points[i + 2] - at.z));
+        widest = Math.max(widest, near);
+      }
+      return widest;
+    };
+    assert.ok(gap(vertices) > 1, `${family}: vertices alone leave ${gap(vertices).toFixed(2)}`);
+    assert.ok(gap(seen) < 0.87, `${family}: sampled surface leaves ${gap(seen).toFixed(2)}`);
+  }
+  // The viewer samples each tie's current shape once, and again when it is rebuilt.
+  const viewer = read("../src/ClinicalViewer.tsx").replace(/\r\n/g, "\n");
+  assert.match(viewer, /item\.tie\.surface \?\?= surfacePoints\(attributes\.position\.array, index \? index\.array : null, 0\.5\);\n\s+list\.push\(\{ points: item\.tie\.surface, matrix: item\.model\.matrix \}\);/);
+  assert.match(viewer, /tie\.key = geometryKey;\n\s+tie\.surface = null;/);
+  assert.match(viewer, /tie\.key = "";\n\s+tie\.surface = null;/);
 });
 
 // ------------------------------------------------------------- live edits

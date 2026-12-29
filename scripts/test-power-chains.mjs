@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { Matrix4, Vector3 } from "three";
-import { archwireCurve, archwireReferenceRadius, archwireSection } from "../src/archwire.ts";
+import { archwireCurve, archwireReferenceRadius, archwireSeat, archwireSection } from "../src/archwire.ts";
 import {
   NO_LIGATURES,
   O_TIE_COLOURS,
@@ -83,7 +83,7 @@ function meshStats(geometry) {
 // --------------------------------------------------------------- real arches
 // Both prepared cases' transferred tooth frames give each bracket a live-like
 // pose: local +Y the long axis (gingival), -Z facial, X along the slot, one
-// uniform scale; the wire runs through every slot anchor (molar tubes too).
+// uniform scale; the wire is seated in every slot (molar tubes too).
 const SCALE = 0.1079;
 function caseArch(caseId, arch, { size = "016", edit } = {}) {
   const manifest = JSON.parse(read(`../public/appliance-preview/case${caseId}.appliance-frames.json`));
@@ -110,7 +110,7 @@ function caseArch(caseId, arch, { size = "016", edit } = {}) {
 // some teeth hidden.
 function assemble({ brackets, section }, teeth, hidden = []) {
   const ordered = brackets.filter((b) => !hidden.includes(b.fdi));
-  const curve = archwireCurve(ordered.map((b) => b.slot));
+  const curve = archwireCurve(ordered.map((b) => archwireSeat(familyOf(b.fdi), b.matrix, section)));
   const links = ordered.filter((b) => teeth.includes(b.fdi));
   const chainLinks = links.map((item, i) => {
     const index = ordered.indexOf(item);

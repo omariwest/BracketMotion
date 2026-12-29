@@ -4,7 +4,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { Matrix4, Quaternion, Vector3 } from "three";
-import { ARCHWIRE_MATERIALS, ARCHWIRE_SIZE_ORDER, REFERENCE_DIAMETER, archwireCurve, archwireFinish, archwireSection } from "../src/archwire.ts";
+import { ARCHWIRE_MATERIALS, ARCHWIRE_SIZE_ORDER, REFERENCE_DIAMETER, archwireCurve, archwireFinish, archwireSeat, archwireSection } from "../src/archwire.ts";
 import {
   LIGATURE_FDIS,
   NO_LIGATURES,
@@ -478,22 +478,25 @@ test("crossings follow the live bracket and wire: rigid transforms and resets gi
   const radius = steelRadius(scale);
   const tilt = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.15);
   const pose = new Matrix4().compose(new Vector3(), tilt, new Vector3(scale, scale, scale));
-  const anchorLocal = new Vector3(0, 0, O_TIE_ANCHOR_Z);
-  const anchor = anchorLocal.clone().applyMatrix4(pose);
-  const points = [-6, -3, 0, 3, 6].map((x, i) => i === 2 ? anchor.clone() : new Vector3(x, 0.008 * x * x, 0.01 * x * x));
+  const section = archwireSection("016", REFERENCE_RADIUS);
+  // `tooth` moves the whole arch, `matrix` is the tied bracket's live pose.
+  const seats = (matrix, tooth = new Matrix4()) => [-6, -3, 0, 3, 6].map((x, i) => i === 2 ? archwireSeat("canine", matrix, section) : {
+    centre: new Vector3(x, 0.008 * x * x, 0.01 * x * x).applyMatrix4(tooth), along: new Vector3(1, 0, 0).transformDirection(tooth),
+    axis: new Vector3(0, 1, 0).transformDirection(tooth), reach: 0.9,
+  });
   const planes = steelCrossingPlanes("canine", radius);
-  const local = oTieWireSection(archwireSection("016", REFERENCE_RADIUS), scale);
-  const run = (matrix, anchors) => {
-    const at = findOTieWireCrossings(archwireCurve(anchors), 2, anchors.length, matrix.clone().invert(), planes);
+  const local = oTieWireSection(section, scale);
+  const run = (matrix, tooth) => {
+    const at = findOTieWireCrossings(archwireCurve(seats(matrix, tooth)), 2, 5, matrix.clone().invert(), planes);
     return { plus: at.plus && { ...at.plus, ...local }, minus: at.minus && { ...at.minus, ...local } };
   };
-  const rest = steelLigatureGeometryKey("canine", false, radius, run(pose, points));
+  const rest = steelLigatureGeometryKey("canine", false, radius, run(pose));
   const move = new Matrix4().compose(new Vector3(3.2, -1.1, 0.7), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.2).normalize(), 0.6), new Vector3(1, 1, 1));
-  assert.equal(steelLigatureGeometryKey("canine", false, radius, run(move.clone().multiply(pose), points.map((p) => p.clone().applyMatrix4(move)))), rest, "translation and rotation of the whole tooth");
+  assert.equal(steelLigatureGeometryKey("canine", false, radius, run(move.clone().multiply(pose), move)), rest, "translation and rotation of the whole tooth");
   const editedPose = new Matrix4().compose(new Vector3(), new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.25).multiply(tilt), new Vector3(scale, scale, scale));
-  const edited = run(editedPose, points.map((p, i) => i === 2 ? anchorLocal.clone().applyMatrix4(editedPose) : p));
+  const edited = run(editedPose);
   assert.notEqual(steelLigatureGeometryKey("canine", false, radius, edited), rest, "an edit moves the crossing");
-  assert.equal(steelLigatureGeometryKey("canine", false, radius, run(pose, points)), rest, "reset");
+  assert.equal(steelLigatureGeometryKey("canine", false, radius, run(pose)), rest, "reset");
 });
 
 // ---------------------------------------------------------------- viewer and control contracts

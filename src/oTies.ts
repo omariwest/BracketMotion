@@ -149,9 +149,9 @@ export const O_TIE_ANCHOR_Z = -4.8;
 
 // The wire where it crosses one of the loop's mesial/distal planes, in the
 // bracket's local frame: centre (y, z), the section's half extents and the
-// centreline's slope there (dy/dx, dz/dx). The inherited D6E wire passes
-// exactly through each slot anchor but can cross the tie planes well away from
-// the slot, and on a slant; the loop follows the wire where it actually is.
+// centreline's slope there (dy/dx, dz/dx). The planes lie just beyond the slot's
+// ends, where the wire has begun to bend toward the next bracket, so it can
+// cross them a little off the slot line; the loop follows the wire where it is.
 export type OTieWireCrossing = {
   y: number;
   z: number;
@@ -191,7 +191,7 @@ export type OTieCentreCrossing = { y: number; z: number; slopeY: number; slopeZ:
 // distal tie planes, walking out from the bracket's own anchor along the
 // wire. toLocal maps world to the bracket's local frame.
 export function findOTieWireCrossings(
-  curve: CatmullRomCurve3,
+  curve: { getPoint(t: number, target?: Vector3): Vector3 },
   anchorIndex: number,
   anchorCount: number,
   toLocal: Matrix4,

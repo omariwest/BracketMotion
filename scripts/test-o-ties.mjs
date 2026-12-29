@@ -3,8 +3,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CatmullRomCurve3, Matrix4, Quaternion, Vector3 } from "three";
-import { ARCHWIRE_SIZE_ORDER, archwireCurve, archwireSection } from "../src/archwire.ts";
+import { Matrix4, Quaternion, TubeGeometry, Vector3 } from "three";
+import { ARCHWIRE_SIZE_ORDER, archwireCurve, archwireSeat, archwireSection, buildArchwireGeometry } from "../src/archwire.ts";
 import {
   DEFAULT_O_TIE_COLOUR,
   LIGATURE_FDIS as O_TIE_FDIS,
@@ -324,44 +324,50 @@ function bracketPose(position, quaternion, scale) {
   return new Matrix4().compose(position, quaternion, new Vector3(scale, scale, scale));
 }
 
+// Neighbouring seats along the arch, optionally moved as a whole.
+const seatOn = (centre, matrix = new Matrix4()) => ({
+  centre: centre.clone().applyMatrix4(matrix), along: new Vector3(1, 0, 0).transformDirection(matrix),
+  axis: new Vector3(0, 1, 0).transformDirection(matrix), reach: 0.9,
+});
+
 test("crossings follow the live bracket and wire: rigid transforms and resets give the same loop", () => {
-  // Five anchors along a gentle arch; the tie belongs to the middle bracket.
+  // Five seats along a gentle arch; the tie belongs to the middle bracket.
   const scale = 0.105;
   const tilt = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.15);
   const pose = bracketPose(new Vector3(0, 0, 0), tilt, scale);
-  const anchorLocal = new Vector3(0, 0, O_TIE_ANCHOR_Z);
-  const anchor = anchorLocal.clone().applyMatrix4(pose);
-  const points = [-6, -3, 0, 3, 6].map((x, i) => i === 2 ? anchor.clone() : new Vector3(x, 0.08 * x * x * 0.1, 0.1 * x * x * 0.1));
+  const section = archwireSection("016", REFERENCE_RADIUS);
+  // `tooth` moves the whole arch, `matrix` is the tied bracket's live pose.
+  const seats = (matrix, tooth) => [-6, -3, 0, 3, 6].map((x, i) => i === 2 ? archwireSeat("canine", matrix, section)
+    : seatOn(new Vector3(x, 0.008 * x * x, 0.01 * x * x), tooth));
   const planes = oTieCrossingPlanes("canine", false);
-  const local = oTieWireSection(archwireSection("016", REFERENCE_RADIUS), scale);
-  const run = (matrix, anchors) => {
-    const at = findOTieWireCrossings(archwireCurve(anchors), 2, anchors.length, matrix.clone().invert(), planes);
+  const local = oTieWireSection(section, scale);
+  const run = (matrix, tooth) => {
+    const at = findOTieWireCrossings(archwireCurve(seats(matrix, tooth)), 2, 5, matrix.clone().invert(), planes);
     return { plus: at.plus && { ...at.plus, ...local }, minus: at.minus && { ...at.minus, ...local } };
   };
-  const rest = run(pose, points);
+  const rest = run(pose);
   assert.ok(rest.plus && rest.minus, "both crossings found");
-  // The wire passes the anchor, so crossings lie near the slot height.
-  assert.ok(Math.abs(rest.plus.y) < 6 && Math.abs(rest.minus.y) < 6);
+  // The wire leaves the slot it is seated in, so crossings lie near its height.
+  assert.ok(Math.abs(rest.plus.y) < 1.5 && Math.abs(rest.minus.y) < 1.5);
   const restKey = oTieGeometryKey("canine", false, rest);
 
   // Move the whole tooth group (translate + rotate): nothing changes locally.
   const move = new Matrix4().compose(new Vector3(3.2, -1.1, 0.7), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.2).normalize(), 0.6), new Vector3(1, 1, 1));
-  const moved = run(move.clone().multiply(pose), points.map((p) => p.clone().applyMatrix4(move)));
+  const moved = run(move.clone().multiply(pose), move);
   assert.equal(oTieGeometryKey("canine", false, moved), restKey);
 
   // Rotate only this bracket (an edit): the wire now crosses elsewhere, so the
   // loop rebuilds; resetting the edit restores the original loop exactly.
   const edit = new Quaternion().setFromAxisAngle(new Vector3(0, 0, 1), 0.25).multiply(tilt);
   const editedPose = bracketPose(new Vector3(0, 0, 0), edit, scale);
-  const editedAnchors = points.map((p, i) => i === 2 ? anchorLocal.clone().applyMatrix4(editedPose) : p);
-  const edited = run(editedPose, editedAnchors);
+  const edited = run(editedPose);
   assert.notEqual(oTieGeometryKey("canine", false, edited), restKey);
-  assert.equal(oTieGeometryKey("canine", false, run(pose, points)), restKey, "reset");
+  assert.equal(oTieGeometryKey("canine", false, run(pose)), restKey, "reset");
 
   // At the end of an arch the missing neighbour leaves a straight run.
-  const end = findOTieWireCrossings(archwireCurve(points), 0, points.length, pose.clone().invert(), planes);
+  const end = findOTieWireCrossings(archwireCurve(seats(pose)), 0, 5, pose.clone().invert(), planes);
   assert.ok(end.plus === null || end.minus === null);
-  const single = findOTieWireCrossings(archwireCurve(points.slice(0, 1)), 0, 1, pose.clone().invert(), planes);
+  const single = findOTieWireCrossings(archwireCurve(seats(pose).slice(0, 1)), 0, 1, pose.clone().invert(), planes);
   assert.deepEqual(single, { plus: null, minus: null });
 });
 
@@ -383,12 +389,13 @@ test("disposal: each build returns its own geometry and the viewer disposes repl
 });
 
 test("the curve the ties read is the one the wire is swept along", () => {
-  const points = [new Vector3(-5, 0, 0), new Vector3(-2, 0.3, 2), new Vector3(2, 0.2, 2.2), new Vector3(5, -0.1, 0)];
-  const curve = archwireCurve(points);
-  const reference = new CatmullRomCurve3(points, false, "centripetal");
-  for (let t = 0; t <= 1; t += 0.125) assert.ok(curve.getPoint(t).distanceTo(reference.getPoint(t)) < 1e-12);
-  points[0].x = 99;
-  assert.ok(curve.points[0].x !== 99, "archwireCurve copies its anchors");
+  const seats = [new Vector3(-5, 0, 0), new Vector3(-2, 0.3, 2), new Vector3(2, 0.2, 2.2), new Vector3(5, -0.1, 0)].map((p) => seatOn(p));
+  const curve = archwireCurve(seats);
+  const drawn = buildArchwireGeometry(seats, archwireSection("016", REFERENCE_RADIUS));
+  assert.ok(drawn instanceof TubeGeometry);
+  for (let t = 0; t <= 1; t += 0.125) assert.ok(curve.getPoint(t).distanceTo(drawn.parameters.path.getPoint(t)) < 1e-12);
+  seats[0].centre.x = 99;
+  assert.ok(curve.getPoint(0).x !== 99, "archwireCurve copies its seats");
 });
 
 

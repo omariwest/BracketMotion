@@ -404,11 +404,21 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
     facial.copy(a.facial).lerp(facialB, s);
     facial.addScaledVector(height, -facial.dot(height)).normalize();
   };
+  // The offset is taken square to the wire, not along the brackets' facial
+  // direction: between two rotated teeth the wire turns well away from it, and
+  // the same offset would no longer clear the wire.
   const wirePoint = new Vector3();
+  const wireAhead = new Vector3();
+  const offWire = new Vector3();
   const base = (s: number, h: number, target: Vector3, height: Vector3, facial: Vector3) => {
     frameAt(s, height, facial);
-    curve.getPoint(a.t + (b.t - a.t) * s, wirePoint);
-    return target.copy(wirePoint).addScaledVector(facial, wireHalfDepth + B.wireGap * scaleAt(s) + h);
+    const t = a.t + (b.t - a.t) * s;
+    const dt = (b.t - a.t) * 1e-3;
+    curve.getPoint(t - dt, wirePoint);
+    curve.getPoint(t + dt, wireAhead).sub(wirePoint).normalize();
+    offWire.copy(facial).addScaledVector(wireAhead, -facial.dot(wireAhead)).normalize();
+    curve.getPoint(t, wirePoint);
+    return target.copy(wirePoint).addScaledVector(offWire, wireHalfDepth + B.wireGap * scaleAt(s) + h);
   };
 
   // Path length for the fillets, from the uncorrected path.
@@ -444,8 +454,16 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
     return -(legDepthAt(end.leg, end.y + u / end.scale) - z0) * end.scale;
   };
 
-  const startOffset = a.attach.clone().sub(base(0, thicknessAt(0), new Vector3(), tmpH, tmpF));
-  const endOffset = b.attach.clone().sub(base(1, thicknessAt(1), new Vector3(), tmpH, tmpF));
+  // What each end still needs to land on its leg, held in the wire's own frame
+  // (off the wire, along it, across it) so that it turns with the wire.
+  const acrossWire = new Vector3();
+  const landing = (s: number, attach: Vector3) => {
+    const rest = attach.clone().sub(base(s, thicknessAt(s), new Vector3(), tmpH, tmpF));
+    acrossWire.crossVectors(wireAhead, offWire);
+    return [rest.dot(offWire), rest.dot(wireAhead), rest.dot(acrossWire)];
+  };
+  const startOffset = landing(0, a.attach);
+  const endOffset = landing(1, b.attach);
 
   const positions: number[] = [];
   const centre = new Vector3();
@@ -460,7 +478,9 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
     const w = Math.max(widthAt(s), h * 1.05);
     base(s, h, centre, height, facial);
     const blend = smooth(s);
-    centre.addScaledVector(startOffset, 1 - blend).addScaledVector(endOffset, blend);
+    acrossWire.crossVectors(wireAhead, offWire);
+    [offWire, wireAhead, acrossWire].forEach((axis, i) =>
+      centre.addScaledVector(axis, startOffset[i] * (1 - blend) + endOffset[i] * blend));
     const wa = legWeight(s * length, a);
     const wb = legWeight((1 - s) * length, b);
     const depth = (u: number) => wa * legOffset(a, u) + wb * legOffset(b, flipB * u);
@@ -523,10 +543,9 @@ export type PowerChainBridgeCache = Map<string, Part>;
 // A bridge reads its two ends (pose, the facing module leg, the height on it
 // and the wire parameter there), the wire section and the archwire between
 // the two anchors. A leg is sampled from its whole ring, so the module key
-// stands for it. The archwire is a centripetal Catmull-Rom through every
-// anchor, so that stretch is fixed by the two anchors (set by the poses) and
-// their outer neighbours, read back from the curve one anchor step beyond
-// each end.
+// stands for it. That stretch of archwire is fixed by its two seats (set by the
+// poses and the wire section) and by the way the arch runs past them, read back
+// from the curve one anchor step beyond each end.
 function bridgeKey(from: PowerChainLink, to: PowerChainLink, a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): string {
   const step = to.wireT - from.wireT;
   const outer = [Math.max(0, from.wireT - step), Math.min(1, to.wireT + step)]

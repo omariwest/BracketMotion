@@ -46,10 +46,15 @@ import {
   archwireCurve,
   archwireFinish,
   archwireGeometryKey,
+  archwireObstacle,
   archwireReferenceRadius,
+  archwireSeat,
   archwireSection,
   buildArchwireGeometry,
+  type ArchwireSeat,
   type ArchwireSelection,
+  type ArchwireSlotFamily,
+  type WireSection,
 } from "./archwire";
 import ArchwireSettings from "./ArchwireSettings";
 import {
@@ -730,6 +735,7 @@ type PlacedTie = {
   planes: { plus: number; minus: number };
   type: Ligature["type"] | null; // type the current shape was built for
   key: string; // geometry key of the current shape, "" when released
+  surface: Float32Array | null; // the current shape as an elastic's obstacle, once needed
   pathKey: string; // wire path the crossings were read from
   pose: Matrix4; // bracket matrix the crossings were read with
   module: PowerChainModule | null; // D6H power-chain module in this bracket's frame, kept while chained
@@ -752,9 +758,7 @@ type PlacedAppliance = {
   tooth: Mesh;
   model: Group;
   toothRelative: Matrix4;
-  slotLocal: Vector3;
-  slotWorld: Vector3;
-  slotAxis: Vector3; // world slot/lumen height direction (appliance local Y)
+  family: ArchwireSlotFamily; // which slot or lumen the wire is seated in
   restSlot: Vector3; // slot anchor with the tooth at its original position
   tie: PlacedTie | null; // twin brackets only; molar tubes take no ligature
   outline: () => Float32Array; // the frozen appliance's surface points in its own frame (D6I spring seating), sampled on first use
@@ -881,6 +885,7 @@ function releaseTie(tie: PlacedTie) {
   tie.mesh.geometry = new BufferGeometry();
   tie.type = null;
   tie.key = "";
+  tie.surface = null;
   tie.pathKey = "";
 }
 
@@ -1218,13 +1223,12 @@ function ApplianceIllustration({
         // (including the symmetric standard twin) puts mesial at +X.
         tie = {
           mesh, family, mirrored, steelMirrored: !rightHand, planes: oTieCrossingPlanes(family, mirrored),
-          type: null, key: "", pathKey: "", pose: new Matrix4(), module: null,
+          type: null, key: "", surface: null, pathKey: "", pose: new Matrix4(), module: null,
         };
       }
       let crown: Float32Array | null = null;
       appliances.push({
-        id, arch, tooth, model: object, toothRelative, slotLocal,
-        slotWorld: new Vector3(), slotAxis: new Vector3(),
+        id, arch, tooth, model: object, toothRelative, family,
         restSlot: slotLocal.clone().applyMatrix4(world),
         tie,
         outline: outlineOf(sourceKey),
@@ -1327,8 +1331,8 @@ function ApplianceIllustration({
     if (!setup) return;
     model.updateWorldMatrix(true, true);
     const slotRows = { upper: [] as PlacedAppliance[], lower: [] as PlacedAppliance[] };
-    // Each arch's shown anchors and wire path, kept for the D6I springs below.
-    const wirePaths: Partial<Record<GingivaArch, { ordered: PlacedAppliance[]; points: Vector3[]; key: string; radius: number }>> = {};
+    // Each arch's shown appliances and wire path, kept for the D6I springs below.
+    const wirePaths: Partial<Record<GingivaArch, { ordered: PlacedAppliance[]; seats: ArchwireSeat[]; section: WireSection; key: string; radius: number; solid?: ElasticObstacle }>> = {};
     for (const attachment of setup.appliances) {
       const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
       attachment.model.visible = brackets && visible;
@@ -1340,8 +1344,6 @@ function ApplianceIllustration({
       if (!visible) continue;
       attachment.model.matrix.multiplyMatrices(attachment.tooth.matrixWorld, attachment.toothRelative);
       attachment.model.matrixWorldNeedsUpdate = true;
-      attachment.slotWorld.copy(attachment.slotLocal).applyMatrix4(attachment.model.matrix);
-      attachment.slotAxis.setFromMatrixColumn(attachment.model.matrix, 1).normalize();
       slotRows[attachment.arch].push(attachment);
     }
     for (const arch of ["upper", "lower"] as const) {
@@ -1353,13 +1355,13 @@ function ApplianceIllustration({
       if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);
       const ordered = slotRows[arch].sort(byArchSequence(arch));
       wire.visible = archwire && ordered.length >= 2;
-      const points = ordered.map((item) => item.slotWorld);
-      const axes = ordered.map((item) => item.slotAxis);
-      const key = archwireGeometryKey(section, points, axes);
-      wirePaths[arch] = { ordered, points, key, radius: wireEnvelopeRadius(section) };
+      // The wire is seated by its own section in each live slot or lumen.
+      const seats = ordered.map((item) => archwireSeat(item.family, item.model.matrix, section));
+      const key = archwireGeometryKey(section, seats);
+      wirePaths[arch] = { ordered, seats, section, key, radius: wireEnvelopeRadius(section) };
       if (wire.visible && wire.userData.pathKey !== key) {
         wire.userData.pathKey = key;
-        const next = buildArchwireGeometry(points, axes, section);
+        const next = buildArchwireGeometry(seats, section);
         wire.geometry.dispose();
         wire.geometry = next;
       }
@@ -1376,7 +1378,7 @@ function ApplianceIllustration({
         tie.mesh.material = tieMaterial(ligature);
         tie.mesh.visible = brackets;
         if (tie.key && tie.type === ligature.type && tie.pathKey === key && tie.pose.equals(item.model.matrix)) return;
-        if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(points) : null;
+        if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(seats) : null;
         toLocal.copy(item.model.matrix).invert();
         const scale = column.setFromMatrixColumn(item.model.matrix, 0).length();
         const local = oTieWireSection(section, scale);
@@ -1402,6 +1404,7 @@ function ApplianceIllustration({
           tie.mesh.geometry.dispose();
           tie.mesh.geometry = next;
           tie.key = geometryKey;
+          tie.surface = null;
         }
         tie.type = ligature.type;
         tie.pathKey = key;
@@ -1426,7 +1429,7 @@ function ApplianceIllustration({
       const range = links.map((item) => item.id).join(",");
       if (build.range === range && build.pathKey === key &&
           links.every((item, i) => build.poses[i].equals(item.model.matrix))) continue;
-      if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(points) : null;
+      if (curve === undefined) curve = ordered.length >= 2 ? archwireCurve(seats) : null;
       const wireHalfDepth = section.kind === "round" ? section.radius : section.halfDepth;
       const chainLinks = links.map((item, i) => {
         const tie = item.tie!;
@@ -1484,7 +1487,7 @@ function ApplianceIllustration({
       const end = (item: PlacedAppliance, points: ArrayLike<number> | null): CoilSpringEnd =>
         ({ matrix: item.model.matrix, obstacles: points ? [item.outline(), points] : [item.outline()] });
       const last = Math.max(1, ordered.length - 1);
-      const result = planCoilSpring(archwireCurve(path.points), ia / last, ib / last,
+      const result = planCoilSpring(archwireCurve(path.seats), ia / last, ib / last,
         end(ends[0], shown[0].points), end(ends[1], shown[1].points), setup.coilDims[arch], path.radius);
       if (mesh) {
         mesh.geometry.dispose();
@@ -1559,17 +1562,20 @@ function ApplianceIllustration({
             { points: item.crownSurface(), matrix: item.tooth.matrixWorld },
           ];
           if (item.tie && ligatures[item.id]) {
-            list.push({ points: item.tie.mesh.geometry.getAttribute("position").array as Float32Array, matrix: item.model.matrix });
+            // Its surface, not its vertices: they stand far apart along a
+            // straight steel strand.
+            const { attributes, index } = item.tie.mesh.geometry;
+            item.tie.surface ??= surfacePoints(attributes.position.array, index ? index.array : null, 0.5);
+            list.push({ points: item.tie.surface, matrix: item.model.matrix });
           }
           return list;
         });
         for (const arch of ["upper", "lower"] as const) {
           const path = wirePaths[arch];
-          // The wire's own centreline and envelope: the same whether it is shown.
-          if (path && path.points.length >= 2) {
-            const wire = new Float32Array(1203);
-            archwireCurve(path.points).getPoints(400).forEach((point, i) => point.toArray(wire, i * 3));
-            obstacles.push({ points: wire, matrix: null, radius: path.radius });
+          // The wire's own section: the same whether it is shown.
+          if (path && path.seats.length >= 2) {
+            path.solid ??= { ...archwireObstacle(path.seats, path.section), matrix: null };
+            obstacles.push(path.solid);
           }
           for (const mesh of [setup.chains[arch], setup.coils[arch]]) {
             const shape = mesh.geometry.getAttribute("position");

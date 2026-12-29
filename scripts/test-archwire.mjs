@@ -1,21 +1,28 @@
 // D6E: archwire catalogue, gauge scaling and swept geometry contracts.
+// BFP-1: the wire is seated in every frozen slot and tube, in both cases.
 // Runs the production module directly: node --test scripts/test-archwire.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { CatmullRomCurve3, TubeGeometry, Vector3 } from "three";
+import { CatmullRomCurve3, Matrix4, Quaternion, TubeGeometry, Vector3 } from "three";
 import {
   ARCHWIRE_MATERIALS,
   ARCHWIRE_MATERIAL_ORDER,
   ARCHWIRE_SIZES,
+  ARCHWIRE_SEAT_GAP,
   ARCHWIRE_SIZE_ORDER,
+  ARCHWIRE_SLOTS,
+  ARCHWIRE_STEPS_PER_SPAN,
   DEFAULT_ARCHWIRES,
   FLAT_FACE_FINISH,
   REFERENCE_DIAMETER,
+  archwireCurve,
   archwireFinish,
   archwireGeometryKey,
   archwireLabel,
+  archwireObstacle,
   archwireReferenceRadius,
+  archwireSeat,
   archwireSection,
   buildArchwireGeometry,
 } from "../src/archwire.ts";
@@ -27,10 +34,12 @@ const close = (a, b, tol, label) => assert.ok(Math.abs(a - b) <= tol, `${label}:
 
 // Synthetic parabolic arch, anatomical order 17..11 21..27 with mixed slot axes:
 // incisors/canines/premolars gingival up, molar tubes local Y occlusal (negated),
-// plus tip and torque variation as on edited teeth.
+// plus tip and torque variation as on edited teeth. Slots run along the arch,
+// each turned a little out of it, some against it.
 function syntheticArch({ torque = 0.18, flipMolars = true, rotate = 0 } = {}) {
   const points = [];
   const axes = [];
+  const seats = [];
   for (let i = 0; i < 14; i++) {
     const s = (i - 6.5) / 6.5;
     const x = s * 24;
@@ -43,28 +52,32 @@ function syntheticArch({ torque = 0.18, flipMolars = true, rotate = 0 } = {}) {
       .applyAxisAngle(facial, 0.12 * Math.cos(i * 0.7) + (i === 4 ? rotate : 0));
     const molar = i < 3 || i > 10;
     axes.push(flipMolars && molar ? axis.negate() : axis);
+    const along = tangent.clone().applyAxisAngle(new Vector3(0, 1, 0), 0.15 * Math.sin(i * 2.1) + (i === 4 ? rotate : 0));
+    along.addScaledVector(axes[i], -along.dot(axes[i])).normalize();
+    seats.push({ centre: points[i].clone(), along: i % 3 ? along : along.negate(), axis: axes[i].clone(), reach: molar ? 1.6 : 1 });
   }
-  return { points, axes };
+  return { points, seats };
 }
 
-// Real arch geometry from both prepared cases: facial centres in FDI order with
-// each tooth's transferred long axis (molars negated as the tube frames are).
-function caseArches(caseId) {
-  const manifest = JSON.parse(fs.readFileSync(new URL(`../public/appliance-preview/case${caseId}.appliance-frames.json`, import.meta.url), "utf8"));
-  const frames = new Map(manifest.teeth.map((t) => [t.fdi, t.frame]));
+// World matrices of all 28 appliances of both prepared cases, read from the
+// live viewer, and its rest anchors for the gauge.
+const POSES = JSON.parse(fs.readFileSync(new URL("./test-interarch-elastics.poses.json", import.meta.url), "utf8"));
+const familyOf = (fdi) => (fdi[1] <= "2" ? "standard" : fdi[1] === "3" ? "canine" : fdi[1] <= "5" ? "premolar" : "molar");
+function caseArches(caseId, edit = {}) {
   return ["upper", "lower"].map((arch) => {
     const [right, left] = arch === "upper" ? ["1", "2"] : ["4", "3"];
     const order = [7, 6, 5, 4, 3, 2, 1].map((d) => right + d).concat([1, 2, 3, 4, 5, 6, 7].map((d) => left + d));
+    const rest = order.map((fdi) => new Matrix4().fromArray(POSES["case" + caseId][fdi]));
     return {
       label: `case ${caseId} ${arch}`,
-      points: order.map((fdi) => new Vector3(...frames.get(fdi).facial_centre)),
-      axes: order.map((fdi) => {
-        const axis = new Vector3(...frames.get(fdi).long_axis).normalize();
-        return Number(fdi[1]) >= 6 ? axis.negate() : axis;
-      }),
+      teeth: order,
+      matrices: rest.map((m, i) => edit[order[i]] ? edit[order[i]](m.clone()) : m),
+      reference: archwireReferenceRadius(rest.map((m, i) =>
+        new Vector3(0, 0, familyOf(order[i]) === "molar" ? -6.8 : -4.8).applyMatrix4(m))),
     };
   });
 }
+const seatsOf = ({ teeth, matrices }, section) => matrices.map((m, i) => archwireSeat(familyOf(teeth[i]), m, section));
 
 function rings(geometry, stepsPlusOne) {
   const position = geometry.getAttribute("position");
@@ -85,7 +98,7 @@ function rings(geometry, stepsPlusOne) {
   return out;
 }
 
-const stepsFor = (anchors) => (anchors - 1) * Math.max(12, Math.ceil(40 / (anchors - 1)));
+const stepsFor = (seats) => (seats - 1) * ARCHWIRE_STEPS_PER_SPAN;
 
 test("catalogue offers six nominal sizes in both materials, .016 NiTi by default", () => {
   assert.deepEqual(ARCHWIRE_MATERIAL_ORDER, ["niti", "ss"]);
@@ -164,27 +177,68 @@ test("every size scales by one dimensional factor per arch", () => {
   close(archwireSection("016x022", reference).halfHeight, archwireSection("016", reference).radius, 1e-12, "shared scale");
 });
 
-test("default .016 round reproduces the approved D6B-4 tube exactly", () => {
-  const { points, axes } = syntheticArch();
+test("round wire: the approved tube and gauge, swept along the seated centreline", () => {
+  const { points, seats } = syntheticArch();
   const reference = archwireReferenceRadius(points);
-  const now = buildArchwireGeometry(points, axes, archwireSection("016", reference));
-  const approved = new TubeGeometry(
-    new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal"),
-    Math.max(40, points.length * 12), reference, 12, false);
+  const now = buildArchwireGeometry(seats, archwireSection("016", reference));
   assert.ok(now instanceof TubeGeometry);
-  assert.deepEqual(Array.from(now.getAttribute("position").array), Array.from(approved.getAttribute("position").array));
-  assert.deepEqual(Array.from(now.getIndex().array), Array.from(approved.getIndex().array));
-  // Ends and anchors are on the approved centreline.
-  const curve = new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal");
-  points.forEach((p, i) => close(curve.getPoint(i / (points.length - 1)).distanceTo(p), 0, 1e-9, `anchor ${i}`));
+  assert.equal(now.parameters.radius, reference, "approved D6B-4 gauge");
+  assert.equal(now.parameters.radialSegments, 12);
+  assert.ok(now.parameters.tubularSegments >= points.length * 12, "never coarser than the approved tube");
+  const position = now.getAttribute("position");
+  const line = archwireCurve(seats).getPoints(6000);
+  const v = new Vector3();
+  for (let i = 0; i < position.count; i += 7) {
+    v.fromBufferAttribute(position, i);
+    close(Math.min(...line.map((q) => q.distanceTo(v))), reference, reference * 0.03, `vertex ${i} on the tube`);
+  }
 });
 
-function checkRectangular(points, axes, size, label) {
-  const reference = archwireReferenceRadius(points);
-  const section = archwireSection(size, reference);
-  const geometry = buildArchwireGeometry(points, axes, section);
-  const steps = stepsFor(points.length);
-  const perSpan = steps / (points.length - 1);
+test("the centreline runs straight through every slot and bends only between them", () => {
+  const { seats } = syntheticArch({ rotate: 0.5 });
+  const curve = archwireCurve(seats);
+  const last = seats.length - 1;
+  seats.forEach((seat, i) => {
+    close(curve.getPoint(i / last).distanceTo(seat.centre), 0, 1e-9, `seat ${i} centre`);
+    for (const side of [-1, 1]) {
+      const span = side < 0 ? i - 1 : i;
+      if (span < 0 || span >= last) continue;
+      const share = side < 0 ? curve.seatedShares(span).end : curve.seatedShares(span).start;
+      close(share * curve.seatedShares(span).distance, seat.reach, 1e-9, `seat ${i} is held for its whole reach`);
+      for (const f of [0.25, 0.5, 1]) {
+        const offset = curve.getPoint((i + side * share * f) / last).sub(seat.centre);
+        close(offset.length(), seat.reach * f, 1e-9, `seat ${i} distance along the slot`);
+        close(Math.abs(offset.dot(seat.along)), seat.reach * f, 1e-9, `seat ${i} straight in its slot`);
+      }
+      // No kink where the bend begins.
+      const t = (i + side * share) / last;
+      const before = curve.getPoint(t).sub(curve.getPoint(t - 1e-6)).normalize();
+      const after = curve.getPoint(t + 1e-6).sub(curve.getPoint(t)).normalize();
+      assert.ok(before.angleTo(after) < 1e-3, `seat ${i} smooth at the slot's end`);
+    }
+  });
+  // Onward all the way, whichever sense each appliance frame has.
+  for (let k = 1; k <= 400; k++) {
+    const step = curve.getPoint(k / 400).sub(curve.getPoint((k - 1) / 400));
+    const i = Math.min(last - 1, Math.floor(((k - 0.5) / 400) * last));
+    assert.ok(step.dot(seats[i + 1].centre.clone().sub(seats[i].centre)) > 0, `step ${k} never doubles back`);
+  }
+});
+
+test("crowded teeth: neighbouring slots always leave the wire room to bend", () => {
+  const seat = (x, y) => ({ centre: new Vector3(x, 0, 0), along: new Vector3(Math.cos(y), 0, Math.sin(y)), axis: new Vector3(0, 1, 0), reach: 1 });
+  const curve = archwireCurve([seat(0, 0.2), seat(1.1, -0.4), seat(4, 0)]);
+  const { start, end } = curve.seatedShares(0);
+  close(start + end, 0.8, 1e-12, "shared out, never overlapping");
+  for (let k = 0; k <= 200; k++) assert.ok(curve.getPoint(k / 200).toArray().every(Number.isFinite));
+  // One tooth, or a missing neighbour, is not an error.
+  assert.deepEqual(archwireCurve([seat(2, 0)]).getPoint(0.4).toArray(), [2, 0, 0]);
+});
+
+function checkRectangular(seats, section, label) {
+  const geometry = buildArchwireGeometry(seats, section);
+  const steps = stepsFor(seats.length);
+  const perSpan = ARCHWIRE_STEPS_PER_SPAN;
   const position = geometry.getAttribute("position");
   const normal = geometry.getAttribute("normal");
   const index = geometry.getIndex();
@@ -193,15 +247,20 @@ function checkRectangular(points, axes, size, label) {
   for (const value of position.array) assert.ok(Number.isFinite(value), `${label} finite position`);
   for (const value of normal.array) assert.ok(Number.isFinite(value), `${label} finite normal`);
 
-  const curve = new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal");
+  const curve = archwireCurve(seats);
   // Float32 vertices at arch-scale coordinates: 0.1% of the section is far below anything visible.
   const tol = 1e-3 * section.halfHeight;
   const all = rings(geometry, steps + 1);
-  const aligned = axes.map((a) => a.clone().normalize());
+  const aligned = seats.map((seat) => seat.axis.clone().normalize());
   for (let i = 1; i < aligned.length; i++) if (aligned[i].dot(aligned[i - 1]) < 0) aligned[i].negate();
 
   all.forEach((ring, s) => {
-    const t = s / steps;
+    // Rings lie at each slot's centre and end, then evenly across the bend.
+    const span = Math.min(seats.length - 2, Math.floor(s / perSpan));
+    const local = s - span * perSpan;
+    const { start, end } = curve.seatedShares(span);
+    const share = local === 0 ? 0 : local === perSpan ? 1 : start + ((local - 1) / (perSpan - 2)) * (1 - start - end);
+    const t = (span + share) / (seats.length - 1);
     const tangent = curve.getTangent(t);
     close(ring.centre.distanceTo(curve.getPoint(t)), 0, tol, `${label} ring ${s} on centreline`);
     // True section: exact height and depth, perpendicular to the wire and to each other.
@@ -218,11 +277,11 @@ function checkRectangular(points, axes, size, label) {
       const turn = ring.height.clone().normalize().angleTo(all[s - 1].height.clone().normalize());
       assert.ok(turn < 0.25, `${label} ring ${s} roll step ${turn.toFixed(3)} rad`);
     }
-    // Anchors: section height lies along that slot's height axis.
-    if (s % perSpan === 0) {
-      const axis = aligned[s / perSpan].clone();
-      axis.addScaledVector(tangent, -axis.dot(tangent)).normalize();
-      close(ring.height.clone().normalize().dot(axis), 1, 1e-5, `${label} anchor ${s / perSpan} slot alignment`);
+    // From one end of a slot to the other, the section's height lies along
+    // that slot's height axis: its flat back stays parallel to the floor.
+    if (local <= 1 || local >= perSpan - 1) {
+      const slot = local <= 1 ? span : span + 1;
+      close(ring.height.clone().normalize().dot(aligned[slot]), 1, 1e-5, `${label} seat ${slot} slot alignment`);
     }
   });
 
@@ -242,21 +301,21 @@ function checkRectangular(points, axes, size, label) {
 }
 
 test("rectangular sections are true, outward and continuous on a synthetic arch", () => {
-  const { points, axes } = syntheticArch();
-  for (const size of RECT) checkRectangular(points, axes, size, `synthetic ${size}`);
+  const { points, seats } = syntheticArch();
+  for (const size of RECT) checkRectangular(seats, archwireSection(size, archwireReferenceRadius(points)), `synthetic ${size}`);
 });
 
 test("rectangular roll follows rotated and tilted teeth without flips", () => {
-  // A tooth rotated 30 degrees about its labiolingual axis and strong torque variation.
-  const { points, axes } = syntheticArch({ torque: 0.4, rotate: 0.52 });
-  checkRectangular(points, axes, "019x025", "rotated tooth");
+  // A tooth rotated 30 degrees and strong torque variation.
+  const hard = syntheticArch({ torque: 0.4, rotate: 0.52 });
+  checkRectangular(hard.seats, archwireSection("019x025", archwireReferenceRadius(hard.points)), "rotated tooth");
   // Opposite slot axis conventions (molar tubes) must not twist the wire a half turn.
   const plain = syntheticArch({ flipMolars: false });
   const flipped = syntheticArch({ flipMolars: true });
   const section = archwireSection("017x025", archwireReferenceRadius(plain.points));
-  const p = buildArchwireGeometry(plain.points, plain.axes, section).getAttribute("position").array;
-  const q = buildArchwireGeometry(flipped.points, flipped.axes, section).getAttribute("position").array;
-  const steps = stepsFor(plain.points.length);
+  const p = buildArchwireGeometry(plain.seats, section).getAttribute("position").array;
+  const q = buildArchwireGeometry(flipped.seats, section).getAttribute("position").array;
+  const steps = stepsFor(plain.seats.length);
   // Same surface up to the profile's half-turn symmetry: every vertex set matches as a set per ring.
   for (let s = 0; s <= steps; s++) {
     const ringP = []; const ringQ = [];
@@ -270,19 +329,214 @@ test("rectangular roll follows rotated and tilted teeth without flips", () => {
 
 test("both prepared cases sweep cleanly in every rectangular size", () => {
   for (const caseId of ["0", "1"]) {
-    for (const { label, points, axes } of caseArches(caseId)) {
-      for (const size of RECT) checkRectangular(points, axes, size, `${label} ${size}`);
+    for (const arch of caseArches(caseId)) {
+      for (const size of RECT) {
+        const section = archwireSection(size, arch.reference);
+        checkRectangular(seatsOf(arch, section), section, `${arch.label} ${size}`);
+      }
     }
   }
 });
 
+// ------------------------------------------------ BFP-1: seated in the frozen appliances
+const GLBS = {
+  standard: ["BracketMotion_Twin_Standard_D2R2"], canine: ["Canine_Right", "Canine_Left"], premolar: ["Premolar_Right", "Premolar_Left"],
+  molar: ["BracketMotion_D4B_Molar_Tube_Right", "BracketMotion_D4B_Molar_Tube_Left"],
+};
+// Points over the whole frozen surface around the slot or lumen, at most
+// `cell` local units apart (both hands of a family).
+function slotSurface(file, cell = 0.35) {
+  const buf = fs.readFileSync(new URL(`../public/appliances/${file}.glb`, import.meta.url));
+  const jsonLength = buf.readUInt32LE(12);
+  const json = JSON.parse(buf.subarray(20, 20 + jsonLength).toString("utf8"));
+  // The mesh in the file's scene frame, as the viewer places it.
+  const own = ({ matrix, translation = [0, 0, 0], rotation = [0, 0, 0, 1], scale = [1, 1, 1] }) => (matrix ? new Matrix4().fromArray(matrix)
+    : new Matrix4().compose(new Vector3(...translation), new Quaternion(...rotation), new Vector3(...scale)));
+  const find = (i, parent) => {
+    const node = json.nodes[i];
+    const world = parent.clone().multiply(own(node));
+    return node.mesh !== undefined ? { mesh: node.mesh, world } : (node.children ?? []).map((child) => find(child, world)).find(Boolean);
+  };
+  const { mesh, world } = json.scenes[json.scene ?? 0].nodes.map((i) => find(i, new Matrix4())).find(Boolean);
+  const view = (i) => {
+    const { bufferView, byteOffset = 0, componentType, count, type } = json.accessors[i];
+    const from = buf.byteOffset + 28 + jsonLength + (json.bufferViews[bufferView].byteOffset ?? 0) + byteOffset;
+    const Type = componentType === 5126 ? Float32Array : componentType === 5125 ? Uint32Array : Uint16Array;
+    const n = count * (type === "VEC3" ? 3 : 1);
+    return new Type(buf.buffer.slice(from, from + n * Type.BYTES_PER_ELEMENT));
+  };
+  const [{ attributes, indices }] = json.meshes[mesh].primitives;
+  const position = view(attributes.POSITION);
+  const index = view(indices);
+  const out = new Map(); // one point per small cell is enough
+  const [a, b, c, p] = [0, 1, 2, 3].map(() => new Vector3());
+  for (let f = 0; f < index.length; f += 3) {
+    a.fromArray(position, index[f] * 3); b.fromArray(position, index[f + 1] * 3); c.fromArray(position, index[f + 2] * 3);
+    for (const v of [a, b, c]) v.applyMatrix4(world);
+    if (Math.min(a.y, b.y, c.y) > 4.5 || Math.max(a.y, b.y, c.y) < -4.5 || Math.max(a.z, b.z, c.z) < -13) continue;
+    const n = Math.max(1, Math.ceil(Math.max(a.distanceTo(b), b.distanceTo(c), c.distanceTo(a)) / cell));
+    for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
+      p.copy(a).multiplyScalar((n - i - j) / n).addScaledVector(b, i / n).addScaledVector(c, j / n);
+      if (Math.abs(p.y) < 4.5 && p.z > -13 && p.z < -3) out.set([p.x, p.y, p.z].map((n) => Math.round(n * 5)).join(), p.clone());
+    }
+  }
+  return [...out.values()];
+}
+// Both hands together, in order along the slot.
+const SURFACES = Object.fromEntries(Object.entries(GLBS).map(([family, files]) =>
+  [family, files.flatMap((file) => slotSurface(file)).sort((a, b) => a.x - b.x)]));
+const firstFrom = (points, x) => {
+  let lo = 0, hi = points.length;
+  while (lo < hi) { const mid = (lo + hi) >> 1; if (points[mid].x < x) lo = mid + 1; else hi = mid; }
+  return lo;
+};
+
+// Deepest frozen metal inside the wire's section around seat i, in the
+// appliance's local units (0 when the wire is clear of it).
+function metalInWire(arch, section, curve, i) {
+  const last = arch.teeth.length - 1;
+  const matrix = arch.matrices[i];
+  const scale = new Vector3().setFromMatrixColumn(matrix, 0).length();
+  const toLocal = matrix.clone().invert();
+  const line = [];
+  for (let k = -40; k <= 40; k++) {
+    const u = i + (k / 40) * 0.75;
+    if (u >= 0 && u <= last) line.push(curve.getPoint(u / last).applyMatrix4(toLocal));
+  }
+  const [hh, hd] = (section.kind === "round" ? [section.radius, section.radius] : [section.halfHeight, section.halfDepth]).map((n) => n / scale);
+  const reach = Math.hypot(hh, hd);
+  const surface = SURFACES[familyOf(arch.teeth[i])];
+  let worst = 0;
+  const ab = new Vector3(), o = new Vector3(), h = new Vector3(), d = new Vector3();
+  for (let k = 1; k < line.length; k++) {
+    const a = line[k - 1], b = line[k];
+    ab.subVectors(b, a);
+    const length = ab.length();
+    if (length < 1e-9) continue;
+    ab.divideScalar(length);
+    h.set(0, 1, 0).addScaledVector(ab, -ab.y).normalize();
+    d.crossVectors(ab, h);
+    const lo = Math.min(a.x, b.x) - reach, hi = Math.max(a.x, b.x) + reach;
+    for (let j = firstFrom(surface, lo); j < surface.length && surface[j].x <= hi; j++) {
+      const p = surface[j];
+      o.subVectors(p, a);
+      const s = o.dot(ab);
+      if (s < 0 || s > length) continue;
+      o.addScaledVector(ab, -s);
+      const depth = section.kind === "round" ? hh - o.length() : Math.min(hh - Math.abs(o.dot(h)), hd - Math.abs(o.dot(d)));
+      if (depth > worst) worst = depth;
+    }
+  }
+  return worst;
+}
+
+test("BFP-1: the slot constants are the frozen appliances' own floor and lumen", () => {
+  for (const [family, slot] of Object.entries(ARCHWIRE_SLOTS)) {
+    const inside = SURFACES[family].filter((p) => Math.abs(p.x) <= slot.reach);
+    if (slot.kind === "floor") {
+      // Metal lies at the floor all along the reach, and none stands in the channel facial to it.
+      for (let x = -Math.floor(slot.reach); x <= slot.reach; x++) {
+        assert.ok(inside.some((p) => Math.abs(p.x - x) < 0.6 && Math.abs(p.y) < 1 && Math.abs(p.z - slot.z) < 0.01), `${family}: floor at x ${x}`);
+      }
+      assert.ok(!inside.some((p) => Math.abs(p.y) < 2.25 && p.z < slot.z - 0.01), `${family}: open channel`);
+    } else {
+      assert.ok(!inside.some((p) => Math.abs(p.y) < 2.7 && Math.abs(p.z - slot.z) < 2.2), `${family}: open lumen`);
+      for (const side of [-1, 1]) for (const axis of ["y", "z"]) {
+        const centre = axis === "y" ? 0 : slot.z;
+        const other = axis === "y" ? "z" : "y";
+        const wall = Math.min(...inside.filter((p) => Math.abs(p.x) < 5 && Math.abs(p[other] - (other === "y" ? 0 : slot.z)) < 0.5 && side * (p[axis] - centre) > 0).map((p) => side * (p[axis] - centre)));
+        close(wall, axis === "y" ? 2.8 : 3.16, 0.05, `${family}: lumen centred in ${axis}`);
+      }
+    }
+  }
+});
+
+test("BFP-1: the whole section lies on the slot floor, or centred in the tube, at every size", () => {
+  for (const [family, slot] of Object.entries(ARCHWIRE_SLOTS)) {
+    const matrix = new Matrix4().compose(new Vector3(3, -2, 1), new Quaternion().setFromAxisAngle(new Vector3(0.3, 1, 0.4).normalize(), 0.7), new Vector3(0.1, 0.1, 0.1));
+    for (const size of ARCHWIRE_SIZE_ORDER) {
+      const section = archwireSection(size, 0.09);
+      const seat = archwireSeat(family, matrix, section);
+      const local = seat.centre.clone().applyMatrix4(matrix.clone().invert());
+      const halfDepth = (section.kind === "round" ? section.radius : section.halfDepth) / 0.1;
+      close(local.x, 0, 1e-9, family); close(local.y, 0, 1e-9, family);
+      if (slot.kind === "lumen") close(local.z, slot.z, 1e-9, `${family} ${size} centred`);
+      else close(local.z + halfDepth, slot.z - ARCHWIRE_SEAT_GAP, 1e-9, `${family} ${size}: the wire's back is at the floor`);
+      close(seat.reach, slot.reach * 0.1, 1e-9, "reach in world units");
+      close(seat.along.length(), 1, 1e-12, "unit direction");
+    }
+  }
+});
+
+test("BFP-1: no wire of any size cuts any bracket or tube, in either case", () => {
+  for (const caseId of ["0", "1"]) for (const arch of caseArches(caseId)) for (const size of ARCHWIRE_SIZE_ORDER) {
+    const section = archwireSection(size, arch.reference);
+    const curve = archwireCurve(seatsOf(arch, section));
+    arch.teeth.forEach((fdi, i) => {
+      const depth = metalInWire(arch, section, curve, i);
+      assert.ok(depth <= 0.02, `${arch.label} ${size} at ${fdi}: metal ${depth.toFixed(2)} local units inside the wire`);
+    });
+  }
+});
+
+test("BFP-1: the same check catches the single-point path it replaced", () => {
+  // A smooth curve through one point per slot floor: the D6E centreline.
+  for (const caseId of ["0", "1"]) {
+    let cut = 0;
+    for (const arch of caseArches(caseId)) {
+      const section = archwireSection("016", arch.reference);
+      const curve = new CatmullRomCurve3(arch.matrices.map((m, i) =>
+        new Vector3(0, 0, familyOf(arch.teeth[i]) === "molar" ? -6.8 : -4.8).applyMatrix4(m)), false, "centripetal");
+      cut += arch.teeth.filter((_, i) => metalInWire(arch, section, curve, i) > 0.2).length;
+    }
+    assert.ok(cut >= 20, `case ${caseId}: the old path cut ${cut} appliances`);
+  }
+});
+
+test("BFP-1: the wire stays seated when teeth are moved, rotated and tipped", () => {
+  const edit = (axis, angle, shift) => (m) => {
+    const at = new Vector3().setFromMatrixPosition(m);
+    return new Matrix4().makeTranslation(...at.clone().add(new Vector3(...shift)).toArray())
+      .multiply(new Matrix4().makeRotationAxis(new Vector3(...axis).normalize(), angle))
+      .multiply(new Matrix4().makeTranslation(...at.negate().toArray())).multiply(m);
+  };
+  const edits = { 12: edit([0, 1, 0], 0.3, [0, 0.8, 0]), 24: edit([0, 0, 1], 0.25, [0, -0.6, 0.4]), 33: edit([1, 0, 0], 0.3, [0.3, 0.5, 0]), 46: edit([0, 1, 0], -0.15, [0, 0.4, 0]) };
+  for (const arch of caseArches("1", edits)) for (const size of ["016", "019x025"]) {
+    const section = archwireSection(size, arch.reference);
+    const curve = archwireCurve(seatsOf(arch, section));
+    arch.teeth.forEach((fdi, i) => assert.ok(metalInWire(arch, section, curve, i) <= 0.02, `edited ${arch.label} ${size} at ${fdi}`));
+  }
+});
+
+test("BFP-1: what others route around is the wire's real section, not a circle around it", () => {
+  const { points, seats } = syntheticArch();
+  const reference = archwireReferenceRadius(points);
+  const round = archwireSection("016", reference);
+  assert.equal(archwireObstacle(seats, round).radius, round.radius);
+  const line = archwireCurve(seats).getPoints(3000);
+  for (const size of RECT) {
+    const section = archwireSection(size, reference);
+    const { points: solid, radius } = archwireObstacle(seats, section);
+    assert.equal(radius, 0);
+    let least = Infinity, most = 0;
+    const v = new Vector3();
+    for (let i = 0; i < solid.length; i += 3 * 7) {
+      v.fromArray(solid, i);
+      const d = Math.min(...line.map((q) => q.distanceTo(v)));
+      least = Math.min(least, d); most = Math.max(most, d);
+    }
+    close(least, section.halfHeight, section.halfHeight * 0.06, `${size} thin side`);
+    assert.ok(most <= Math.hypot(section.halfHeight, section.halfDepth), `${size} corners`);
+  }
+});
+
 test("terminal ends are closed by flat caps at the end anchors", () => {
-  const { points, axes } = syntheticArch();
+  const { points, seats } = syntheticArch();
   const section = archwireSection("019x025", archwireReferenceRadius(points));
-  const geometry = buildArchwireGeometry(points, axes, section);
+  const geometry = buildArchwireGeometry(seats, section);
   const position = geometry.getAttribute("position");
   const normal = geometry.getAttribute("normal");
-  const curve = new CatmullRomCurve3(points.map((p) => p.clone()), false, "centripetal");
+  const curve = archwireCurve(seats);
   const capStart = (stepsFor(points.length) + 1) * RING;
   for (const [cap, anchor, t, sign] of [[capStart, points[0], 0, -1], [capStart + RING + 1, points.at(-1), 1, 1]]) {
     close(new Vector3().fromBufferAttribute(position, cap).distanceTo(anchor), 0, 1e-5, "cap centre on end anchor");
@@ -296,33 +550,35 @@ test("terminal ends are closed by flat caps at the end anchors", () => {
   }
 });
 
-test("geometry key: size, anchors and slot roll invalidate; material never does", () => {
-  const { points, axes } = syntheticArch();
+test("geometry key: size, seats and slot roll invalidate; material never does", () => {
+  const { points, seats } = syntheticArch();
   const reference = archwireReferenceRadius(points);
   const round = archwireSection("016", reference);
   const rect = archwireSection("019x025", reference);
-  const rolled = axes.map((a, i) => (i === 5 ? a.clone().applyAxisAngle(new Vector3(1, 0, 0), 0.2) : a.clone()));
-  const moved = points.map((p, i) => (i === 5 ? p.clone().add(new Vector3(0.01, 0, 0)) : p.clone()));
-  assert.equal(archwireGeometryKey(round, points, axes), archwireGeometryKey(round, points, rolled), "round ignores roll");
-  assert.notEqual(archwireGeometryKey(rect, points, axes), archwireGeometryKey(rect, points, rolled), "rectangular roll invalidates");
-  assert.notEqual(archwireGeometryKey(round, points, axes), archwireGeometryKey(round, moved, axes), "anchor move invalidates");
-  assert.notEqual(archwireGeometryKey(round, points, axes), archwireGeometryKey(archwireSection("018", reference), points, axes), "size invalidates");
+  const change = (edit) => seats.map((seat, i) => (i === 5 ? { ...seat, ...edit(seat) } : seat));
+  const rolled = change((seat) => ({ axis: seat.axis.clone().applyAxisAngle(seat.along, 0.2) }));
+  const moved = change((seat) => ({ centre: seat.centre.clone().add(new Vector3(0.01, 0, 0)) }));
+  const turned = change((seat) => ({ along: seat.along.clone().applyAxisAngle(seat.axis, 0.2) }));
+  assert.equal(archwireGeometryKey(round, seats), archwireGeometryKey(round, rolled), "round ignores roll");
+  assert.notEqual(archwireGeometryKey(rect, seats), archwireGeometryKey(rect, rolled), "rectangular roll invalidates");
+  assert.notEqual(archwireGeometryKey(round, seats), archwireGeometryKey(round, moved), "seat move invalidates");
+  assert.notEqual(archwireGeometryKey(round, seats), archwireGeometryKey(round, turned), "a turned slot invalidates, though its centre stays");
+  assert.notEqual(archwireGeometryKey(round, seats), archwireGeometryKey(archwireSection("018", reference), seats), "size invalidates");
   for (const a of RECT) for (const b of RECT) if (a !== b) {
-    assert.notEqual(archwireGeometryKey(archwireSection(a, reference), points, axes),
-      archwireGeometryKey(archwireSection(b, reference), points, axes), `${a} vs ${b}`);
+    assert.notEqual(archwireGeometryKey(archwireSection(a, reference), seats), archwireGeometryKey(archwireSection(b, reference), seats), `${a} vs ${b}`);
   }
   // The key is computed from geometry inputs alone: the same inputs give the same key.
-  assert.equal(archwireGeometryKey(rect, points.map((p) => p.clone()), axes.map((a) => a.clone())),
-    archwireGeometryKey(rect, points, axes));
+  assert.equal(archwireGeometryKey(rect, seats.map((s) => ({ ...s, centre: s.centre.clone(), along: s.along.clone(), axis: s.axis.clone() }))),
+    archwireGeometryKey(rect, seats));
 });
 
 test("repeated size changes build independent geometries that dispose cleanly", () => {
-  const { points, axes } = syntheticArch();
+  const { points, seats } = syntheticArch();
   const reference = archwireReferenceRadius(points);
   let disposed = 0;
   for (let cycle = 0; cycle < 4; cycle++) {
     for (const size of [...ROUND, ...RECT]) {
-      const geometry = buildArchwireGeometry(points, axes, archwireSection(size, reference));
+      const geometry = buildArchwireGeometry(seats, archwireSection(size, reference));
       geometry.addEventListener("dispose", () => { disposed += 1; });
       geometry.dispose();
     }
