@@ -420,6 +420,9 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
         if (s < 0 || s > length) continue;
         const r = points[i + 3];
         const at = Math.floor(s / step);
+        // Nothing this low can raise the floor, even under the thickest part.
+        const top = points[i + 1] + hookT + gap + r;
+        if (top <= raw[at] && (at === STATIONS || top <= raw[at + 1])) continue;
         const centre = offset[at] + (offset[at + 1] - offset[at]) * (s / step - at);
         const off = Math.abs(points[i + 2] - centre) / (wideAt(s) + gap + r);
         if (off >= 1) continue;
@@ -592,8 +595,10 @@ function closest(
         if (db > reach || db < -reach || ds > reach || ds < -reach) continue;
         // An obstacle ball grows the section by its radius on every side.
         const dv = Math.abs(loop[at][2] - v) * ((t + r) / (section[at * 2 + 1] + r));
-        if (dv > reach) continue;
-        const distance = (Math.hypot(ds, db) ** p + dv ** p) ** (1 / p) - t - r;
+        const beside = Math.sqrt(ds * ds + db * db);
+        // The soft-edged distance is never less than either part of it.
+        if (dv >= reach || beside >= reach) continue;
+        const distance = (beside ** p + dv ** p) ** (1 / p) - t - r;
         if (distance < best) best = distance;
       }
     }
