@@ -1880,6 +1880,9 @@ function ApplianceIllustration({
             if (shape) obstacles.push({ points: shape.array, matrix: placed });
           }
         }
+        // The pad on show on this side; its shape follows from the poses above.
+        const pad = opening && setup.raisers[side === "right" ? 46 : 36].geometry.getAttribute("position");
+        if (pad) obstacles.push({ points: pad.array, matrix: opening });
         const hook = (item: PlacedAppliance, family: ElasticHook["family"]): ElasticHook =>
           ({ family, mirrored: item.mirrored, matrix: world(item) });
         const result = planInterarchElastic(hook(canine, "canine"), hook(molar, "molar"), obstacles);

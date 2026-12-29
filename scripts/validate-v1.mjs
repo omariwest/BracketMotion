@@ -429,6 +429,8 @@ for (const [source, required] of [
   [genericViewer, "const base = tooth.userData.bmBase as StoredTransform | undefined;"],
   [genericViewer, "for (const part of [jaw, lowerTissue, setup.lower]) {"],
   [genericViewer, "setup.raisers[fdi].visible = Boolean(opening && molar?.tooth.visible);"],
+  [genericViewer, "part.updateMatrixWorld(true);"],
+  [genericViewer, "if (pad) obstacles.push({ points: pad.array, matrix: opening });"],
   [genericViewer, "const locked = readOnly || biteOpen;"],
   [genericViewer, "<BiteSettings value={bite} onChange={onBiteChange}"],
   [app, 'import type { Bite } from "./biteRaisers";'],

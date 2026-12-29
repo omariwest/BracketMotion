@@ -489,7 +489,7 @@ test("BFP-1: a steel tie blocks along its whole strand, not only at its vertices
   }
   // The viewer samples each tie's current shape once, and again when it is rebuilt.
   const viewer = read("../src/ClinicalViewer.tsx").replace(/\r\n/g, "\n");
-  assert.match(viewer, /item\.tie\.surface \?\?= surfacePoints\(attributes\.position\.array, index \? index\.array : null, 0\.5\);\n\s+list\.push\(\{ points: item\.tie\.surface, matrix: item\.model\.matrix \}\);/);
+  assert.match(viewer, /item\.tie\.surface \?\?= surfacePoints\(attributes\.position\.array, index \? index\.array : null, 0\.5\);\n\s+list\.push\(\{ points: item\.tie\.surface, matrix: world\(item\) \}\);/);
   assert.match(viewer, /tie\.key = geometryKey;\n\s+tie\.surface = null;/);
   assert.match(viewer, /tie\.key = "";\n\s+tie\.surface = null;/);
 });
@@ -631,7 +631,9 @@ test("viewer wiring: off by default, never picked, rebuilt only on change, dispo
   assert.match(viewer, /elastics = NO_INTERARCH_ELASTICS/);
   assert.match(app, /useState<InterarchElasticAssignments>\(\{\}\)/);
   assert.match(viewer, /mesh\.name = "BM_InterarchElastic_" \+ side;\n  mesh\.visible = false;\n  mesh\.matrixAutoUpdate = false;\n  mesh\.raycast = \(\) => \{\};/);
-  assert.match(viewer, /build\.key === layout &&\n\s+nearby\.every\(\(item, i\) => build\.poses\[i\]\.equals\(item\.model\.matrix\)\)\) return build\.fit;/);
+  assert.match(viewer, /build\.key === layout &&\n\s+nearby\.every\(\(item, i\) => build\.poses\[i\]\.equals\(world\(item\)\)\)\) return build\.fit;/);
+  // The appliance's own matrix, turned with the lower arch in the V1-01 preview only.
+  assert.match(viewer, /const world = \(item: PlacedAppliance\) =>\n\s+opening && item\.arch === "lower" \? opening\.clone\(\)\.multiply\(item\.model\.matrix\) : item\.model\.matrix;/);
   assert.match(viewer, /mesh\.geometry\.dispose\(\);\n\s+mesh\.geometry = result\.ok \? buildInterarchElasticGeometry\(result\.plan\) : new BufferGeometry\(\);/);
   assert.match(viewer, /setup\.elastics\[side\]\.visible = brackets && state === "fits";/);
   for (const line of ["setup.elastics.right.geometry.dispose();", "setup.elastics.left.geometry.dispose();", "setup.elasticMaterial.dispose();"]) assert.ok(viewer.includes(line), line);
