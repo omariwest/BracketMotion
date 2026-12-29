@@ -15,7 +15,7 @@ Use the latest `BracketMotion-Current-State.md` on `main` for the execution mand
 
 ## Product audience
 
-Prioritize busy conventional fixed-bracket clinics in Africa and Asia. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Future assistant experiments and the V2 loop backlog are outside the Bug Fix Plan.
+Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. The shared Supabase project serves two live products. Preserve DentAIstudy when planning any BracketMotion backend changes. Backend changes, future assistant experiments and the V2 loop backlog are outside the Bug Fix Plan.
 
 ## Working method
 

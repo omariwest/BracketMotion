@@ -292,6 +292,8 @@ On 27 December Ammar accepted the R2 visual trade-offs for stationary preview us
 
 ## 23. 29 December 2026 — Conventional braces first
 
-Ammar clarified the launch audience after approving D6K. Busy orthodontists using conventional fixed brackets in Africa and Asia are the first customers. The comparison is their normal chairside explanation with photos, a sketch or a sample model. The core experience should remain free and independent of a scanner or custom appliance order. Manufacturer software supplies design references. Estimates of market size and low competition remain hypotheses.
+Ammar clarified the launch audience after approving D6K. Recruit busy orthodontists using conventional fixed brackets worldwide, especially those underserved by digital planning platforms. The earlier Africa and Asia examples illustrate the need. Access is worldwide, including markets where commercial systems are common. The comparison is their normal chairside explanation with photos, a sketch or a sample model. The core experience should remain free and independent of a scanner or custom appliance order. Manufacturer software supplies design references. Estimates of market size and low competition remain hypotheses.
 
 Keep the existing BFP sequence. Compare neutral viewer backgrounds in BFP-3, then simplify the wider site. Explore a clinician-controlled assistant in the viewer separately from treatment drafts. Vertical, teardrop and L-loops belong in the [V2 backlog](BracketMotion-Current-State.md#v2-backlog).
+
+**Beta infrastructure.** Keep the shared Supabase project and authentication. Reuse the existing Gemini integration for a future in-view assistant. Preserve DentAIstudy as a working product during any later BracketMotion branding changes. A clinician can preview, accept or decline a proposed illustration. No autonomous treatment actions.
