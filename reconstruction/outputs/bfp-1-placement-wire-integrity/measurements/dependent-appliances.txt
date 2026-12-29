@@ -1,0 +1,83 @@
+Before = D6K (035b039). After = BFP-1. Uncalibrated model units: depth inside the named part; 'clear' = at least 0.1 away,
+'gap' = closer than 0.1 without touching. Contacts of 0.004 or less are not listed. Chains are measured one way (their points in the other part).
+
+Springs, ligatures (one run per setup)
+  case0-coil_13_12: 
+     coil:upper in crown 13: 0.03 -> clear
+  case0-coil_31_32: 
+     coil:lower in crown 21: 0.64 -> 0.61
+  case0-coil_43_44: 
+     coil:lower in crown 44: 0.98 -> 1.46
+  case0-coil_44_45: 
+     coil:lower in crown 14: 0.99 -> 0.73
+  case0-steel: 
+     tie:21 in crown 21: 0.00 -> 0.00
+     tie:31 in crown 11: 0.49 -> 0.49
+     tie:31 in crown 21: 0.91 -> 0.91
+     tie:41 in crown 11: 0.80 -> 0.80
+     tie:42 in crown 12: 0.76 -> 0.76
+     tie:43 in crown 44: 0.26 -> 0.24
+     tie:44 in crown 14: 0.36 -> 0.36
+     tie:45 in crown 15: 0.88 -> 0.91
+  case0-ties: 
+     tie:31 in crown 11: 0.61 -> 0.61
+     tie:31 in crown 21: 0.98 -> 0.98
+     tie:32 in crown 21: 0.10 -> 0.10
+     tie:41 in crown 11: 0.86 -> 0.86
+     tie:42 in crown 12: 0.92 -> 0.92
+     tie:43 in crown 44: 0.50 -> 0.51
+     tie:44 in crown 14: 0.55 -> 0.55
+     tie:45 in crown 15: 1.00 -> 1.00
+  case1-coil_11_12: no contact, before or after
+  case1-coil_21_22: 
+     coil:upper in crown 21: 0.01 -> clear
+  case1-coil_22_23: 
+     coil:upper in crown 23: 0.02 -> clear
+  case1-coil_43_44: no contact, before or after
+  case1-steel: no contact, before or after
+  case1-ties: no contact, before or after
+
+Chains and combined setups
+  case0-chains-wire_ss__019x_025: 
+     chain:lower in crown 11: 0.83 -> 0.83
+     chain:lower in crown 12: 0.88 -> 0.88
+     chain:lower in crown 14: 0.59 -> 0.48
+     chain:lower in crown 15: 0.94 -> 0.99
+     chain:lower in crown 21: 0.95 -> 0.95
+     chain:lower in crown 44: 0.44 -> 0.56
+  case0-chains: 
+     chain:lower in crown 11: 0.83 -> 0.83
+     chain:lower in crown 12: 0.88 -> 0.88
+     chain:lower in crown 14: 0.63 -> 0.48
+     chain:lower in crown 15: 0.95 -> 0.95
+     chain:lower in crown 21: 0.95 -> 0.95
+     chain:lower in crown 44: 0.44 -> 0.66
+  case0-steelcoil_13_12: 
+     coil:upper in crown 13: 0.03 -> clear
+  case0-ties-coil_43_44: 
+     coil:lower in crown 44: 1.01 -> 1.40
+  case1-chains-wire_ss__019x_025: 
+     chain:upper in wire upper: 0.01 -> touching, under 0.005
+  case1-chains: no contact, before or after
+  case1-steelcoil_21_22: 
+     coil:upper in crown 21: 0.01 -> clear
+  case1-steelcoil_22_23: 
+     coil:upper in crown 23: 0.02 -> clear
+  case1-ties-coil_11_12: 
+     coil:upper in crown 11: 0.01 -> clear
+
+Case 0 spring 43-42
+  case0-coil_43_42: 
+     coil:lower in crown 12: 0.06 -> 0.42
+
+Power-chain bridges after BFP-1: closest gap to the wire along each bridge, model units (chain-clear.mjs; pair gap@station)
+case 0 016 upper 15-14 0.017@33  14-13 0.052@33  13-12 0.011@10  12-11 0.009@33  11-21 0.012@33  21-22 0.009@10  22-23 0.013@11  23-24 0.023@10  24-25 0.009@33
+case 0 016 lower 45-44 0.020@33  44-43 0.094@10  43-42 0.009@11  42-41 0.013@12  41-31 0.012@29  31-32 0.034@33  32-33 0.013@10  33-34 0.007@10  34-35 0.026@10
+case 0 019x025 upper 15-14 0.019@33  14-13 0.055@33  13-12 0.014@10  12-11 0.014@33  11-21 0.015@31  21-22 0.012@10  22-23 0.015@10  23-24 0.025@10  24-25 0.012@33
+case 0 019x025 lower 45-44 0.022@10  44-43 0.095@10  43-42 0.014@11  42-41 0.015@10  41-31 0.017@33  31-32 0.040@33  32-33 0.015@10  33-34 0.008@10  34-35 0.029@10
+case 1 016 upper 15-14 0.011@10  14-13 0.011@33  13-12 0.010@12  12-11 0.016@10  11-21 0.016@33  21-22 0.012@32  22-23 0.025@33  23-24 0.023@33  24-25 0.012@10
+case 1 016 lower 45-44 0.010@32  44-43 0.037@10  43-42 0.023@33  42-41 0.013@32  41-31 0.007@23  31-32 0.010@31  32-33 0.009@10  33-34 0.008@12  34-35 0.023@33
+case 1 019x025 upper 15-14 0.013@10  14-13 0.014@33  13-12 0.012@10  12-11 0.018@10  11-21 0.018@33  21-22 0.015@33  22-23 0.028@33  23-24 0.026@33  24-25 0.015@12
+case 1 019x025 lower 45-44 0.013@29  44-43 0.040@10  43-42 0.025@33  42-41 0.016@33  41-31 0.011@32  31-32 0.013@33  32-33 0.013@10  33-34 0.010@11  34-35 0.025@33
+
+Elastics are measured in the running viewer: verification/elastic-clearances.txt

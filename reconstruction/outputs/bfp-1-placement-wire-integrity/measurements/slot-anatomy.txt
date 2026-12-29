@@ -1,0 +1,110 @@
+Frozen slots and tubes, measured on the GLBs in their own frame (local units).
+== standard: bounds [[-12.25, -13.2, -11.5], [12.25, 13.2, 4.19]] watertight False
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   floor z  y=-2   0.05  -0.22  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -0.22   0.05
+   floor z  y=+0   0.03  -0.25  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -0.25   0.03
+   floor z  y=+2   0.05  -0.22  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -0.22   0.05
+   +wall y  z=   -9   2.80   2.80   2.80   2.80   6.00   6.00   6.00   7.10   6.00   6.00   6.00   2.80   2.80   2.80   2.80
+   -wall y  z=   -9  -2.80  -2.80  -2.80  -2.80  -6.00  -6.00  -6.00  -7.10  -6.00  -6.00  -6.00  -2.80  -2.80  -2.80  -2.80
+   +wall y  z= -7.5   2.80   2.80   2.80   2.80   3.80   3.80   3.80   6.00   3.80   3.80   3.80   2.80   2.80   2.80   2.80
+   -wall y  z= -7.5  -2.80  -2.80  -2.80  -2.80  -3.80  -3.80  -3.80  -6.00  -3.80  -3.80  -3.80  -2.80  -2.80  -2.80  -2.80
+   +wall y  z=   -6   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80
+   -wall y  z=   -6  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80
+   +wall y  z=   -5   open   open   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   open   open
+   -wall y  z=   -5   open   open  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80  -2.80   open   open
+   facial rim z  y=+4 -11.41 -11.41 -11.41 -11.41  -8.60  -8.60  -8.60  -6.20  -8.60  -8.60  -8.60 -11.41 -11.41 -11.41 -11.41
+== canineR: bounds [[-11.72, -13.4, -10.22], [11.72, 18.9, 4.12]] watertight False
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   floor z  y=-2   open   2.03   1.81  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.74   1.96   open
+   floor z  y=+0   open   1.91   1.69  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.69   1.91   open
+   floor z  y=+2   open   1.81   1.59  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.67   1.89   open
+   +wall y  z=   -9   open   open   2.64   2.45   2.52   2.59   2.84   open   open   2.87   2.94   3.01   3.11  17.18   open
+   -wall y  z=   -9   open   open  -3.12  -3.01  -2.94  -2.87   open   open  -2.86  -2.59  -2.52  -2.45  -2.67   open   open
+   +wall y  z= -7.5   open   open   2.41   2.34   2.41   2.48   2.66   open   open   2.76   2.83   2.90   2.98   9.82   open
+   -wall y  z= -7.5   open  -9.82  -2.98  -2.90  -2.83  -2.76   open   open  -2.67  -2.48  -2.41  -2.34  -2.43   open   open
+   +wall y  z=   -6   open   open   open   2.34   2.41   2.48   3.29   open   open   2.76   2.83   2.90   3.06   open   open
+   -wall y  z=   -6   open   open  -3.07  -2.90  -2.83  -2.76   open   open  -3.29  -2.48  -2.41  -2.34   open   open   open
+   +wall y  z=   -5   open   open   open   2.34   2.41   2.48   6.02   open   open   2.76   2.83   2.90   3.15   open   open
+   -wall y  z=   -5   open   open  -3.18  -2.90  -2.83  -2.76   open   open  -6.02  -2.48  -2.41  -2.34   open   open   open
+   facial rim z  y=+4   open   1.74  -9.12  -9.31  -9.31  -9.31  -9.28  -4.80  -4.80  -9.31  -9.31  -9.31  -9.31   1.90   open
+== canineL: bounds [[-11.72, -13.4, -10.22], [11.72, 18.9, 4.12]] watertight False
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   floor z  y=-2   open   1.96   1.74  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.81   2.03   open
+   floor z  y=+0   open   1.91   1.69  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.69   1.91   open
+   floor z  y=+2   open   1.89   1.67  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80  -4.80   1.59   1.81   open
+   +wall y  z=   -9   open  17.18   3.11   3.01   2.94   2.87   open   open   2.84   2.59   2.52   2.45   2.64   open   open
+   -wall y  z=   -9   open   open  -2.67  -2.45  -2.52  -2.59  -2.86   open   open  -2.87  -2.94  -3.01  -3.12   open   open
+   +wall y  z= -7.5   open   9.82   2.98   2.90   2.83   2.76   open   open   2.66   2.48   2.41   2.34   2.41   open   open
+   -wall y  z= -7.5   open   open  -2.43  -2.34  -2.41  -2.48  -2.67   open   open  -2.76  -2.83  -2.90  -2.98  -9.82   open
+   +wall y  z=   -6   open   open   3.06   2.90   2.83   2.76   open   open   3.29   2.48   2.41   2.34   open   open   open
+   -wall y  z=   -6   open   open   open  -2.34  -2.41  -2.48  -3.29   open   open  -2.76  -2.83  -2.90  -3.07   open   open
+   +wall y  z=   -5   open   open   3.15   2.90   2.83   2.76   open   open   6.02   2.48   2.41   2.34   open   open   open
+   -wall y  z=   -5   open   open   open  -2.34  -2.41  -2.48  -6.02   open   open  -2.76  -2.83  -2.90  -3.18   open   open
+   facial rim z  y=+4   open   1.90  -9.31  -9.31  -9.31  -9.31  -4.80  -4.80  -9.28  -9.31  -9.31  -9.31  -9.12   1.74   open
+== premolarR: bounds [[-11.15, -12.01, -11.04], [11.15, 18.38, 4.68]] watertight False
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   floor z  y=-2   open   2.67   2.04  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.09   2.73   open
+   floor z  y=+0   open   2.66   2.03  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.03   2.66   open
+   floor z  y=+2   open   2.75   2.11  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.06   2.69   open
+   +wall y  z=   -9   open   2.55   2.55   2.55   5.46   5.46   5.46   5.46   5.46   5.46   5.46   2.55   2.55   2.55   open
+   -wall y  z=   -9   open  -2.55  -2.55  -2.55  -5.46  -5.46  -5.46  -5.46  -5.46  -5.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z= -7.5   open   2.55   2.55   2.55   5.46   3.46   3.46   3.46   3.46   3.46   5.46   2.55   2.55   2.55   open
+   -wall y  z= -7.5   open  -2.55  -2.55  -2.55  -5.46  -3.46  -3.46  -3.46  -3.46  -3.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z=   -6   open   2.55   2.55   2.55   5.46   3.46   3.46   3.46   3.46   3.46   5.46   2.55   2.55   2.55   open
+   -wall y  z=   -6   open  -2.55  -2.55  -2.55  -5.46  -3.46  -3.46  -3.46  -3.46  -3.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z=   -5   open   open   open   2.55   2.55   2.55   2.55   2.55   2.55   2.55   2.55   2.55   open   open   open
+   -wall y  z=   -5   open   open   open  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55   open   open   open
+   facial rim z  y=+4   open -10.91 -10.92 -10.92  -5.95  -8.26  -8.26  -8.26  -8.26  -8.26  -5.95 -10.91 -10.91 -10.91   open
+== premolarL: bounds [[-11.15, -12.01, -11.04], [11.15, 18.38, 4.68]] watertight False
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   floor z  y=-2   open   2.73   2.09  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.04   2.67   open
+   floor z  y=+0   open   2.66   2.03  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.03   2.66   open
+   floor z  y=+2   open   2.69   2.06  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61  -4.61   2.11   2.75   open
+   +wall y  z=   -9   open   2.55   2.55   2.55   5.46   5.46   5.46   5.46   5.46   5.46   5.46   2.55   2.55   2.55   open
+   -wall y  z=   -9   open  -2.55  -2.55  -2.55  -5.46  -5.46  -5.46  -5.46  -5.46  -5.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z= -7.5   open   2.55   2.55   2.55   5.46   3.46   3.46   3.46   3.46   3.46   5.46   2.55   2.55   2.55   open
+   -wall y  z= -7.5   open  -2.55  -2.55  -2.55  -5.46  -3.46  -3.46  -3.46  -3.46  -3.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z=   -6   open   2.55   2.55   2.55   5.46   3.46   3.46   3.46   3.46   3.46   5.46   2.55   2.55   2.55   open
+   -wall y  z=   -6   open  -2.55  -2.55  -2.55  -5.46  -3.46  -3.46  -3.46  -3.46  -3.46  -5.46  -2.55  -2.55  -2.55   open
+   +wall y  z=   -5   open   open   open   2.55   2.55   2.55   2.55   2.55   2.55   2.55   2.55   2.55   open   open   open
+   -wall y  z=   -5   open   open   open  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55  -2.55   open   open   open
+   facial rim z  y=+4   open -10.91 -10.91 -10.91  -5.95  -8.26  -8.26  -8.26  -8.26  -8.26  -5.95 -10.92 -10.92 -10.91   open
+== molarR: bounds [[-18.63, -13.22, -12.2], [18.75, 10.65, 5.11]] watertight True
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   lumen +y        2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80
+   lumen -y        2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80
+   lumen +z        3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16
+   lumen -z        3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16
+   axis unobstructed end to end: True [inf inf]
+== molarL: bounds [[-18.75, -13.22, -12.2], [18.63, 10.65, 5.11]] watertight True
+   x             -12.00 -11.00 -10.00  -8.00  -6.00  -4.00  -2.00   0.00   2.00   4.00   6.00   8.00  10.00  11.00  12.00
+   lumen +y        2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80
+   lumen -y        2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80   2.80
+   lumen +z        3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16
+   lumen -z        3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16   3.16
+   axis unobstructed end to end: True [inf inf]
+standard y -2.2 flat floor x -10.35..10.35 within .5 deep -10.40..10.35 facial-most z over floor -4.80 floor z -4.800
+standard y -1.5 flat floor x -10.35..10.35 within .5 deep -10.40..10.35 facial-most z over floor -4.80 floor z -4.800
+standard y 0 flat floor x -10.35..10.35 within .5 deep -10.40..10.35 facial-most z over floor -4.80 floor z -4.800
+standard y 1.5 flat floor x -10.35..10.35 within .5 deep -10.40..10.35 facial-most z over floor -4.80 floor z -4.800
+standard y 2.2 flat floor x -10.35..10.35 within .5 deep -10.40..10.35 facial-most z over floor -4.80 floor z -4.800
+canineR y -2.2 flat floor x -9.55..9.25 within .5 deep -9.65..9.35 facial-most z over floor -4.80 floor z -4.800
+canineR y -1.5 flat floor x -9.50..9.30 within .5 deep -9.60..9.40 facial-most z over floor -4.80 floor z -4.800
+canineR y 0 flat floor x -9.40..9.40 within .5 deep -9.50..9.50 facial-most z over floor -4.80 floor z -4.800
+canineR y 1.5 flat floor x -9.30..9.50 within .5 deep -9.40..9.60 facial-most z over floor -4.80 floor z -4.800
+canineR y 2.2 flat floor x -9.25..9.55 within .5 deep -9.35..9.65 facial-most z over floor -4.80 floor z -4.800
+canineL y -2.2 flat floor x -9.25..9.55 within .5 deep -9.35..9.65 facial-most z over floor -4.80 floor z -4.800
+canineL y -1.5 flat floor x -9.30..9.50 within .5 deep -9.40..9.60 facial-most z over floor -4.80 floor z -4.800
+canineL y 0 flat floor x -9.40..9.40 within .5 deep -9.50..9.50 facial-most z over floor -4.80 floor z -4.800
+canineL y 1.5 flat floor x -9.50..9.30 within .5 deep -9.60..9.40 facial-most z over floor -4.80 floor z -4.800
+canineL y 2.2 flat floor x -9.55..9.25 within .5 deep -9.65..9.35 facial-most z over floor -4.80 floor z -4.800
+premolarR y -2.2 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarR y -1.5 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarR y 0 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarR y 1.5 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarR y 2.2 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarL y -2.2 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarL y -1.5 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarL y 0 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarL y 1.5 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608
+premolarL y 2.2 flat floor x -9.45..9.45 within .5 deep -9.45..9.45 facial-most z over floor -4.61 floor z -4.608

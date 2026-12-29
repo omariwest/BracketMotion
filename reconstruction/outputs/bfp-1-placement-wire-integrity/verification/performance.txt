@@ -1,0 +1,8 @@
+Matched drags with every appliance applied: D6K source (before) against BFP-1 (after). Production builds, one browser at a time, order before, after, after, before.
+
+case 0 | 1280x800@1 | demanding, continuous drag of 14 | before 28.7 fps (median 17, p95 100, max 133 ms) | after 28.2 fps (median 17, p95 117, max 150 ms)
+case 0 | 1280x800@1 | demanding, continuous drag of 24 | before 34.2 fps (median 17, p95 83, max 100 ms) | after 30.3 fps (median 17, p95 100, max 149 ms)
+case 0 | 1280x800@1 | demanding, continuous drag of 46 | before 36.5 fps (median 17, p95 67, max 100 ms) | after 33.5 fps (median 17, p95 83, max 117 ms)
+case 1 | 1280x800@1 | demanding, continuous drag of 14 | before 28.7 fps (median 17, p95 100, max 133 ms) | after 26.7 fps (median 17, p95 117, max 166 ms)
+case 1 | 1280x800@1 | demanding, continuous drag of 24 | before 30.1 fps (median 17, p95 100, max 117 ms) | after 28.4 fps (median 17, p95 117, max 133 ms)
+case 1 | 1280x800@1 | demanding, continuous drag of 46 | before 36.2 fps (median 17, p95 67, max 100 ms) | after 33.2 fps (median 17, p95 83, max 133 ms)

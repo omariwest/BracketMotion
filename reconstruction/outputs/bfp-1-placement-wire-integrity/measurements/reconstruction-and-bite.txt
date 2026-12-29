@@ -1,0 +1,42 @@
+== case 0: GLB hash bound True, H5 hash bound True
+   RELA matches manifest True; det 1.000000; rotation 2.00 deg; T [-0.963 -5.253  0.365]
+   node 11: identity transform True, scale [1. 1. 1.]
+   node 41: identity transform False, scale [1. 1. 1.]
+   lower pose applied x0: median GLB-to-fit distance 2.089..4.481
+   lower pose applied x1: median GLB-to-fit distance 0.107..0.180
+   lower pose applied x2: median GLB-to-fit distance 2.483..4.509
+   upper: median GLB-to-fit distance 0.124..0.181
+   landmarks to their own crown surface: max 0.081
+   opposing crowns overlapping: 21/31 1.51, 11/41 1.46, 12/42 1.33, 11/31 1.31, 11/42 1.25, 13/44 1.15, 21/32 0.86, 17/47 0.77, 16/46 0.48, 14/44 0.43, 27/37 0.10, 15/45 0.03, 26/36 0.01
+   adjacent crowns overlapping: 13/14 1.32, 24/25 1.24, 34/35 0.90, 43/44 0.82, 11/21 0.76, 31/41 0.75, 41/42 0.45, 11/12 0.30, 31/32 0.26, 22/23 0.20, 36/37 0.08, 33/34 0.06, 21/22 0.05
+   41 vs 11: vertical overlap 3.60 of 7.25 crown height (50%); facial room at bracket centre 0.65
+   31 vs 21: vertical overlap 3.99 of 7.45 crown height (54%); facial room at bracket centre 0.44
+   42 vs 12: vertical overlap 3.16 of 7.44 crown height (42%); facial room at bracket centre open
+   32 vs 22: vertical overlap 2.39 of 8.11 crown height (29%); facial room at bracket centre open
+   43 vs 13: vertical overlap 2.70 of 8.51 crown height (32%); facial room at bracket centre open
+   33 vs 23: vertical overlap 3.03 of 8.56 crown height (35%); facial room at bracket centre open
+   44 vs 14: vertical overlap 2.42 of 6.82 crown height (36%); facial room at bracket centre open
+   34 vs 24: vertical overlap 1.36 of 6.91 crown height (20%); facial room at bracket centre open
+   45 vs 15: vertical overlap 1.42 of 5.45 crown height (26%); facial room at bracket centre open
+   35 vs 25: vertical overlap 0.46 of 6.23 crown height (7%); facial room at bracket centre open
+== case 1: GLB hash bound True, H5 hash bound True
+   RELA matches manifest True; det 1.000000; rotation 2.67 deg; T [ 0.75  -6.27   2.098]
+   node 11: identity transform True, scale [1. 1. 1.]
+   node 41: identity transform False, scale [1. 1. 1.]
+   lower pose applied x0: median GLB-to-fit distance 3.422..4.683
+   lower pose applied x1: median GLB-to-fit distance 0.110..0.183
+   lower pose applied x2: median GLB-to-fit distance 3.488..5.138
+   upper: median GLB-to-fit distance 0.124..0.182
+   landmarks to their own crown surface: max 0.097
+   opposing crowns overlapping: 27/37 0.96, 17/47 0.66, 21/31 0.59, 16/46 0.51, 21/32 0.49, 21/41 0.49, 22/32 0.44, 26/36 0.36, 25/36 0.30, 16/47 0.30, 26/37 0.29, 22/33 0.16, 11/41 0.01
+   adjacent crowns overlapping: 15/16 0.61, 44/45 0.59, 31/41 0.52, 21/22 0.49, 23/24 0.44, 32/33 0.44, 35/36 0.43, 14/15 0.41, 34/35 0.29, 22/23 0.28, 41/42 0.28, 42/43 0.28, 25/26 0.26, 43/44 0.25, 11/12 0.25, 12/13 0.15, 33/34 0.13, 31/32 0.03, 24/25 0.03
+   41 vs 11: vertical overlap 1.07 of 7.36 crown height (14%); facial room at bracket centre open
+   31 vs 21: vertical overlap 1.37 of 7.47 crown height (18%); facial room at bracket centre open
+   42 vs 12: vertical overlap 0.49 of 7.70 crown height (6%); facial room at bracket centre open
+   32 vs 22: vertical overlap 0.79 of 7.68 crown height (10%); facial room at bracket centre open
+   43 vs 13: vertical overlap 1.68 of 8.64 crown height (20%); facial room at bracket centre open
+   33 vs 23: vertical overlap 1.28 of 8.70 crown height (15%); facial room at bracket centre open
+   44 vs 14: vertical overlap 0.85 of 7.20 crown height (12%); facial room at bracket centre open
+   34 vs 24: vertical overlap 0.93 of 7.11 crown height (13%); facial room at bracket centre open
+   45 vs 15: vertical overlap -0.33 of 6.09 crown height (-5%); facial room at bracket centre open
+   35 vs 25: vertical overlap 0.53 of 6.23 crown height (8%); facial room at bracket centre open

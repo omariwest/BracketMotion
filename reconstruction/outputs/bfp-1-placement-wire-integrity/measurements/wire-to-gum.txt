@@ -1,0 +1,8 @@
+case 0 base plain wire-gum closest ['upper 1.626', 'lower 0.819'] ['upper', 'lower']
+case 0 base wire_ss__019x_025 wire-gum closest ['upper 1.544', 'lower 0.714'] ['upper', 'lower']
+case 0 fix plain wire-gum closest ['upper 1.693', 'lower 0.924'] ['upper', 'lower']
+case 0 fix wire_ss__019x_025 wire-gum closest ['upper 1.616', 'lower 0.873'] ['upper', 'lower']
+case 1 base plain wire-gum closest ['upper 1.621', 'lower 1.209'] ['upper', 'lower']
+case 1 base wire_ss__019x_025 wire-gum closest ['upper 1.525', 'lower 1.111'] ['upper', 'lower']
+case 1 fix plain wire-gum closest ['upper 1.589', 'lower 1.346'] ['upper', 'lower']
+case 1 fix wire_ss__019x_025 wire-gum closest ['upper 1.491', 'lower 1.296'] ['upper', 'lower']

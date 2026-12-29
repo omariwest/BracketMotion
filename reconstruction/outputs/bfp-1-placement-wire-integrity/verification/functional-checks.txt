@@ -1,0 +1,51 @@
+BFP-1 browser checks. Real controls, picking and gizmo; Chrome, hardware WebGL, Vite dev server. The D6K harness, with one expectation changed (cross-d6k.mjs):
+moving 46 now changes the tie on 45 and leaves the one on 44 alone, because an edit bends the wire only as far as the next bracket.
+
+# Full run: 836 pass, 0 fail
+cross-a-case0                 13 pass  0 fail
+cross-a-case1                 13 pass  0 fail
+cross-b-case0                 11 pass  0 fail
+cross-b-case1                 11 pass  0 fail
+cross-c-case1                 14 pass  0 fail
+fresh-a-case0                 12 pass  0 fail
+fresh-a-case1                 12 pass  0 fail
+fresh-b-case0                 11 pass  0 fail
+fresh-b-case1                 11 pass  0 fail
+fresh-c-case0                 10 pass  0 fail
+fresh-c-case1                 10 pass  0 fail
+replan-case0                   7 pass  0 fail
+replan-case1                   7 pass  0 fail
+smoke                         15 pass  0 fail
+ui-1280                       23 pass  0 fail
+ui-1920                       23 pass  0 fail
+ui-390                        23 pass  0 fail
+ui-768                        23 pass  0 fail
+verify-build-case0            20 pass  0 fail
+verify-build-case1            20 pass  0 fail
+verify-cases-case0             9 pass  0 fail
+verify-cases-case1             9 pass  0 fail
+verify-conflicts-case0        45 pass  0 fail
+verify-conflicts-case1        45 pass  0 fail
+verify-edits-case0            55 pass  0 fail
+verify-edits-case1            71 pass  0 fail
+verify-elastics-case0         33 pass  0 fail
+verify-elastics-case1         33 pass  0 fail
+verify-layers-case0           14 pass  0 fail
+verify-layers-case1           14 pass  0 fail
+verify-ligs-case0             31 pass  0 fail
+verify-ligs-case1             31 pass  0 fail
+verify-wires-case0            71 pass  0 fail
+verify-wires-case1            71 pass  0 fail
+walk-case0-seed3               5 pass  0 fail
+walk-case1-seed1               5 pass  0 fail
+walk-case1-seed2               5 pass  0 fail
+
+# Repeated on f6603a3: 183 pass, 0 fail
+One unused field was removed from ClinicalViewer.tsx after the full run. It changes no behaviour, so this subset was repeated.
+smoke                         15 pass  0 fail
+verify-build-case0            20 pass  0 fail
+verify-build-case1            20 pass  0 fail
+verify-elastics-case0         33 pass  0 fail
+verify-elastics-case1         33 pass  0 fail
+verify-ligs-case0             31 pass  0 fail
+verify-ligs-case1             31 pass  0 fail
