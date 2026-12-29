@@ -27,6 +27,7 @@ from source_contract import FDI_ORDER, POINTS_PER_TOOTH, tooth_structure_id
 ROOT = Path(__file__).resolve().parents[1]
 LANDMARKS = ROOT / "reconstruction" / "landmarks" / "bracket-landmarks-v2.json"
 CANONICAL = ROOT / "public" / "research" / "canonical-ssm-means.json"
+PREVIEW = ROOT / "public" / "appliance-preview"
 
 
 class ApplianceFrameTests(unittest.TestCase):
@@ -95,6 +96,31 @@ class ApplianceFrameTests(unittest.TestCase):
             }), encoding="utf-8")
             with self.assertRaises(FrameValidationError):
                 validate_frame_manifest_binding(manifest, glb, LANDMARKS)
+
+    def test_checked_out_landmarks_are_the_ones_the_published_manifests_record(self):
+        # Fails on a checkout that rewrote the file's line endings; see .gitattributes.
+        self.assertNotIn(b"\r", LANDMARKS.read_bytes())
+        for case in ("case0", "case1"):
+            validate_frame_manifest_binding(
+                PREVIEW / f"{case}.appliance-frames.json", PREVIEW / f"{case}.glb", LANDMARKS)
+
+    def test_altered_landmark_bytes_are_rejected(self):
+        original = LANDMARKS.read_bytes()
+        digit = next(index for index, byte in enumerate(original) if byte == ord("1"))
+        altered = {
+            "line endings": original.replace(b"\n", b"\r\n"),
+            "one digit": original[:digit] + b"2" + original[digit + 1:],
+            "trailing space": original + b" ",
+        }
+        with tempfile.TemporaryDirectory() as directory:
+            copy = Path(directory) / LANDMARKS.name
+            for name, data in altered.items():
+                with self.subTest(name):
+                    self.assertNotEqual(data, original)
+                    copy.write_bytes(data)
+                    with self.assertRaisesRegex(FrameValidationError, "landmark dataset"):
+                        validate_frame_manifest_binding(
+                            PREVIEW / "case1.appliance-frames.json", PREVIEW / "case1.glb", copy)
 
     def test_synthetic_geometry_binding_is_always_running(self):
         rng = np.random.default_rng(7)
