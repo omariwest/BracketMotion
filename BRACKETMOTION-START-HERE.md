@@ -10,9 +10,9 @@
 
 ## Start with the founder’s customer decision · 29 December 2026
 
-Build for busy orthodontists using conventional fixed brackets in Africa and Asia first, especially clinics working from photographs without an aligner or custom-bracket platform. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
+Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-Read the five files below on main and follow the chat-history ZIP rule for a new manager. Then check [Current State](BracketMotion-Current-State.md) for the current gate and verified code branch. D6K has founder approval. BFP-1 is the next planned investigation. Check for a later assignment before dispatching anyone. Proposals for the assistant, site redesign and V2 loops do not authorize implementation.
+Read the five files below on main and follow the chat-history ZIP rule for a new manager. Then check [Current State](BracketMotion-Current-State.md) for the current gate and verified code branch. D6K has founder approval. BFP-1 is ready for founder dispatch to Opus. Check for a later assignment before dispatching anyone. Proposals for the assistant, site redesign and V2 loops do not authorize implementation.
 
 ## Your role
 

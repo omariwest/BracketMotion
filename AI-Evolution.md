@@ -2,7 +2,7 @@
 
 **BracketMotion market research · 29 December 2026 · Manila**
 
-**Scope of the comparison.** Our launch audience is busy conventional-braces orthodontists in Africa and Asia, especially practices outside aligner and custom-bracket systems. The core workflow should be free. The companies below illustrate technology trends. Their revenues and installed bases cannot establish the size of our market. Evaluate adoption against what a clinician already does without buying a system.
+**Scope of the comparison.** Our launch audience is busy conventional-braces orthodontists worldwide, especially those without an equivalent digital workflow. The core workflow should be free. The companies below illustrate technology trends. Their revenues and installed bases cannot establish the size of our market. Evaluate adoption against what a clinician already does without buying a system.
 
 ## Will clinics keep paying?
 
@@ -53,13 +53,15 @@ Try the request “Show me the right side, focus on 13 and compare this setup wi
 3. Use the same validated viewer actions as manual controls. A blocked elastic stays blocked with its reason. An unrecognized or ambiguous instruction must leave the case unchanged.
 4. Keep a visible comparison label, Undo and the clinician review boundary. Provide a manual equivalent. Compare elapsed time and errors with a one-tap action before paying for a model call.
 
+**Later interaction to test.** Compare the manual flow with a dismissible bubble beside a clinician-selected span. Preview a power chain, then offer Approve or Decline. Only an explicit approval applies the illustration. Support Undo. Measure interruptions and mistaken approvals alongside time saved. Evaluate the existing Gemini integration before considering another service.
+
 Use a prepared demo and a constrained command prototype first. Existing editable AI drafts and the five-photo fitting method require separate verification. Keep patient records out of external AI by default. No autonomous diagnosis, chosen mechanics, force calculations or predicted outcomes. [Product boundaries](BracketMotion-Product-Identity.md)
 
 ## How to test free access and payment honestly
 
 Keep the core photo review, visualization and comparison workflow free, including the sample case. A possible later paid benefit is reusable practice presentation settings, team workflows or support, subject to actual demand and appropriate data safeguards. Keep warnings, correction and undo available to everyone. Measure AI cost per successful task, including retries. [Canva’s reported AI cost problems](https://www.reuters.com/business/finance/australias-canva-unveils-anti-slop-ai-model-eyes-return-growth-ipo-2026-12-08/) are a warning against unlimited subsidized calls.
 
-- **First five sessions.** Recruit conventional-braces orthodontists in Africa and Asia who work without an aligner or custom-bracket platform. Keep any existing platform users in a separate comparison group. Ask them to demonstrate their current explanation first. Use the same permitted sample task and compare preparation, corrections, explanation time and accuracy of understanding.
+- **First five sessions.** Recruit conventional-braces orthodontists who work without an aligner or custom-bracket platform, regardless of geography. Keep any existing platform users in a separate comparison group. Ask them to demonstrate their current explanation first. Use the same permitted sample task and compare preparation, corrections, explanation time and accuracy of understanding.
 - **Next two weeks.** Observe voluntary reuse on another permitted example. Ask which existing step they skipped and whether the tool created extra documentation work. Count returns per clinic separately from visits and signups.
 - **Only after repeat use.** Ask the actual budget holder to choose between staying free, their existing bundled tool or a specific supported pilot at a stated price. Count actual commitments separately from compliments. No commitment means willingness to pay is unproven. Revenue remains optional for the initial clinical learning goal.
 - **Quarterly review.** Recheck active submitters, repeat orders where available, the Byte comparison, Solventum’s order timing and any competitor adding editable, order-independent fixed-appliance previews from photos. Reconsider our priority if an incumbent does this well or doctors rarely use our comparison twice.
