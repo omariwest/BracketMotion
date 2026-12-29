@@ -1,0 +1,10 @@
+Matched drags with every appliance applied: BFP-1 source (before) against BFP-2 at 369f78a (after). Research-preview production builds, one browser at a time, order before, after, after, before.
+
+case 1 | 1280x800@1 | demanding, continuous drag of 14 | before 25.7 fps (median 17, p95 133, max 183 ms) | after 26.2 fps (median 17, p95 117, max 183 ms)
+case 1 | 1280x800@1 | demanding, continuous drag of 24 | before 29.1 fps (median 17, p95 116, max 117 ms) | after 28.7 fps (median 17, p95 100, max 133 ms)
+case 1 | 1280x800@1 | demanding, continuous drag of 46 | before 34.5 fps (median 17, p95 83, max 117 ms) | after 31.3 fps (median 17, p95 83, max 117 ms)
+case 0 | 1280x800@1 | demanding, continuous drag of 14 | before 28.8 fps (median 17, p95 117, max 217 ms) | after 25.9 fps (median 17, p95 117, max 183 ms)
+case 0 | 1280x800@1 | demanding, continuous drag of 24 | before 29.8 fps (median 17, p95 116, max 150 ms) | after 27.6 fps (median 17, p95 117, max 150 ms)
+case 0 | 1280x800@1 | demanding, continuous drag of 46 | before 34.0 fps (median 17, p95 83, max 117 ms) | after 32.3 fps (median 17, p95 83, max 100 ms)
+
+48bbce2, before the speed-up, ran 24.4 to 30.4 fps against 28.3 to 33.6 in the same test.

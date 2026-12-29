@@ -1,0 +1,17 @@
+BFP-2 repository checks on the source committed as 369f78a. Windows 11, Node v24.16.0, 29 December 2026 (Manila). Output trimmed to results.
+
+PASS npm run validate:v1
+PASS tsc -b
+PASS npm run build (the existing notice about chunks over 500 kB remains)
+PASS scripts/test-archwire.mjs              20 of 20
+PASS scripts/test-coil-springs.mjs          16 of 16
+PASS scripts/test-interarch-elastics.mjs    23 of 23 (3 new)
+PASS scripts/test-o-ties.mjs                14 of 14
+PASS scripts/test-power-chains.mjs          21 of 21 (1 new)
+PASS scripts/test-research-gingiva.mjs       7 of 7
+PASS scripts/test-steel-ligatures.mjs       18 of 18
+Node total 119 pass (BFP-1: 115). The 4 new tests fail on the BFP-1 source.
+
+Python contracts: 23 run, 22 pass, 1 error.
+Inherited, not suppressed: test_real_case_pairs_pass_geometric_binding, "Frame manifest does not match the landmark dataset".
+Windows line endings (CRLF) in the checked-out landmark file change its hash. BFP-2 touches no Python, landmark or manifest file.

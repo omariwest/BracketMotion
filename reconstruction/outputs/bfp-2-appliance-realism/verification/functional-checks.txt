@@ -1,0 +1,56 @@
+BFP-2 browser checks on the source committed as 48bbce2. Real controls, picking and gizmo; Chrome, hardware WebGL, Vite dev server. The BFP-1 harness (run-all.mjs), unchanged.
+
+# Full run
+cross-a-case0                  13 pass  0 fail
+cross-a-case1                  13 pass  0 fail
+cross-b-case0                  11 pass  0 fail
+cross-b-case1                  11 pass  0 fail
+cross-c-case1                  14 pass  0 fail
+fresh-a-case0                  12 pass  0 fail
+fresh-a-case1                  12 pass  0 fail
+fresh-b-case0                  11 pass  0 fail
+fresh-b-case1                  11 pass  0 fail
+fresh-c-case0                  10 pass  0 fail
+fresh-c-case1                  10 pass  0 fail
+replan-case0                    7 pass  0 fail
+replan-case1                    7 pass  0 fail
+smoke                          14 pass  1 fail
+ui-1280                        23 pass  0 fail
+ui-1920                        23 pass  0 fail
+ui-390                         23 pass  0 fail
+ui-768                         23 pass  0 fail
+verify-build-case0             20 pass  0 fail
+verify-build-case1             20 pass  0 fail
+verify-cases-case0              9 pass  0 fail
+verify-cases-case1              9 pass  0 fail
+verify-conflicts-case0         45 pass  0 fail
+verify-conflicts-case1         45 pass  0 fail
+verify-edits-case0             55 pass  0 fail
+verify-edits-case1             71 pass  0 fail
+verify-elastics-case0          33 pass  0 fail
+verify-elastics-case1          33 pass  0 fail
+verify-layers-case0            14 pass  0 fail
+verify-layers-case1            14 pass  0 fail
+verify-ligs-case0              31 pass  0 fail
+verify-ligs-case1              31 pass  0 fail
+verify-wires-case0             71 pass  0 fail
+verify-wires-case1             71 pass  0 fail
+walk-case0-seed3                5 pass  0 fail
+walk-case1-seed1                5 pass  0 fail
+walk-case1-seed2                5 pass  0 fail
+
+The two replan runs first stopped on a wrong server address (harness setup, no check ran) and were run again.
+smoke, first run: FAIL /app: 868 pixels differ from BFP-1. Repeated: 15 pass, 0 fail, 0 pixels differ. BFP-1 against itself, twice: 0 pixels differ. Cause not found; BFP-2 changes nothing on that page.
+After the repeat: 836 pass, 0 fail.
+
+# Repeated on 369f78a : 161 pass, 0 fail
+That commit only skips obstacle points that cannot affect a route. 112 elastic loops are bit-identical (sha256 f14676cd6d2b95bb before and after), so boards and measurements stay valid.
+cross-a-case0                  13 pass  0 fail
+cross-a-case1                  13 pass  0 fail
+replan-case0                    7 pass  0 fail
+replan-case1                    7 pass  0 fail
+smoke                          15 pass  0 fail
+verify-build-case0             20 pass  0 fail
+verify-build-case1             20 pass  0 fail
+verify-elastics-case0          33 pass  0 fail
+verify-elastics-case1          33 pass  0 fail

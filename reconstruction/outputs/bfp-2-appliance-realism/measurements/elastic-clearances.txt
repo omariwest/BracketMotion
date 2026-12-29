@@ -1,0 +1,15 @@
+﻿BFP-2 elastics against every shown part, with chains, springs, mixed ligatures and .019 x .025 wires applied together (clearance-d6k.mjs, AROUND=18).
+OVERLAP is against the elastic's own molar hook only.
+
+case 1 · demanding · class2  (58.2s)
+   right 13-46: wire gap 0.2593 | own hook/body 13 gap 0.0125 | appliance gap 0.2825 | tie gap 0.0259 | own hook/body 46 OVERLAP 0.0420 (0.39L at 10.0,-11.1,-8.7) | chain gap 0.1788 | coil gap 0.0103 | self gap 0.0230
+   left 23-36: wire gap 0.0715 | own hook/body 23 gap 0.0127 | appliance gap 0.0130 | tie gap 0.0077 | own hook/body 36 OVERLAP 0.0109 (0.10L at -6.5,-7.7,-6.5) | chain gap 0.1885 | self gap 0.0910
+case 1 · demanding · class3  (74.5s)
+   right 43-16: wire gap 0.0320 | appliance gap 0.0138 | tie gap 0.0142 | own hook/body 16 OVERLAP 0.0160 (0.14L at -7.0,-7.4,-6.2) | own hook/body 43 gap 0.0134 | chain >0.06 | coil gap 0.1345 | self gap 0.0917
+   left 33-26: wire gap 0.0144 | appliance gap 0.0112 | tie gap 0.0120 | own hook/body 26 OVERLAP 0.0165 (0.15L at 7.3,-7.4,-6.5) | own hook/body 33 gap 0.0130 | chain >0.06 | self gap 0.0824
+case 0 · demanding · class2  (63.7s)
+   right 13-46: wire gap 0.3339 | own hook/body 13 gap 0.0126 | appliance gap 0.0136 | tie gap 0.0128 | own hook/body 46 OVERLAP 0.0099 (0.09L at 6.8,-7.8,-6.5) | chain gap 0.1729 | coil >0.06 | self gap 0.0694
+   left 23-36: wire gap 0.0395 | own hook/body 23 gap 0.0127 | appliance gap 0.0122 | tie gap 0.1216 | own hook/body 36 OVERLAP 0.0122 (0.11L at -7.0,-7.7,-6.5) | chain gap 0.1688 | self gap 0.0313
+case 0 · demanding · class3  (31.3s)
+   right: NOT DRAWN
+   left 33-26: crown >0.06 | wire gap 0.1802 | appliance gap 0.0254 | tie gap 0.0127 | own hook/body 26 OVERLAP 0.0114 (0.10L at 7.3,-7.8,-6.6) | own hook/body 33 gap 0.0131 | chain >0.06 | self gap 0.0778

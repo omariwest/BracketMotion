@@ -1,0 +1,22 @@
+﻿BFP-1 against BFP-2, scenes exported from the live viewer (signed clearance, uncalibrated model units; negative is inside).
+Contacts of 0.004 or less are not counted. Pairs that differ by more than 0.005 are listed.
+
+case 1 chains: contacts 0 -> 0
+
+case 1 elastic: contacts 6 -> 6
+   case1-elastic2-wire_niti__016.json / elastic:right / appliance:46: -0.031 -> -0.0417
+   case1-elastic2-wire_ss__019x_025.json / elastic:right / appliance:46: -0.031 -> -0.0417
+case 1 steel: contacts 0 -> 0
+   case1-steel-wire_niti__016.json / tie:21 / crown:21: 0.0177 -> 0.0867
+case 1 ties: contacts 0 -> 0
+
+case 0 chains: contacts 12 -> 12
+   case0-chains-wire_niti__016.json / chain:lower / crown:44: -0.6617 -> -0.6713
+   case0-chains-wire_ss__019x_025.json / chain:lower / crown:44: -0.5577 -> -0.5656
+case 0 elastic: contacts 5 -> 5
+   case0-elastic2-wire_niti__016.json / elastic:left / appliance:25: 0.0693 -> 0.0117
+   case0-elastic2-wire_ss__019x_025.json / elastic:left / appliance:25: 0.0703 -> 0.0117
+case 0 steel: contacts 8 -> 7
+   case0-steel-wire_niti__016.json / tie:21 / crown:21: -0.0044 -> 0.0701
+case 0 ties: contacts 16 -> 16
+
