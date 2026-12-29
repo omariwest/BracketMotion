@@ -6,6 +6,7 @@ import {
   useMemo,
   useRef,
   useState,
+  type RefObject,
 } from "react";
 import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber";
 import {
@@ -23,6 +24,7 @@ import {
   MeshStandardMaterial,
   Matrix4,
   Object3D,
+  PerspectiveCamera,
   Quaternion,
   Raycaster,
   Vector3,
@@ -132,7 +134,12 @@ import {
   type InterarchElasticAssignments,
 } from "./interarchElastics";
 import ElasticSettings from "./ElasticSettings";
+import { freeAreas, placeView, type Area } from "./viewerFraming";
+import type { ViewerShown } from "./viewerStatus";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
+
+// Loading longer than this offers another try.
+const SLOW_LOAD_MS = 12000;
 
 const MODEL_URL =
   "https://raw.githubusercontent.com/organui/teeth-3d/f2cfe96f19dba7ec3982f2b06e6a34a1f6670450/public/models/teeth.glb";
@@ -607,23 +614,40 @@ function validateFrameManifest(value: unknown, glbHash: string): Map<string, Lan
   return frames;
 }
 
+// Browsers word a dropped connection differently ("Failed to fetch", "Load
+// failed", "NetworkError ..."), always as a TypeError; none helps the reader.
+function loadProblem(cause: unknown): string {
+  if (cause instanceof TypeError && /fetch|network|load failed/i.test(cause.message)) {
+    return "the download was interrupted. Check the connection and try again.";
+  }
+  return cause instanceof Error ? cause.message : String(cause);
+}
+
 async function sha256Hex(data: ArrayBuffer): Promise<string> {
   const digest = await crypto.subtle.digest("SHA-256", data);
   return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
 }
 
+type AssetState = "loading" | "ready" | "failed";
 let frozenAssetRequest: Promise<Record<ApplianceKey, Group>> | null = null;
-function loadFrozenAppliances(): Promise<Record<ApplianceKey, Group>> {
-  if (!frozenAssetRequest) {
+let frozenAssetAbort = new AbortController();
+function loadFrozenAppliances(afresh = false): Promise<Record<ApplianceKey, Group>> {
+  if (!frozenAssetRequest || afresh) {
+    // A stalled download would hold up the next one for the same file.
+    frozenAssetAbort.abort();
+    const { signal } = (frozenAssetAbort = new AbortController());
     const loader = new GLTFLoader();
-    frozenAssetRequest = Promise.all(APPLIANCE_KEYS.map(async (key) => {
-      const gltf = await loader.loadAsync(APPLIANCE_BASE + APPLIANCE_FILES[key]);
+    const request = Promise.all(APPLIANCE_KEYS.map(async (key) => {
+      const response = await fetch(APPLIANCE_BASE + APPLIANCE_FILES[key], { signal });
+      if (!response.ok) throw new Error(`${APPLIANCE_FILES[key]} request failed with HTTP ${response.status}.`);
+      const gltf = await loader.parseAsync(await response.arrayBuffer(), "");
       return [key, gltf.scene] as const;
     })).then((entries) => Object.fromEntries(entries) as Record<ApplianceKey, Group>)
       .catch((error: unknown) => {
-        frozenAssetRequest = null;
+        if (frozenAssetRequest === request) frozenAssetRequest = null;
         throw error;
       });
+    frozenAssetRequest = request;
   }
   return frozenAssetRequest;
 }
@@ -929,7 +953,7 @@ function byArchSequence(arch: GingivaArch) {
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, springProbe, onSpringFit,
   elastics, elasticProbe, onElasticFit,
-  researchModel, frameManifest, onDiagnostic,
+  researchModel, frameManifest, onDiagnostic, attempt, onAssets,
 }: {
   model: Group;
   fit: PhotoMatchState | null;
@@ -947,23 +971,27 @@ function ApplianceIllustration({
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
+  attempt: number; // a new number loads the approved appliances again
+  onAssets: (state: AssetState) => void;
 }) {
   const [library, setLibrary] = useState<Record<ApplianceKey, Group> | null>(null);
-  const [assetError, setAssetError] = useState<string | null>(null);
 
   useEffect(() => {
     let cancelled = false;
-    void loadFrozenAppliances()
-      .then((assets) => { if (!cancelled) setLibrary(assets); })
+    onAssets("loading");
+    void loadFrozenAppliances(attempt > 0)
+      .then((assets) => {
+        if (cancelled) return;
+        setLibrary(assets);
+        onAssets("ready");
+      })
       .catch((cause: unknown) => {
-        if (!cancelled) setAssetError(cause instanceof Error ? cause.message : String(cause));
+        if (cancelled) return;
+        console.error("BracketMotion approved appliances failed to load:", cause instanceof Error ? cause.message : String(cause));
+        onAssets("failed");
       });
     return () => { cancelled = true; };
-  }, []);
-
-  useEffect(() => {
-    if (assetError) console.error("BracketMotion approved appliances failed to load:", assetError);
-  }, [assetError]);
+  }, [attempt, onAssets]);
 
   const setup = useMemo<ApplianceSetup | null>(() => {
     if (!library) return null;
@@ -1600,8 +1628,13 @@ function ApplianceIllustration({
       for (const elastic of ELASTIC_CLASSES) {
         const name = elasticFitKey(side, elastic);
         if (elastic === assigned) {
-          const state = plan(elastic, setup.elasticBuilds[side]);
-          if (!state) continue;
+          const build = setup.elasticBuilds[side];
+          const state = plan(elastic, build);
+          if (!state) {
+            // One arch is isolated: what was last found still stands.
+            if (build.fit && build.elastic === elastic) elasticStates[name] = build.fit;
+            continue;
+          }
           elasticStates[name] = state;
           setup.elastics[side].visible = brackets && state === "fits";
         } else if (elasticProbe) {
@@ -1623,6 +1656,9 @@ function ApplianceIllustration({
   return setup ? <primitive object={setup.group} /> : null;
 }
 
+// How far attachments stand off the crowns, as a share of the crowns' radius.
+const ATTACHMENT_ROOM = 0.05;
+
 function ViewerControls({
   model,
   selected,
@@ -1634,6 +1670,7 @@ function ViewerControls({
   researchModel = false,
   tissue = null,
   occlusalViews = false,
+  toolbar = null,
 }: {
   model: Group;
   selected: Object3D | null;
@@ -1643,19 +1680,24 @@ function ViewerControls({
   onToothEdit?: (fdi: string, edit: PhotoToothOffset) => void;
   readOnly?: boolean;
   researchModel?: boolean;
-  tissue?: Group | null;
+  tissue?: StationaryTissue | null;
   occlusalViews?: boolean;
+  toolbar?: RefObject<HTMLDivElement | null> | null; // Fits the presets to the space the toolbar and an open panel leave
 }) {
-  const { camera, gl, scene } = useThree();
+  const { camera, gl, scene, size } = useThree();
   const orbitRef = useRef<OrbitControls | null>(null);
   const transformRef = useRef<TransformControls | null>(null);
   const selectedRef = useRef<Object3D | null>(selected);
+  const placedRef = useRef<{ nonce: number; view: ViewName; bounds: object; position: Vector3 } | null>(null);
   const editRef = useRef(onToothEdit);
   useEffect(() => { editRef.current = onToothEdit; }, [onToothEdit]);
 
   useEffect(() => {
     selectedRef.current = selected;
   }, [selected]);
+
+  // Fits the current preset again, while the camera still stands at it.
+  const refitRef = useRef<() => void>(() => undefined);
 
   const bounds = useMemo(() => {
     const box = new Box3();
@@ -1672,12 +1714,77 @@ function ViewerControls({
     // Close inspection keeps the crown-based zoom limit; framing includes the
     // complete stationary tissue (shown or not) so its bases are never clipped.
     const toothRadius = Math.max(1, box.getSize(new Vector3()).length() / 2);
-    if (tissue) box.expandByObject(tissue);
+    if (tissue) box.expandByObject(tissue.group);
 
     const center = box.getCenter(new Vector3());
     const radius = Math.max(1, box.getSize(new Vector3()).length() / 2);
     return { center, radius, toothRadius };
   }, [model, tissue]);
+
+  // Crown and gum surface points per arch at the original positions, for
+  // fitting a preset: enough of them to outline the model.
+  const outline = useMemo(() => {
+    if (!toolbar) return null;
+    const arches: Record<GingivaArch, Float32Array[]> = { upper: [], lower: [] };
+    const sample = (mesh: Mesh, arch: GingivaArch) => {
+      const position = mesh.geometry.getAttribute("position");
+      const step = Math.max(1, Math.floor(position.count / 400));
+      const points = new Float32Array(Math.ceil(position.count / step) * 3);
+      const vertex = new Vector3();
+      for (let i = 0; i * step < position.count; i++) {
+        vertex.fromBufferAttribute(position, i * step).applyMatrix4(mesh.matrixWorld).toArray(points, i * 3);
+      }
+      arches[arch].push(points);
+    };
+    model.updateWorldMatrix(true, true);
+    model.traverse((object) => {
+      if (!(object instanceof Mesh) || !isTooth(object)) return;
+      const fdi = fdiForToothId(String(object.userData.structureId || object.name || ""));
+      if (fdi) sample(object, archForFdi(fdi));
+    });
+    if (tissue) GINGIVA_ARCHES.forEach((arch) => sample(tissue.arches[arch], arch));
+    return arches;
+  }, [model, tissue, toolbar]);
+
+  // The canvas below the toolbar's controls and above the credit, and the open
+  // settings panel. A notice comes and goes over the model without moving it.
+  const [free, setFree] = useState<{ canvas: Area; panel: Area | null } | null>(null);
+  useEffect(() => {
+    const bar = toolbar?.current;
+    if (!bar) return;
+    const read = () => {
+      const origin = gl.domElement.getBoundingClientRect();
+      const within = (element: Element): Area => {
+        const box = element.getBoundingClientRect();
+        return {
+          left: box.left - origin.left, top: box.top - origin.top,
+          right: box.right - origin.left, bottom: box.bottom - origin.top,
+        };
+      };
+      const controls = [...bar.children].filter((child) => !child.classList.contains("clinical-viewer__notice"));
+      const credit = bar.parentElement?.querySelector(".clinical-viewer__credit");
+      const panel = bar.querySelector('[role="dialog"]');
+      const next = {
+        canvas: {
+          left: 0, right: origin.width,
+          top: Math.max(0, ...controls.map((child) => within(child).bottom)),
+          bottom: credit ? within(credit).top : origin.height,
+        },
+        panel: panel ? within(panel) : null,
+      };
+      setFree((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
+    };
+    read();
+    const resized = new ResizeObserver(read);
+    resized.observe(bar);
+    resized.observe(gl.domElement);
+    const panels = new MutationObserver(read); // a panel opening or closing
+    panels.observe(bar, { childList: true, subtree: true });
+    return () => {
+      resized.disconnect();
+      panels.disconnect();
+    };
+  }, [toolbar, gl.domElement]);
 
   useEffect(() => {
     const orbit = new OrbitControls(camera, gl.domElement);
@@ -1702,6 +1809,7 @@ function ViewerControls({
     };
     const onMouseUp = () => {
       orbit.enabled = true;
+      refitRef.current();
     };
     const onObjectChange = () => {
       const current = selectedRef.current;
@@ -1785,19 +1893,49 @@ function ViewerControls({
               : new Vector3(0, 0, 1);
     direction.normalize();
 
+    // The usual distance, or as far back and aside as the free area needs.
+    const place = () => {
+      let distance = bounds.radius * 2.55;
+      if (outline && free && camera instanceof PerspectiveCamera) {
+        const back = direction;
+        const right = new Vector3().crossVectors(camera.up, back).normalize();
+        const placement = placeView({
+          points: view === "Upper" ? outline.upper : view === "Lower" ? outline.lower : [...outline.upper, ...outline.lower],
+          centre: bounds.center, right, up: new Vector3().crossVectors(back, right), back,
+          fov: camera.fov, width: size.width, height: size.height,
+          areas: freeAreas(free.canvas, free.panel),
+          preferred: distance, farthest: bounds.radius * 7, pad: bounds.toothRadius * ATTACHMENT_ROOM,
+        });
+        distance = placement.distance;
+        const [x, y] = placement.shift;
+        if (x || y) camera.setViewOffset(size.width, size.height, -x, -y, size.width, size.height);
+        else camera.clearViewOffset();
+      }
+      orbit.target.copy(bounds.center);
+      camera.position.copy(bounds.center).addScaledVector(direction, distance);
+      camera.lookAt(bounds.center);
+      orbit.update();
+      placedRef.current = { nonce: viewNonce, view, bounds, position: camera.position.clone() };
+    };
+
     camera.up.set(
       0,
       occlusal && !upright ? 0 : 1,
       occlusal && !upright ? (view === "Upper" ? -1 : 1) : 0,
     );
 
-    orbit.target.copy(bounds.center);
-    camera.position
-      .copy(bounds.center)
-      .add(direction.multiplyScalar(bounds.radius * 2.55));
-    camera.lookAt(bounds.center);
-    orbit.update();
-  }, [bounds.center, bounds.radius, camera, view, viewNonce, occlusalViews]);
+    // A preset is taken when it is chosen. Afterwards a new free area fits it
+    // again only if the camera was not turned, moved or zoomed since, and never
+    // under a tooth being dragged.
+    refitRef.current = () => {
+      const placed = placedRef.current;
+      const chosen = !placed || placed.nonce !== viewNonce || placed.view !== view || placed.bounds !== bounds;
+      const still = placed && camera.position.distanceTo(placed.position) < bounds.radius * 1e-3 &&
+        orbit.target.distanceTo(bounds.center) < bounds.radius * 1e-3;
+      if (chosen || (toolbar && still && !transformRef.current?.dragging)) place();
+    };
+    refitRef.current();
+  }, [bounds, outline, free, size.width, size.height, camera, view, viewNonce, occlusalViews, toolbar]);
 
   useFrame(() => orbitRef.current?.update());
 
@@ -1904,6 +2042,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [animationNonce, setAnimationNonce] = useState(0);
     const [error, setError] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
+    const [attempt, setAttempt] = useState(0); // a new number loads the case again
+    const [slow, setSlow] = useState(false);
+    const [assets, setAssets] = useState<AssetState>("loading");
+    const [assetAttempt, setAssetAttempt] = useState(0);
+    const toolbarRef = useRef<HTMLDivElement | null>(null);
     const [frameManifest, setFrameManifest] = useState<Map<string, LandmarkFrame> | null>(null);
     const [placementError, setPlacementError] = useState<string | null>(null);
     const researchModel = Boolean(modelUrl);
@@ -1939,6 +2082,13 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           }
 
           const data = await response.arrayBuffer();
+          // The approved appliances follow the crowns and gums at once rather
+          // than waiting for the scene, but never compete with them for a slow
+          // connection. A failure is met, and reported, when the scene asks.
+          if (naturalAppearance) {
+            void Promise.allSettled([tissueRequest])
+              .then(() => (cancelled ? null : loadFrozenAppliances())).catch(() => undefined);
+          }
           let validatedFrames: Map<string, LandmarkFrame> | null = null;
           let crownSha256: string | null = null;
           let manifestText: string | null = null;
@@ -1987,7 +2137,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 frameSha256: await manifestDigests(manifestText),
               }, loaded);
             } catch (cause) {
-              tissueProblem = cause instanceof Error ? cause.message : String(cause);
+              tissueProblem = loadProblem(cause);
               if (!cancelled) console.warn("BracketMotion stationary gums unavailable:", tissueProblem);
             }
           }
@@ -2004,9 +2154,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           setFrameManifest(validatedFrames);
         } catch (cause) {
           if (!cancelled) {
-            setError(
-              cause instanceof Error ? cause.message : "The demo model could not load.",
-            );
+            const problem = loadProblem(cause);
+            setError(problem.charAt(0).toUpperCase() + problem.slice(1));
           }
         } finally {
           if (!cancelled) setLoading(false);
@@ -2022,7 +2171,16 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         if (loadedTissue) disposeTissue(loadedTissue);
       };
     }, [modelUrl, frameManifestUrl, researchModel, naturalAppearance,
-      gingivaCase, gingivaUpperUrl, gingivaLowerUrl]);
+      gingivaCase, gingivaUpperUrl, gingivaLowerUrl, attempt]);
+
+    // A stalled download never fails by itself: say so and offer another try.
+    const waiting = loading || (Boolean(model) && assets === "loading");
+    useEffect(() => {
+      setSlow(false);
+      if (!waiting) return;
+      const timer = window.setTimeout(() => setSlow(true), SLOW_LOAD_MS);
+      return () => window.clearTimeout(timer);
+    }, [waiting, loading, attempt, assetAttempt]);
 
     useEffect(() => {
       if (!model) return;
@@ -2132,6 +2290,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     // D6I: springs whose two brackets are present, the proposal the open
     // control is checking, and what the scene found room for.
     const springLayout = useMemo(() => coilSpringLayout(coilSprings, bracketedFdis), [coilSprings, bracketedFdis]);
+    // What the settings may say is on show: a choice outside it is kept.
+    const shown: ViewerShown = { brackets: showBrackets, wire: showArchwire, isolated: isolatedArch, loaded: assets === "ready" };
     const [springProbe, setSpringProbe] = useState<{ arch: CoilSpringArch; spring: CoilSpring } | null>(null);
     const [springFit, setSpringFit] = useState<CoilSpringFitReport>({});
     useEffect(() => { setSpringFit({}); }, [model]);
@@ -2183,11 +2343,17 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     );
 
     return (
-      <div className="clinical-viewer">
+      <div className={`clinical-viewer${naturalAppearance ? " clinical-viewer--preview" : ""}`}>
         {loading && (
           <div className="clinical-viewer__message" role="status">
             <span className="clinical-loader" aria-hidden="true" />
             <strong>Loading dental reference</strong>
+            {slow && (
+              <>
+                <span>This is taking longer than usual. The connection may be slow or interrupted.</span>
+                <button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button>
+              </>
+            )}
           </div>
         )}
 
@@ -2195,6 +2361,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           <div className="clinical-viewer__message is-error" role="alert">
             <strong>3D reference unavailable</strong>
             <span>{error}</span>
+            <button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button>
           </div>
         )}
 
@@ -2212,7 +2379,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               dpr={[1, 1.5]}
               onPointerMissed={() => { setSelected(null); onSelectFdi?.(null); }}
             >
-              <color attach="background" args={["#edf1f7"]} />
+              {/* White measured clearest around the natural materials (BFP-3). */}
+              <color attach="background" args={[naturalAppearance ? "#ffffff" : "#edf1f7"]} />
               {/* Reference and correction viewers keep the lights fixed in the world. */}
               {!naturalAppearance && <StudioLighting />}
               <SceneModel
@@ -2245,6 +2413,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
+                attempt={assetAttempt} onAssets={setAssets}
               />
               <ViewerControls
                 model={model}
@@ -2255,14 +2424,15 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 onToothEdit={photoFit && !readOnly ? onPhotoToothEdit : undefined}
                 readOnly={readOnly}
                 researchModel={researchModel}
-                tissue={tissue?.group ?? null}
+                tissue={tissue}
                 occlusalViews={isolateArchViews}
+                toolbar={naturalAppearance ? toolbarRef : null}
               />
               {naturalAppearance && <InspectionLighting />}
               {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
             </Canvas>
 
-            <div className="clinical-viewer__toolbar">
+            <div className="clinical-viewer__toolbar" ref={toolbarRef}>
               <div className="clinical-viewer__views" role="group" aria-label="3D camera view">
                 {(["Front", "Right", "Left", "Upper", "Lower"] as const).map((cameraView) => (
                   <button type="button" key={cameraView}
@@ -2291,31 +2461,42 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       {label}
                     </button>
                   ))}
-                  {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} />}
+                  {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown} />}
                   {onLigaturesChange && (
                     <LigatureSettings value={ligatures} onChange={onLigaturesChange}
-                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} covered={coveredFdis} />
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} covered={coveredFdis} shown={shown} />
                   )}
                   {onPowerChainsChange && (
                     <PowerChainSettings value={powerChains} onChange={onPowerChainsChange}
-                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} springs={coilSprings} />
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} springs={coilSprings} shown={shown} />
                   )}
                   {onCoilSpringsChange && (
                     <CoilSpringSettings value={coilSprings} onChange={onCoilSpringsChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} chains={powerChains}
-                      fit={springFit} onProbe={setSpringProbe} />
+                      fit={springFit} onProbe={setSpringProbe} shown={shown} />
                   )}
                   {onElasticsChange && (
                     <ElasticSettings value={elastics} onChange={onElasticsChange}
-                      present={presentFdis} fit={elasticFit} onProbe={setElasticProbe}
-                      isolated={isolatedArch} bracketsShown={showBrackets} />
+                      present={presentFdis} fit={elasticFit} onProbe={setElasticProbe} shown={shown} />
                   )}
                 </div>
               )}
               {gingivaNotice && (
                 <p className={`clinical-viewer__notice${gingivaError ? " is-error" : ""}`}
                   role={gingivaError ? "alert" : "status"}>
-                  <span>{gingivaNotice}</span>
+                  <span>
+                    {gingivaNotice}
+                    {gingivaError && <button type="button" onClick={() => setAttempt((value) => value + 1)}>Try again</button>}
+                  </span>
+                </p>
+              )}
+              {(assets === "failed" || (assets === "loading" && slow)) && (
+                <p className={`clinical-viewer__notice${assets === "failed" ? " is-error" : ""}`}
+                  role={assets === "failed" ? "alert" : "status"}>
+                  <span>
+                    Brackets, wires and attachments {assets === "failed" ? "did not load" : "are still loading"}. Your choices are kept.
+                    <button type="button" onClick={() => setAssetAttempt((value) => value + 1)}>Try again</button>
+                  </span>
                 </p>
               )}
             </div>

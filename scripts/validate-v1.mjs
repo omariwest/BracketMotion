@@ -140,7 +140,7 @@ for (const [source, required] of [
   [archwire, "axis: new Vector3().setFromMatrixColumn(matrix, 1).normalize(),"],
   [genericViewer, "if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);"],
   [genericViewer, "setup.wireMaterials[arch].dispose();"],
-  [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} />"],
+  [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown} />"],
   [archwire, '"016x022": { label: ".016 × .022", height: 0.016, depth: 0.022 }'],
   [archwire, '"019x025": { label: ".019 × .025", height: 0.019, depth: 0.025 }'],
   [archwire, 'export const DEFAULT_ARCHWIRE: ArchwireSpec = { material: "niti", size: "016" };'],
@@ -388,6 +388,30 @@ for (const [failed, reason] of [
     "editing one side must not plan the other side's elastic again"],
 ]) {
   if (failed) throw new Error("D6J validation failed: " + reason + ".");
+}
+
+// BFP-3: the appliance preview is white, fits its presets to the free area
+// without overriding the clinician's own camera, says when a choice is kept but
+// not on show, and can be tried again after an interrupted load. The app's own
+// photo workspace keeps its background and framing.
+const viewerStatus = read("../src/viewerStatus.ts");
+for (const [source, required] of [
+  [genericViewer, 'args={[naturalAppearance ? "#ffffff" : "#edf1f7"]}'],
+  [genericViewer, "toolbar={naturalAppearance ? toolbarRef : null}"],
+  [genericViewer, "still && !transformRef.current?.dragging"],
+  [genericViewer, "loadFrozenAppliances(attempt > 0)"],
+  [genericViewer, 'assets === "failed"'],
+  [genericViewer, "window.setTimeout(() => setSlow(true), SLOW_LOAD_MS)"],
+  [app, "<ViewerLoadBoundary>"],
+  [viewerStatus, "brackets are hidden"],
+  [archwireSettings, "outOfView(shown,"],
+  [ligatureSettings, "outOfView(shown,"],
+  [powerChainSettings, "outOfView(shown,"],
+  [coilSpringSettings, "outOfView(shown,"],
+  [elasticSettings, "outOfView(shown,"],
+  [css, ".clinical-viewer--preview .clinical-viewer__toolbar button {"],
+]) {
+  if (!source.includes(required)) throw new Error("BFP-3 validation failed: missing viewer contract " + required);
 }
 
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame

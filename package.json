@@ -14,7 +14,8 @@
     "test:steel-ligatures": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-steel-ligatures.mjs",
     "test:power-chains": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-power-chains.mjs",
     "test:coil-springs": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-coil-springs.mjs",
-    "test:interarch-elastics": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-interarch-elastics.mjs"
+    "test:interarch-elastics": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-interarch-elastics.mjs",
+    "test:viewer": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-viewer.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

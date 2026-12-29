@@ -27,6 +27,7 @@ import {
   type BracketMotionSession,
 } from "./supabase";
 import type { ViewerLayer } from "./ClinicalViewer";
+import ViewerLoadBoundary from "./ViewerLoadBoundary";
 import type { ArchwireSelection } from "./archwire";
 import type { LigatureAssignments } from "./oTies";
 import type { PowerChainAssignments } from "./powerChains";
@@ -4142,39 +4143,41 @@ function ApplianceQuickPreview() {
 
   return (
     <main className="clinical-app">
-      <Suspense fallback={<div className="clinical-viewer__message" role="status">
-        <span className="clinical-loader" aria-hidden="true" />
-        <strong>Loading appliance preview</strong>
-      </div>}>
-        <ClinicalViewer
-          modelUrl={caseModel}
-          frameManifestUrl={frameManifestUrl}
-          photoFit={fit}
-          onPhotoToothEdit={(fdi, edit) => {
-            setFit((current) => ({
-              ...current,
-              offsets: { ...current.offsets, [fdi]: edit },
-            }));
-          }}
-          gingiva={gingiva}
-          isolateArchViews
-          naturalAppearance
-          showGingiva={layers.gingiva}
-          showBrackets={layers.brackets}
-          showArchwire={layers.archwire}
-          onToggleLayer={(layer) => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
-          archwires={archwires}
-          onArchwireChange={setArchwires}
-          ligatures={ligatures}
-          onLigaturesChange={setLigatures}
-          powerChains={powerChains}
-          onPowerChainsChange={setPowerChains}
-          coilSprings={coilSprings}
-          onCoilSpringsChange={setCoilSprings}
-          elastics={elastics}
-          onElasticsChange={setElastics}
-        />
-      </Suspense>
+      <ViewerLoadBoundary>
+        <Suspense fallback={<div className="clinical-viewer__message" role="status">
+          <span className="clinical-loader" aria-hidden="true" />
+          <strong>Loading appliance preview</strong>
+        </div>}>
+          <ClinicalViewer
+            modelUrl={caseModel}
+            frameManifestUrl={frameManifestUrl}
+            photoFit={fit}
+            onPhotoToothEdit={(fdi, edit) => {
+              setFit((current) => ({
+                ...current,
+                offsets: { ...current.offsets, [fdi]: edit },
+              }));
+            }}
+            gingiva={gingiva}
+            isolateArchViews
+            naturalAppearance
+            showGingiva={layers.gingiva}
+            showBrackets={layers.brackets}
+            showArchwire={layers.archwire}
+            onToggleLayer={(layer) => setLayers((current) => ({ ...current, [layer]: !current[layer] }))}
+            archwires={archwires}
+            onArchwireChange={setArchwires}
+            ligatures={ligatures}
+            onLigaturesChange={setLigatures}
+            powerChains={powerChains}
+            onPowerChainsChange={setPowerChains}
+            coilSprings={coilSprings}
+            onCoilSpringsChange={setCoilSprings}
+            elastics={elastics}
+            onElasticsChange={setElastics}
+          />
+        </Suspense>
+      </ViewerLoadBoundary>
     </main>
   );
 }

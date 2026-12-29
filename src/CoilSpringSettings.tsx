@@ -15,7 +15,8 @@ import {
   type CoilSpringFitReport,
 } from "./coilSprings";
 import type { PowerChainAssignments } from "./powerChains";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
+import { outOfView, type ViewerShown } from "./viewerStatus";
 
 type Draft = { first: string | null; second: string | null };
 const ARCH_OPTIONS = [{ value: "upper" as const, text: "Upper" }, { value: "lower" as const, text: "Lower" }];
@@ -32,7 +33,7 @@ const draftFor = (value: CoilSpringAssignments, arch: CoilSpringArch): Draft => 
 // touched. A pair with a missing bracket, inside the arch's power chain or
 // with too little room between its attachments is explained and leaves the
 // applied spring as it was.
-export default function CoilSpringSettings({ value, onChange, bracketed, selectedFdi, chains, fit, onProbe }: {
+export default function CoilSpringSettings({ value, onChange, bracketed, selectedFdi, chains, fit, onProbe, shown }: {
   value: CoilSpringAssignments;
   onChange: (next: CoilSpringAssignments) => void;
   bracketed: readonly string[];
@@ -40,6 +41,7 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
   chains: PowerChainAssignments;
   fit: CoilSpringFitReport; // what the viewer found room for, by coilSpringFitKey
   onProbe: (probe: { arch: CoilSpringArch; spring: CoilSpring } | null) => void;
+  shown: ViewerShown;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -120,7 +122,11 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
   });
   const chosenPair = check.ok ? `${check.spring.start}-${check.spring.end}` : "";
 
-  const appliedCount = COIL_SPRING_ARCHES.filter((key) => value[key]).length;
+  const appliedArches = COIL_SPRING_ARCHES.filter((key) => value[key]);
+  const notShown = appliedArches.filter((key) => fit[coilSpringFitKey(key, value[key]!)] === "room");
+  const awayFor = (key: CoilSpringArch) => outOfView(shown, { arch: key, wire: true });
+  const awayArches = appliedArches.filter(awayFor);
+  const away = applied ? awayFor(arch) : null;
   const archName = arch === "upper" ? "upper" : "lower";
 
   return (
@@ -131,11 +137,9 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
         onClick={() => setOpen((current) => !current)}>
         <span className="clinical-viewer__sr-only">Coil spring settings: </span>
         Coil spring
-        {appliedCount > 0 ? (
-          <>
-            {" "}<span className="clinical-viewer__ties-count">{appliedCount}</span>
-            <span className="clinical-viewer__sr-only"> applied</span>
-          </>
+        {appliedArches.length > 0 ? (
+          <AppliedCount count={appliedArches.length} unit="applied" notShown={notShown.length}
+            away={awayArches.length} reason={awayArches[0] && awayFor(awayArches[0])} />
         ) : <span className="clinical-viewer__sr-only">(none)</span>}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
@@ -155,6 +159,7 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
               }} />
           </div>
           <p className={`clinical-viewer__coil-status${invalid ? " is-invalid" : ""}`} role="status">{status}</p>
+          {away && <p className="clinical-viewer__away" role="status">Applied spring kept, out of view: {away}.</p>}
           <div className="clinical-viewer__coil-actions">
             <button type="button" className="clinical-viewer__coil-apply"
               disabled={!check.ok || unchanged || tooTight}

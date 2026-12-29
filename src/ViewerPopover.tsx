@@ -38,6 +38,31 @@ export function Choice<T extends string>({ label, options, value, onChange, clas
   );
 }
 
+// What a toolbar trigger says about its applied choices: how many, how many of
+// those the arrangement cannot show, and, for a screen reader, how many are out
+// of view for now. The last only dims the count, so turning to another view
+// never moves the toolbar.
+export function AppliedCount({ count, unit, notShown = 0, away = 0, reason }: {
+  count: number;
+  unit: string;
+  notShown?: number;
+  away?: number;
+  reason?: string | null;
+}) {
+  return (
+    <>
+      {" "}<span className={`clinical-viewer__ties-count${away >= count ? " is-away" : ""}`}>{count}</span>
+      <span className="clinical-viewer__sr-only"> {unit}</span>
+      {notShown > 0 && (
+        <span className="clinical-viewer__trigger-note"> · {notShown < count ? `${notShown} ` : ""}not shown</span>
+      )}
+      {away > 0 && (
+        <span className="clinical-viewer__sr-only">, {away < count ? `${away} ` : ""}out of view: {reason}</span>
+      )}
+    </>
+  );
+}
+
 // Open state and dismissal for a compact, non-modal toolbar popover. It stays
 // open while the model is orbited or zoomed; a plain click elsewhere, Escape,
 // keyboard focus leaving it, a window resize or the trigger closes it. With

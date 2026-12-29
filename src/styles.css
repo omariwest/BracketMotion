@@ -3062,6 +3062,22 @@ a {
   border-color: #efcccc;
   background: rgba(255, 248, 248, 0.94);
 }
+.clinical-viewer__message button,
+.clinical-viewer__notice button {
+  min-height: 28px;
+  padding: 5px 11px;
+  border: 1px solid #c9cfda;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #383e49;
+  font-size: 0.63rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.clinical-viewer__message button:focus-visible {
+  outline: 2px solid #a390e4;
+  outline-offset: 2px;
+}
 
 .clinical-viewer__toolbar {
   position: absolute;
@@ -3103,6 +3119,11 @@ a {
   font-size: 0.6rem;
   line-height: 1.4;
 }
+/* The row lets clicks through to the model; only its button takes them. */
+.clinical-viewer__notice button {
+  margin-left: 8px;
+  pointer-events: auto;
+}
 .clinical-viewer__notice.is-error span {
   border-color: #efcccc;
   background: rgba(255, 248, 248, 0.94);
@@ -3131,6 +3152,24 @@ a {
 .clinical-viewer__toolbar button:focus-visible {
   outline: 2px solid #a390e4;
   outline-offset: 2px;
+}
+/* A choice that is kept but not on show: dimmed while the view or a layer
+   hides it, spelled out where the arrangement does. */
+.clinical-viewer__toolbar .is-away {
+  opacity: 0.45;
+}
+.clinical-viewer__trigger-note {
+  color: #8a3b3b;
+  font-weight: 600;
+}
+.clinical-viewer__ties-trigger .clinical-viewer__trigger-note {
+  color: #6b7380;
+}
+.clinical-viewer__away {
+  margin: 0;
+  color: #6b5426;
+  font-size: 0.6rem;
+  line-height: 1.35;
 }
 /* Archwire, ligature, power chain, spring and elastic settings: a summary beside Wire, opening
    a compact popover under the toolbar's right edge (never wider than the
@@ -3199,7 +3238,7 @@ a {
   right: 0;
   display: grid;
   width: min(296px, 100%);
-  max-height: min(460px, calc(100dvh - 72px));
+  max-height: min(460px, calc(100dvh - 124px));
   overflow-y: auto;
   gap: 10px;
   padding: 10px;
@@ -3585,6 +3624,52 @@ a {
   outline-offset: 2px;
 }
 
+/* The appliance preview on touch screens and narrow windows: larger targets,
+   wider panels. On a phone a panel opens along the bottom, so the model stays
+   in view above it, and the credit and tooth controls keep their own lines
+   below and behind it. */
+@media (pointer: coarse), (max-width: 640px) {
+  .clinical-viewer--preview .clinical-viewer__toolbar button {
+    min-height: 36px;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] {
+    width: min(360px, 100%);
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] button {
+    min-height: 40px;
+  }
+  .clinical-viewer--preview .viewer-mode-button {
+    min-height: 40px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 640px) {
+  .clinical-viewer--preview .clinical-viewer__toolbar {
+    z-index: 5;
+    right: 8px;
+    left: 8px;
+    gap: 4px;
+  }
+  .clinical-viewer--preview .clinical-viewer__layers {
+    margin-left: 0;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] {
+    position: fixed;
+    top: auto;
+    right: 8px;
+    bottom: 26px;
+    left: 8px;
+    width: auto;
+    max-height: min(400px, 46dvh);
+    overscroll-behavior: contain;
+  }
+  .clinical-viewer--preview .clinical-viewer__controls {
+    bottom: 26px;
+  }
+  .clinical-viewer--preview .clinical-viewer__credit {
+    bottom: 6px;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .clinical-loader {

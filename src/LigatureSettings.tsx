@@ -12,7 +12,9 @@ import {
   type LigatureScope,
   type OTieColour,
 } from "./oTies";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import { archForFdi } from "./researchGingiva";
+import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
+import { outOfView, type ViewerShown } from "./viewerStatus";
 
 const SCOPE_NAMES: Record<Exclude<LigatureScope, "tooth">, string> = {
   both: "both arches", upper: "the upper arch", lower: "the lower arch",
@@ -37,12 +39,13 @@ function describe(summary: ReturnType<typeof ligatureSummary>): string {
 // Brackets under a power chain (`covered`) show the chain instead: they are
 // left out of every edit here and keep their own ligature for when the chain
 // leaves them.
-export default function LigatureSettings({ value, onChange, bracketed, selectedFdi, covered = [] }: {
+export default function LigatureSettings({ value, onChange, bracketed, selectedFdi, covered = [], shown }: {
   value: LigatureAssignments;
   onChange: (next: LigatureAssignments) => void;
   bracketed: readonly string[];
   selectedFdi: string | null;
   covered?: readonly string[];
+  shown: ViewerShown;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -62,8 +65,17 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
     ? summary.colours[0] : null;
   const overall = ligatureSummary(value, available);
   const target = scope === "tooth" ? (selectedBracket ? `tooth ${selectedBracket}` : "the selected tooth") : SCOPE_NAMES[scope];
-  const chained = scope === "tooth" ? 0 : ligatureScopeTeeth(scope, covered, null).length;
-  const chainNote = chained ? ` · ${chained} under power chain` : "";
+  // Ligatures kept under a chain are counted apart from those on show.
+  const kept = covered.filter((fdi) => value[fdi]).length;
+  const chained = scope === "tooth" ? [] : ligatureScopeTeeth(scope, covered, null);
+  const chainedKept = chained.filter((fdi) => value[fdi]).length;
+  const chainNote = chained.length
+    ? ` · ${chained.length} under power chain${chainedKept ? `, ${chainedKept === chained.length ? "their" : chainedKept} ligature${chainedKept === 1 ? "" : "s"} kept for when it is removed` : ""}`
+    : "";
+  const awayOf = (list: readonly string[]) => list.filter((fdi) => value[fdi] && outOfView(shown, { arch: archForFdi(fdi) }));
+  const awayAll = awayOf(available);
+  const awayHere = awayOf(teeth);
+  const reasonFor = (list: readonly string[]) => (list[0] ? outOfView(shown, { arch: archForFdi(list[0]) }) : null);
 
   const toothLigature = selectedBracket ? value[selectedBracket] : undefined;
   const ligatureName = !toothLigature ? null : toothLigature.type === "steel"
@@ -112,10 +124,15 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
                 <span key={colour} className={`clinical-viewer__ties-dot is-${colour}`} />
               ))}
             </span>
-            {" "}<span className="clinical-viewer__ties-count">{overall.tied}</span>
-            <span className="clinical-viewer__sr-only"> of {overall.total} brackets tied</span>
+            <AppliedCount count={overall.tied} unit={`of ${overall.total} brackets tied`}
+              away={awayAll.length} reason={reasonFor(awayAll)} />
           </>
-        ) : <span className="clinical-viewer__sr-only">(none)</span>}
+        ) : kept === 0 && <span className="clinical-viewer__sr-only">(none)</span>}
+        {kept > 0 && (
+          <span className="clinical-viewer__trigger-note">
+            {overall.tied > 0 ? " · " : " "}{kept} under chain<span className="clinical-viewer__sr-only">, kept for when it is removed</span>
+          </span>
+        )}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {open && (
@@ -164,6 +181,11 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
               Remove<span className="clinical-viewer__sr-only"> ligatures from {target}</span>
             </button>
           </div>
+          {awayHere.length > 0 && (
+            <p className="clinical-viewer__away" role="status">
+              {awayHere.length < summary.tied ? `${awayHere.length} of them` : "Ligatures"} kept, out of view: {reasonFor(awayHere)}.
+            </p>
+          )}
           <p className="clinical-viewer__wire-note">Illustrative ligatures · no force implied</p>
         </div>
       )}

@@ -325,6 +325,12 @@ function envelopeReach(
         const d = dx * dx + dy * dy + dz * dz;
         if (d < nearD) { nearD = d; near = k; }
       }
+      // Its nearest place lies between these samples: short of what is already
+      // reached, it cannot change the answer. This is most of the points, on
+      // every step of a drag (BFP-3).
+      const least = lengths[lo + Math.max(0, near - STRIDE)];
+      const most = lengths[lo + Math.min(count - 1, near + STRIDE)];
+      if (towardTo ? most < best - 1e-9 : least > best + 1e-9) continue;
       let bestD = Infinity;
       let bestS = 0;
       for (let k = Math.max(0, near - STRIDE); k < Math.min(count - 1, near + STRIDE); k++) {

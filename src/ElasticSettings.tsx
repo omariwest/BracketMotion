@@ -13,21 +13,21 @@ import {
   type ElasticSide,
   type InterarchElasticAssignments,
 } from "./interarchElastics";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
+import { outOfView, type ViewerShown } from "./viewerStatus";
 
 // Compact interarch elastic control beside Coil spring: one row per patient
 // side, each off, Class II or Class III, applied at once and independent of
 // the other. A choice whose hooks are missing, or that cannot be shown in the
 // current arrangement, is marked; choosing it is kept and explained, and it
 // appears once the arrangement allows.
-export default function ElasticSettings({ value, onChange, present, fit, onProbe, isolated, bracketsShown }: {
+export default function ElasticSettings({ value, onChange, present, fit, onProbe, shown }: {
   value: InterarchElasticAssignments;
   onChange: (next: InterarchElasticAssignments) => void;
   present: readonly string[]; // teeth present, molars included
   fit: ElasticFitReport; // what the viewer could draw, by elasticFitKey
   onProbe: (open: boolean) => void;
-  isolated: "upper" | "lower" | null; // the one arch in view, if only one is
-  bracketsShown: boolean;
+  shown: ViewerShown;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } = useViewerPopover();
 
@@ -36,19 +36,23 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
   useEffect(() => () => onProbe(false), []);
 
   // Why a configuration is not in view, or null. `lasting` reasons belong to
-  // the arrangement; the others end with the current view.
+  // the arrangement; the others end with the current view. While one arch is
+  // isolated the path is not checked, so the view is the reason given.
   const hidden = (side: ElasticSide, elastic: ElasticClass): { text: string; lasting: boolean } | null => {
     const missing = elasticMissingEnds(side, elastic, present);
     if (missing.length) return { text: `no hook: tooth ${missing.join(" and ")} is absent`, lasting: true };
+    const away = outOfView(shown, {});
+    if (away && (shown.isolated || !shown.loaded)) return { text: away, lasting: false };
     const state = fit[elasticFitKey(side, elastic)];
     if (state === "close") return { text: "its two hooks are too close together here", lasting: true };
     if (state === "blocked") return { text: "no clear path between its hooks with the teeth as they stand", lasting: true };
-    if (!bracketsShown) return { text: "brackets are hidden", lasting: false };
-    if (isolated) return { text: `only the ${isolated} arch is in view`, lasting: false };
-    return null;
+    return away ? { text: away, lasting: false } : null;
   };
 
-  const applied = ELASTIC_SIDES.filter((side) => value[side]).length;
+  const applied = ELASTIC_SIDES.filter((side) => value[side]);
+  const notShown = applied.filter((side) => elasticMissingEnds(side, value[side]!, present).length > 0 ||
+    ["close", "blocked"].includes(fit[elasticFitKey(side, value[side]!)] ?? ""));
+  const away = outOfView(shown, {});
 
   return (
     <span className="clinical-viewer__elastic" ref={rootRef} onBlur={onBlur}>
@@ -58,11 +62,9 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
         onClick={() => setOpen((current) => !current)}>
         <span className="clinical-viewer__sr-only">Interarch elastic settings: </span>
         Elastics
-        {applied > 0 ? (
-          <>
-            {" "}<span className="clinical-viewer__ties-count">{applied}</span>
-            <span className="clinical-viewer__sr-only"> applied</span>
-          </>
+        {applied.length > 0 ? (
+          <AppliedCount count={applied.length} unit="applied" notShown={notShown.length}
+            away={away ? applied.length : 0} reason={away} />
         ) : <span className="clinical-viewer__sr-only">(none)</span>}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
@@ -93,6 +95,14 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
                 <p className={`clinical-viewer__elastic-status${reason?.lasting ? " is-invalid" : ""}`} role="status">
                   {!chosen ? "None" : `${ELASTIC_CLASS_LABEL[chosen]} ${elasticEndsLabel(side, chosen)}${reason ? ` · kept, not shown: ${reason.text}` : " · shown"}`}
                 </p>
+                {ELASTIC_CLASSES.map((elastic) => {
+                  const unavailable = elastic === chosen ? null : hidden(side, elastic);
+                  return unavailable?.lasting && (
+                    <p className="clinical-viewer__wire-note" key={elastic}>
+                      {ELASTIC_CLASS_LABEL[elastic]} {elasticEndsLabel(side, elastic)} cannot be shown: {unavailable.text}
+                    </p>
+                  );
+                })}
               </div>
             );
           })}

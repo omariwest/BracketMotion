@@ -17,7 +17,8 @@ import {
   type PowerChainAssignments,
 } from "./powerChains";
 import { NO_COIL_SPRINGS, chainSpringConflict, type CoilSpringAssignments } from "./coilSprings";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
+import { outOfView, type ViewerShown } from "./viewerStatus";
 
 type Draft = { first: string | null; last: string | null; colour: OTieColour };
 const ARCH_OPTIONS = [{ value: "upper" as const, text: "Upper" }, { value: "lower" as const, text: "Lower" }];
@@ -34,12 +35,13 @@ const draftFor = (value: PowerChainAssignments, arch: PowerChainArch, colour: OT
 // Update or taken off by Remove; the other arch is never touched. An invalid
 // choice is explained and leaves the applied chain as it was. A span over the
 // arch's open-coil spring is refused, keeping both (D6I).
-export default function PowerChainSettings({ value, onChange, bracketed, selectedFdi, springs = NO_COIL_SPRINGS }: {
+export default function PowerChainSettings({ value, onChange, bracketed, selectedFdi, springs = NO_COIL_SPRINGS, shown }: {
   value: PowerChainAssignments;
   onChange: (next: PowerChainAssignments) => void;
   bracketed: readonly string[];
   selectedFdi: string | null;
   springs?: CoilSpringAssignments;
+  shown: ViewerShown;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -111,7 +113,10 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
     const span = powerChainRange(key, chain.start, chain.end, bracketed);
     return span.ok ? [{ arch: key, teeth: span.teeth, colour: chain.colour }] : [];
   });
-  const engagedCount = engaged.reduce((total, chain) => total + chain.teeth.length, 0);
+  const teethOf = (list: typeof engaged) => list.reduce((total, chain) => total + chain.teeth.length, 0);
+  const engagedCount = teethOf(engaged);
+  const awayChains = engaged.filter((chain) => outOfView(shown, { arch: chain.arch }));
+  const away = applied ? outOfView(shown, { arch }) : null;
 
   // One tab stop for the colours; arrow keys move between them.
   const moveColour = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -141,8 +146,8 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
                 <span key={chain.arch} className={`clinical-viewer__ties-dot is-${chain.colour}`} />
               ))}
             </span>
-            {" "}<span className="clinical-viewer__ties-count">{engagedCount}</span>
-            <span className="clinical-viewer__sr-only"> brackets engaged</span>
+            <AppliedCount count={engagedCount} unit="brackets engaged" away={teethOf(awayChains)}
+              reason={awayChains[0] && outOfView(shown, { arch: awayChains[0].arch })} />
           </>
         ) : <span className="clinical-viewer__sr-only">(none)</span>}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -179,6 +184,7 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
             ))}
           </div>
           <p className={`clinical-viewer__chain-status${(range.ok && !conflict) || (!range.ok && range.incomplete) ? "" : " is-invalid"}`} role="status">{status}</p>
+          {away && <p className="clinical-viewer__away" role="status">Applied chain kept, out of view: {away}.</p>}
           <div className="clinical-viewer__chain-actions">
             <button type="button" className="clinical-viewer__chain-apply"
               disabled={!proposed || unchanged}

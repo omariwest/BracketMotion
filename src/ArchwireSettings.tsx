@@ -8,6 +8,7 @@ import {
   type ArchwireSpec,
 } from "./archwire";
 import { Choice, useViewerPopover } from "./ViewerPopover";
+import { outOfView, type ViewerShown } from "./viewerStatus";
 
 type Arch = keyof ArchwireSelection;
 const ARCHES: Array<[Arch, string]> = [["upper", "Upper"], ["lower", "Lower"]];
@@ -21,13 +22,20 @@ const SIZE_OPTIONS = ARCHWIRE_SIZE_ORDER.map((value) => ({ value, text: ARCHWIRE
 // Compact, non-modal wire settings beside the Wire toggle. It stays open while
 // the model is orbited or zoomed; a plain click elsewhere, Escape or the
 // trigger closes it.
-export default function ArchwireSettings({ value, onChange }: {
+export default function ArchwireSettings({ value, onChange, shown }: {
   value: ArchwireSelection;
   onChange: (next: ArchwireSelection) => void;
+  shown: ViewerShown;
 }) {
   // Changing one arch leaves the other exactly as it was.
   const update = (arch: Arch, change: Partial<ArchwireSpec>) =>
     onChange({ ...value, [arch]: { ...value[arch], ...change } });
+  const away = ARCHES.flatMap(([arch, label]) => {
+    const reason = outOfView(shown, { arch, brackets: false, wire: true });
+    return reason ? [{ label, reason }] : [];
+  });
+  const awayText = away.length
+    ? `${away.length === 2 ? "Wires" : `${away[0].label} wire`} kept, out of view: ${away[0].reason}` : null;
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } = useViewerPopover();
 
   return (
@@ -37,9 +45,12 @@ export default function ArchwireSettings({ value, onChange }: {
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
         onClick={() => setOpen((current) => !current)}>
         <span className="clinical-viewer__sr-only">Archwire settings: </span>
-        U {archwireLabel(value.upper, true)}
-        <span aria-hidden="true"> · </span>
-        L {archwireLabel(value.lower, true)}
+        <span className={away.length === 2 ? "is-away" : undefined}>
+          U {archwireLabel(value.upper, true)}
+          <span aria-hidden="true"> · </span>
+          L {archwireLabel(value.lower, true)}
+        </span>
+        {awayText && <span className="clinical-viewer__sr-only">, {awayText}</span>}
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
       {open && (
@@ -58,6 +69,7 @@ export default function ArchwireSettings({ value, onChange }: {
                 onChange={(size) => update(arch, { size })} />
             </section>
           ))}
+          {awayText && <p className="clinical-viewer__away" role="status">{awayText}.</p>}
           <p className="clinical-viewer__wire-note">Nominal inches · illustrative scale</p>
         </div>
       )}
