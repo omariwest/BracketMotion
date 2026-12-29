@@ -301,3 +301,7 @@ Keep the existing BFP sequence. Compare neutral viewer backgrounds in BFP-3, the
 ## 24. 29 December 2026 — Keep one execution sequence
 
 Ammar approved BFP-1 and the direction for bite raisers, appliance availability and a clinician-controlled assistant. Finish BFP-2 and BFP-3 first. The [numbered sequence in Current State](BracketMotion-Current-State.md#v1-execution-sequence) places the new illustrative mechanics and prepared-case review before the wider interface work and preserves the existing route to validation, alpha and beta. Defer unrelated ideas so they do not extend the active assignment. The sequence records priorities. It does not grant release approval.
+
+## 25. 30 December 2026 — Viewer approved and Bug Fix Plan closed
+
+Ammar accepted BFP-3 and chose white for the appliance preview. Responsive framing was demonstrated in emulation. Real-device checks and fully loaded drag performance remain follow-ups. V1-01 starts with the original bite and a clinician-controlled comparison. The power-chain correction stays in V1-02a. Branch approval leaves integration and release separate.
