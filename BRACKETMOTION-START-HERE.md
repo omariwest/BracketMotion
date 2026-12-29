@@ -8,9 +8,11 @@
 >
 > **Do not let execution agents edit `main` concurrently. Use isolated task branches/worktrees; merge only reviewed work into `main`.**
 
-## Next session — 27 December 2026, Manila
+## Start with the founder’s customer decision · 29 December 2026
 
-Read the five files below on main and the latest three conversations in the project ZIP. The founder accepted D6D-3R2 for stationary preview use with documented limitations. Resume at [D6D-4](BracketMotion-Current-State.md#d6d-4). The source models are on `claude/d6d-3r2-posterior-fit`. Confirm the tip before starting. The first response should give Ammar the ready-to-send Opus assignment and exact GitHub Desktop action. Skip a new planning round unless the evidence has changed.
+Build for busy orthodontists using conventional fixed brackets in Africa and Asia first, especially clinics working from photographs without an aligner or custom-bracket platform. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
+
+Read the five files below on main and follow the chat-history ZIP rule for a new manager. Then check [Current State](BracketMotion-Current-State.md) for the current gate and verified code branch. D6K has founder approval. BFP-1 is the next planned investigation. Check for a later assignment before dispatching anyone. Proposals for the assistant, site redesign and V2 loops do not authorize implementation.
 
 ## Your role
 
@@ -53,8 +55,8 @@ Engineering rules:
 | --- | --- | --- |
 | Founder, Ammar | Provides clinical judgement, marks canonical landmarks, inspects models and gives final visual and clinical approval | Explain decisions in plain English and give the precise action he needs to take. |
 | ChatGPT lead assistant | Manages the team, sets architecture and scope, checks evidence, challenges risky assumptions, accepts or rejects engineering work and writes the next prompt | Own the decision. Review GitHub, previews and supplied artifacts directly where available. Separate engineering success, visual evidence and founder approval. |
-| Claude Code via Claude Pro | Primary engineer for implementation, diagnosis, self-review and corrections within scope | VS Code, fresh chat for D6D-4, Opus 5.5 High, Auto. Local commits only. |
-| Codex | Reserve engineer or independent technical reviewer for a specific question | Standby for D6D-4. |
+| Claude Code via Claude Pro | Primary engineer for implementation, diagnosis, self-review and corrections within scope | VS Code, fresh chat for each new gate, Opus 5.5 High, Auto. Local commits only. |
+| Codex | Reserve engineer or independent technical reviewer for a specific question | Standby until assigned. |
 | Gemini Antigravity (AG) | Independent browser, screenshot, 3D and Blender inspection | Gemini Medium when available. Ask for a focused read-only check with specific views, controls and a short verdict. Blender MCP was previously verified with AG. |
 
 The founder uses existing subscriptions. Keep Kimi out of the workflow. No additional paid agent, metered API or autonomous orchestration is planned. Claude can work in the same VS Code workspace as Codex. Use a single implementation owner per change. No need to connect another Blender inspector by default.

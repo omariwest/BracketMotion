@@ -289,3 +289,9 @@ The founder merged D6C-P3 (PR #2). The team retained transferred 28-tooth clinic
 The first generalized gum proof was superseded by D6D-1R crown-conforming anterior tissue. D6D-2 supported generating each case from its own crowns. Large movements stretched and folded tissue. D6D-3 expanded to full arches, R1 improved support and arch isolation, and R2 addressed inclined cervical closures and posterior contour without roots. See the active record in Current State for evidence and unresolved measurements.
 
 On 27 December Ammar accepted the R2 visual trade-offs for stationary preview use. Further refinements risked complicating the generator without improving ordinary use. Evaluate the models inside the real viewer before considering more geometry work. Preserve failed checks. Dynamic movement and clinical accuracy remain separate questions.
+
+## 23. 29 December 2026 — Conventional braces first
+
+Ammar clarified the launch audience after approving D6K. Busy orthodontists using conventional fixed brackets in Africa and Asia are the first customers. The comparison is their normal chairside explanation with photos, a sketch or a sample model. The core experience should remain free and independent of a scanner or custom appliance order. Manufacturer software supplies design references. Estimates of market size and low competition remain hypotheses.
+
+Keep the existing BFP sequence. Compare neutral viewer backgrounds in BFP-3, then simplify the wider site. Explore a clinician-controlled assistant in the viewer separately from treatment drafts. Vertical, teardrop and L-loops belong in the [V2 backlog](BracketMotion-Current-State.md#v2-backlog).
