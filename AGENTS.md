@@ -17,6 +17,10 @@ Use the latest `BracketMotion-Current-State.md` on `main` for the execution mand
 
 Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. The shared Supabase project serves two live products. Preserve DentAIstudy when planning any BracketMotion backend changes. Backend changes, future assistant experiments and the V2 loop backlog are outside the Bug Fix Plan.
 
+## Appliance references
+
+Follow the brand-neutral appliance direction in [Product Identity](BracketMotion-Product-Identity.md). Use founder references for the specified visual features only. In routine reviews focus on the visible differences and their consequences. Skip generic caveats about brand variation unless relevant to the decision.
+
 ## Working method
 
 - Work on one bounded assignment at a time. Complete its internal milestones and self-review before one founder review at the end.
