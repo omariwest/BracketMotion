@@ -1,0 +1,509 @@
+New V1-01 browser checks in full.
+
+# basic-case0
+PASS case 0 basic | starts in the original bite Bite: original · 7 contacts
+PASS case 0 basic | nothing moved at the start 
+PASS case 0 basic | no pad shown 
+PASS case 0 basic | the check ran without being asked Bite: original · 7 contacts
+PASS case 0 basic | findings name the teeth, same-arch kept apart Original bite | Bite-raiser preview | The bite as reconstructed, unverified | The bite as reconstructed, unverified | Brackets and tubes in opposing teeth | 45 in 15 | 31 in 21, 11 | 41 in 11 | 47 in 17 | 42 in 12 | 44 in 14 | 32 in 21 | Wire: 45–46 in 15, 44–45 in 14, 31–32 in 21, 41–31 in 11, 42–43 in 12 | Upper and lower crowns overlapping | 31/21, 41/11, 42/12, 31/11, 42/11, 44/13, 32/21, 47/17, 46/16, 44/14, 37/27, 45/15 | Present in the model before any appliance. Check the bite against the records. | Within one arch · opening does not change this | Wire 43–44 runs through 44 | Illustration chosen by the clinician. The lower arch turns as one body about an average jaw axis, by the same amount in every case · not a prescribed height
+PASS case 0 basic | the bite's uncertainty stays in view 
+PASS case 0 basic | same findings with every layer and the lower arch hidden 
+PASS case 0 basic | Front: camera untouched by the preview 
+PASS case 0 basic | Front: crowns and appliances turn by one matrix 
+PASS case 0 basic | Front: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 0 basic | Front: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case0: own
+PASS case 0 basic | Front: every lower part turns, no upper part does 
+PASS case 0 basic | Front: original restored exactly 
+PASS case 0 basic | Right: camera untouched by the preview 
+PASS case 0 basic | Right: crowns and appliances turn by one matrix 
+PASS case 0 basic | Right: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 0 basic | Right: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case0: own
+PASS case 0 basic | Right: every lower part turns, no upper part does 
+PASS case 0 basic | Right: original restored exactly 
+PASS case 0 basic | Left: camera untouched by the preview 
+PASS case 0 basic | Left: crowns and appliances turn by one matrix 
+PASS case 0 basic | Left: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 0 basic | Left: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case0: own
+PASS case 0 basic | Left: every lower part turns, no upper part does 
+PASS case 0 basic | Left: original restored exactly 
+PASS case 0 basic | Upper: camera untouched by the preview 
+PASS case 0 basic | Upper: crowns and appliances turn by one matrix 
+PASS case 0 basic | Upper: pads hidden with their arch [{"f":"36","shown":false,"n":4286},{"f":"46","shown":false,"n":4286}]
+PASS case 0 basic | Upper: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case0: own
+PASS case 0 basic | Upper: every lower part turns, no upper part does 
+PASS case 0 basic | Upper: says the raisers are out of view 
+PASS case 0 basic | Upper: original restored exactly 
+PASS case 0 basic | Lower: camera untouched by the preview 
+PASS case 0 basic | Lower: crowns and appliances turn by one matrix 
+PASS case 0 basic | Lower: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 0 basic | Lower: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case0: own
+PASS case 0 basic | Lower: every lower part turns, no upper part does 
+PASS case 0 basic | Lower: original restored exactly 
+PASS case 0 basic | own zoom and angle kept opening 
+PASS case 0 basic | and closing 
+PASS case 0 basic | the button keeps its width 
+PASS case 0 basic | says what is drawn and that it is an illustration Original bite | Bite-raiser preview | Lower arch opened, blue composite on 36 (meets 26) and 46 (meets 16) | Lower arch opened, blue composite on 36 (meets 26) and 46 (meets 16) | Brackets and tubes in opposing teeth | None found | Clear in this preview: 45, 31, 41, 47, 42, 44, 32 | Wire: none found | Upper and lower crowns overlapping | None found | The original model overlaps. Check the bite against the records. | Within one arch · opening does not change this | Wire 43–44 runs through 44 | Illustration chosen by the clinician. The lower arch turns as one body about an average jaw axis, by the same amount in every case · not a prescribed height
+PASS case 0 basic | names what is clear and that 43–44 is not 
+PASS case 0 basic | no blank frame before the reload 1856 frames
+PASS case 0 basic | a new visit starts in the original bite again 
+PASS case 0 basic | no blank frame, lost context or WebGL error 0 frames
+PASS case 0 basic | console clean []
+47 passed, 0 failed
+
+# basic-case1
+PASS case 1 basic | starts in the original bite Bite: original · 0 contacts
+PASS case 1 basic | nothing moved at the start 
+PASS case 1 basic | no pad shown 
+PASS case 1 basic | the check ran without being asked Bite: original · 0 contacts
+PASS case 1 basic | findings name the teeth, same-arch kept apart Original bite | Bite-raiser preview | The bite as reconstructed, unverified | The bite as reconstructed, unverified | Brackets and tubes in opposing teeth | None found | Wire: none found | Upper and lower crowns overlapping | 37/27, 47/17, 31/21, 46/16, 32/21, 41/21, 32/22, 36/26, 36/25, 47/16, 37/26, 33/22 | Present in the model before any appliance. Check the bite against the records. | Illustration chosen by the clinician. The lower arch turns as one body about an average jaw axis, by the same amount in every case · not a prescribed height
+PASS case 1 basic | the bite's uncertainty stays in view 
+PASS case 1 basic | same findings with every layer and the lower arch hidden 
+PASS case 1 basic | Front: camera untouched by the preview 
+PASS case 1 basic | Front: crowns and appliances turn by one matrix 
+PASS case 1 basic | Front: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 1 basic | Front: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case1: own
+PASS case 1 basic | Front: every lower part turns, no upper part does 
+PASS case 1 basic | Front: original restored exactly 
+PASS case 1 basic | Right: camera untouched by the preview 
+PASS case 1 basic | Right: crowns and appliances turn by one matrix 
+PASS case 1 basic | Right: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 1 basic | Right: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case1: own
+PASS case 1 basic | Right: every lower part turns, no upper part does 
+PASS case 1 basic | Right: original restored exactly 
+PASS case 1 basic | Left: camera untouched by the preview 
+PASS case 1 basic | Left: crowns and appliances turn by one matrix 
+PASS case 1 basic | Left: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 1 basic | Left: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case1: own
+PASS case 1 basic | Left: every lower part turns, no upper part does 
+PASS case 1 basic | Left: original restored exactly 
+PASS case 1 basic | Upper: camera untouched by the preview 
+PASS case 1 basic | Upper: crowns and appliances turn by one matrix 
+PASS case 1 basic | Upper: pads hidden with their arch [{"f":"36","shown":false,"n":4286},{"f":"46","shown":false,"n":4286}]
+PASS case 1 basic | Upper: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case1: own
+PASS case 1 basic | Upper: every lower part turns, no upper part does 
+PASS case 1 basic | Upper: says the raisers are out of view 
+PASS case 1 basic | Upper: original restored exactly 
+PASS case 1 basic | Lower: camera untouched by the preview 
+PASS case 1 basic | Lower: crowns and appliances turn by one matrix 
+PASS case 1 basic | Lower: pads shown with the opening [{"f":"36","shown":true,"n":4286},{"f":"46","shown":true,"n":4286}]
+PASS case 1 basic | Lower: no shape, place within its arch or material changed (the gum carries the turn itself) BM_Stationary_Gingiva/Gingiva_lower_case1: own
+PASS case 1 basic | Lower: every lower part turns, no upper part does 
+PASS case 1 basic | Lower: original restored exactly 
+PASS case 1 basic | own zoom and angle kept opening 
+PASS case 1 basic | and closing 
+PASS case 1 basic | the button keeps its width 
+PASS case 1 basic | says what is drawn and that it is an illustration Original bite | Bite-raiser preview | Lower arch opened, blue composite on 36 (meets 26) and 46 (meets 15, 16) | Lower arch opened, blue composite on 36 (meets 26) and 46 (meets 15, 16) | Brackets and tubes in opposing teeth | None found | Wire: none found | Upper and lower crowns overlapping | None found | The original model overlaps. Check the bite against the records. | Illustration chosen by the clinician. The lower arch turns as one body about an average jaw axis, by the same amount in every case · not a prescribed height
+PASS case 1 basic | no blank frame before the reload 1854 frames
+PASS case 1 basic | a new visit starts in the original bite again 
+PASS case 1 basic | no blank frame, lost context or WebGL error 0 frames
+PASS case 1 basic | console clean []
+46 passed, 0 failed
+
+# edits-case0
+PASS case 0 edits | original: tooth controls shown for 45 
+PASS case 0 edits | preview: editing is off and says why Teeth move in the original bite only | Return to original bite
+PASS case 0 edits | no handles on the tooth in the preview 
+PASS case 0 edits | tooth still 
+PASS case 0 edits | Return to original bite: same tooth, ready to edit 
+PASS case 0 edits | a real drag moves 45 -2.24 up
+     after the drag: Bite: original · 6 contacts
+PASS case 0 edits | six cycles later the edit stands exactly 
+PASS case 0 edits | an edit never moves the opening's axis 
+PASS case 0 edits | Reset tooth: the first scene and findings again 
+PASS case 0 edits | moving a tooth is checked again Bite: original · 7 contacts -> Bite: original -> Bite: original · 6 contacts
+PASS case 0 edits | and back on reset 
+PASS case 0 edits | a moved molar gets its own new pad, the other keeps its pad 
+PASS case 0 edits | 46 raised: preview refused with its reason Original bite | Bite-raiser preview | Preview cannot be shown: too little room over 46 for a composite pad |  | Preview cannot be shown: too little room over 46 for a composite pad
+PASS case 0 edits | the bite stays closed and no pad is drawn 
+PASS case 0 edits | reset: the preview is available again, same pads 
+PASS case 0 edits | all edits undone: the first scene 
+PASS case 0 edits | a finding selects its tooth 
+PASS case 0 edits | selection kept in the preview 
+PASS case 0 edits | no blank frame, lost context or WebGL error 1906 frames
+PASS case 0 edits | console clean []
+20 passed, 0 failed
+
+# edits-case1
+PASS case 1 edits | original: tooth controls shown for 45 
+PASS case 1 edits | preview: editing is off and says why Teeth move in the original bite only | Return to original bite
+PASS case 1 edits | no handles on the tooth in the preview 
+PASS case 1 edits | tooth still 
+PASS case 1 edits | Return to original bite: same tooth, ready to edit 
+PASS case 1 edits | a real drag moves 45 -2.58 up
+     after the drag: Bite: original · 0 contacts
+PASS case 1 edits | six cycles later the edit stands exactly 
+PASS case 1 edits | an edit never moves the opening's axis 
+PASS case 1 edits | Reset tooth: the first scene and findings again 
+PASS case 1 edits | moving a tooth is checked again Bite: original · 0 contacts -> Bite: original -> Bite: original · 1 contact
+PASS case 1 edits | and back on reset 
+PASS case 1 edits | a moved molar gets its own new pad, the other keeps its pad 
+PASS case 1 edits | 46 raised: preview refused with its reason Original bite | Bite-raiser preview | Preview cannot be shown: too little room over 46 for a composite pad |  | Preview cannot be shown: too little room over 46 for a composite pad
+PASS case 1 edits | the bite stays closed and no pad is drawn 
+PASS case 1 edits | reset: the preview is available again, same pads 
+PASS case 1 edits | all edits undone: the first scene 
+PASS case 1 edits | no blank frame, lost context or WebGL error 1742 frames
+PASS case 1 edits | console clean []
+18 passed, 0 failed
+
+# loaded-case0
+PASS case 0 loaded | every appliance choice kept in the preview Archwire settings: U .019×.025 SS · L .019×.025 SS | Ligature settings: Ligatures 8 of 8 brackets tied · 12 under chain, kept for when it is removed | Power chain settings: Power chain 12 brackets engaged | Coil spring settings: Coil spring 2 applied | Interarch elastic settings: Elastics 2 applied
+PASS case 0 loaded | ligatures, chains, springs and wires keep their shape and place in the arch 
+PASS case 0 loaded | both elastics are planned again true/true,true/true
+     Class II original: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Class III 16–43 cannot be shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied 
+     Class II preview:  Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Class III 16–43 cannot be shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+PASS case 0 loaded | after 13 cycles everything is as it was, to the last bit 
+PASS case 0 loaded | no buffer or mesh left behind [200,200,135,135]
+PASS case 0 loaded | choices and elastic status as before 
+      original class2: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Class III 16–43 cannot be shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      originalclass2shown: true,true
+      original class3: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      originalclass3shown: false,true
+      raised class2: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Class III 16–43 cannot be shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      raisedclass2shown: true,true
+      raised class3: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      raisedclass3shown: false,true
+      again: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+PASS case 0 loaded | Class III status returns with the original bite 
+PASS case 0 loaded | Case 0 original: 16–43 stays blocked and explained 
+PASS case 0 loaded | 16–43: the same answer in both bites false,true / false,true
+PASS case 0 loaded | preview class3: carried into the preview or chosen there, the same elastics 
+PASS case 0 loaded | preview class2: carried into the preview or chosen there, the same elastics 
+PASS case 0 loaded | an elastic chosen in the preview is the same in the original bite as one chosen there 
+PASS case 0 loaded | no blank frame, lost context or WebGL error 2966 frames
+PASS case 0 loaded | console clean []
+14 passed, 0 failed
+
+# loaded-case1
+PASS case 1 loaded | every appliance choice kept in the preview Archwire settings: U .019×.025 SS · L .019×.025 SS | Ligature settings: Ligatures 8 of 8 brackets tied · 12 under chain, kept for when it is removed | Power chain settings: Power chain 12 brackets engaged | Coil spring settings: Coil spring 2 applied | Interarch elastic settings: Elastics 2 applied
+PASS case 1 loaded | ligatures, chains, springs and wires keep their shape and place in the arch 
+PASS case 1 loaded | both elastics are planned again true/true,true/true
+     Class II original: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied 
+     Class II preview:  Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+PASS case 1 loaded | after 13 cycles everything is as it was, to the last bit 
+PASS case 1 loaded | no buffer or mesh left behind [200,200,135,135]
+PASS case 1 loaded | choices and elastic status as before 
+      original class2: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      originalclass2shown: true,true
+      original class3: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      originalclass3shown: true,true
+      raised class2: Patient right | Off | Class II 13–46 | Class III 16–43 | Class II 13–46 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class II 23–36 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      raisedclass2shown: true,true
+      raised class3: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+      raisedclass3shown: true,true
+      again: Patient right | Off | Class II 13–46 | Class III 16–43 | Class III 16–43 · shown | Patient left | Off | Class II 23–36 | Class III 26–33 | Class III 26–33 · shown | Illustrative elastics, chosen by the clinician · no force, wear or outcome implied
+PASS case 1 loaded | Class III status returns with the original bite 
+PASS case 1 loaded | 16–43: the same answer in both bites true,true / true,true
+PASS case 1 loaded | preview class3: carried into the preview or chosen there, the same elastics 
+PASS case 1 loaded | preview class2: carried into the preview or chosen there, the same elastics 
+PASS case 1 loaded | an elastic chosen in the preview is the same in the original bite as one chosen there 
+PASS case 1 loaded | no blank frame, lost context or WebGL error 3277 frames
+PASS case 1 loaded | console clean []
+13 passed, 0 failed
+
+# same-original-case0
+PASS case 0 | as opened: identical to BFP-3 86 meshes, 517480 vertices 
+PASS case 0 | after 3 preview cycles: identical to BFP-3 86 meshes, 517480 vertices 
+PASS case 0 | front view: the same picture as BFP-3 0 pixels differ
+PASS case 0 | every appliance, Class II, after 3 more cycles: identical to BFP-3 86 meshes, 599828 vertices 
+PASS case 0 | teeth 14 and 46 moved and turned, after 2 more cycles: identical to BFP-3 86 meshes, 599548 vertices 
+PASS case 0 | Class III instead, after 2 more cycles: identical to BFP-3 86 meshes, 587956 vertices 
+PASS case 0 | no blank frame, WebGL error or console message 2079 frames
+7 passed, 0 failed
+
+# same-original-case1
+PASS case 1 | as opened: identical to BFP-3 86 meshes, 517726 vertices 
+PASS case 1 | after 3 preview cycles: identical to BFP-3 86 meshes, 517726 vertices 
+PASS case 1 | front view: the same picture as BFP-3 0 pixels differ
+PASS case 1 | every appliance, Class II, after 3 more cycles: identical to BFP-3 86 meshes, 600864 vertices 
+PASS case 1 | teeth 14 and 46 moved and turned, after 2 more cycles: identical to BFP-3 86 meshes, 600864 vertices 
+PASS case 1 | Class III instead, after 2 more cycles: identical to BFP-3 86 meshes, 600864 vertices 
+PASS case 1 | no blank frame, WebGL error or console message 2039 frames
+7 passed, 0 failed
+
+# sizes-1280-case0
+PASS 1280x800 case 0 | Front: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 0 | Front: clear of the Bite panel 
+PASS 1280x800 case 0 | Front: opened, still clear of the panel 
+PASS 1280x800 case 0 | Front: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 0 | Front: and back 
+PASS 1280x800 case 0 | Right: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 0 | Right: clear of the Bite panel 
+PASS 1280x800 case 0 | Right: opened, still clear of the panel 
+PASS 1280x800 case 0 | Right: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 0 | Right: and back 
+PASS 1280x800 case 0 | Left: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 0 | Left: clear of the Bite panel 
+PASS 1280x800 case 0 | Left: opened, still clear of the panel 
+PASS 1280x800 case 0 | Left: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 0 | Left: and back 
+PASS 1280x800 case 0 | Upper: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 0 | Upper: clear of the Bite panel 
+PASS 1280x800 case 0 | Upper: opened, still clear of the panel 
+PASS 1280x800 case 0 | Upper: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 0 | Upper: and back 
+PASS 1280x800 case 0 | Lower: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 0 | Lower: clear of the Bite panel 
+PASS 1280x800 case 0 | Lower: opened, still clear of the panel 
+PASS 1280x800 case 0 | Lower: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 0 | Lower: and back 
+PASS 1280x800 case 0 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":28,"tab":0,"buttons":9}
+PASS 1280x800 case 0 | buttons as tall as the rest of the toolbar 28 px
+PASS 1280x800 case 0 | the texts of the other bite cannot be reached 
+PASS 1280x800 case 0 | all of it readable without scrolling 
+PASS 1280x800 case 0 | Escape closes it and returns to its button 
+PASS 1280x800 case 0 | opens from the keyboard 
+PASS 1280x800 case 0 | the preview can be chosen from the keyboard 
+PASS 1280x800 case 0 | no blank frame, WebGL error or console message 1553 frames 
+33 passed, 0 failed
+
+# sizes-1280-case1
+PASS 1280x800 case 1 | Front: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 1 | Front: clear of the Bite panel 
+PASS 1280x800 case 1 | Front: opened, still clear of the panel 
+PASS 1280x800 case 1 | Front: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 1 | Front: and back 
+PASS 1280x800 case 1 | Right: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 1 | Right: clear of the Bite panel 
+PASS 1280x800 case 1 | Right: opened, still clear of the panel 
+PASS 1280x800 case 1 | Right: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 1 | Right: and back 
+PASS 1280x800 case 1 | Left: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 1 | Left: clear of the Bite panel 
+PASS 1280x800 case 1 | Left: opened, still clear of the panel 
+PASS 1280x800 case 1 | Left: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 1 | Left: and back 
+PASS 1280x800 case 1 | Upper: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 1 | Upper: clear of the Bite panel 
+PASS 1280x800 case 1 | Upper: opened, still clear of the panel 
+PASS 1280x800 case 1 | Upper: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 1 | Upper: and back 
+PASS 1280x800 case 1 | Lower: the opened model is whole and clear of the toolbar 
+PASS 1280x800 case 1 | Lower: clear of the Bite panel 
+PASS 1280x800 case 1 | Lower: opened, still clear of the panel 
+PASS 1280x800 case 1 | Lower: same camera and panel size in both bites with the panel open 
+PASS 1280x800 case 1 | Lower: and back 
+PASS 1280x800 case 1 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":28,"tab":0,"buttons":2}
+PASS 1280x800 case 1 | buttons as tall as the rest of the toolbar 28 px
+PASS 1280x800 case 1 | the texts of the other bite cannot be reached 
+PASS 1280x800 case 1 | all of it readable without scrolling 
+PASS 1280x800 case 1 | Escape closes it and returns to its button 
+PASS 1280x800 case 1 | opens from the keyboard 
+PASS 1280x800 case 1 | the preview can be chosen from the keyboard 
+PASS 1280x800 case 1 | no blank frame, WebGL error or console message 1501 frames 
+33 passed, 0 failed
+
+# sizes-1920-case0
+PASS 1920x1080 case 0 | Front: the opened model is whole and clear of the toolbar 
+PASS 1920x1080 case 0 | Front: clear of the Bite panel 
+PASS 1920x1080 case 0 | Front: opened, still clear of the panel 
+PASS 1920x1080 case 0 | Front: same camera and panel size in both bites with the panel open 
+PASS 1920x1080 case 0 | Front: and back 
+PASS 1920x1080 case 0 | Right: the opened model is whole and clear of the toolbar 
+PASS 1920x1080 case 0 | Right: clear of the Bite panel 
+PASS 1920x1080 case 0 | Right: opened, still clear of the panel 
+PASS 1920x1080 case 0 | Right: same camera and panel size in both bites with the panel open 
+PASS 1920x1080 case 0 | Right: and back 
+PASS 1920x1080 case 0 | Left: the opened model is whole and clear of the toolbar 
+PASS 1920x1080 case 0 | Left: clear of the Bite panel 
+PASS 1920x1080 case 0 | Left: opened, still clear of the panel 
+PASS 1920x1080 case 0 | Left: same camera and panel size in both bites with the panel open 
+PASS 1920x1080 case 0 | Left: and back 
+PASS 1920x1080 case 0 | Upper: the opened model is whole and clear of the toolbar 
+PASS 1920x1080 case 0 | Upper: clear of the Bite panel 
+PASS 1920x1080 case 0 | Upper: opened, still clear of the panel 
+PASS 1920x1080 case 0 | Upper: same camera and panel size in both bites with the panel open 
+PASS 1920x1080 case 0 | Upper: and back 
+PASS 1920x1080 case 0 | Lower: the opened model is whole and clear of the toolbar 
+PASS 1920x1080 case 0 | Lower: clear of the Bite panel 
+PASS 1920x1080 case 0 | Lower: opened, still clear of the panel 
+PASS 1920x1080 case 0 | Lower: same camera and panel size in both bites with the panel open 
+PASS 1920x1080 case 0 | Lower: and back 
+PASS 1920x1080 case 0 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":28,"tab":0,"buttons":9}
+PASS 1920x1080 case 0 | buttons as tall as the rest of the toolbar 28 px
+PASS 1920x1080 case 0 | the texts of the other bite cannot be reached 
+PASS 1920x1080 case 0 | all of it readable without scrolling 
+PASS 1920x1080 case 0 | Escape closes it and returns to its button 
+PASS 1920x1080 case 0 | opens from the keyboard 
+PASS 1920x1080 case 0 | the preview can be chosen from the keyboard 
+PASS 1920x1080 case 0 | no blank frame, WebGL error or console message 1602 frames 
+33 passed, 0 failed
+
+# sizes-390-case0
+PASS 390x844 case 0 | Front: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 0 | Front: clear of the Bite panel 
+PASS 390x844 case 0 | Front: opened, still clear of the panel 
+PASS 390x844 case 0 | Front: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 0 | Front: and back 
+PASS 390x844 case 0 | Right: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 0 | Right: clear of the Bite panel 
+PASS 390x844 case 0 | Right: opened, still clear of the panel 
+PASS 390x844 case 0 | Right: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 0 | Right: and back 
+PASS 390x844 case 0 | Left: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 0 | Left: clear of the Bite panel 
+PASS 390x844 case 0 | Left: opened, still clear of the panel 
+PASS 390x844 case 0 | Left: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 0 | Left: and back 
+PASS 390x844 case 0 | Upper: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 0 | Upper: clear of the Bite panel 
+PASS 390x844 case 0 | Upper: opened, still clear of the panel 
+PASS 390x844 case 0 | Upper: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 0 | Upper: and back 
+PASS 390x844 case 0 | Lower: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 0 | Lower: clear of the Bite panel 
+PASS 390x844 case 0 | Lower: opened, still clear of the panel 
+PASS 390x844 case 0 | Lower: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 0 | Lower: and back 
+PASS 390x844 case 0 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":36,"tab":0,"buttons":9}
+PASS 390x844 case 0 | buttons as tall as the rest of the toolbar 36 px
+PASS 390x844 case 0 | the texts of the other bite cannot be reached 
+PASS 390x844 case 0 | all of it readable without scrolling 
+PASS 390x844 case 0 | Escape closes it and returns to its button 
+PASS 390x844 case 0 | opens from the keyboard 
+PASS 390x844 case 0 | the preview can be chosen from the keyboard 
+PASS 390x844 case 0 | no blank frame, WebGL error or console message 1675 frames 
+33 passed, 0 failed
+
+# sizes-390-case1
+PASS 390x844 case 1 | Front: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 1 | Front: clear of the Bite panel 
+PASS 390x844 case 1 | Front: opened, still clear of the panel 
+PASS 390x844 case 1 | Front: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 1 | Front: and back 
+PASS 390x844 case 1 | Right: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 1 | Right: clear of the Bite panel 
+PASS 390x844 case 1 | Right: opened, still clear of the panel 
+PASS 390x844 case 1 | Right: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 1 | Right: and back 
+PASS 390x844 case 1 | Left: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 1 | Left: clear of the Bite panel 
+PASS 390x844 case 1 | Left: opened, still clear of the panel 
+PASS 390x844 case 1 | Left: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 1 | Left: and back 
+PASS 390x844 case 1 | Upper: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 1 | Upper: clear of the Bite panel 
+PASS 390x844 case 1 | Upper: opened, still clear of the panel 
+PASS 390x844 case 1 | Upper: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 1 | Upper: and back 
+PASS 390x844 case 1 | Lower: the opened model is whole and clear of the toolbar 
+PASS 390x844 case 1 | Lower: clear of the Bite panel 
+PASS 390x844 case 1 | Lower: opened, still clear of the panel 
+PASS 390x844 case 1 | Lower: same camera and panel size in both bites with the panel open 
+PASS 390x844 case 1 | Lower: and back 
+PASS 390x844 case 1 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":36,"tab":0,"buttons":2}
+PASS 390x844 case 1 | buttons as tall as the rest of the toolbar 36 px
+PASS 390x844 case 1 | the texts of the other bite cannot be reached 
+PASS 390x844 case 1 | all of it readable without scrolling 
+PASS 390x844 case 1 | Escape closes it and returns to its button 
+PASS 390x844 case 1 | opens from the keyboard 
+PASS 390x844 case 1 | the preview can be chosen from the keyboard 
+PASS 390x844 case 1 | no blank frame, WebGL error or console message 1642 frames 
+33 passed, 0 failed
+
+# sizes-768-case0
+PASS 768x1024 case 0 | Front: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 0 | Front: clear of the Bite panel 
+PASS 768x1024 case 0 | Front: opened, still clear of the panel 
+PASS 768x1024 case 0 | Front: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 0 | Front: and back 
+PASS 768x1024 case 0 | Right: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 0 | Right: clear of the Bite panel 
+PASS 768x1024 case 0 | Right: opened, still clear of the panel 
+PASS 768x1024 case 0 | Right: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 0 | Right: and back 
+PASS 768x1024 case 0 | Left: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 0 | Left: clear of the Bite panel 
+PASS 768x1024 case 0 | Left: opened, still clear of the panel 
+PASS 768x1024 case 0 | Left: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 0 | Left: and back 
+PASS 768x1024 case 0 | Upper: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 0 | Upper: clear of the Bite panel 
+PASS 768x1024 case 0 | Upper: opened, still clear of the panel 
+PASS 768x1024 case 0 | Upper: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 0 | Upper: and back 
+PASS 768x1024 case 0 | Lower: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 0 | Lower: clear of the Bite panel 
+PASS 768x1024 case 0 | Lower: opened, still clear of the panel 
+PASS 768x1024 case 0 | Lower: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 0 | Lower: and back 
+PASS 768x1024 case 0 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":28,"tab":0,"buttons":9}
+PASS 768x1024 case 0 | buttons as tall as the rest of the toolbar 28 px
+PASS 768x1024 case 0 | the texts of the other bite cannot be reached 
+PASS 768x1024 case 0 | all of it readable without scrolling 
+PASS 768x1024 case 0 | Escape closes it and returns to its button 
+PASS 768x1024 case 0 | opens from the keyboard 
+PASS 768x1024 case 0 | the preview can be chosen from the keyboard 
+PASS 768x1024 case 0 | no blank frame, WebGL error or console message 1586 frames 
+33 passed, 0 failed
+
+# sizes-768-case1
+PASS 768x1024 case 1 | Front: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 1 | Front: clear of the Bite panel 
+PASS 768x1024 case 1 | Front: opened, still clear of the panel 
+PASS 768x1024 case 1 | Front: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 1 | Front: and back 
+PASS 768x1024 case 1 | Right: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 1 | Right: clear of the Bite panel 
+PASS 768x1024 case 1 | Right: opened, still clear of the panel 
+PASS 768x1024 case 1 | Right: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 1 | Right: and back 
+PASS 768x1024 case 1 | Left: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 1 | Left: clear of the Bite panel 
+PASS 768x1024 case 1 | Left: opened, still clear of the panel 
+PASS 768x1024 case 1 | Left: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 1 | Left: and back 
+PASS 768x1024 case 1 | Upper: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 1 | Upper: clear of the Bite panel 
+PASS 768x1024 case 1 | Upper: opened, still clear of the panel 
+PASS 768x1024 case 1 | Upper: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 1 | Upper: and back 
+PASS 768x1024 case 1 | Lower: the opened model is whole and clear of the toolbar 
+PASS 768x1024 case 1 | Lower: clear of the Bite panel 
+PASS 768x1024 case 1 | Lower: opened, still clear of the panel 
+PASS 768x1024 case 1 | Lower: same camera and panel size in both bites with the panel open 
+PASS 768x1024 case 1 | Lower: and back 
+PASS 768x1024 case 1 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":false,"page":true,"small":28,"tab":0,"buttons":2}
+PASS 768x1024 case 1 | buttons as tall as the rest of the toolbar 28 px
+PASS 768x1024 case 1 | the texts of the other bite cannot be reached 
+PASS 768x1024 case 1 | all of it readable without scrolling 
+PASS 768x1024 case 1 | Escape closes it and returns to its button 
+PASS 768x1024 case 1 | opens from the keyboard 
+PASS 768x1024 case 1 | the preview can be chosen from the keyboard 
+PASS 768x1024 case 1 | no blank frame, WebGL error or console message 1574 frames 
+33 passed, 0 failed
+
+# sizes-844-case0
+PASS 844x390 case 0 | Front: the opened model is whole and clear of the toolbar 
+PASS 844x390 case 0 | Front: clear of the Bite panel 
+PASS 844x390 case 0 | Front: opened, still clear of the panel 
+PASS 844x390 case 0 | Front: same camera and panel size in both bites with the panel open 
+PASS 844x390 case 0 | Front: and back 
+PASS 844x390 case 0 | Right: the opened model is whole and clear of the toolbar 
+PASS 844x390 case 0 | Right: clear of the Bite panel 
+PASS 844x390 case 0 | Right: opened, still clear of the panel 
+PASS 844x390 case 0 | Right: same camera and panel size in both bites with the panel open 
+PASS 844x390 case 0 | Right: and back 
+PASS 844x390 case 0 | Left: the opened model is whole and clear of the toolbar 
+PASS 844x390 case 0 | Left: clear of the Bite panel 
+PASS 844x390 case 0 | Left: opened, still clear of the panel 
+PASS 844x390 case 0 | Left: same camera and panel size in both bites with the panel open 
+PASS 844x390 case 0 | Left: and back 
+PASS 844x390 case 0 | Upper: the opened model is whole and clear of the toolbar 
+PASS 844x390 case 0 | Upper: clear of the Bite panel 
+PASS 844x390 case 0 | Upper: opened, still clear of the panel 
+PASS 844x390 case 0 | Upper: same camera and panel size in both bites with the panel open 
+PASS 844x390 case 0 | Upper: and back 
+PASS 844x390 case 0 | Lower: the opened model is whole and clear of the toolbar 
+PASS 844x390 case 0 | Lower: clear of the Bite panel 
+PASS 844x390 case 0 | Lower: opened, still clear of the panel 
+PASS 844x390 case 0 | Lower: same camera and panel size in both bites with the panel open 
+PASS 844x390 case 0 | Lower: and back 
+PASS 844x390 case 0 | panel inside the window, nothing cut off sideways {"inside":true,"wide":true,"scroll":true,"page":true,"small":28,"tab":0,"buttons":9}
+PASS 844x390 case 0 | buttons as tall as the rest of the toolbar 28 px
+PASS 844x390 case 0 | the texts of the other bite cannot be reached 
+PASS 844x390 case 0 | all of it readable without scrolling 
+PASS 844x390 case 0 | Escape closes it and returns to its button 
+PASS 844x390 case 0 | opens from the keyboard 
+PASS 844x390 case 0 | the preview can be chosen from the keyboard 
+PASS 844x390 case 0 | no blank frame, WebGL error or console message 1795 frames 
+33 passed, 0 failed

@@ -1,0 +1,26 @@
+Ligatures, chains and elastics against opposing crowns and the pads (loaded.py). Model units, uncalibrated. Positive = clear, negative = inside. Signed distances by Embree ray casting on the scenes the viewer draws, independent of the viewer's own check.
+Ligatures are listed only where one is inside an opposing crown in either bite.
+
+CASE 0
+  chains-elastic2
+    chain lower    original: 21 -0.95       preview: 15 +0.94
+    chain upper    original: 44 +1.73       preview: 41 +3.90
+    elastic right  original: 13 +0.99       preview: 13 +0.99, pad 46 +3.44
+    elastic left   original: 36 +0.86       preview: 36 +0.86, pad 36 +3.72
+  steel-elastic3
+    tie 31         original: 21 -0.91       preview: 21 +1.73
+    tie 41         original: 11 -0.80       preview: 11 +1.85
+    tie 42         original: 12 -0.76       preview: 12 +2.21
+    tie 44         original: 14 -0.36       preview: 14 +1.35
+    tie 45         original: 15 -0.91       preview: 15 +1.07
+    elastic left   original: 24 +0.52       preview: 26 +0.88, pad 36 +5.05
+
+CASE 1
+  chains-elastic2
+    chain lower    original: 14 +0.33       preview: 25 +2.40
+    chain upper    original: 46 +1.24       preview: 46 +3.41, pad 46 +2.17
+    elastic right  original: 13 +0.99       preview: 13 +0.99, pad 46 +3.12
+    elastic left   original: 36 +0.86       preview: 36 +0.86, pad 36 +3.47
+  steel-elastic3
+    elastic right  original: 16 +0.98       preview: 16 +0.98, pad 46 +3.26
+    elastic left   original: 26 +0.77       preview: 26 +0.89, pad 36 +3.71

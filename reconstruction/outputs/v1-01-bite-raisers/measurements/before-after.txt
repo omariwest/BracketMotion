@@ -1,0 +1,31 @@
+Original bite -> preview, both cases (before_after.py). Model units, uncalibrated. Positive = clear, negative = inside. Signed distances by Embree ray casting on the scenes the viewer draws, independent of the viewer's own check.
+
+CASE 0
+  one rigid turn of 2.000 deg about X carries lower crowns, gum, wire, brackets and tubes; largest departure 0.000002; upper arch moved 0.000000
+  drop / backward travel of the crown centre: 41 2.67/1.46, 43 2.45/1.50, 44 2.37/1.48, 46 1.79/1.46, 47 1.43/1.39
+  opposing crowns: 31/21 -1.51 -> +0.85, 41/11 -1.46 -> +1.03, 42/12 -1.33 -> +1.35, 31/11 -1.31 -> +1.11, 42/11 -1.25 -> +1.18, 44/13 -1.15 -> +1.51, 32/21 -0.86 -> +1.94, 47/17 -0.77 -> +0.72, 46/16 -0.48 -> +0.93, 44/14 -0.43 -> +1.29, 37/27 -0.10 -> +1.30, 45/15 -0.03 -> +1.69, 36/26 -0.01 -> +1.86   | closest: 31/21 -1.51 -> 47/17 +0.72
+  bracket or tube to opposing crown: 45 in 15 -1.31 -> +0.47, 31 in 21 -1.07 -> +1.39, 47 in 17 -0.97 -> +0.54, 41 in 11 -0.95 -> +1.59, 42 in 12 -0.94 -> +1.74, 31 in 11 -0.31 -> +1.70, 44 in 14 -0.24 -> +0.98, 32 in 21 -0.12 -> +2.82   | closest: 45 in 15 -1.31 -> 45 in 15 +0.47
+  bracket or tube to opposing bracket or tube: 47/17 +0.14 -> +1.64   | closest: 47/17 +0.14 -> 47/17 +1.64
+  wire to opposing crown: lower wire in 15 -0.64 -> +1.54, lower wire in 14 -0.40 -> +1.98, lower wire in 11 -0.28 -> +2.50, lower wire in 21 -0.27 -> +2.38, lower wire in 12 -0.09 -> +2.84   | closest: lower wire in 15 -0.64 -> lower wire in 17 +1.04
+  wire to crown of its own arch: lower wire in 44 -1.11 -> -1.11   | closest: lower wire in 44 -1.11 -> lower wire in 44 -1.11
+  pad 36: opposing crowns 26 +0.017 | neighbours 35 +1.74, 37 +1.31 | nearest metal 36 +1.57, 26 +2.94, 37 +4.40 | wires upper +4.38, lower +2.92
+    rim inside enamel 0.081 to 0.126; last ring before it +0.013 to +0.222; tallest above enamel 4.00; upper surface below enamel away from the rim: 0 of 2017
+    area of the table within 0.05 / 0.15 of an opposing cusp (points): 26 227/849
+  pad 46: opposing crowns 16 +0.011 | neighbours 45 +1.54, 47 +1.69 | nearest metal 46 +1.45, 16 +3.14, 45 +5.02 | wires upper +4.55, lower +2.77
+    rim inside enamel 0.066 to 0.132; last ring before it -0.016 to +0.134; tallest above enamel 2.06; upper surface below enamel away from the rim: 0 of 2017
+    area of the table within 0.05 / 0.15 of an opposing cusp (points): 16 270/575
+
+CASE 1
+  one rigid turn of 2.000 deg about X carries lower crowns, gum, wire, brackets and tubes; largest departure 0.000002; upper arch moved 0.000000
+  drop / backward travel of the crown centre: 41 2.52/1.38, 43 2.39/1.41, 44 2.23/1.40, 46 1.76/1.36, 47 1.40/1.27
+  opposing crowns: 37/27 -0.96 -> +0.59, 47/17 -0.65 -> +0.57, 31/21 -0.59 -> +2.18, 46/16 -0.51 -> +1.14, 32/21 -0.49 -> +2.32, 41/21 -0.49 -> +2.09, 32/22 -0.44 -> +2.22, 36/26 -0.36 -> +1.33, 36/25 -0.30 -> +1.85, 47/16 -0.30 -> +1.47, 37/26 -0.29 -> +1.62, 33/22 -0.16 -> +2.61, 41/11 -0.01 -> +2.80   | closest: 37/27 -0.96 -> 47/17 +0.57
+  bracket or tube to opposing crown: none in either bite   | closest: 47 in 17 +0.04 -> 37 in 27 +1.24
+  bracket or tube to opposing bracket or tube: none in either bite   | closest: 37/27 +1.90 -> 37/27 +2.70
+  wire to opposing crown: none in either bite   | closest: lower wire in 17 +1.00 -> lower wire in 17 +2.20
+  wire to crown of its own arch: none in either bite   | closest: lower wire in 31 +0.55 -> lower wire in 31 +0.55
+  pad 36: opposing crowns 25 +0.855, 26 +0.014 | neighbours 35 +1.21, 37 +1.48 | nearest metal 36 +1.50, 26 +2.30, 25 +4.37 | wires upper +3.79, lower +2.87
+    rim inside enamel 0.078 to 0.126; last ring before it +0.013 to +0.192; tallest above enamel 3.62; upper surface below enamel away from the rim: 0 of 2017
+    area of the table within 0.05 / 0.15 of an opposing cusp (points): 26 52/231
+  pad 46: opposing crowns 15 +0.023, 16 +0.008 | neighbours 45 +1.55, 47 +1.80 | nearest metal 46 +1.42, 15 +2.17, 16 +2.85 | wires upper +2.72, lower +2.73
+    rim inside enamel 0.064 to 0.127; last ring before it +0.036 to +0.178; tallest above enamel 3.47; upper surface below enamel away from the rim: 0 of 2017
+    area of the table within 0.05 / 0.15 of an opposing cusp (points): 15 9/42, 16 36/130

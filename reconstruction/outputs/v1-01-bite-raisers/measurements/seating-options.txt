@@ -1,0 +1,32 @@
+Room for an anterior palatal or a posterior pad with the lower arch open 2 degrees (seats.py). Model units.
+
+== case 0 at 2 deg: hinge [  0.   36.  -63.6]
+ ANTERIOR: lower incisal edges against the palatal side of the upper incisors
+   41->11: forward gap 1.28 (on 100% of the edge), surface there 53 deg from horizontal; upward gap 1.54
+   41->12: edge passes below or beside the crown
+   31->21: forward gap 1.17 (on 67% of the edge), surface there 45 deg from horizontal; upward gap 1.45
+   31->22: edge passes below or beside the crown
+   42->12: forward gap 2.07 (on 61% of the edge), surface there 38 deg from horizontal; upward gap 1.85
+   42->11: forward gap 2.09 (on 2% of the edge), surface there 46 deg from horizontal; upward gap 2.44
+   32->22: edge passes below or beside the crown
+   32->21: forward gap 2.94 (on 32% of the edge), surface there 23 deg from horizontal; upward gap 2.88
+ POSTERIOR: lower molar tables
+   46: tipped 11 deg from vertical; table 87 sq units, 90% opposed; room above it min 1.03 p10 1.62 median 2.23 max 6.05; mean surface slope 31 deg
+   36: tipped 17 deg from vertical; table 87 sq units, 91% opposed; room above it min 1.94 p10 2.41 median 3.39 max 8.19; mean surface slope 32 deg
+   47: tipped 43 deg from vertical; table 63 sq units, 97% opposed; room above it min 0.75 p10 1.16 median 1.96 max 5.81; mean surface slope 35 deg
+   37: tipped 32 deg from vertical; table 74 sq units, 68% opposed; room above it min 1.53 p10 2.02 median 3.60 max 6.08; mean surface slope 32 deg
+== case 1 at 2 deg: hinge [  0.   32.  -58.8]
+ ANTERIOR: lower incisal edges against the palatal side of the upper incisors
+   41->11: edge passes below or beside the crown
+   41->12: edge passes below or beside the crown
+   31->21: edge passes below or beside the crown
+   31->22: edge passes below or beside the crown
+   42->12: edge passes below or beside the crown
+   42->11: edge passes below or beside the crown
+   32->22: edge passes below or beside the crown
+   32->21: edge passes below or beside the crown
+ POSTERIOR: lower molar tables
+   46: tipped 5 deg from vertical; table 85 sq units, 94% opposed; room above it min 1.18 p10 2.42 median 3.37 max 7.07; mean surface slope 32 deg
+   36: tipped 14 deg from vertical; table 87 sq units, 92% opposed; room above it min 1.36 p10 1.90 median 3.05 max 7.14; mean surface slope 32 deg
+   47: tipped 36 deg from vertical; table 67 sq units, 86% opposed; room above it min 0.66 p10 1.30 median 2.30 max 5.03; mean surface slope 33 deg
+   37: tipped 31 deg from vertical; table 71 sq units, 90% opposed; room above it min 0.63 p10 1.15 median 2.23 max 5.28; mean surface slope 33 deg

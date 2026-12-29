@@ -1,0 +1,33 @@
+Production builds, one laptop with integrated graphics, 1280 x 800, one browser at a time. Another process used about two of the eight logical cores throughout.
+
+# Switching the bite and turning the model (perf-toggle.mjs)
+case 0 plain | longest frame on switching: first preview 17 ms, later previews median 17 ms (max 17), back to original median 17 ms (max 17)
+case 0 plain | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 0 plain | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+case 0 full  | longest frame on switching: first preview 83 ms, later previews median 100 ms (max 100), back to original median 100 ms (max 150)
+case 0 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 0 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+case 1 plain | longest frame on switching: first preview 17 ms, later previews median 17 ms (max 17), back to original median 17 ms (max 17)
+case 1 plain | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 1 plain | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+case 1 full  | longest frame on switching: first preview 100 ms, later previews median 100 ms (max 117), back to original median 100 ms (max 117)
+case 1 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 1 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+
+# Dragging a tooth: before = BFP-3, after = V1-01 (BFP-3 perf-drag.mjs)
+case 1 | 1280x800@1 | everything applied, continuous drag of 14 | before 25.6 fps (median 17, p95 117, max 167 ms; frames over 50 ms 24%, over 100 ms 10 of 116) | after 26.1 fps (median 17, p95 117, max 167 ms; frames over 50 ms 24%, over 100 ms 10 of 116)
+case 1 | 1280x800@1 | everything applied, continuous drag of 24 | before 27.7 fps (median 17, p95 100, max 150 ms; frames over 50 ms 23%, over 100 ms 4 of 124) | after 26.4 fps (median 17, p95 117, max 133 ms; frames over 50 ms 25%, over 100 ms 10 of 117)
+case 1 | 1280x800@1 | everything applied, continuous drag of 46 | before 31.5 fps (median 17, p95 83, max 117 ms; frames over 50 ms 22%, over 100 ms 1 of 138) | after 32.2 fps (median 17, p95 83, max 100 ms; frames over 50 ms 22%, over 100 ms 0 of 141)
+case 0 | 1280x800@1 | everything applied, continuous drag of 14 | before 26.4 fps (median 17, p95 117, max 150 ms; frames over 50 ms 23%, over 100 ms 10 of 116) | after 28.2 fps (median 17, p95 116, max 150 ms; frames over 50 ms 22%, over 100 ms 7 of 125)
+case 0 | 1280x800@1 | everything applied, continuous drag of 24 | before 29.8 fps (median 17, p95 100, max 133 ms; frames over 50 ms 22%, over 100 ms 4 of 130) | after 29.4 fps (median 17, p95 100, max 150 ms; frames over 50 ms 23%, over 100 ms 2 of 133)
+case 0 | 1280x800@1 | everything applied, continuous drag of 46 | before 31.7 fps (median 17, p95 83, max 117 ms; frames over 50 ms 22%, over 100 ms 2 of 140) | after 31.6 fps (median 17, p95 100, max 117 ms; frames over 50 ms 22%, over 100 ms 2 of 138)
+
+# Time to a usable viewer: before = BFP-3, after = V1-01 (BFP-3 ready.mjs)
+case 0 | cold   | before | crowns median 1038 ms | usable median 1253 ms, range 1110-1393 | 11.61 MB received
+case 0 | cold   | after  | crowns median 1112 ms | usable median 1288 ms, range 1190-1436 | 11.63 MB received
+case 0 | repeat | before | crowns median 757 ms | usable median 847 ms, range 712-920 | 0.00 MB received
+case 0 | repeat | after  | crowns median 824 ms | usable median 909 ms, range 849-944 | 0.00 MB received
+case 1 | cold   | before | crowns median 1054 ms | usable median 1162 ms, range 1093-1288 | 11.63 MB received
+case 1 | cold   | after  | crowns median 1057 ms | usable median 1148 ms, range 1106-1263 | 11.65 MB received
+case 1 | repeat | before | crowns median 785 ms | usable median 862 ms, range 839-879 | 0.00 MB received
+case 1 | repeat | after  | crowns median 706 ms | usable median 806 ms, range 724-846 | 0.00 MB received

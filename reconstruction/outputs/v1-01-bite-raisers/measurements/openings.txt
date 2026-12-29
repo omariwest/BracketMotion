@@ -1,0 +1,44 @@
+Contacts at a range of openings about the preview's axis (sweep.py). Depths inside opposing crowns, model units.
+The preview always uses 2 degrees. This table was seen before that amount was settled.
+
+case 0 depth 43.1 incisal [-2.68 -0.62 14.03] hinge [  0.   36.  -63.6]
+t   0 inc drop 0.00 m1 0.00 m2 0.00 | brk: 45>15:1.31 31>21:1.07 47>17:0.97 41>11:0.95 42>12:0.94 44>14:0.24 32>21:0.12 | upbrk: - | wire 0.64 15 up 0.00 | crowns 31>21:1.51 41>11:1.46 42>12:1.33 44>13:1.11 32>21:0.86 47>17:0.76 46>16:0.46 37>27:0.09 45>15:0.02 36>26:0.01
+t 0.5 inc drop 0.67 m1 0.45 m2 0.36 | brk: 45>15:1.07 31>21:0.72 47>17:0.64 41>11:0.54 42>12:0.48 44>14:0.17 | upbrk: - | wire 0.12 15 up 0.00 | crowns 31>21:1.08 42>11:0.89 41>11:0.85 44>13:0.54 47>17:0.39 32>21:0.18 46>16:0.02
+t   1 inc drop 1.34 m1 0.90 m2 0.72 | brk: 45>15:0.63 47>17:0.22 31>21:0.11 | upbrk: - | wire 0.00 None up 0.00 | crowns 31>21:0.53 41>11:0.26 42>11:0.23 47>17:0.03
+t 1.5 inc drop 2.01 m1 1.35 m2 1.08 | brk: 45>15:0.09 | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t1.75 inc drop 2.34 m1 1.57 m2 1.25 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   2 inc drop 2.67 m1 1.79 m2 1.43 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t 2.5 inc drop 3.33 m1 2.23 m2 1.78 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   3 inc drop 3.99 m1 2.67 m2 2.12 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   4 inc drop 5.29 m1 3.53 m2 2.81 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+
+case 1 depth 41.0 incisal [ 0.84 -2.84 14.96] hinge [  0.   32.  -58.8]
+t   0 inc drop 0.00 m1 0.00 m2 0.00 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns 37>27:0.92 47>17:0.65 31>21:0.59 46>16:0.51 32>21:0.49 41>21:0.47 36>26:0.36 33>22:0.16
+t 0.5 inc drop 0.64 m1 0.44 m2 0.35 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns 37>27:0.55 47>17:0.37 46>16:0.13
+t   1 inc drop 1.27 m1 0.89 m2 0.70 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns 37>27:0.14 47>17:0.06
+t 1.5 inc drop 1.90 m1 1.33 m2 1.05 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t1.75 inc drop 2.21 m1 1.54 m2 1.23 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   2 inc drop 2.52 m1 1.76 m2 1.40 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t 2.5 inc drop 3.15 m1 2.19 m2 1.74 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   3 inc drop 3.77 m1 2.62 m2 2.08 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+t   4 inc drop 5.00 m1 3.48 m2 2.75 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+
+The same 2 degrees with the assumed axis a fifth nearer, farther, lower and higher
+-- nearer
+case 0 depth 43.1 incisal [-2.68 -0.62 14.03] hinge [  0.  36. -48.]
+t   2 inc drop 2.13 m1 1.25 m2 0.89 | brk: 45>15:0.03 | upbrk: - | wire 0.00 None up 0.00 | crowns -
+-- farther
+case 0 depth 43.1 incisal [-2.68 -0.62 14.03] hinge [  0.   36.  -79.1]
+t   2 inc drop 3.21 m1 2.33 m2 1.97 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+-- lower
+case 0 depth 43.1 incisal [-2.68 -0.62 14.03] hinge [  0.   28.7 -63.6]
+t   2 inc drop 2.68 m1 1.79 m2 1.43 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+-- higher
+case 0 depth 43.1 incisal [-2.68 -0.62 14.03] hinge [  0.   43.3 -63.6]
+t   2 inc drop 2.67 m1 1.79 m2 1.42 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+-- Case 1, nearer
+case 1 depth 41.0 incisal [ 0.84 -2.84 14.96] hinge [  0.  32. -44.]
+t   2 inc drop 2.01 m1 1.25 m2 0.88 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -
+-- Case 1, farther
+case 1 depth 41.0 incisal [ 0.84 -2.84 14.96] hinge [  0.   32.  -73.5]
+t   2 inc drop 3.04 m1 2.28 m2 1.91 | brk: - | upbrk: - | wire 0.00 None up 0.00 | crowns -

@@ -1,0 +1,21 @@
+On f504748.
+
+npm run validate:v1   pass
+tsc -b                pass
+npm run build         pass (existing notice about chunks over 500 kB remains)
+
+ok   validate   BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record i
+ok   gingiva    7 tests, 0 failed 0.8 s
+ok   steel      18 tests, 0 failed 6.5 s
+ok   archwire   20 tests, 0 failed 8.3 s
+ok   o-ties     14 tests, 0 failed 9.9 s
+ok   chains     21 tests, 0 failed 10.1 s
+ok   viewer     6 tests, 0 failed 4.7 s
+ok   raisers    13 tests, 0 failed 8.9 s
+ok   elastics   23 tests, 0 failed 33.6 s
+ok   coils      16 tests, 0 failed 39.8 s
+ok   python     Ran 25 tests in 31.272s
+ OK 37.3 s
+Node total 138, 52 s
+
+The first run on 2ff7ed7 had 2 failures in the elastics suite: two checks quoting a source line that V1-01 changed. They now quote the new line and pin its meaning.
