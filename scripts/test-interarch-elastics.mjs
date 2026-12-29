@@ -23,7 +23,7 @@ import {
   setInterarchElastic,
   surfacePoints,
 } from "../src/interarchElastics.ts";
-import { buildSteelLigatureGeometry } from "../src/steelLigatures.ts";
+import { buildSteelLigatureGeometry, steelLigatureCentreline, steelLigatureRadius } from "../src/steelLigatures.ts";
 
 const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8");
 // World matrices of all 28 appliances at rest, read from the live viewer.
@@ -247,7 +247,7 @@ test("each elastic wraps both its hooks: the shaft passes through the loop, at t
       const centre = new Vector3(sign * seat.centre[0], seat.centre[1], seat.centre[2]).applyMatrix4(hook.matrix);
       const axis = new Vector3(sign * seat.axis[0], seat.axis[1], seat.axis[2]).transformDirection(hook.matrix);
       const [from, to] = fit.plan.parts[part];
-      const reach = (seat.radius + ELASTIC_SECTION.halfThickness + 0.12) * scale;
+      const reach = (seat.radius + ELASTIC_SECTION.hookThickness + 0.12) * scale;
       const flat = (v) => v.clone().sub(centre).addScaledVector(axis, -v.clone().sub(centre).dot(axis));
       let swept = 0;
       for (let i = from; i < to; i++) {
@@ -335,7 +335,12 @@ test("every drawable configuration is one closed, finite, evenly built loop", ()
       assert.ok(Math.abs(width.length() - 1) < 1e-4);
       assert.ok(width.angleTo(next) < 0.45, `${label}: the section does not flip`);
     }
-    const area = Math.PI * plan.halfThickness * plan.halfWidth;
+    // Rubber keeps its bulk: flat along the runs, gathered at the hooks, one area.
+    const { softness: e } = ELASTIC_SECTION;
+    let quarter = 0;
+    for (let i = 0; i < 1000; i++) quarter += (1 - ((i + 0.5) / 1000) ** e) ** (1 / e) / 1000;
+    const area = 4 * quarter * plan.halfThickness * plan.halfWidth;
+    for (let i = 0; i < n; i++) assert.ok(Math.abs(plan.section[i * 2] * plan.section[i * 2 + 1] / (plan.halfThickness * plan.halfWidth) - 1) < 0.06);
     assert.ok(Math.abs(volume / (area * length) - 1) < 0.08, `${label}: constant section`);
     geometry.dispose();
   }
@@ -359,7 +364,7 @@ test("two slender runs: distinct, never touching, side by side in the middle, no
     let run = 0;
     for (let i = 1; i < first.length; i++) run += first[i].distanceTo(first[i - 1]);
     assert.ok(run / span < 1.25, `${label}: ${(run / span).toFixed(3)} of the straight way`);
-    assert.ok(span > 15 && 2 * plan.halfWidth < 0.3, `${label}: slender`);
+    assert.ok(span > 15 && 2 * plan.halfWidth < 0.33, `${label}: slender`);
     // It lies facial to the hooks' line, never lingual of it by more than the strand at the hook.
     const facial = new Vector3(0, 0, -1).transformDirection(set.poses[ends.canine])
       .add(new Vector3(0, 0, -1).transformDirection(set.poses[ends.molar])).normalize();
@@ -398,7 +403,9 @@ test("the route clears every tooth, attachment and wire, checked point by point"
         if (d.length() > limit + radius) continue;
         const across = d.dot(width.fromArray(plan.widthAxis, at * 3));
         const other = Math.sqrt(Math.max(0, d.lengthSq() - across * across));
-        least = Math.min(least, Math.hypot(other, across * plan.halfThickness / plan.halfWidth) - plan.halfThickness - radius);
+        const [t, w] = [plan.section[at * 2], plan.section[at * 2 + 1]];
+        const n = ELASTIC_SECTION.softness;
+        least = Math.min(least, (other ** n + (Math.abs(across) * (t + radius) / (w + radius)) ** n) ** (1 / n) - t - radius);
       }
     }
     assert.ok(least > -0.015, `${label}: closest approach ${least.toFixed(4)}`);
@@ -412,7 +419,7 @@ test("BFP-1: every wire size offers the same elastics, each clear of the wire as
     const label = `case ${c} ${side} ${elastic}, ${size} wires`;
     const { set, fit } = fitFor(c, side, elastic, undefined, [], size);
     assert.ok(fit.ok, `${label}: ${fit.ok || fit.reason}`);
-    // The drawn wire's own surface against the loop's elliptical section.
+    // The drawn wire's own surface against the loop's section.
     const line = stations(fit.plan);
     const wide = stations({ centreline: fit.plan.widthAxis });
     const o = new Vector3();
@@ -426,7 +433,7 @@ test("BFP-1: every wire size offers the same elastics, each clear of the wire as
         at.sub(line[k]);
         const across = at.dot(wide[k]);
         const rest = Math.sqrt(Math.max(0, at.lengthSq() - across * across));
-        assert.ok(Math.hypot(across / fit.plan.halfWidth, rest / fit.plan.halfThickness) > 0.7, `${label}: wire inside the elastic`);
+        assert.ok(Math.hypot(across / fit.plan.section[k * 2 + 1], rest / fit.plan.section[k * 2]) > 0.7, `${label}: wire inside the elastic`);
       }
     }
   }
@@ -485,6 +492,70 @@ test("BFP-1: a steel tie blocks along its whole strand, not only at its vertices
   assert.match(viewer, /item\.tie\.surface \?\?= surfacePoints\(attributes\.position\.array, index \? index\.array : null, 0\.5\);\n\s+list\.push\(\{ points: item\.tie\.surface, matrix: item\.model\.matrix \}\);/);
   assert.match(viewer, /tie\.key = geometryKey;\n\s+tie\.surface = null;/);
   assert.match(viewer, /tie\.key = "";\n\s+tie\.surface = null;/);
+});
+
+test("BFP-2: a soft flat band along the runs, gathered at the hooks, the runs opening toward the molar", () => {
+  for (const [c, side, elastic] of drawn) {
+    const { plan } = atRest(c, side, elastic).fit;
+    const label = `case ${c} ${elasticEndsLabel(side, elastic)}`;
+    const shape = (i) => plan.section[i * 2 + 1] / plan.section[i * 2];
+    const { first, second, molar, canine } = plan.parts;
+    assert.ok(shape(first[0] + 150) > 2.2, `${label}: flat in the middle`);
+    for (const [from, to] of [molar, canine]) for (let i = from; i < to; i++) assert.ok(shape(i) < 1.6, `${label}: gathered round the hook`);
+    const path = stations(plan);
+    const apart = (share) => {
+      const at = Math.round(share * 300);
+      return path[first[0] + at].distanceTo(path[second[1] - 1 - at]);
+    };
+    // The edges stay clear of each other wherever the runs lie side by side.
+    for (const share of [0.35, 0.5, 0.65]) assert.ok(apart(share) > 2.1 * plan.halfWidth, `${label}: ${share} along`);
+    assert.ok(apart(0.65) > apart(0.35), `${label}: opens toward the molar`);
+  }
+});
+
+test("BFP-2: a round wire beside the band is measured where it is, not as contact", () => {
+  const { set, ends, obstacles, fit } = atRest("1", "right", "class2");
+  const path = stations(fit.plan);
+  const [a, b] = [path[150], path[fit.plan.parts.second[1] - 151]];
+  const outward = a.clone().sub(b).normalize();
+  for (const radius of [0.05, 0.12]) {
+    const beside = a.clone().addScaledVector(outward, fit.plan.halfWidth + radius + 0.02);
+    const next = planInterarchElastic(hookOf(set, ends.canine), hookOf(set, ends.molar), [...obstacles, { points: beside.toArray(), matrix: null, radius }]);
+    assert.ok(next.ok && next.plan.clearance > 0, `radius ${radius}: ${next.ok ? next.plan.clearance.toFixed(4) : next.reason}`);
+  }
+});
+
+test("BFP-2: every steel tie's trimmed ends stand off the enamel of its own tooth", () => {
+  const p = new Vector3();
+  for (const c of CASES) {
+    const set = scene(c);
+    for (const arch of ARCHES) {
+      const { section } = wireOf(set, arch, "016");
+      for (const q of arch) for (let d = 1; d <= 5; d++) {
+        const fdi = q + d;
+        const pose = set.poses[fdi];
+        const toLocal = pose.clone().invert();
+        const scale = new Vector3().setFromMatrixColumn(pose, 0).length();
+        const radius = steelLigatureRadius(section.radius) / scale;
+        // Mesial at +X, as the viewer decides it.
+        const mesial = d === 1 ? (q === arch[0] ? arch[1] : arch[0]) + 1 : q + (d - 1);
+        const mirrored = p.setFromMatrixPosition(set.poses[mesial]).applyMatrix4(toLocal).x > 0;
+        const line = steelLigatureCentreline(familyOf(fdi), radius, null, null, mirrored ? -1 : 1);
+        const { positions, index } = crowns[c](fdi);
+        const enamel = surfacePoints(positions, index, 0.03);
+        for (let i = 0; i < enamel.length; i += 3) p.fromArray(enamel, i).applyMatrix4(toLocal).toArray(enamel, i);
+        for (const end of [line[0], line[line.length - 1]]) {
+          const x = mirrored ? -end.x : end.x;
+          let surface = Infinity;
+          for (let i = 0; i < enamel.length; i += 3) {
+            if (Math.hypot(enamel[i] - x, enamel[i + 1] - end.y) < 0.45) surface = Math.min(surface, enamel[i + 2]);
+          }
+          const gap = (surface - end.z - radius) * scale;
+          assert.ok(gap > 0.02, `case ${c} ${fdi}: ${gap.toFixed(3)} off the enamel`);
+        }
+      }
+    }
+  }
 });
 
 // ------------------------------------------------------------- live edits

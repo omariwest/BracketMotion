@@ -169,19 +169,22 @@ export const POWER_CHAIN_PATHS: Record<OTieFamily, OTiePath> = {
   premolar: { top: 11.5, bottom: -11.5, depth: -2.25, side: 12.9, corner: 4 },
 };
 
-// The bridge, in bracket-local units at each end. It leaves a module leg as a
-// wide web following the leg's own profile, fillets (quarter ellipse) into a
-// narrow waist and rides facial to the archwire. `rootThickness` stays just
-// inside the leg's 1.55 depth, so the web's faces leave the leg nearly
-// tangentially (no step, no crease) and never poke through it.
+// The bridge, in bracket-local units at each end: one flat, soft-edged band
+// that grows out of the facing module legs. It wraps a leg as the leg's own
+// surface, starting on the side that faces the bracket, so there is no collar
+// or seam between them; from there it narrows over the whole of its half of
+// the span, so a wide span tapers slowly and a tight one still shows a waist.
 export const POWER_CHAIN_BRIDGE = {
-  rootHalfWidth: 5.0,
-  waistHalfWidth: 2.0,
-  flareLength: 5.5, // measured from the leg's outer face
-  rootThickness: 1.53,
-  thickness: 1.25,
-  thicknessLength: 3.0,
-  wireGap: 0.04,
+  rootHalfWidth: 6.4, // where it leaves a leg, less where the span is tight
+  waistHalfWidth: 2.5,
+  tightSpan: 9, // half-span below which the root starts to narrow
+  taperLength: 26, // longest taper, measured from the leg's outer face
+  corner: 0.3, // share of the taper turned in the corner beside the leg
+  cornerLength: 3.2,
+  thickness: 0.95, // at the waist; a leg's own depth where it leaves one
+  softness: 2.5, // superellipse exponent of the section (2: ellipse)
+  wrap: 1.25, // how far past a leg's crest, toward the bracket, it starts
+  wireGap: 0.1,
   legMargin: 0.4, // kept clear of the module corners along the leg
 } as const;
 
@@ -335,6 +338,7 @@ type BridgeEnd = {
   y: number;
   halfWidth: number; // local
   attach: Vector3; // world, on the leg centreline at y
+  away: Vector3; // from the leg toward the other bracket along the slot, unit
   t: number;
 };
 
@@ -350,7 +354,10 @@ function bridgeEnd(self: PowerChainLink, other: PowerChainLink, curve: CurveLike
   const crossing = sign > 0 ? self.crossings.plus : self.crossings.minus;
   const low = leg.ys[0] + POWER_CHAIN_BRIDGE.legMargin;
   const high = leg.ys[leg.ys.length - 1] - POWER_CHAIN_BRIDGE.legMargin;
-  const halfWidth = Math.max(0.5, Math.min(POWER_CHAIN_BRIDGE.rootHalfWidth, (high - low) / 2));
+  const { rootHalfWidth, waistHalfWidth, tightSpan } = POWER_CHAIN_BRIDGE;
+  const halfSpan = Math.max(0, (Math.abs(neighbour.x) - 2 * Math.abs(leg.x)) / 2);
+  const root = waistHalfWidth + (rootHalfWidth - waistHalfWidth) * Math.min(1, 0.45 + 0.55 * halfSpan / tightSpan);
+  const halfWidth = Math.max(0.5, Math.min(root, (high - low) / 2));
   const y = Math.min(high - halfWidth, Math.max(low + halfWidth, crossing?.y ?? 0));
   const attach = new Vector3(leg.x, y, legDepthAt(leg, y)).applyMatrix4(matrix);
   // The archwire parameter where the wire crosses this leg's plane, walking
@@ -370,7 +377,8 @@ function bridgeEnd(self: PowerChainLink, other: PowerChainLink, curve: CurveLike
     }
     previous = x;
   }
-  return { matrix, scale, height, facial, leg, y, halfWidth, attach, t };
+  const away = new Vector3().setFromMatrixColumn(matrix, 0).normalize().multiplyScalar(sign);
+  return { matrix, scale, height, facial, leg, y, halfWidth, attach, away, t };
 }
 
 // Quarter-ellipse fillet: 1 at q = 0 (leaving the leg tangentially), 0 with
@@ -379,18 +387,16 @@ const fillet = (q: number) => (q <= 0 ? 1 : q >= 1 ? 0 : 1 - Math.sqrt(1 - (1 - 
 const smooth = (q: number) => (q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q));
 
 const STATIONS = 44;
-const FLAT_STEPS = 8;
-const CAP_STEPS = 6;
-const RING = 2 * FLAT_STEPS + 2 * CAP_STEPS;
+const RING = 28;
+const LEG_STEP = 0.6;
 
 type Part = { positions: number[]; normals: number[]; index: number[] };
 
 // One bridge: a lofted band from the facing leg of `from` to that of `to`.
-// Each section is a stadium (flat faces, round edges) of half-width w and
-// half-thickness h around a curve that, at the ends, is the leg centreline
-// itself (so the root lies inside the leg tube) and flattens toward the
-// waist. The centre rides facial to the wire by the wire's half-depth, a gap
-// and h, and is blended onto each leg's attachment point.
+// Each section is a flat superellipse around a curve that, at the ends, is the
+// leg centreline itself and flattens toward the waist. The centre rides facial
+// to the wire by the wire's half-depth, a gap and the section's half-thickness,
+// and is blended onto each leg's attachment point.
 function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): Part {
   const B = POWER_CHAIN_BRIDGE;
   // Brackets of one arch share their axis senses; guard the blend anyway.
@@ -400,8 +406,9 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
 
   const scaleAt = (s: number) => a.scale + (b.scale - a.scale) * s;
   const frameAt = (s: number, height: Vector3, facial: Vector3) => {
-    height.copy(a.height).lerp(heightB, s).normalize();
-    facial.copy(a.facial).lerp(facialB, s);
+    // Each leg keeps its own bracket's frame; the turn is made between them.
+    height.copy(a.height).lerp(heightB, smooth(s)).normalize();
+    facial.copy(a.facial).lerp(facialB, smooth(s));
     facial.addScaledVector(height, -facial.dot(height)).normalize();
   };
   // The offset is taken square to the wire, not along the brackets' facial
@@ -430,25 +437,45 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
   for (let k = 1; k < probe.length; k++) length += probe[k].distanceTo(probe[k - 1]);
   length = Math.max(length, 1e-6);
 
-  const rootA = B.rootThickness * a.scale;
-  const rootB = B.rootThickness * b.scale;
-  const thicknessAt = (s: number) => {
-    const mid = B.thickness * scaleAt(s);
-    const fa = fillet((s * length) / (B.thicknessLength * a.scale));
-    const fb = fillet(((1 - s) * length) / (B.thicknessLength * b.scale));
-    return mid + Math.max(0, fa * (rootA - mid), fb * (rootB - mid));
+  // Distance from each leg's centre plane, in that bracket's own units.
+  const from = (s: number, end: BridgeEnd) => ((end === a ? s : 1 - s) * length) / end.scale;
+  const section = POWER_CHAIN_SECTION.side;
+  const legFace = section.width;
+  const taperOf = (end: BridgeEnd) => Math.max(1, Math.min(B.taperLength, length / end.scale / 2 - legFace));
+  const taperA = taperOf(a);
+  const taperB = taperOf(b);
+  // 1 at a leg's outer face, 0 at the waist: a small turn in the corner, then
+  // an even narrowing over the rest.
+  const taper = (distance: number, over: number) => {
+    const q = Math.min(1, Math.max(0, (distance - legFace) / over));
+    return (1 - B.corner) * (1 - q) * (1 - q) + B.corner * fillet((distance - legFace) / Math.min(B.cornerLength, over));
   };
-  // The leg's outer face is POWER_CHAIN_SECTION.side.width from its centre:
-  // the web keeps its root width up to there, then fillets into the waist.
-  const legFace = POWER_CHAIN_SECTION.side.width;
   const widthAt = (s: number) => {
     const waist = B.waistHalfWidth * scaleAt(s);
-    const fa = fillet(((s * length) / a.scale - legFace) / B.flareLength);
-    const fb = fillet((((1 - s) * length) / b.scale - legFace) / B.flareLength);
-    return waist + Math.max(0, fa * (a.halfWidth * a.scale - waist), fb * (b.halfWidth * b.scale - waist));
+    return waist + Math.max(taper(from(s, a), taperA) * (a.halfWidth * a.scale - waist), taper(from(s, b), taperB) * (b.halfWidth * b.scale - waist));
   };
+  // The leg's own half-thickness at a station, from its crest (its section is
+  // an ellipse), and what the band adds along its middle, so that the two
+  // together thin evenly from the crest to the waist.
+  const legHalf = (s: number) => {
+    const half = (end: BridgeEnd) => {
+      const x = Math.abs(from(s, end)) / legFace;
+      return x >= 1 ? 0 : section.depth * end.scale * Math.sqrt(1 - x * x);
+    };
+    return Math.max(half(a), half(b));
+  };
+  const bandHalf = (s: number) => {
+    if (s <= 0 || s >= 1) return 0;
+    const mid = B.thickness * scaleAt(s);
+    const rise = (end: BridgeEnd, over: number) => (1 - smooth(from(s, end) / (legFace + over))) * (section.depth * end.scale - mid);
+    const middle = mid + Math.max(0, rise(a, taperA), rise(b, taperB));
+    return Math.cbrt(Math.max(0, middle ** 3 - legHalf(s) ** 3));
+  };
+  // Both together, rounded into each other where the leg falls away.
+  const joined = (leg: number, band: number) => Math.cbrt(leg ** 3 + band ** 3);
+  const thicknessAt = (s: number) => joined(legHalf(s), bandHalf(s));
   // How much of each leg's profile the section still follows.
-  const legWeight = (distance: number, end: BridgeEnd) => 1 - smooth(distance / (end.scale * (legFace + B.flareLength)));
+  const legWeight = (distance: number, end: BridgeEnd) => 1 - smooth((distance / end.scale - legFace) / (end === a ? taperA : taperB) / 0.8);
   const legOffset = (end: BridgeEnd, u: number) => {
     const z0 = legDepthAt(end.leg, end.y);
     return -(legDepthAt(end.leg, end.y + u / end.scale) - z0) * end.scale;
@@ -465,7 +492,10 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
   const startOffset = landing(0, a.attach);
   const endOffset = landing(1, b.attach);
 
+  const startWrap = (B.wrap * a.scale) / length;
+  const endWrap = (B.wrap * b.scale) / length;
   const positions: number[] = [];
+  const onLeg = new Map<number, Vector3>(); // vertices that take the leg's own normal
   const centre = new Vector3();
   const height = new Vector3();
   const facial = new Vector3();
@@ -473,39 +503,65 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
   const across = new Vector3();
   const point = new Vector3();
   for (let k = 0; k < STATIONS; k++) {
-    const s = 0.5 - 0.5 * Math.cos((Math.PI * k) / (STATIONS - 1));
+    const q = 0.5 - 0.5 * Math.cos((Math.PI * k) / (STATIONS - 1));
+    const s = q * (1 + startWrap + endWrap) - startWrap;
     const h = thicknessAt(s);
-    const w = Math.max(widthAt(s), h * 1.05);
+    const w = widthAt(s);
     base(s, h, centre, height, facial);
     const blend = smooth(s);
     acrossWire.crossVectors(wireAhead, offWire);
     [offWire, wireAhead, acrossWire].forEach((axis, i) =>
       centre.addScaledVector(axis, startOffset[i] * (1 - blend) + endOffset[i] * blend));
+    // Over a leg the band keeps the leg's own line, never nearer the wire.
+    for (const end of [a, b]) {
+      const distance = from(s, end);
+      const hold = 1 - smooth((distance - 0.6 * legFace) / (1.6 * legFace));
+      if (hold <= 0) continue;
+      point.copy(end.attach).addScaledVector(end.away, distance * end.scale);
+      centre.lerp(point, hold);
+      const short = wireHalfDepth + B.wireGap * end.scale + h - point.copy(centre).sub(wirePoint).dot(offWire);
+      if (distance > 0.6 * legFace && short > 0) centre.addScaledVector(offWire, short);
+    }
     const wa = legWeight(s * length, a);
     const wb = legWeight((1 - s) * length, b);
     const depth = (u: number) => wa * legOffset(a, u) + wb * legOffset(b, flipB * u);
     // The section curve c(u) = centre + height u + facial depth(u), its unit
     // tangent `along` and facial normal `across` at u.
+    // The slope is read over the ring's own station spacing, so that both
+    // surfaces turn alike where the band lies on the leg.
+    const e = LEG_STEP * scaleAt(s);
     const frame = (u: number) => {
-      const e = 1e-3 * w;
       const slope = (depth(u + e) - depth(u - e)) / (2 * e);
       along.copy(height).addScaledVector(facial, slope).normalize();
       across.copy(facial).addScaledVector(height, -slope).normalize();
       return point.copy(centre).addScaledVector(height, u).addScaledVector(facial, depth(u));
     };
-    const flat = w - h;
-    const emit = (u: number, side: number, angle: number | null) => {
-      const p = frame(u);
-      if (angle === null) p.addScaledVector(across, side * h);
-      else p.addScaledVector(along, h * Math.cos(angle)).addScaledVector(across, h * Math.sin(angle));
+    // Where it wraps a leg: its place across that leg's section.
+    const wrapped = from(s, a) <= 0 ? a : from(s, b) <= 0 ? b : null;
+    const x = wrapped ? from(s, wrapped) / legFace : 0;
+    const leg = legHalf(s);
+    // Behind, it stays inside the leg, whose own face clears the wire; on its
+    // facial side it lies just over the leg's facets, sinking in where
+    // it starts.
+    const over = 1 + 0.04 * (1 + 2.6 * Math.min(0, x));
+    const band = bandHalf(s);
+    // Counter-clockwise in (along, across): upper edge, facial face, lower
+    // edge, lingual face. The band thins to a soft edge; over a leg the edge
+    // sinks just inside the leg's own surface.
+    for (let j = 0; j < RING; j++) {
+      const angle = (j / RING) * Math.PI * 2;
+      const c = Math.cos(angle);
+      const d = Math.sin(angle);
+      const u = Math.sign(c) * Math.abs(c) ** (2 / B.softness);
+      const half = joined(leg * (1 - 0.06 * u ** 8) * (d > 0 ? over : 0.94), band * Math.abs(d) ** (2 / B.softness));
+      const face = Math.abs(d) < 1e-9 ? 0 : Math.sign(d);
+      const p = frame(w * u).addScaledVector(across, face * half);
+      if (wrapped) {
+        onLeg.set(positions.length, across.clone().multiplyScalar(face * Math.sqrt(1 - x * x) / section.depth)
+          .addScaledVector(wrapped.away, x / section.width).normalize());
+      }
       positions.push(p.x, p.y, p.z);
-    };
-    // Counter-clockwise in (along, across): lingual face, upper edge, facial
-    // face, lower edge.
-    for (let j = 0; j < FLAT_STEPS; j++) emit(-flat + (2 * flat * j) / FLAT_STEPS, -1, null);
-    for (let j = 0; j < CAP_STEPS; j++) emit(flat, 0, -Math.PI / 2 + (Math.PI * j) / CAP_STEPS);
-    for (let j = 0; j < FLAT_STEPS; j++) emit(flat - (2 * flat * j) / FLAT_STEPS, 1, null);
-    for (let j = 0; j < CAP_STEPS; j++) emit(-flat, 0, Math.PI / 2 + (Math.PI * j) / CAP_STEPS);
+    }
   }
   const index: number[] = [];
   for (let k = 0; k < STATIONS - 1; k++) {
@@ -521,10 +577,9 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
   geometry.setIndex(index);
   geometry.computeVertexNormals();
-  // Outward normals: the facial face (middle of the third run of the ring, at
-  // mid-span) must face the lip; otherwise reverse the winding.
+  // Outward normals: the facial face (a quarter round the ring, at mid-span) must face the lip; otherwise reverse the winding.
   const normal = geometry.getAttribute("normal");
-  const mid = Math.floor(STATIONS / 2) * RING + FLAT_STEPS + CAP_STEPS + FLAT_STEPS / 2;
+  const mid = Math.floor(STATIONS / 2) * RING + RING / 4;
   frameAt(0.5, height, facial);
   if (new Vector3().fromBufferAttribute(normal, mid).dot(facial) < 0) {
     for (let i = 0; i < index.length; i += 3) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
@@ -533,6 +588,7 @@ function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth
   }
   const normals = Array.from(geometry.getAttribute("normal").array as Float32Array);
   geometry.dispose();
+  onLeg.forEach((n, at) => n.toArray(normals, at));
   return { positions, normals, index };
 }
 

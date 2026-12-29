@@ -328,7 +328,8 @@ test("twist: both ends meet in a short double-strand pigtail at the mesio-gingiv
       for (let i = 0; i < a.length - 1; i++) axisLength += a[i + 1].clone().add(b[i + 1]).distanceTo(a[i].clone().add(b[i])) / 2;
       // All of it, plus at most the short root where the ends come together.
       assert.ok(axisLength > 0.98 * twistLength && axisLength < twistLength + 1.5 * radius, `${label}: twisted length ${axisLength.toFixed(2)} of ${twistLength.toFixed(2)}`);
-      // A real twist: the pair turns about its axis, over 1.25 turns.
+      // A real twist: the pair turns about its axis, over 1.1 turns in the
+      // shorter, closer-trimmed BFP-2 pigtail.
       let turned = 0;
       for (let i = 0; i < Math.min(a.length, b.length) - 1; i++) {
         const axis = a[i + 1].clone().add(b[i + 1]).sub(a[i]).sub(b[i]).normalize();
@@ -336,11 +337,11 @@ test("twist: both ends meet in a short double-strand pigtail at the mesio-gingiv
         const d1 = a[i + 1].clone().sub(b[i + 1]);
         turned += Math.atan2(new Vector3().crossVectors(d0, d1).dot(axis), d0.dot(d1));
       }
-      assert.ok(Math.abs(turned) > 2.5 * Math.PI, `${label}: ${(Math.abs(turned) / (2 * Math.PI)).toFixed(2)} turns`);
+      assert.ok(Math.abs(turned) > 2.2 * Math.PI, `${label}: ${(Math.abs(turned) / (2 * Math.PI)).toFixed(2)} turns`);
       // At the mesio-gingival corner (-X, +Y in the right-hand frame), short.
       const corner = new Vector3(-side, top, steelLigaturePath(family, radius).depth);
       const reach = Math.max(...[...a, ...b].map((p) => p.distanceTo(corner))) / radius;
-      assert.ok(reach < 9.6, `${label}: compact (${reach.toFixed(2)} r from the corner)`);
+      assert.ok(reach < 9, `${label}: compact (${reach.toFixed(2)} r from the corner)`);
       for (const p of [...a, ...b]) assert.ok(p.x < -side + 2.2 * radius && p.y > top - 2.2 * radius, `${label}: in the corner`);
       // The cut ends point at the enamel (+Z lingual), never at the lip: the
       // pigtail's axis ends tucked well past 45 degrees, and each strand,

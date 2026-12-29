@@ -395,7 +395,7 @@ test("every module is a closed ring of consistent orientation, legs at both plan
     assert.ok(POWER_CHAIN_PATHS[family].side <= O_TIE_PATHS[family].side + 0.5);
     assert.ok(POWER_CHAIN_PATHS[family].top <= O_TIE_PATHS[family].top + 0.5);
   }
-  assert.ok(POWER_CHAIN_SECTION.side.depth >= POWER_CHAIN_BRIDGE.rootThickness, "root web stays inside the leg");
+  assert.ok(POWER_CHAIN_SECTION.side.depth > POWER_CHAIN_BRIDGE.thickness, "the band is thinner than the leg it leaves");
   assert.ok(POWER_CHAIN_BRIDGE.waistHalfWidth < POWER_CHAIN_BRIDGE.rootHalfWidth, "bridge narrows");
 });
 
@@ -456,8 +456,10 @@ test("bridges: rooted inside the facing legs, narrow at the waist, facial to the
             const leg = neighbour.x >= 0 ? link.module.legs.plus : link.module.legs.minus;
             for (const v of ring) {
               const p = v.clone().applyMatrix4(toLocal);
-              assert.ok(Math.abs(p.x - leg.x) < 0.05, `${label}: root on the leg plane (${p.x.toFixed(2)} vs ${leg.x})`);
-              assert.ok(legDistance(leg, p) <= POWER_CHAIN_SECTION.side.depth + 0.02, `${label}: root inside the leg (${legDistance(leg, p).toFixed(3)})`);
+              // BFP-2: the band wraps the leg, so it starts past the crest, inside the leg's own section.
+              const { depth, width } = POWER_CHAIN_SECTION.side;
+              assert.ok(Math.abs(Math.abs(p.x - leg.x) - POWER_CHAIN_BRIDGE.wrap) < 0.05 && Math.abs(p.x) < Math.abs(leg.x), `${label}: root on the leg's bracket side (${p.x.toFixed(2)} vs ${leg.x})`);
+              assert.ok(Math.hypot((p.x - leg.x) / width, legDistance(leg, p) / depth) <= 1.01, `${label}: root inside the leg (${legDistance(leg, p).toFixed(3)})`);
               assert.ok(p.y >= leg.ys[0] && p.y <= leg.ys[leg.ys.length - 1], `${label}: root within the leg`);
             }
           }
@@ -475,6 +477,43 @@ test("bridges: rooted inside the facing legs, narrow at the waist, facial to the
       }
     }
   }
+});
+
+test("BFP-2: each bridge is one moulded band, narrowing and thinning steadily over its own half of the span", () => {
+  const tapers = [];
+  for (const caseId of [0, 1]) for (const arch of ["upper", "lower"]) {
+    const { geometry, links } = assemble(caseArch(caseId, arch), POWER_CHAIN_SEQUENCE[arch]);
+    for (let i = 1; i < links.length; i++) {
+      const label = `case ${caseId} ${links[i - 1].fdi}–${links[i].fdi}`;
+      const verts = partVertices(geometry, links, links.length + i - 1);
+      // Per station: the two edges, the facial and the lingual face.
+      const rings = Array.from({ length: 44 }, (_, k) => [0, 14, 7, 21].map((j) => verts[k * 28 + j]));
+      const width = rings.map(([upper, lower]) => upper.distanceTo(lower) / SCALE);
+      const thickness = rings.map((ring) => ring[2].distanceTo(ring[3]) / SCALE);
+      const along = [0];
+      for (let k = 1; k < 44; k++) along.push(along[k - 1] + rings[k][2].distanceTo(rings[k - 1][2]) / SCALE);
+      const waist = width.indexOf(Math.min(...width));
+      for (const side of [1, -1]) {
+        // From just past the leg's crest to the waist: never wider, never
+        // thicker, and no sudden step (a collar or a tube would show one).
+        const end = side > 0 ? 0 : 43;
+        for (let k = end; k !== waist; k += side) {
+          const [here, next] = [k, k + side];
+          if (Math.abs(along[here] - along[end]) < 2 * POWER_CHAIN_BRIDGE.wrap) continue;
+          assert.ok(width[next] <= width[here] * 1.02, `${label}: width rises at station ${next}`);
+          assert.ok(thickness[next] <= thickness[here] * 1.04, `${label}: thickness rises at station ${next}`);
+          assert.ok(width[here] - width[next] < 0.2 * width[here], `${label}: width steps at station ${next}`);
+        }
+      }
+      // How far from the waist it is already a fifth wider: the open span decides.
+      const wide = width.findIndex((v) => v < 1.2 * width[waist]);
+      tapers.push([along[43], along[waist] - along[wide]]);
+      assert.ok(width[waist] < 0.85 * width[0], `${label}: still shows a waist`);
+    }
+    geometry.dispose();
+  }
+  // Span-sensitive: the straight-looking middle never grows into a long tube.
+  for (const [length, middle] of tapers) assert.ok(2 * middle < 0.62 * length, `middle ${(2 * middle).toFixed(1)} of ${length.toFixed(1)}`);
 });
 
 test("terminal modules finish the chain: no bridge past either end", () => {

@@ -88,10 +88,10 @@ export function steelLigatureGeometryKey(family: OTieFamily, mirrored: boolean, 
 // (c d)^2 + 4 cos^2(pi d / pitch) >= 1.9^2 for every d (units of r).
 export const STEEL_TWIST = {
   root: 0.3, // corner to the start of the twist, along the diagonal
-  straight: 2.8, // twisted length before the tuck
+  straight: 2.4, // twisted length before the tuck
   bendRadius: 5.0,
   bendDegrees: 65, // lingual tuck
-  tail: 0.8,
+  tail: 0.2,
   pitch: 6.6, // one full turn of the pair
   ramp: 1.2,
 } as const;

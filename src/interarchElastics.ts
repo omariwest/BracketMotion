@@ -91,22 +91,30 @@ export function isElasticHookPoint(family: ElasticHookFamily, x: number, y: numb
   return family === "canine" ? y > 11.75 : y < -7.05 && x < -3 && z < -5;
 }
 
-// The stretched strand's section, in appliance-local units: slightly
-// flattened, broader along the hook than away from it.
-export const ELASTIC_SECTION = { halfThickness: 0.78, halfWidth: 1.05 } as const;
+// The stretched band's section, in appliance-local units: a flat, soft-edged
+// strip lying on what it passes, gathered narrower and deeper where it bears
+// on a hook. Both have the same cross-sectional area.
+export const ELASTIC_SECTION = {
+  halfThickness: 0.58, halfWidth: 1.4, // along the runs
+  hookThickness: 0.76, hookWidth: 1.07, // round a hook
+  settle: 30, // length over which it flattens out from a hook
+  softness: 2.3, // superellipse exponent (2: ellipse)
+} as const;
 
 // Natural latex: warm ivory, dielectric, a broad soft highlight. Opaque, so
 // it never depends on draw order.
 export const INTERARCH_ELASTIC_FINISH = {
-  name: "BM_Interarch_Elastic", color: "#e6c88f", metalness: 0, roughness: 0.42,
+  name: "BM_Interarch_Elastic", color: "#e6c88f", metalness: 0, roughness: 0.55,
 } as const;
 
 // Routing, in appliance-local units.
 export const ELASTIC_ROUTE = {
   gap: 0.12, // clearance over anything the elastic lies on
   bend: 7.5, // tightest facial bend over an edge
-  gather: 1.6, // half the spacing of the two runs in the stretched middle
-  part: 30, // length over which they part from a hook to that spacing
+  // Half the spacing of the two runs in the stretched middle: close together
+  // from the canine's slim post, further apart toward the molar's hook.
+  gather: { canine: 1.7, molar: 2.2 },
+  part: { canine: 30, molar: 36 }, // length over which they part from a hook to that spacing
   // The facial run leaves the molar hook straight along the span. The lingual
   // one has to come out from beneath the wing and tube, so it first follows the
   // tube's own line, over whichever of these lengths gives the least of facial
@@ -175,7 +183,8 @@ export type ElasticHook = { family: ElasticHookFamily; mirrored: boolean; matrix
 export type ElasticPlan = {
   centreline: Float32Array; // closed loop, world
   widthAxis: Float32Array; // the section's broad direction at each station
-  halfThickness: number; // world
+  section: Float32Array; // its half-thickness and half-width there, world
+  halfThickness: number; // along the runs, world
   halfWidth: number;
   // Stations [from, to) of the two runs and of the return around each hook.
   parts: { first: [number, number]; molar: [number, number]; second: [number, number]; canine: [number, number] };
@@ -207,6 +216,8 @@ function placeHook({ family, mirrored, matrix }: ElasticHook): Placed {
 }
 
 type LoopPoint = [s: number, b: number, v: number];
+// Height of a unit superellipse at `off` from its middle.
+const softEdge = (off: number) => (1 - off ** ELASTIC_SECTION.softness) ** (1 / ELASTIC_SECTION.softness);
 const smooth = (q: number) => (q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q));
 
 // The hook's section in the loop plane: the ellipse where that plane cuts a
@@ -320,11 +331,13 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
   const unit = (c.scale + m.scale) / 2;
   const t = ELASTIC_SECTION.halfThickness * unit;
   const w = ELASTIC_SECTION.halfWidth * unit;
+  const hookT = ELASTIC_SECTION.hookThickness * unit;
+  const hookW = ELASTIC_SECTION.hookWidth * unit;
   const gap = ELASTIC_ROUTE.gap * unit;
   const S = m.centre.clone().sub(c.centre);
   if (!(S.length() > SHORTEST * unit)) return { ok: false, reason: "close" };
   const pull = S.normalize().dot(m.axis);
-  const ride = (Math.PI / 4) * (m.radius + t + gap) * pull / Math.sqrt(Math.max(0.05, 1 - pull * pull));
+  const ride = (Math.PI / 4) * (m.radius + hookT + gap) * pull / Math.sqrt(Math.max(0.05, 1 - pull * pull));
   const lift = Math.min(ELASTIC_ROUTE.lift * m.scale, Math.max(0, ride - ELASTIC_ROUTE.steep * m.scale));
   m.centre.addScaledVector(m.axis, -lift);
   S.subVectors(m.centre, c.centre);
@@ -339,19 +352,22 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
 
   const step = length / STATIONS;
   const { gather, part, exits, lean: most, detours, slack } = ELASTIC_ROUTE;
-  const half = gather * unit;
-  const partLength = Math.min(part * unit, length / 2);
+  const flat = (s: number) => smooth(Math.min(s, length - s) / (ELASTIC_SECTION.settle * unit));
+  const thickAt = (s: number) => hookT + (t - hookT) * flat(s);
+  const wideAt = (s: number) => hookW + (w - hookW) * flat(s);
+  const halfAt = (s: number) => (gather.canine + (gather.molar - gather.canine) * smooth(s / length)) * unit;
+  const partLength = { canine: Math.min(part.canine * unit, length / 2), molar: Math.min(part.molar * unit, length / 2) };
   const turnLength = (turn: number) => Math.min(turn * unit, length / 3);
   const alongTube = Math.max(-most, Math.min(most, m.along.dot(V) / Math.min(-0.2, m.along.dot(S))));
-  const canineRho = c.radius + t + gap;
-  const molarRho = m.radius + t + gap;
+  const canineRho = c.radius + hookT + gap;
+  const molarRho = m.radius + hookT + gap;
 
   // Every obstacle point near the loop, in (s, b, v), with its radius; and of
   // those between the hooks only the most facial in each small cell of s and v,
   // all that a run passing over them can meet.
   const near: number[] = [];
   const tops: number[] = [];
-  const reach = half + Math.max(...detours) * 0.26 * turnLength(exits[exits.length - 1]) + 2 * w + gap;
+  const reach = halfAt(length) + Math.max(...detours) * 0.26 * turnLength(exits[exits.length - 1]) + 2 * w + gap;
   const strip = 0.3 * unit;
   const rows = 2 * Math.ceil(reach / strip) + 2;
   const top = new Int32Array((STATIONS + 1) * rows).fill(-1);
@@ -387,13 +403,12 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
   const run = (side: 1 | -1, lean: number, turned: number, extra: readonly number[] = []) => {
     // Position along V.
     const across = (s: number) => {
-      const near = Math.max(0, 1 - Math.min(s, length - s) / partLength);
       const back = length - s;
-      return side * half * (1 - near * near) - lean * back * (1 - smooth(back / turned));
+      const near = Math.max(0, 1 - s / partLength.canine, 1 - back / partLength.molar);
+      return side * halfAt(s) * (1 - near * near) - lean * back * (1 - smooth(back / turned));
     };
-    const leave = (side * 2 * half) / partLength;
-    const canineLean = leave;
-    const molarLean = lean - leave;
+    const canineLean = (side * 2 * halfAt(0)) / partLength.canine;
+    const molarLean = lean - (side * 2 * halfAt(length)) / partLength.molar;
     const offset = Float64Array.from({ length: STATIONS + 2 }, (_, k) => across(Math.min(length, k * step)));
 
     // The lowest b at which the run clears what lies under its width, with
@@ -406,11 +421,11 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
         const r = points[i + 3];
         const at = Math.floor(s / step);
         const centre = offset[at] + (offset[at + 1] - offset[at]) * (s / step - at);
-        const off = Math.abs(points[i + 2] - centre) / (w + gap + r);
+        const off = Math.abs(points[i + 2] - centre) / (wideAt(s) + gap + r);
         if (off >= 1) continue;
         // The section and the obstacle are both round-edged: full height
         // under the middle, falling away at the edge.
-        const b = points[i + 1] + (t + gap + r) * Math.sqrt(1 - off * off);
+        const b = points[i + 1] + (thickAt(s) + gap + r) * softEdge(off);
         if (b > raw[at]) raw[at] = b;
         if (at < STATIONS && b > raw[at + 1]) raw[at + 1] = b;
       }
@@ -445,7 +460,7 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
   // Until the pair has turned, the facial run passes over the lingual one.
   const below = ({ points }: Run, canineHalf: boolean) =>
     points.filter(([s]) => (s < length / 2) === canineHalf).flatMap(([s, b, v]) =>
-      [-0.6, 0, 0.6].flatMap((f) => [s, b + t * Math.sqrt(1 - f * f), v + f * w, 0]));
+      [-0.8, -0.4, 0, 0.4, 0.8].flatMap((f) => [s, b + thickAt(s) * softEdge(Math.abs(f)), v + f * wideAt(s), 0]));
   const straight = turnLength(exits[0]);
   let first = run(1, 0, straight);
   let second: Run | null = null;
@@ -520,12 +535,15 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
   // the loop goes round it, along V between them.
   const centreline = new Float32Array(loop.length * 3);
   const widthAxis = new Float32Array(loop.length * 3);
+  const section = new Float32Array(loop.length * 2);
   const p = new Vector3();
   const tangent = new Vector3();
   const molarWidth = m.axis.clone().negate();
   const settle = turnLength(12);
   loop.forEach(([s, b, v], i) => {
     p.copy(c.centre).addScaledVector(S, s).addScaledVector(B, b).addScaledVector(V, v).toArray(centreline, i * 3);
+    section[i * 2] = thickAt(s);
+    section[i * 2 + 1] = wideAt(s);
   });
   const q = new Vector3();
   loop.forEach(([s], i) => {
@@ -535,12 +553,12 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
     q.addScaledVector(tangent, -q.dot(tangent)).normalize().toArray(widthAxis, i * 3);
   });
 
-  const clearance = closest(loop, near, t, w, step);
+  const clearance = closest(loop, near, section, step);
   if (clearance < -0.3 * t) return { ok: false, reason: "blocked" };
   return {
     ok: true,
     plan: {
-      centreline, widthAxis, halfThickness: t, halfWidth: w, clearance,
+      centreline, widthAxis, section, halfThickness: t, halfWidth: w, clearance,
       parts: { first: [0, a], molar: [a, b], second: [b, d], canine: [d, loop.length] },
     },
   };
@@ -550,13 +568,16 @@ export function planInterarchElastic(canine: ElasticHook, molar: ElasticHook, ob
 // with the section's own proportions.
 function closest(
   loop: readonly LoopPoint[], near: readonly number[],
-  t: number, w: number, step: number,
+  section: ArrayLike<number>, step: number,
 ): number {
   // Stations by s, so each point meets only the stations beside it.
-  const cell = Math.max(step * 2, w);
-  const cells: LoopPoint[][] = [];
+  const p = ELASTIC_SECTION.softness;
+  let widest = 0;
+  for (let i = 0; i < section.length; i++) widest = Math.max(widest, section[i]);
+  const cell = Math.max(step * 2, widest);
+  const cells: number[][] = [];
   const cellOf = (s: number) => Math.floor(s / cell) + 8;
-  for (const point of loop) (cells[cellOf(point[0])] ??= []).push(point);
+  loop.forEach((point, i) => (cells[cellOf(point[0])] ??= []).push(i));
   let best = Infinity;
   for (let i = 0; i < near.length; i += 4) {
     const s = near[i], b = near[i + 1], v = near[i + 2], r = near[i + 3];
@@ -565,11 +586,14 @@ function closest(
       const stations = cells[k];
       if (!stations) continue;
       for (let j = 0; j < stations.length; j++) {
-        const ds = stations[j][0] - s, db = stations[j][1] - b;
+        const at = stations[j];
+        const ds = loop[at][0] - s, db = loop[at][1] - b, t = section[at * 2];
         const reach = best + t + r;
         if (db > reach || db < -reach || ds > reach || ds < -reach) continue;
-        const dv = (stations[j][2] - v) * (t / w);
-        const distance = Math.sqrt(ds * ds + db * db + dv * dv) - t - r;
+        // An obstacle ball grows the section by its radius on every side.
+        const dv = Math.abs(loop[at][2] - v) * ((t + r) / (section[at * 2 + 1] + r));
+        if (dv > reach) continue;
+        const distance = (Math.hypot(ds, db) ** p + dv ** p) ** (1 / p) - t - r;
         if (distance < best) best = distance;
       }
     }
@@ -577,11 +601,18 @@ function closest(
   return best;
 }
 
-const AROUND = 14;
+const AROUND = 18;
 
-// The loop as one closed, seamless tube with an elliptical section.
+// The loop as one closed, seamless band with a flat, soft-edged section.
 export function buildInterarchElasticGeometry(plan: ElasticPlan): BufferGeometry {
-  const { centreline, widthAxis, halfThickness: t, halfWidth: w } = plan;
+  const { centreline, widthAxis, section } = plan;
+  const power = 2 / ELASTIC_SECTION.softness;
+  const ring = Array.from({ length: AROUND }, (_, j) => {
+    const angle = (j / AROUND) * Math.PI * 2;
+    const [c, s] = [Math.cos(angle), Math.sin(angle)];
+    return [Math.sign(c) * Math.abs(c) ** power, Math.sign(s) * Math.abs(s) ** power,
+      Math.sign(c) * Math.abs(c) ** (2 - power), Math.sign(s) * Math.abs(s) ** (2 - power)];
+  });
   const count = centreline.length / 3;
   const positions = new Float32Array(count * AROUND * 3);
   const normals = new Float32Array(count * AROUND * 3);
@@ -599,13 +630,13 @@ export function buildInterarchElasticGeometry(plan: ElasticPlan): BufferGeometry
     tangent.fromArray(centreline, next * 3).sub(v.fromArray(centreline, ((i + count - 1) % count) * 3)).normalize();
     width.fromArray(widthAxis, i * 3);
     thickness.crossVectors(tangent, width).normalize();
+    const t = section[i * 2];
+    const w = section[i * 2 + 1];
     for (let j = 0; j < AROUND; j++) {
-      const angle = (j / AROUND) * Math.PI * 2;
-      const cos = Math.cos(angle);
-      const sin = Math.sin(angle);
+      const [x, y, nx, ny] = ring[j];
       const k = (i * AROUND + j) * 3;
-      v.copy(p).addScaledVector(thickness, t * cos).addScaledVector(width, w * sin).toArray(positions, k);
-      n.copy(thickness).multiplyScalar(cos / t).addScaledVector(width, sin / w).normalize().toArray(normals, k);
+      v.copy(p).addScaledVector(thickness, t * x).addScaledVector(width, w * y).toArray(positions, k);
+      n.copy(thickness).multiplyScalar(nx / t).addScaledVector(width, ny / w).normalize().toArray(normals, k);
       // The angle turns from tangent x width toward width: (a, b, d) faces out.
       const a = i * AROUND + j;
       const b = next * AROUND + j;
