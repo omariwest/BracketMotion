@@ -365,7 +365,7 @@ for (const [source, required] of [
   [genericViewer, 'mesh.name = "BM_InterarchElastic_" + side;'],
   [genericViewer, "new MeshStandardMaterial(INTERARCH_ELASTIC_FINISH)"],
   [genericViewer, 'setup.elastics[side].visible = brackets && state === "fits";'],
-  [genericViewer, "nearby.every((item, i) => build.poses[i].equals(item.model.matrix))) return build.fit;"],
+  [genericViewer, "nearby.every((item, i) => build.poses[i].equals(world(item)))) return build.fit;"],
   [genericViewer, "<ElasticSettings value={elastics} onChange={onElasticsChange}"],
   [app, 'import type { InterarchElasticAssignments } from "./interarchElastics";'],
   [app, "useState<InterarchElasticAssignments>({})"],
@@ -415,6 +415,44 @@ for (const [source, required] of [
   if (!source.includes(required)) throw new Error("BFP-3 validation failed: missing viewer contract " + required);
 }
 
+// V1-01: the bite-raiser preview is the clinician's choice and never the
+// starting state. One illustrative opening, the same for every case, turns the
+// whole lower arch (crowns, gums and all it carries) as one body together with
+// a composite pad on each lower first molar. The check is independent of what
+// is in view, and nothing is diagnosed, prescribed, persisted or sent.
+const biteRaisers = read("../src/biteRaisers.ts");
+const biteSettings = read("../src/BiteSettings.tsx");
+for (const [source, required] of [
+  [biteRaisers, "export const BITE_OPENING = { degrees: 2, back: 1.8, up: 0.85 } as const;"],
+  [biteRaisers, 'export const RAISER_TEETH = ["36", "46"] as const;'],
+  [biteRaisers, 'name: "BM_Bite_Raiser_Composite"'],
+  [genericViewer, "const base = tooth.userData.bmBase as StoredTransform | undefined;"],
+  [genericViewer, "for (const part of [jaw, lowerTissue, setup.lower]) {"],
+  [genericViewer, "setup.raisers[fdi].visible = Boolean(opening && molar?.tooth.visible);"],
+  [genericViewer, "const locked = readOnly || biteOpen;"],
+  [genericViewer, "<BiteSettings value={bite} onChange={onBiteChange}"],
+  [app, 'import type { Bite } from "./biteRaisers";'],
+  [app, 'useState<Bite>("original")'],
+  [biteSettings, 'role="dialog" aria-label="Bite settings"'],
+  [biteSettings, "Within one arch · opening does not change this"],
+  [biteSettings, "Check the bite against the records."],
+  [biteSettings, "Illustration chosen by the clinician."],
+  [biteSettings, "not a prescribed height"],
+]) {
+  if (!source.includes(required)) throw new Error("V1-01 validation failed: missing bite-raiser contract " + required);
+}
+for (const [failed, reason] of [
+  [/from "\.\/biteRaisers"/.test(app.replace('import type { Bite } from "./biteRaisers";', "")),
+    "the main App bundle must stay free of three.js (type-only biteRaisers import)"],
+  [/renderOrder|depthTest|depthWrite|transparent|transmission|polygonOffset|\.envMap\b/.test(biteRaisers),
+    "a pad must not conceal intersections by render order, depth or transparency"],
+  [/localStorage|sessionStorage|indexedDB|fetch\(/.test(biteRaisers + biteSettings),
+    "the bite is session-local, never persisted or sent"],
+  [/setBite\("raised"\)|onBiteChange\?*\.*\("raised"\)/.test(app + genericViewer),
+    "only the clinician opens the bite"],
+]) {
+  if (failed) throw new Error("V1-01 validation failed: " + reason + ".");
+}
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.
@@ -782,7 +820,7 @@ for (const [source, token, label] of [
   [photoMatch, 'fdiForToothId', 'FDI-based tooth identification'],
   [genericViewer, 'ApplianceIllustration', 'generic appliance visualization'],
   [genericViewer, 'aria-label="3D camera view"', 'real five-view camera controls'],
-  [genericViewer, 'readOnly={readOnly}', 'read-only stage controls'],
+  [genericViewer, 'readOnly={locked}', 'read-only stage controls'],
   [genericViewer, 'CC BY-SA 2.1 JP', 'reference license attribution'],
   [css, '.photo-match__studio{', 'bounded desktop photo/model/tool grid'],
   [css, '@media(max-width:620px)', 'mobile non-overflow layout'],

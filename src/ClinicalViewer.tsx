@@ -134,6 +134,26 @@ import {
   type InterarchElasticAssignments,
 } from "./interarchElastics";
 import ElasticSettings from "./ElasticSettings";
+import {
+  RAISER_FINISH,
+  RAISER_OPPOSING,
+  RAISER_TEETH,
+  CrownSolid,
+  biteHinge,
+  biteOpening,
+  biteWire,
+  buildRaiserGeometry,
+  checkBite,
+  planRaiserPad,
+  type Bite,
+  type BiteFindings,
+  type BiteReport,
+  type BiteTooth,
+  type BiteWire,
+  type RaiserRests,
+  type RaiserTooth,
+} from "./biteRaisers";
+import BiteSettings from "./BiteSettings";
 import { freeAreas, placeView, type Area } from "./viewerFraming";
 import type { ViewerShown } from "./viewerStatus";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
@@ -185,6 +205,8 @@ type Props = {
   onCoilSpringsChange?: (next: CoilSpringAssignments) => void; // Shows the coil spring settings
   elastics?: InterarchElasticAssignments; // One interarch elastic per patient side; default none
   onElasticsChange?: (next: InterarchElasticAssignments) => void; // Shows the elastic settings
+  bite?: Bite; // V1-01: the original bite, or the bite-raiser preview; default the original
+  onBiteChange?: (next: Bite) => void; // Shows the bite control and checks the bite
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -340,6 +362,29 @@ function cloneModel(source: Group, researchModel = false, naturalAppearance = fa
   return copy;
 }
 
+// The lower crowns hang from one group, so the bite-raiser preview can turn the
+// whole lower arch as one body. At rest it adds nothing to any position.
+const LOWER_JAW = "BM_Lower_Jaw";
+function addLowerJaw(model: Group) {
+  const teeth: Mesh[] = [];
+  model.traverse((object) => {
+    if (!(object instanceof Mesh) || !isTooth(object)) return;
+    const fdi = fdiForToothId(String(object.userData.structureId || object.name || ""));
+    if (fdi && archForFdi(fdi) === "lower") teeth.push(object);
+  });
+  // The prepared crowns share one parent that adds no motion of its own, so the
+  // opening, given in world space, applies to the group as it is.
+  const shared = teeth[0]?.parent;
+  if (!shared || teeth.some((tooth) => tooth.parent !== shared)) return;
+  shared.updateWorldMatrix(true, false);
+  if (!shared.matrixWorld.equals(new Matrix4())) return;
+  const jaw = new Group();
+  jaw.name = LOWER_JAW;
+  jaw.matrixAutoUpdate = false;
+  jaw.add(...teeth);
+  shared.add(jaw);
+}
+
 function disposeModel(model: Group) {
   model.traverse((object) => {
     if (!(object instanceof Mesh)) return;
@@ -416,6 +461,7 @@ async function buildStationaryTissue(
       (Array.isArray(mesh.material) ? mesh.material : [mesh.material]).forEach((item) => item.dispose());
       mesh.material = material;
       mesh.raycast = raycastWhenShown;
+      mesh.matrixAutoUpdate = false; // at its exported place, or turned with the lower arch
       group.add(mesh);
       arches[arch] = mesh;
     }
@@ -793,6 +839,21 @@ type PlacedAppliance = {
   // the tooth's).
   elasticSurface: (hooked: boolean) => Float32Array;
   crownSurface: () => Float32Array;
+  // V1-01: the crown and the attachment as the bite check reads them, made on
+  // first use.
+  biteCrown: () => CrownSolid;
+  bitePoints: () => Float32Array;
+};
+// V1-01: what the bite was last checked for, and what was found. The poses are
+// those of every tooth present, shown or not, in its own arch's frame.
+type BiteState = {
+  hinge: Matrix4 | null; // the illustrative opening, from the original crowns
+  poses: Map<string, Matrix4>;
+  wires: string;
+  changedAt: number;
+  pads: { rests: RaiserRests } | { reason: string } | null; // null: not planned for these poses
+  job: Generator<void, BiteReport> | null;
+  done: boolean;
 };
 type ApplianceSetup = {
   group: Group;
@@ -825,6 +886,12 @@ type ApplianceSetup = {
   elasticMaterial: MeshStandardMaterial;
   elasticBuilds: Record<ElasticSide, ElasticBuild>;
   elasticProbes: Map<string, ElasticBuild>;
+  // V1-01: everything the lower arch carries, turned with it; the composite
+  // pads bonded to it; and the state of the bite check.
+  lower: Group;
+  raisers: Record<RaiserTooth, Mesh>;
+  raiserMaterial: MeshStandardMaterial;
+  bite: BiteState;
   diagnosticError: string | null;
 };
 
@@ -913,6 +980,41 @@ function releaseTie(tie: PlacedTie) {
   tie.pathKey = "";
 }
 
+function makeRaiser(fdi: RaiserTooth, material: MeshStandardMaterial): Mesh {
+  const mesh = new Mesh(new BufferGeometry(), material);
+  mesh.name = "BM_BiteRaiser_" + fdi;
+  mesh.visible = false;
+  mesh.matrixAutoUpdate = false;
+  mesh.raycast = () => {};
+  return mesh;
+}
+
+// The opening of the lower arch, from the original crowns alone: editing a
+// tooth never moves the axis.
+function openingFor(appliances: readonly PlacedAppliance[]): Matrix4 | null {
+  const tips: Array<{ y: number; z: number }> = [];
+  let front = -Infinity;
+  let back = Infinity;
+  const vertex = new Vector3();
+  const rest = new Matrix4();
+  for (const { id, arch, tooth } of appliances) {
+    const base = tooth.userData.bmBase as StoredTransform | undefined;
+    if (arch !== "lower" || !base) continue;
+    rest.compose(base.position, base.quaternion, tooth.scale);
+    const positions = tooth.geometry.getAttribute("position");
+    const tip = { y: -Infinity, z: 0 };
+    for (let i = 0; i < positions.count; i++) {
+      vertex.fromBufferAttribute(positions, i).applyMatrix4(rest);
+      front = Math.max(front, vertex.z);
+      back = Math.min(back, vertex.z);
+      if (vertex.y > tip.y) Object.assign(tip, { y: vertex.y, z: vertex.z });
+    }
+    if (id === "31" || id === "41") tips.push(tip);
+  }
+  if (tips.length !== 2) return null;
+  return biteOpening(biteHinge({ y: (tips[0].y + tips[1].y) / 2, z: (tips[0].z + tips[1].z) / 2 }, front - back));
+}
+
 function makeWire(): Mesh {
   const mesh = new Mesh(new BufferGeometry(), new MeshStandardMaterial(ARCHWIRE_MATERIALS.niti.finish));
   mesh.visible = false;
@@ -950,9 +1052,16 @@ function byArchSequence(arch: GingivaArch) {
   };
 }
 
+// V1-01: how long a tooth must rest before the bite is checked again, and how
+// much of a frame the check may take.
+const BITE_CHECK_WAIT_MS = 250;
+const BITE_CHECK_BUDGET_MS = 5;
+const AT_REST = new Matrix4();
+
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, springProbe, onSpringFit,
   elastics, elasticProbe, onElasticFit,
+  bite, onBite, lowerTissue,
   researchModel, frameManifest, onDiagnostic, attempt, onAssets,
 }: {
   model: Group;
@@ -968,6 +1077,9 @@ function ApplianceIllustration({
   elastics: InterarchElasticAssignments;
   elasticProbe: boolean; // the elastic control is open: check the other configurations too
   onElasticFit?: (report: ElasticFitReport) => void;
+  bite: Bite | null; // null: no bite control, nothing is checked
+  onBite?: (report: BiteReport | null) => void; // null while the bite is checked again
+  lowerTissue: Mesh | null;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
   onDiagnostic?: (message: string | null) => void;
@@ -1007,6 +1119,18 @@ function ApplianceIllustration({
       });
     });
     const group = new Group();
+    // The lower arch's appliances are placed and shaped in that arch's own
+    // frame and turned with it as one body, so opening the bite rebuilds and
+    // changes none of them.
+    const lower = new Group();
+    lower.name = "BM_Lower_Appliances";
+    lower.matrixAutoUpdate = false;
+    const carrier = { upper: group, lower };
+    const jaw = model.getObjectByName(LOWER_JAW);
+    if (jaw) {
+      jaw.matrix.identity();
+      jaw.updateMatrixWorld(true);
+    }
     // Neutral stainless presentation for the frozen geometry. The source GLB
     // materials were too dark in the web viewer without an environment map.
     const applianceMaterial = new MeshStandardMaterial({
@@ -1016,7 +1140,8 @@ function ApplianceIllustration({
       roughness: 0.24,
     });
     const wires = { upper: makeWire(), lower: makeWire() };
-    group.add(wires.upper, wires.lower);
+    group.add(wires.upper, lower);
+    lower.add(wires.lower);
     const appliances: PlacedAppliance[] = [];
     let diagnosticError: string | null = null;
     const archCenters: Record<"upper" | "lower", Vector3> = {
@@ -1059,6 +1184,12 @@ function ApplianceIllustration({
           : applianceOutline(library[key], (positions, index) => surfacePoints(positions, index, 0.5));
         elasticSurfaces.set(name, surface);
       }
+      return surface;
+    };
+    const biteSurfaces = new Map<ApplianceKey, Float32Array>();
+    const bitePointsOf = (key: ApplianceKey) => () => {
+      let surface = biteSurfaces.get(key);
+      if (!surface) biteSurfaces.set(key, surface = applianceOutline(library[key], (positions, index) => surfacePoints(positions, index, 1.1)));
       return surface;
     };
     for (const key of APPLIANCE_KEYS) {
@@ -1235,7 +1366,7 @@ function ApplianceIllustration({
       const toothRelative = baseWorld.invert().multiply(world);
       object.matrix.copy(world);
       object.matrixWorldNeedsUpdate = true;
-      group.add(object);
+      carrier[arch].add(object);
       let tie: PlacedTie | null = null;
       const mirrored = sourceKey.endsWith("Left");
       if (family !== "molar") {
@@ -1246,7 +1377,7 @@ function ApplianceIllustration({
         mesh.visible = false;
         mesh.matrixAutoUpdate = false;
         mesh.raycast = () => {};
-        group.add(mesh);
+        carrier[arch].add(mesh);
         // +X is distal on right-handed placements, so a left-handed one
         // (including the symmetric standard twin) puts mesial at +X.
         tie = {
@@ -1255,6 +1386,7 @@ function ApplianceIllustration({
         };
       }
       let crown: Float32Array | null = null;
+      let solid: CrownSolid | null = null;
       appliances.push({
         id, arch, tooth, model: object, toothRelative, family,
         restSlot: slotLocal.clone().applyMatrix4(world),
@@ -1263,6 +1395,9 @@ function ApplianceIllustration({
         mirrored,
         elasticSurface: elasticSurfaceOf(sourceKey, mirrored),
         crownSurface: () => (crown ??= crownFacialSurface(tooth, toothRelative.clone().invert())),
+        biteCrown: () => (solid ??= new CrownSolid(
+          tooth.geometry.getAttribute("position").array, tooth.geometry.getIndex()?.array ?? null)),
+        bitePoints: bitePointsOf(sourceKey),
       });
     }
     // Each arch's nominal .016 gauge comes from its original arrangement and
@@ -1282,15 +1417,21 @@ function ApplianceIllustration({
     };
     // Never picked; shown with the brackets once a chain is assigned.
     const chains = { upper: makeChain("upper", applianceMaterial), lower: makeChain("lower", applianceMaterial) };
-    group.add(chains.upper, chains.lower);
+    group.add(chains.upper);
+    lower.add(chains.lower);
     // D6I: never picked; shown with both its brackets and the wire.
     const coilMaterial = new MeshStandardMaterial(COIL_SPRING_FINISH);
     const coils = { upper: makeCoil("upper", coilMaterial), lower: makeCoil("lower", coilMaterial) };
-    group.add(coils.upper, coils.lower);
+    group.add(coils.upper);
+    lower.add(coils.lower);
     // D6J: never picked; shown with both its hooks.
     const elasticMaterial = new MeshStandardMaterial(INTERARCH_ELASTIC_FINISH);
     const elasticMeshes = { right: makeElastic("right", elasticMaterial), left: makeElastic("left", elasticMaterial) };
     group.add(elasticMeshes.right, elasticMeshes.left);
+    // V1-01: never picked; shown only with the opening they illustrate.
+    const raiserMaterial = new MeshStandardMaterial(RAISER_FINISH);
+    const raisers = { 36: makeRaiser("36", raiserMaterial), 46: makeRaiser("46", raiserMaterial) };
+    lower.add(raisers[36], raisers[46]);
     return {
       group, appliances, wires, wireMaterials, wireReference, ligatureRadius, applianceMaterial,
       tieMaterials: new Map(), chains,
@@ -1305,6 +1446,8 @@ function ApplianceIllustration({
       elastics: elasticMeshes, elasticMaterial,
       elasticBuilds: { right: emptyElasticBuild(), left: emptyElasticBuild() },
       elasticProbes: new Map(),
+      lower, raisers, raiserMaterial,
+      bite: { hinge: null, poses: new Map(), wires: "", changedAt: 0, pads: null, job: null, done: false },
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1324,6 +1467,9 @@ function ApplianceIllustration({
     setup.elastics.right.geometry.dispose();
     setup.elastics.left.geometry.dispose();
     setup.elasticMaterial.dispose();
+    setup.raisers[36].geometry.dispose();
+    setup.raisers[46].geometry.dispose();
+    setup.raiserMaterial.dispose();
     setup.tieMaterials.forEach((material) => material.dispose());
     setup.applianceMaterial.dispose();
   }, [setup]);
@@ -1354,10 +1500,133 @@ function ApplianceIllustration({
   useEffect(() => { elasticFit.current = onElasticFit; }, [onElasticFit]);
   const elasticReport = useRef("");
   useEffect(() => { elasticReport.current = ""; }, [setup]);
+  const biteReport = useRef(onBite);
+  useEffect(() => { biteReport.current = onBite; }, [onBite]);
+  useEffect(() => { biteReport.current?.(null); }, [setup]);
+  const toArch = useMemo(() => new Matrix4(), []);
+
+  // V1-01. A tooth's matrix in its own arch's frame, in which the lower arch
+  // never moves: the world itself for the upper arch and in the original bite.
+  const archMatrix = (item: PlacedAppliance, target: Matrix4) => {
+    const holder = item.tooth.parent;
+    return holder?.name === LOWER_JAW && holder.parent
+      ? target.multiplyMatrices(holder.parent.matrixWorld, item.tooth.matrix)
+      : target.copy(item.tooth.matrixWorld);
+  };
+
+  // The bite as `checkBite` reads it: every tooth present, whatever is in view.
+  const biteTeeth = (state: BiteState, only?: readonly string[]): BiteTooth[] => setup!.appliances.flatMap((item) => {
+    const pose = !only || only.includes(item.id) ? state.poses.get(item.id) : undefined;
+    return pose ? [{
+      fdi: item.id, arch: item.arch, crown: item.biteCrown(),
+      crownPoints: item.tooth.geometry.getAttribute("position").array, crownToArch: pose,
+      attachmentPoints: item.bitePoints(), attachmentToArch: pose.clone().multiply(item.toothRelative),
+    }] : [];
+  });
+  // Both pads or neither: the arch is only drawn open where both are believable.
+  const planRaisers = (state: BiteState) => {
+    const teeth = biteTeeth(state, RAISER_TEETH.flatMap((fdi) => [fdi, ...RAISER_OPPOSING[fdi]]));
+    const rests: RaiserRests = { 36: [], 46: [] };
+    let reason = state.hinge ? "" : "the lower front teeth are incomplete";
+    for (const fdi of RAISER_TEETH) {
+      const mesh = setup!.raisers[fdi];
+      mesh.geometry.dispose();
+      mesh.geometry = new BufferGeometry();
+      if (reason) continue;
+      const fitted = planRaiserPad(fdi, teeth, state.hinge!);
+      if (fitted.ok) {
+        mesh.geometry = buildRaiserGeometry(fitted.pad);
+        rests[fdi] = fitted.pad.contacts;
+      } else reason = fitted.reason;
+    }
+    state.pads = reason ? { reason } : { rests };
+    return state.pads;
+  };
+  const biteJob = function* (state: BiteState): Generator<void, BiteReport> {
+    // Crowns are filed one at a time, on the first check only.
+    for (const item of setup!.appliances) {
+      if (!state.poses.has(item.id)) continue;
+      item.biteCrown();
+      yield;
+    }
+    const teeth = biteTeeth(state);
+    const wires: BiteWire[] = [];
+    for (const arch of ["upper", "lower"] as const) {
+      const ordered = setup!.appliances.filter((item) => item.arch === arch && state.poses.has(item.id)).sort(byArchSequence(arch));
+      if (ordered.length < 2) continue;
+      const section = archwireSection(wireSpecs[arch].size, setup!.wireReference[arch]);
+      wires.push(biteWire(arch, ordered.map((item) => item.id), ordered.map((item) =>
+        archwireSeat(item.family, state.poses.get(item.id)!.clone().multiply(item.toothRelative), section)), section));
+      yield;
+    }
+    const original: BiteFindings = yield* checkBite(teeth, wires, null);
+    const pads = state.pads ?? planRaisers(state);
+    yield;
+    return {
+      original,
+      raised: "reason" in pads ? pads : { findings: yield* checkBite(teeth, wires, state.hinge), rests: pads.rests },
+    };
+  };
+
+  // Keeps the check up to date and returns the opening to show, or null. The
+  // pads and the opening are read here once, so they always change together.
+  const followBite = (): Matrix4 | null => {
+    const state = setup!.bite;
+    if (!bite || !model.getObjectByName(LOWER_JAW)) return null;
+    const now = performance.now();
+    let moved = false;
+    for (const item of setup!.appliances) {
+      const pose = state.poses.get(item.id);
+      if (fit?.absent.includes(item.id)) {
+        if (pose) moved = state.poses.delete(item.id);
+        continue;
+      }
+      archMatrix(item, toArch);
+      if (pose?.equals(toArch)) continue;
+      state.poses.set(item.id, toArch.clone());
+      moved = true;
+    }
+    if (moved) state.pads = null;
+    const wires = wireSpecs.upper.size + wireSpecs.lower.size;
+    if (moved || state.wires !== wires) {
+      if (state.done) biteReport.current?.(null);
+      Object.assign(state, { wires, changedAt: now, job: null, done: false });
+    }
+    state.hinge ??= openingFor(setup!.appliances);
+    // Choosing the preview never waits for the check; the check itself waits
+    // until an edit has come to rest and then takes a little of each frame.
+    if (bite === "raised" && !state.pads) planRaisers(state);
+    if (!state.done && (state.job || now - state.changedAt > BITE_CHECK_WAIT_MS)) {
+      state.job ??= biteJob(state);
+      while (performance.now() - now < BITE_CHECK_BUDGET_MS) {
+        const step = state.job.next();
+        if (!step.done) continue;
+        Object.assign(state, { job: null, done: true });
+        biteReport.current?.(step.value);
+        break;
+      }
+    }
+    return bite === "raised" && state.pads && "rests" in state.pads ? state.hinge : null;
+  };
 
   useFrame(() => {
     if (!setup) return;
     model.updateWorldMatrix(true, true);
+    const opening = followBite();
+    // The whole lower arch as one body: crowns, gums, and all it carries.
+    const jaw = model.getObjectByName(LOWER_JAW);
+    const motion = opening ?? AT_REST;
+    for (const part of [jaw, lowerTissue, setup.lower]) {
+      if (!part || part.matrix.equals(motion)) continue;
+      part.matrix.copy(motion);
+      part.updateMatrixWorld(true); // at once: the elastics below read the crowns
+    }
+    const world = (item: PlacedAppliance) =>
+      opening && item.arch === "lower" ? opening.clone().multiply(item.model.matrix) : item.model.matrix;
+    for (const fdi of RAISER_TEETH) {
+      const molar = setup.appliances.find((item) => item.id === fdi);
+      setup.raisers[fdi].visible = Boolean(opening && molar?.tooth.visible);
+    }
     const slotRows = { upper: [] as PlacedAppliance[], lower: [] as PlacedAppliance[] };
     // Each arch's shown appliances and wire path, kept for the D6I springs below.
     const wirePaths: Partial<Record<GingivaArch, { ordered: PlacedAppliance[]; seats: ArchwireSeat[]; section: WireSection; key: string; radius: number; solid?: ElasticObstacle }>> = {};
@@ -1370,7 +1639,7 @@ function ApplianceIllustration({
         else releaseTie(attachment.tie);
       }
       if (!visible) continue;
-      attachment.model.matrix.multiplyMatrices(attachment.tooth.matrixWorld, attachment.toothRelative);
+      attachment.model.matrix.multiplyMatrices(archMatrix(attachment, toArch), attachment.toothRelative);
       attachment.model.matrixWorldNeedsUpdate = true;
       slotRows[attachment.arch].push(attachment);
     }
@@ -1581,12 +1850,12 @@ function ApplianceIllustration({
         const molar = nearby.find((item) => item.id === ends.molar);
         if (!canine || !molar) return null;
         if (build.fit && build.elastic === elastic && build.key === layout &&
-            nearby.every((item, i) => build.poses[i].equals(item.model.matrix))) return build.fit;
+            nearby.every((item, i) => build.poses[i].equals(world(item)))) return build.fit;
         const obstacles: ElasticObstacle[] = nearby.flatMap((item) => {
           // The central incisors only steer the wire here.
           if (item.id[1] === "1") return [];
           const list = [
-            { points: item.elasticSurface(item === canine || item === molar), matrix: item.model.matrix },
+            { points: item.elasticSurface(item === canine || item === molar), matrix: world(item) },
             { points: item.crownSurface(), matrix: item.tooth.matrixWorld },
           ];
           if (item.tie && ligatures[item.id]) {
@@ -1594,29 +1863,30 @@ function ApplianceIllustration({
             // straight steel strand.
             const { attributes, index } = item.tie.mesh.geometry;
             item.tie.surface ??= surfacePoints(attributes.position.array, index ? index.array : null, 0.5);
-            list.push({ points: item.tie.surface, matrix: item.model.matrix });
+            list.push({ points: item.tie.surface, matrix: world(item) });
           }
           return list;
         });
         for (const arch of ["upper", "lower"] as const) {
           const path = wirePaths[arch];
+          const placed = arch === "lower" ? opening : null;
           // The wire's own section: the same whether it is shown.
           if (path && path.seats.length >= 2) {
-            path.solid ??= { ...archwireObstacle(path.seats, path.section), matrix: null };
+            path.solid ??= { ...archwireObstacle(path.seats, path.section), matrix: placed };
             obstacles.push(path.solid);
           }
           for (const mesh of [setup.chains[arch], setup.coils[arch]]) {
             const shape = mesh.geometry.getAttribute("position");
-            if (shape) obstacles.push({ points: shape.array, matrix: null });
+            if (shape) obstacles.push({ points: shape.array, matrix: placed });
           }
         }
         const hook = (item: PlacedAppliance, family: ElasticHook["family"]): ElasticHook =>
-          ({ family, mirrored: item.mirrored, matrix: item.model.matrix });
+          ({ family, mirrored: item.mirrored, matrix: world(item) });
         const result = planInterarchElastic(hook(canine, "canine"), hook(molar, "molar"), obstacles);
         planned = true;
         build.elastic = elastic;
         build.key = layout;
-        build.poses = nearby.map((item) => item.model.matrix.clone());
+        build.poses = nearby.map((item) => world(item).clone());
         build.fit = result.ok ? "fits" : result.reason;
         if (build === setup.elasticBuilds[side]) {
           const mesh = setup.elastics[side];
@@ -2031,6 +2301,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     powerChains = NO_POWER_CHAINS, onPowerChainsChange,
     coilSprings = NO_COIL_SPRINGS, onCoilSpringsChange,
     elastics = NO_INTERARCH_ELASTICS, onElasticsChange,
+    bite = "original", onBiteChange,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -2109,6 +2380,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
           }
           const gltf = await new GLTFLoader().parseAsync(data, "");
           loaded = cloneModel(gltf.scene, researchModel, naturalAppearance);
+          if (researchModel && naturalAppearance) addLowerJaw(loaded);
           if (researchModel) {
             const fdis = new Set<string>();
             loaded.traverse((item) => {
@@ -2265,6 +2537,14 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       setSelected(tooth);
     }, [model, Boolean(photoFit), selectedFdi]);
 
+    // As a click on the tooth itself.
+    const selectTooth = (fdi: string) => {
+      model?.traverse((object) => {
+        if (isTooth(object) && fdiForToothId(String(object.userData.structureId || object.name || "")) === fdi) setSelected(object);
+      });
+      onSelectFdi?.(fdi);
+    };
+
     const selectedLabel = labelFor(selected);
     const selectedToothFdi = selected
       ? fdiForToothId(String(selected.userData.structureId || selected.name || "")) : null;
@@ -2302,6 +2582,12 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [elasticProbe, setElasticProbe] = useState(false);
     const [elasticFit, setElasticFit] = useState<ElasticFitReport>({});
     useEffect(() => { setElasticFit({}); }, [model]);
+    // V1-01: what the bite check found, null while it runs. Teeth are edited in
+    // the original bite only: in the preview the pads and the opening belong to
+    // the teeth as they stand.
+    const [biteReport, setBiteReport] = useState<BiteReport | null>(null);
+    const biteOpen = Boolean(onBiteChange) && bite === "raised";
+    const locked = readOnly || biteOpen;
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -2410,6 +2696,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 ligatures={shownLigatures} chains={chainLayout.arches}
                 springs={springLayout} springProbe={springProbe} onSpringFit={setSpringFit}
                 elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
+                bite={onBiteChange ? bite : null} onBite={setBiteReport} lowerTissue={tissue?.arches.lower ?? null}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -2422,7 +2709,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 view={view}
                 viewNonce={viewNonce}
                 onToothEdit={photoFit && !readOnly ? onPhotoToothEdit : undefined}
-                readOnly={readOnly}
+                readOnly={locked}
                 researchModel={researchModel}
                 tissue={tissue}
                 occlusalViews={isolateArchViews}
@@ -2479,6 +2766,10 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     <ElasticSettings value={elastics} onChange={onElasticsChange}
                       present={presentFdis} fit={elasticFit} onProbe={setElasticProbe} shown={shown} />
                   )}
+                  {onBiteChange && (
+                    <BiteSettings value={bite} onChange={onBiteChange} report={biteReport}
+                      selectedFdi={selectedToothFdi} onSelectFdi={selectTooth} shown={shown} />
+                  )}
                 </div>
               )}
               {gingivaNotice && (
@@ -2500,7 +2791,17 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 </p>
               )}
             </div>
-            {!readOnly && selected && (
+            {biteOpen && !readOnly && selected && (
+              <div className="clinical-viewer__controls">
+                <div className="clinical-viewer__control-group">
+                  <span className="clinical-viewer__bite-lock">Teeth move in the original bite only</span>
+                  <button className="viewer-mode-button" type="button" onClick={() => onBiteChange?.("original")}>
+                    Return to original bite
+                  </button>
+                </div>
+              </div>
+            )}
+            {!locked && selected && (
             <div className="clinical-viewer__controls">
               <div className="clinical-viewer__control-group">
                 <button

@@ -33,6 +33,7 @@ import type { LigatureAssignments } from "./oTies";
 import type { PowerChainAssignments } from "./powerChains";
 import type { CoilSpringAssignments } from "./coilSprings";
 import type { InterarchElasticAssignments } from "./interarchElastics";
+import type { Bite } from "./biteRaisers";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -4127,6 +4128,9 @@ function ApplianceQuickPreview() {
   // Session-local interarch elastics, at most one per patient side; none by
   // default.
   const [elastics, setElastics] = useState<InterarchElasticAssignments>({});
+  // Session-local bite: always the original first; the bite-raiser preview is
+  // the clinician's choice and changes none of the choices above.
+  const [bite, setBite] = useState<Bite>("original");
   const query = new URLSearchParams(window.location.search);
   const previewCase = query.get("case") === "0" ? "0" : "1";
   const previewBase = import.meta.env.BASE_URL + "appliance-preview/";
@@ -4175,6 +4179,8 @@ function ApplianceQuickPreview() {
             onCoilSpringsChange={setCoilSprings}
             elastics={elastics}
             onElasticsChange={setElastics}
+            bite={bite}
+            onBiteChange={setBite}
           />
         </Suspense>
       </ViewerLoadBoundary>
