@@ -13,6 +13,10 @@ Before changing code, 3D assets, Blender files, deployment settings, or document
 
 Use the latest `BracketMotion-Current-State.md` on `main` for the execution mandate. Research branches may carry older handoffs. Check the assigned branch and base SHA before editing. Keep read-only reviews and planning separate from implementation.
 
+## Product audience
+
+Prioritize busy conventional fixed-bracket clinics in Africa and Asia. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Future assistant experiments and the V2 loop backlog are outside the Bug Fix Plan.
+
 ## Working method
 
 - Work on one bounded assignment at a time. Complete its internal milestones and self-review before one founder review at the end.

@@ -2,7 +2,7 @@
 
 **BracketMotion product research · 29 December 2026 · Manila**
 
-**What to compete on.** Can an orthodontist use familiar records to explain a fixed-appliance choice in the time they would otherwise spend finding a suitable photograph, sketching the idea and answering the first question? Test that against what the doctor uses today. Patient-specific manufacturing is a different purchase.
+**What to compete on.** Can a busy orthodontist using conventional brackets in Africa or Asia use familiar records to explain a fixed-appliance choice in the time they would otherwise spend finding a suitable photograph, sketching the idea and answering the first question? Test that against what the doctor uses today. Patient-specific manufacturing is a different purchase.
 
 Our [product identity](BracketMotion-Product-Identity.md#the-canva-principle-translated-to-orthodontics) already establishes a free-first, five-photo, clinician-reviewed product. This paper proposes experiments. [Current State](BracketMotion-Current-State.md) governs engineering.
 
@@ -43,6 +43,10 @@ The [current viewer](https://github.com/omariwest/BracketMotion/blob/5953c1a81d7
 
 For camera navigation, test **one action first**. Selecting an appliance offers **Show attachment** to frame the relevant hook or interval, with a return action. Let the clinician request this view. Prevent unsolicited camera jumps while editing. Compare that with the familiar presets before adding gestures, a view cube or a second toolbar.
 
+## White surfaces and a clear model
+
+Use a white workspace across the site. Compare white and a neutral near-white canvas with the same model and lighting. Ask doctors to trace the ivory elastic and identify the enamel edge with gingiva hidden. Preserve contrast and visible selection. Treat perceived cleanliness as a preference to test with clinicians.
+
 ## Loading and waiting
 
 [D6K timings](https://github.com/omariwest/BracketMotion/blob/5953c1a81d72749666cd4da18c3b9e351c48472b/reconstruction/outputs/d6k-appliance-integration/verification/performance.txt) show first loads of 1.63 and 1.81 seconds at 1280 × 800, around 1.1 seconds on repeat, and 2.52 seconds on the larger Case 1 setup. These local prepared-model timings exclude uploads, photo reconstruction and live network delays.
@@ -53,7 +57,7 @@ For camera navigation, test **one action first**. Selecting an appliance offers 
 
 ## Small decision test after the Bug Fix Plan
 
-Recruit five clinicians with mixed 3D experience for an initial usability check. Alternate which interface they see first and use equivalent sample tasks. Compare the existing viewer and proposed controls. Also time their normal explanation using photos or a sketch.
+Recruit five busy conventional-braces orthodontists from the target markets in Africa and Asia for an initial usability check. Prioritize those working without aligner or custom-bracket systems. Vary 3D experience and use their normal clinic devices. Record differences between practices and countries. This small test cannot establish market size. Alternate which interface they see first and use equivalent sample tasks. Compare the existing viewer and proposed controls. Also time their normal explanation using photos or a sketch.
 
 Ask them to find the right canine attachment, compare a spring on and off, adjust a named tooth in a specified direction, undo the change and explain why a blocked elastic is absent. Observe without teaching. Ask what the model can and cannot tell them.
 

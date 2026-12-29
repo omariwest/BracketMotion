@@ -2,6 +2,8 @@
 
 **BracketMotion market research · 29 December 2026 · Manila**
 
+**Scope of the comparison.** Our launch audience is busy conventional-braces orthodontists in Africa and Asia, especially practices outside aligner and custom-bracket systems. The core workflow should be free. The companies below illustrate technology trends. Their revenues and installed bases cannot establish the size of our market. Evaluate adoption against what a clinician already does without buying a system.
+
 ## Will clinics keep paying?
 
 **My base case is yes, selectively.** If AI makes a draft visualization cheap, the price a clinic will tolerate for that step alone may fall. A clinic ordering custom brackets, wires, bonding trays or aligners is still buying a physical result, quality control and a service relationship. Incumbents can also bundle AI into that purchase. BracketMotion has to earn a place in a consultation even if the incumbent includes its software at no additional charge.
@@ -35,7 +37,7 @@ These are vendor capabilities and claims. Their clinical superiority, comparativ
 
 | Scenario | What a clinic might do | Our response and an early warning |
 | --- | --- | --- |
-| AI is included with appliance orders | Keep the supplier and drop overlapping software | Test with existing customers who already have a simulator. If nobody chooses us first, reassess the intended audience. |
+| AI is included with appliance orders | Keep the supplier and drop overlapping software | Track bundling as an adjacent trend. Measure uptake among conventional-braces clinics that lack a bundled simulator first. |
 | General assistants get very good at images | Use a free visual for simple explanations | Measure how often doctors need fixed camera comparisons, exact FDI selection, isolation and undo. If a static visual suffices, avoid building a heavy editor for that audience. |
 | Trust and review become the expensive steps | Pay for reliable correction, traceability, support and fewer repeated steps | Track time spent correcting output and identifying uncertainty. If correction takes longer than the current explanation, narrow the supported cases. |
 | AI becomes the common entry point | Ask an assistant to open and modify a case | Keep case state and actions explicit and testable so an approved assistant can use the same controls. Avoid betting on the disappearance of phones, browsers or operating systems. |
@@ -55,9 +57,9 @@ Use a prepared demo and a constrained command prototype first. Existing editable
 
 ## How to test free access and payment honestly
 
-Keep a complete sample explanation and comparison free. A possible later paid benefit is reusable practice presentation settings, team workflows or support, subject to actual demand and appropriate data safeguards. Keep warnings, correction and undo available to everyone. Measure AI cost per successful task, including retries. [Canva’s reported AI cost problems](https://www.reuters.com/business/finance/australias-canva-unveils-anti-slop-ai-model-eyes-return-growth-ipo-2026-12-08/) are a warning against unlimited subsidized calls.
+Keep the core photo review, visualization and comparison workflow free, including the sample case. A possible later paid benefit is reusable practice presentation settings, team workflows or support, subject to actual demand and appropriate data safeguards. Keep warnings, correction and undo available to everyone. Measure AI cost per successful task, including retries. [Canva’s reported AI cost problems](https://www.reuters.com/business/finance/australias-canva-unveils-anti-slop-ai-model-eyes-return-growth-ipo-2026-12-08/) are a warning against unlimited subsidized calls.
 
-- **First five sessions.** Include conventional-bracket clinicians and at least one who already has a digital system. Ask them to demonstrate their current explanation first. Use the same permitted sample task and compare preparation, corrections, explanation time and accuracy of understanding.
+- **First five sessions.** Recruit conventional-braces orthodontists in Africa and Asia who work without an aligner or custom-bracket platform. Keep any existing platform users in a separate comparison group. Ask them to demonstrate their current explanation first. Use the same permitted sample task and compare preparation, corrections, explanation time and accuracy of understanding.
 - **Next two weeks.** Observe voluntary reuse on another permitted example. Ask which existing step they skipped and whether the tool created extra documentation work. Count returns per clinic separately from visits and signups.
 - **Only after repeat use.** Ask the actual budget holder to choose between staying free, their existing bundled tool or a specific supported pilot at a stated price. Count actual commitments separately from compliments. No commitment means willingness to pay is unproven. Revenue remains optional for the initial clinical learning goal.
 - **Quarterly review.** Recheck active submitters, repeat orders where available, the Byte comparison, Solventum’s order timing and any competitor adding editable, order-independent fixed-appliance previews from photos. Reconsider our priority if an incumbent does this well or doctors rarely use our comparison twice.

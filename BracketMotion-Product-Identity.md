@@ -1,7 +1,7 @@
 # BracketMotion — Product Identity & Direction
 
 > **Document role:** The stable source of truth for who we are, whom we serve, what we build, and how we want it to feel.  
-> **Status:** Photo-first, clinician-reviewed product direction is active. Five-photo reconstruction has demonstrated limited public-case correction feasibility; frozen appliance families are integrated into the real viewer, D6B is founder-approved, and D6C-P3 placement is integrated. The founder accepted R2 gingiva for a stationary illustrative preview. Viewer integration is next. Dynamic gingival adaptation remains unapproved. STL/PLY is not the default V1 workflow.  
+> **Status.** D6K is approved for the illustrative viewer on two prepared cases. New-patient photo fitting still needs validation. Dynamic gingival adaptation remains unapproved. The core V1 workflow requires no scan.
 > **Product:** BracketMotion  
 > **Positioning:** *Five intraoral photos → clinician-reviewed 3D illustration → clear fixed-appliance treatment options and mechanics.*  
 > **Task execution:** `BracketMotion-Current-State.md` is the single living execution source of truth on `omariwest/BracketMotion` branch `main`.  
@@ -17,11 +17,13 @@ The goal is to create a genuine, useful product that demonstrates clinical insig
 
 We build for real-world usefulness first. The founder's new insight is that routine five-view intraoral photos can be the clinical starting point, without a scanner purchase, CAD/CAM manufacturing system, heavy STL/PLY import, or a long manual setup. That entry-friction reduction is the key product hypothesis, **not yet a validated market demand claim**.
 
-## Who we serve — and whom we do not chase
+## Who we serve
 
-**Primary audience (proposed):** orthodontists, supervised orthodontic residents, and qualified dental professionals who already take five standardized intraoral photographs but do not want scanning-dependent setup, proprietary CAD/CAM software, or a long 3D modelling session just to communicate and explore conventional fixed-appliance treatment options. Small independent and resource-constrained practices are a hypothesis to validate with clinicians, not a proven market share claim.
+**Founder decision · 29 December 2026.** Our first customer is a busy orthodontist treating a high volume of patients with conventional fixed brackets in Africa or Asia, especially a practice that uses conventional brackets without relying on Invisalign, other aligners or custom-bracket systems. Start with clinicians who can take five intraoral photos and need to explain a choice during an ordinary appointment. Their practice can be large or small. Supervised residents and other qualified dental professionals are secondary audiences.
 
-**Not our intended competitors:** manufacturing-based LightForce, enterprise SureSmile, 3Shape or aligner production systems. We admire LightForce's visual clarity first, SureSmile's second; their UI and clinical manufacturing features are not our deliverable.
+**Launch priority.** Recruit from these practices first. Similar clinics in other underserved markets may follow. The US, UK, France and the rest of Europe are outside the initial acquisition plan. This describes outreach priorities, without restricting access by location. LightForce and SureSmile provide visual references. We do not aim to convert their customers or sell manufacturing.
+
+**Access and value.** Keep the core conventional-braces workflow free, from photo review through comparison of clinician-selected illustrations. No mandatory paid AI service, scanner, aligner order or custom-bracket subscription. Design for ordinary clinic computers and check performance under variable connectivity. Measure time saved against the doctor’s own usual explanation, errors and voluntary reuse. Audience size and competitive intensity need evidence from individual markets.
 
 ## Approved product identity — not yet fully implemented
 
@@ -53,6 +55,12 @@ The first model can use generic tooth-type crown anatomy across patients. Only v
 
 **STL/PLY decision:** Remove STL/PLY as a **mandatory first-user action**, not the working production code prematurely. Once photo-first modelling is proven useful, replace the scan-dependent user workflow cleanly in its original components; remove obsolete source instead of hiding old forms with CSS. An optional scan importer can be reassessed later but is **not** part of the proposed photo-first default.
 
+## Assistant inside the model
+
+The proposed assistant should work with the selected case, tooth, view and appliance state. A first experiment can focus a view, explain a recorded obstruction or preview a doctor-requested comparison through existing viewer actions. Preserve the original, identify proposed changes, require confirmation for persistent edits and support undo. Ambiguous sides and missing records require clarification. Keep equivalent manual controls.
+
+Keep editable diagnosis and treatment drafts distinct from actions in the viewer. A later study may link clinician-reviewed options to explicitly labelled illustrations of mechanics, including midline or space-closure alternatives. A visible space or midline difference alone cannot justify a specific prescription. Never silently apply a suggestion or imply a predicted result. Require separate clinical evaluation before enabling patient-specific guidance. Naming and model provider remain open. Evaluate accuracy, privacy, latency and cost on our tasks.
+
 ## The Canva principle, translated to orthodontics
 
 The aspiration is **outcome-focused professional simplicity**, not a stripped-down toy.
@@ -75,7 +83,7 @@ A simpler interface is a competitive strength only if clinicians can still disti
 
 **Reference priority:** **LightForce / LightPlan first**, **SureSmile / DS Core second**. Borrow the professional 3D-first hierarchy, compact toolbar, contextual inspector, restrained white/gray surfaces, enamel/gingiva materials and minimal decoration—not their protected branding, copied screen layouts, clinical claims or manufacturing features. 3Shape, OnyxCeph and Maestro 3D remain secondary category references.
 
-- **Color:** white and subtle neutral gray dominate; nearly black text communicates hierarchy. Keep BracketMotion purple as a restrained brand/action/selected-state accent, not a background color on every box or a thick outline around every field.
+- **Colour.** Use white site backgrounds and panels throughout the product, with dark text, quiet neutral separators and restrained purple for actions or selection. Start with white in the 3D viewport. Compare an untinted near-white grey if enamel, pale elastics or metallic edges lose definition. Keep pink and lavender out of background surfaces. Preserve meaningful colours and visible focus indicators.
 - **Scene priority:** the patient model is the hero. The available viewport must be spacious; reducing sidebars is not sufficient if the remaining panels are still padded, segmented, or repetitive.
 - **Panels:** compact workflow navigation, contextual inspector, stage timeline. Avoid excessive ruled dividers, separate page-like sections, and unrelated status boxes. Remove redundancy at the source rather than hiding it with CSS.
 - **Visually credible but honest anatomy:** polished enamel and gingival/cast surfaces; no root tips protruding, no fake gingival anatomy passed off as observed patient tissue. The photo-fitted reference model is illustrative, never a replacement for intraoral scanning.
