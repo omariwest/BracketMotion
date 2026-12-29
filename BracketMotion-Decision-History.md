@@ -297,3 +297,7 @@ Ammar clarified the launch audience after approving D6K. Recruit busy orthodonti
 Keep the existing BFP sequence. Compare neutral viewer backgrounds in BFP-3, then simplify the wider site. Explore a clinician-controlled assistant in the viewer separately from treatment drafts. Vertical, teardrop and L-loops belong in the [V2 backlog](BracketMotion-Current-State.md#v2-backlog).
 
 **Beta infrastructure.** Keep the shared Supabase project and authentication. Reuse the existing Gemini integration for a future in-view assistant. Preserve DentAIstudy as a working product during any later BracketMotion branding changes. A clinician can preview, accept or decline a proposed illustration. No autonomous treatment actions.
+
+## 24. 29 December 2026 — Keep one execution sequence
+
+Ammar approved BFP-1 and the direction for bite raisers, appliance availability and a clinician-controlled assistant. Finish BFP-2 and BFP-3 first. The [numbered sequence in Current State](BracketMotion-Current-State.md#v1-execution-sequence) places the new illustrative mechanics and prepared-case review before the wider interface work and preserves the existing route to validation, alpha and beta. Defer unrelated ideas so they do not extend the active assignment. The sequence records priorities. It does not grant release approval.
