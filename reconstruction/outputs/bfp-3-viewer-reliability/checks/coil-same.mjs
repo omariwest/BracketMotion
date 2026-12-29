@@ -1,0 +1,10 @@
+﻿// planCoilSpring before and after, on real springs in random poses: every number must be identical.
+import fs from "node:fs"; import { pathToFileURL } from "node:url"; import { createRequire } from "node:module";
+const [A, B] = process.argv.slice(2); const load = (r, f) => import(pathToFileURL(`${r}/${f}`)); const a = await load(A, "src/coilSprings.ts"), b = await load(B, "src/coilSprings.ts"); const { Matrix4, Vector3, Quaternion, Euler, CatmullRomCurve3 } = await import(pathToFileURL(`${B}/node_modules/three/build/three.module.js`));
+let seed = 7; const R = () => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); let n = 0, fits = 0, diff = 0, ta = 0, tb = 0;
+const outline = () => { const p = []; for (let i = 0; i < 9000; i++) p.push((R() - 0.5) * 19, (R() - 0.5) * 26, -8 + R() * 12); return new Float32Array(p); };
+const O = outline(), T = outline();
+for (let k = 0; k < 300; k++) { const gap = 2.4 + R() * 5, s = 0.08 + R() * 0.04; const pose = (x) => new Matrix4().compose(new Vector3(x, R() * 0.6, R() * 0.6), new Quaternion().setFromEuler(new Euler((R() - 0.5) * 0.5, (R() - 0.5) * 0.7, (R() - 0.5) * 0.5)), new Vector3(s, s, s)); const m0 = pose(0), m1 = pose(gap); const at = (m) => new Vector3(0, 0, -4.8).applyMatrix4(m);
+  const p0 = at(m0), p1 = at(m1); const curve = new CatmullRomCurve3([p0.clone().add(new Vector3(-2, 0, 0.3)), p0, p1, p1.clone().add(new Vector3(2, 0, 0.3))]); const dims = b.coilSpringDimensions(0.09 + R() * 0.03); const args = () => [curve, 1 / 3, 2 / 3, { matrix: m0, obstacles: [O, T] }, { matrix: m1, obstacles: [O, T] }, dims, 0.08];
+  let t = performance.now(); const x = a.planCoilSpring(...args()); ta += performance.now() - t; t = performance.now(); const y = b.planCoilSpring(...args()); tb += performance.now() - t; n++; if (x.ok) fits++; const S = (v) => JSON.stringify(v, (q, w) => (ArrayBuffer.isView(w) ? Array.from(w) : w)); if (S(x) !== S(y)) diff++; }
+console.log({ n, fits, differing: diff, beforeMs: +(ta / n).toFixed(2), afterMs: +(tb / n).toFixed(2) });

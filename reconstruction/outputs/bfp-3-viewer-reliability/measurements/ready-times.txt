@@ -1,0 +1,18 @@
+Time to a usable viewer: crowns on the canvas and every approved appliance file received, then two rendered frames.
+Production builds, new browser profile for each cold load, the same page again for each repeat, builds alternated.
+Reproduce: checks/ready.mjs
+
+case 1 | cold   | before | crowns median 950 ms | usable median 1843 ms, range 1765-1956 | 10.37 MB received
+case 1 | cold   | after  | crowns median 1066 ms | usable median 1175 ms, range 1103-1322 | 10.37 MB received
+case 1 | repeat | before | crowns median 656 ms | usable median 1143 ms, range 1090-1181 | 0.00 MB received
+case 1 | repeat | after  | crowns median 842 ms | usable median 896 ms, range 862-927 | 0.00 MB received
+case 0 | cold   | before | crowns median 939 ms | usable median 1845 ms, range 1796-1946 | 10.35 MB received
+case 0 | cold   | after  | crowns median 1056 ms | usable median 1130 ms, range 1024-1169 | 10.35 MB received
+case 0 | repeat | before | crowns median 670 ms | usable median 1171 ms, range 1118-1199 | 0.00 MB received
+case 0 | repeat | after  | crowns median 831 ms | usable median 912 ms, range 879-947 | 0.00 MB received
+
+# 1.6 Mbit/s with 150 ms latency, one round per build
+case 1 slow link | cold   | before | crowns median 33563 ms | usable median 56698 ms, range 56698-56698 | 10.37 MB received
+case 1 slow link | cold   | after  | crowns median 33778 ms | usable median 56191 ms, range 56191-56191 | 10.37 MB received
+case 1 slow link | repeat | before | crowns median 1372 ms | usable median 1982 ms, range 1982-1982 | 0.00 MB received
+case 1 slow link | repeat | after  | crowns median 1387 ms | usable median 1473 ms, range 1473-1473 | 0.00 MB received

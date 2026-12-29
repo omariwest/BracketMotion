@@ -1,0 +1,20 @@
+BFP-3 repository checks on the source committed as 8bb4ba4. Windows 11, Node v24.16.0, 30 December 2026 (Manila). Output trimmed to results.
+
+PASS npm run validate:v1
+PASS tsc -b
+PASS npm run build (the existing notice about chunks over 500 kB remains)
+PASS scripts/test-archwire.mjs              20 of 20
+PASS scripts/test-coil-springs.mjs          16 of 16
+PASS scripts/test-interarch-elastics.mjs    23 of 23
+PASS scripts/test-o-ties.mjs                14 of 14
+PASS scripts/test-power-chains.mjs          21 of 21
+PASS scripts/test-research-gingiva.mjs       7 of 7
+PASS scripts/test-steel-ligatures.mjs       18 of 18
+PASS scripts/test-viewer.mjs                 6 of 6 (new)
+Node total 125 pass: the seven earlier suites at 119, plus 6.
+
+PASS Python contracts                       25 of 25 (2 new; BFP-2 on Windows: 22 of 23)
+
+Spring check: 300 random springs planned with the BFP-2 and BFP-3 source, 0 differ in any digit. Mean 7.34 ms before, 4.98 ms after (checks/coil-same.mjs).
+
+During the work one new viewer test failed once: its own example panel was slightly too large for the distance it expected. The example was corrected and the suite passes.

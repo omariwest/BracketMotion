@@ -1,0 +1,117 @@
+Case 1 teeth 13 and 14 edited step by step with every appliance applied, against a new page taken straight to the same poses.
+Exact: identity, visibility, material, vertex count, triangles, and wires vertex by vertex. O-ties and chains: vertex travel and distance between surfaces.
+
+Why a tolerance is needed: an unchanged O-tie or chain shape is reused while its wire crossing stays in the same 1/50 cell of a bracket unit.
+An edited page may therefore keep a shape planned from a neighbouring value in that cell, where a fresh page plans it anew.
+Why these limits: 90 pairs per kind that share one reuse key were compared directly (checks/samekey.mjs).
+Largest difference found, bracket units (a bracket is 26.4 tall): O-ties travel 0.354, surfaces 0.068. Chains travel 0.361, surfaces 0.072.
+Limits used: travel 0.4, surfaces 0.08.
+Steel ligatures share the mechanism. Their twist can be meshed with a different vertex count within one cell (surfaces 0.059). The edited teeth here carry O-ties.
+
+# BFP-3
+## both
+  10 s open
+  43 s built
+  95 s edited
+  118 s rebuilt
+PASS case 1 both | both pages hold the same crown poses largest difference 1.1102230246251565e-16
+PASS case 1 both | same appliance objects 28
+  148 s read
+PASS case 1 both | same visibility and material for every one
+PASS case 1 both | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 1
+   BM_OTie_13 travel 0.02824 surface 0.00253
+RESULT both: exact group 0.00e+0 | ligatures and chains travel 0.02824 (0.244 local) surface 0.00253 (0.0219 local)
+PASS case 1 both | no blank frame, WebGL error or console message 2349 frames
+5 passed, 0 failed
+
+## return
+  11 s open
+  45 s built
+  86 s edited
+  108 s rebuilt
+PASS case 1 return | both pages hold the same crown poses largest difference 0
+PASS case 1 return | same appliance objects 28
+  133 s read
+PASS case 1 return | same visibility and material for every one
+PASS case 1 return | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 0
+RESULT return: exact group 0.00e+0 | ligatures and chains travel 0.00000 (0.000 local) surface 0.00000 (0.0000 local)
+PASS case 1 return | no blank frame, WebGL error or console message 2081 frames
+5 passed, 0 failed
+
+## small
+  12 s open
+  47 s built
+  99 s edited
+  121 s rebuilt
+PASS case 1 small | both pages hold the same crown poses largest difference 0
+PASS case 1 small | same appliance objects 28
+  149 s read
+PASS case 1 small | same visibility and material for every one
+PASS case 1 small | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0.0003087259156340622],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0.0015446723771430193],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 4
+   BM_OTie_13 travel 0.02262 surface 0.00182
+   BM_OTie_14 travel 0.03217 surface 0.00381
+   BM_OTie_15 travel 0.02339 surface 0.00459
+   BM_PowerChain_upper travel 0.00117 surface 0.00080
+RESULT small: exact group 1.54e-3 | ligatures and chains travel 0.03217 (0.278 local) surface 0.00459 (0.0396 local)
+PASS case 1 small | no blank frame, WebGL error or console message 2221 frames
+5 passed, 0 failed
+
+# BFP-2
+## both
+  10 s open
+  49 s built
+  111 s edited
+  136 s rebuilt
+PASS case 1 both | both pages hold the same crown poses largest difference 1.1102230246251565e-16
+PASS case 1 both | same appliance objects 28
+  167 s read
+PASS case 1 both | same visibility and material for every one
+PASS case 1 both | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 1
+   BM_OTie_13 travel 0.02824 surface 0.00253
+RESULT both: exact group 0.00e+0 | ligatures and chains travel 0.02824 (0.244 local) surface 0.00253 (0.0219 local)
+PASS case 1 both | no blank frame, WebGL error or console message 2108 frames
+5 passed, 0 failed
+
+## return
+  6 s open
+  28 s built
+  56 s edited
+  73 s rebuilt
+PASS case 1 return | both pages hold the same crown poses largest difference 0
+PASS case 1 return | same appliance objects 28
+  93 s read
+PASS case 1 return | same visibility and material for every one
+PASS case 1 return | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 0
+RESULT return: exact group 0.00e+0 | ligatures and chains travel 0.00000 (0.000 local) surface 0.00000 (0.0000 local)
+PASS case 1 return | no blank frame, WebGL error or console message 2341 frames
+5 passed, 0 failed
+
+## small
+  10 s open
+  49 s built
+  110 s edited
+  134 s rebuilt
+PASS case 1 small | both pages hold the same crown poses largest difference 0
+PASS case 1 small | same appliance objects 28
+  165 s read
+PASS case 1 small | same visibility and material for every one
+PASS case 1 small | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0.0003087259156340622],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0.0015446723771430193],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 4
+   BM_OTie_13 travel 0.02262 surface 0.00182
+   BM_OTie_14 travel 0.03217 surface 0.00381
+   BM_OTie_15 travel 0.02339 surface 0.00459
+   BM_PowerChain_upper travel 0.00117 surface 0.00080
+RESULT small: exact group 1.54e-3 | ligatures and chains travel 0.03217 (0.278 local) surface 0.00459 (0.0396 local)
+PASS case 1 small | no blank frame, WebGL error or console message 2198 frames
+5 passed, 0 failed

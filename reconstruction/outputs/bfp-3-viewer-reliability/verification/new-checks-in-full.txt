@@ -1,0 +1,413 @@
+## 1280-case0
+PASS 1280x800 case 0 | Front: whole model clear of the toolbar and every panel
+PASS 1280x800 case 0 | Front: the review label stays readable with a panel open
+PASS 1280x800 case 0 | Front: closing the panel returns to the same view
+PASS 1280x800 case 0 | Right: whole model clear of the toolbar and every panel
+PASS 1280x800 case 0 | Right: the review label stays readable with a panel open
+PASS 1280x800 case 0 | Right: closing the panel returns to the same view
+PASS 1280x800 case 0 | Left: whole model clear of the toolbar and every panel
+PASS 1280x800 case 0 | Left: the review label stays readable with a panel open
+PASS 1280x800 case 0 | Left: closing the panel returns to the same view
+PASS 1280x800 case 0 | Upper: whole model clear of the toolbar and every panel
+PASS 1280x800 case 0 | Upper: the review label stays readable with a panel open
+PASS 1280x800 case 0 | Upper: closing the panel returns to the same view
+PASS 1280x800 case 0 | Lower: whole model clear of the toolbar and every panel
+PASS 1280x800 case 0 | Lower: the review label stays readable with a panel open
+PASS 1280x800 case 0 | Lower: closing the panel returns to the same view
+PASS 1280x800 case 0 | wheel zooms
+PASS 1280x800 case 0 | opening panels keeps the user's zoom
+PASS 1280x800 case 0 | closing them too
+PASS 1280x800 case 0 | a window resize keeps the user's camera
+PASS 1280x800 case 0 | and the picture is not stretched 0.0000
+PASS 1280x800 case 0 | choosing the current view again returns to it
+PASS 1280x800 case 0 | resized to 1280x800: model stays whole  [270,180,957,579]
+PASS 1280x800 case 0 | resized to 768x1024: model stays whole  [47,298,741,691]
+PASS 1280x800 case 0 | resized to 390x844: model stays whole  [27,321,371,509]
+PASS 1280x800 case 0 | resized to 844x390: model stays whole  [242,132,577,326]
+PASS 1280x800 case 0 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 1280x800 case 0 | resized to 1280x800: model stays whole  [270,180,957,579]
+PASS 1280x800 case 0 | back at the first size: the same view
+PASS 1280x800 case 0 | gums off: attachments in frame
+PASS 1280x800 case 0 | no blank frame, lost context or WebGL error {"drawn":2519,"blank":0}
+PASS 1280x800 case 0 | console clean []
+31 passed, 0 failed
+
+## 1280-case1
+PASS 1280x800 case 1 | Front: whole model clear of the toolbar and every panel
+PASS 1280x800 case 1 | Front: the review label stays readable with a panel open
+PASS 1280x800 case 1 | Front: closing the panel returns to the same view
+PASS 1280x800 case 1 | Right: whole model clear of the toolbar and every panel
+PASS 1280x800 case 1 | Right: the review label stays readable with a panel open
+PASS 1280x800 case 1 | Right: closing the panel returns to the same view
+PASS 1280x800 case 1 | Left: whole model clear of the toolbar and every panel
+PASS 1280x800 case 1 | Left: the review label stays readable with a panel open
+PASS 1280x800 case 1 | Left: closing the panel returns to the same view
+PASS 1280x800 case 1 | Upper: whole model clear of the toolbar and every panel
+PASS 1280x800 case 1 | Upper: the review label stays readable with a panel open
+PASS 1280x800 case 1 | Upper: closing the panel returns to the same view
+PASS 1280x800 case 1 | Lower: whole model clear of the toolbar and every panel
+PASS 1280x800 case 1 | Lower: the review label stays readable with a panel open
+PASS 1280x800 case 1 | Lower: closing the panel returns to the same view
+PASS 1280x800 case 1 | wheel zooms
+PASS 1280x800 case 1 | opening panels keeps the user's zoom
+PASS 1280x800 case 1 | closing them too
+PASS 1280x800 case 1 | a window resize keeps the user's camera
+PASS 1280x800 case 1 | and the picture is not stretched 0.0000
+PASS 1280x800 case 1 | choosing the current view again returns to it
+PASS 1280x800 case 1 | resized to 1280x800: model stays whole  [272,171,944,583]
+PASS 1280x800 case 1 | resized to 768x1024: model stays whole  [46,282,741,702]
+PASS 1280x800 case 1 | resized to 390x844: model stays whole  [27,313,372,517]
+PASS 1280x800 case 1 | resized to 844x390: model stays whole  [243,134,570,335]
+PASS 1280x800 case 1 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 1280x800 case 1 | resized to 1280x800: model stays whole  [272,171,944,583]
+PASS 1280x800 case 1 | back at the first size: the same view
+PASS 1280x800 case 1 | gums off: attachments in frame
+PASS 1280x800 case 1 | no blank frame, lost context or WebGL error {"drawn":2512,"blank":0}
+PASS 1280x800 case 1 | console clean []
+31 passed, 0 failed
+
+## 390-case0
+PASS 390x844 case 0 | Front: whole model clear of the toolbar and every panel
+PASS 390x844 case 0 | Front: the review label stays readable with a panel open
+PASS 390x844 case 0 | Front: closing the panel returns to the same view
+PASS 390x844 case 0 | Right: whole model clear of the toolbar and every panel
+PASS 390x844 case 0 | Right: the review label stays readable with a panel open
+PASS 390x844 case 0 | Right: closing the panel returns to the same view
+PASS 390x844 case 0 | Left: whole model clear of the toolbar and every panel
+PASS 390x844 case 0 | Left: the review label stays readable with a panel open
+PASS 390x844 case 0 | Left: closing the panel returns to the same view
+PASS 390x844 case 0 | Upper: whole model clear of the toolbar and every panel
+PASS 390x844 case 0 | Upper: the review label stays readable with a panel open
+PASS 390x844 case 0 | Upper: closing the panel returns to the same view
+PASS 390x844 case 0 | Lower: whole model clear of the toolbar and every panel
+PASS 390x844 case 0 | Lower: the review label stays readable with a panel open
+PASS 390x844 case 0 | Lower: closing the panel returns to the same view
+PASS 390x844 case 0 | wheel zooms
+PASS 390x844 case 0 | opening panels keeps the user's zoom
+PASS 390x844 case 0 | closing them too
+PASS 390x844 case 0 | a window resize keeps the user's camera
+PASS 390x844 case 0 | and the picture is not stretched 0.0000
+PASS 390x844 case 0 | choosing the current view again returns to it
+PASS 390x844 case 0 | resized to 1280x800: model stays whole  [270,180,957,579]
+PASS 390x844 case 0 | resized to 768x1024: model stays whole  [47,298,741,691]
+PASS 390x844 case 0 | resized to 390x844: model stays whole  [27,321,371,509]
+PASS 390x844 case 0 | resized to 844x390: model stays whole  [242,132,577,326]
+PASS 390x844 case 0 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 390x844 case 0 | resized to 390x844: model stays whole  [27,321,371,509]
+PASS 390x844 case 0 | back at the first size: the same view
+PASS 390x844 case 0 | gums off: attachments in frame
+PASS 390x844 case 0 | no blank frame, lost context or WebGL error {"drawn":2575,"blank":0}
+PASS 390x844 case 0 | console clean []
+31 passed, 0 failed
+
+## 390-case1
+PASS 390x844 case 1 | Front: whole model clear of the toolbar and every panel
+PASS 390x844 case 1 | Front: the review label stays readable with a panel open
+PASS 390x844 case 1 | Front: closing the panel returns to the same view
+PASS 390x844 case 1 | Right: whole model clear of the toolbar and every panel
+PASS 390x844 case 1 | Right: the review label stays readable with a panel open
+PASS 390x844 case 1 | Right: closing the panel returns to the same view
+PASS 390x844 case 1 | Left: whole model clear of the toolbar and every panel
+PASS 390x844 case 1 | Left: the review label stays readable with a panel open
+PASS 390x844 case 1 | Left: closing the panel returns to the same view
+PASS 390x844 case 1 | Upper: whole model clear of the toolbar and every panel
+PASS 390x844 case 1 | Upper: the review label stays readable with a panel open
+PASS 390x844 case 1 | Upper: closing the panel returns to the same view
+PASS 390x844 case 1 | Lower: whole model clear of the toolbar and every panel
+PASS 390x844 case 1 | Lower: the review label stays readable with a panel open
+PASS 390x844 case 1 | Lower: closing the panel returns to the same view
+PASS 390x844 case 1 | wheel zooms
+PASS 390x844 case 1 | opening panels keeps the user's zoom
+PASS 390x844 case 1 | closing them too
+PASS 390x844 case 1 | a window resize keeps the user's camera
+PASS 390x844 case 1 | and the picture is not stretched 0.0000
+PASS 390x844 case 1 | choosing the current view again returns to it
+PASS 390x844 case 1 | resized to 1280x800: model stays whole  [272,171,944,583]
+PASS 390x844 case 1 | resized to 768x1024: model stays whole  [46,282,741,702]
+PASS 390x844 case 1 | resized to 390x844: model stays whole  [27,313,372,517]
+PASS 390x844 case 1 | resized to 844x390: model stays whole  [243,134,570,335]
+PASS 390x844 case 1 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 390x844 case 1 | resized to 390x844: model stays whole  [27,313,372,517]
+PASS 390x844 case 1 | back at the first size: the same view
+PASS 390x844 case 1 | gums off: attachments in frame
+PASS 390x844 case 1 | no blank frame, lost context or WebGL error {"drawn":2522,"blank":0}
+PASS 390x844 case 1 | console clean []
+31 passed, 0 failed
+
+## 768-case0
+PASS 768x1024 case 0 | Front: whole model clear of the toolbar and every panel
+PASS 768x1024 case 0 | Front: the review label stays readable with a panel open
+PASS 768x1024 case 0 | Front: closing the panel returns to the same view
+PASS 768x1024 case 0 | Right: whole model clear of the toolbar and every panel
+PASS 768x1024 case 0 | Right: the review label stays readable with a panel open
+PASS 768x1024 case 0 | Right: closing the panel returns to the same view
+PASS 768x1024 case 0 | Left: whole model clear of the toolbar and every panel
+PASS 768x1024 case 0 | Left: the review label stays readable with a panel open
+PASS 768x1024 case 0 | Left: closing the panel returns to the same view
+PASS 768x1024 case 0 | Upper: whole model clear of the toolbar and every panel
+PASS 768x1024 case 0 | Upper: the review label stays readable with a panel open
+PASS 768x1024 case 0 | Upper: closing the panel returns to the same view
+PASS 768x1024 case 0 | Lower: whole model clear of the toolbar and every panel
+PASS 768x1024 case 0 | Lower: the review label stays readable with a panel open
+PASS 768x1024 case 0 | Lower: closing the panel returns to the same view
+PASS 768x1024 case 0 | wheel zooms
+PASS 768x1024 case 0 | opening panels keeps the user's zoom
+PASS 768x1024 case 0 | closing them too
+PASS 768x1024 case 0 | a window resize keeps the user's camera
+PASS 768x1024 case 0 | and the picture is not stretched 0.0000
+PASS 768x1024 case 0 | choosing the current view again returns to it
+PASS 768x1024 case 0 | resized to 1280x800: model stays whole  [270,180,957,579]
+PASS 768x1024 case 0 | resized to 768x1024: model stays whole  [47,298,741,691]
+PASS 768x1024 case 0 | resized to 390x844: model stays whole  [27,321,371,509]
+PASS 768x1024 case 0 | resized to 844x390: model stays whole  [242,132,577,326]
+PASS 768x1024 case 0 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 768x1024 case 0 | resized to 768x1024: model stays whole  [47,298,741,691]
+PASS 768x1024 case 0 | back at the first size: the same view
+PASS 768x1024 case 0 | gums off: attachments in frame
+PASS 768x1024 case 0 | no blank frame, lost context or WebGL error {"drawn":2531,"blank":0}
+PASS 768x1024 case 0 | console clean []
+31 passed, 0 failed
+
+## 768-case1
+PASS 768x1024 case 1 | Front: whole model clear of the toolbar and every panel
+PASS 768x1024 case 1 | Front: the review label stays readable with a panel open
+PASS 768x1024 case 1 | Front: closing the panel returns to the same view
+PASS 768x1024 case 1 | Right: whole model clear of the toolbar and every panel
+PASS 768x1024 case 1 | Right: the review label stays readable with a panel open
+PASS 768x1024 case 1 | Right: closing the panel returns to the same view
+PASS 768x1024 case 1 | Left: whole model clear of the toolbar and every panel
+PASS 768x1024 case 1 | Left: the review label stays readable with a panel open
+PASS 768x1024 case 1 | Left: closing the panel returns to the same view
+PASS 768x1024 case 1 | Upper: whole model clear of the toolbar and every panel
+PASS 768x1024 case 1 | Upper: the review label stays readable with a panel open
+PASS 768x1024 case 1 | Upper: closing the panel returns to the same view
+PASS 768x1024 case 1 | Lower: whole model clear of the toolbar and every panel
+PASS 768x1024 case 1 | Lower: the review label stays readable with a panel open
+PASS 768x1024 case 1 | Lower: closing the panel returns to the same view
+PASS 768x1024 case 1 | wheel zooms
+PASS 768x1024 case 1 | opening panels keeps the user's zoom
+PASS 768x1024 case 1 | closing them too
+PASS 768x1024 case 1 | a window resize keeps the user's camera
+PASS 768x1024 case 1 | and the picture is not stretched 0.0000
+PASS 768x1024 case 1 | choosing the current view again returns to it
+PASS 768x1024 case 1 | resized to 1280x800: model stays whole  [272,171,944,583]
+PASS 768x1024 case 1 | resized to 768x1024: model stays whole  [46,282,741,702]
+PASS 768x1024 case 1 | resized to 390x844: model stays whole  [27,313,372,517]
+PASS 768x1024 case 1 | resized to 844x390: model stays whole  [243,134,570,335]
+PASS 768x1024 case 1 | landscape phone: the panel stays inside the window [538,110,834,376]
+PASS 768x1024 case 1 | resized to 768x1024: model stays whole  [46,282,741,702]
+PASS 768x1024 case 1 | back at the first size: the same view
+PASS 768x1024 case 1 | gums off: attachments in frame
+PASS 768x1024 case 1 | no blank frame, lost context or WebGL error {"drawn":2524,"blank":0}
+PASS 768x1024 case 1 | console clean []
+31 passed, 0 failed
+
+## status-case0
+PASS case 0 | there is no Undo control: Reset tooth and Remove are the ways back
+   Elastics 2 · 1 not shown | Class III 16–43 · kept, not shown: no clear path between its hooks with the teeth as they stand | Class III 26–33 · shown
+PASS case 0 | 16-43 is not drawn, 26-33 is
+PASS case 0 | the panel says so for each side
+PASS case 0 | the toolbar says so without opening anything Elastics 2 · 1 not shown
+PASS case 0 | Upper: the count is called out of view Interarch elastic settings: Elastics 2 applied · 1 not shown, out of view: only the upper arch is in view
+PASS case 0 | Upper: the toolbar does not move
+PASS case 0 | Lower: the count is called out of view Interarch elastic settings: Elastics 2 applied · 1 not shown, out of view: only the lower arch is in view
+PASS case 0 | Lower: the toolbar does not move
+PASS case 0 | right Class II instead: drawn, and nothing is called hidden
+PASS case 0 | the struck-out choice is explained before it is chosen Class III 16–43 cannot be shown: no clear path between its hooks with the teeth as they stand
+PASS case 0 | Off removes both and the count
+   Ligature settings: Ligatures 14 of 14 brackets tied · 6 under chain, kept for when it is removed
+PASS case 0 | ligatures under the chain are counted apart Ligatures 14 · 6 under chain
+   4 of 4 tied · Teal O-ties · 6 under power chain, their ligatures kept for when it is removed
+PASS case 0 | the panel says they are kept
+PASS case 0 | chain: an isolated arch is named Applied chain kept, out of view: only the lower arch is in view.
+PASS case 0 | ligatures: part of them out of view 4 of them kept, out of view: only the lower arch is in view.
+PASS case 0 | removing the chain brings the same ligatures back Ligatures 20
+PASS case 0 | spring: the hidden wire is named Applied spring kept, out of view: the wire is hidden.
+PASS case 0 | wire settings: kept, out of view
+PASS case 0 | Ligatures: hidden brackets are named
+PASS case 0 | chain: hidden brackets are named
+PASS case 0 | spring: hidden brackets are named
+PASS case 0 | hiding layers does not move the toolbar
+PASS case 0 | showing them again restores everything
+   Coil spring 1 | Applied · Upper · 13–14
+PASS case 0 | 14 towards 13: the spring still fits and says so
+PASS case 0 | Reset tooth restores every appliance exactly
+PASS case 0 | and the toolbar
+PASS case 0 | removing everything leaves nothing drawn
+PASS case 0 | and every control says none Ligature settings: Ligatures(none) | Power chain settings: Power chain(none) | Coil spring settings: Coil spring(none) | Interarch elastic settings: Elastics(none)
+PASS case 0 | no blank frame, WebGL error or console message 1867 frames []
+29 passed, 0 failed
+
+## status-case1
+PASS case 1 | there is no Undo control: Reset tooth and Remove are the ways back
+   Elastics 2 | Class III 16–43 · shown | Class III 26–33 · shown
+PASS case 1 | both are drawn
+PASS case 1 | the panel says so for each side
+PASS case 1 | the toolbar says so without opening anything Elastics 2
+PASS case 1 | Upper: the count is called out of view Interarch elastic settings: Elastics 2 applied, out of view: only the upper arch is in view
+PASS case 1 | Upper: the toolbar does not move
+PASS case 1 | Lower: the count is called out of view Interarch elastic settings: Elastics 2 applied, out of view: only the lower arch is in view
+PASS case 1 | Lower: the toolbar does not move
+PASS case 1 | right Class II instead: drawn, and nothing is called hidden
+PASS case 1 | the struck-out choice is explained before it is chosen
+PASS case 1 | Off removes both and the count
+   Ligature settings: Ligatures 14 of 14 brackets tied · 6 under chain, kept for when it is removed
+PASS case 1 | ligatures under the chain are counted apart Ligatures 14 · 6 under chain
+   4 of 4 tied · Teal O-ties · 6 under power chain, their ligatures kept for when it is removed
+PASS case 1 | the panel says they are kept
+PASS case 1 | chain: an isolated arch is named Applied chain kept, out of view: only the lower arch is in view.
+PASS case 1 | ligatures: part of them out of view 4 of them kept, out of view: only the lower arch is in view.
+PASS case 1 | removing the chain brings the same ligatures back Ligatures 20
+PASS case 1 | spring: the hidden wire is named Applied spring kept, out of view: the wire is hidden.
+PASS case 1 | wire settings: kept, out of view
+PASS case 1 | Ligatures: hidden brackets are named
+PASS case 1 | chain: hidden brackets are named
+PASS case 1 | spring: hidden brackets are named
+PASS case 1 | hiding layers does not move the toolbar
+PASS case 1 | showing them again restores everything
+   Coil spring 1 | Applied · Upper · 13–14
+PASS case 1 | 14 towards 13: the spring still fits and says so
+PASS case 1 | Reset tooth restores every appliance exactly
+PASS case 1 | and the toolbar
+PASS case 1 | removing everything leaves nothing drawn
+PASS case 1 | and every control says none Ligature settings: Ligatures(none) | Power chain settings: Power chain(none) | Coil spring settings: Coil spring(none) | Interarch elastic settings: Elastics(none)
+PASS case 1 | no blank frame, WebGL error or console message 1919 frames []
+29 passed, 0 failed
+
+## loading-brackets
+   Brackets, wires and attachments did not load. Your choices are kept.Try again
+PASS brackets | the missing part is named; the crowns stay usable
+   Class II 13–46 · kept, not shown: the brackets and wires have not loaded
+PASS brackets | a choice made meanwhile is kept and not called shown
+PASS brackets | Try again restores it
+PASS brackets | the elastic chosen meanwhile is drawn
+PASS brackets | nothing unexpected in the console []
+5 passed, 0 failed
+
+## loading-context
+   { a: 250317, lost: 18723, b: 250317 } {"drawn":85,"blank":0,"firstBlank":null,"lost":1,"glErrors":0,"notFinite":[],"meshes":119,"live":304,"tex":10,"links":4}
+PASS context | a lost graphics context is restored with the same picture
+PASS context | and the controls still work
+PASS context | nothing unexpected in the console []
+3 passed, 0 failed
+
+## loading-gums
+   Gums unavailable · the download was interrupted. Check the connection and try again.Try again
+PASS gums | the missing part is named; the crowns stay usable
+PASS gums | Try again restores it
+PASS gums | ligatures chosen before are still drawn
+PASS gums | the edited tooth keeps its place {"moved":0.6703,"turned":0}
+PASS gums | gums present
+PASS gums | nothing unexpected in the console []
+6 passed, 0 failed
+
+## loading-manifest
+   3D reference unavailable The download was interrupted. Check the connection and try again. Try again
+PASS manifest | interrupted
+PASS manifest | the failure is announced
+PASS manifest | still offline: the message stays, with another try
+PASS manifest | Try again loads the viewer
+PASS manifest | nothing unexpected in the console []
+5 passed, 0 failed
+
+## loading-model
+   3D reference unavailable The download was interrupted. Check the connection and try again. Try again
+PASS model | interrupted
+PASS model | the failure is announced
+PASS model | still offline: the message stays, with another try
+PASS model | Try again loads the viewer
+PASS model | nothing unexpected in the console []
+5 passed, 0 failed
+
+## loading-stalled
+   Loading dental reference This is taking longer than usual. The connection may be slow or interrupted. Try again after 13 s
+PASS stalled | a download that never ends is called slow
+PASS stalled | Try again loads the viewer
+PASS stalled | nothing unexpected in the console []
+3 passed, 0 failed
+
+## loading-stalledBrackets
+   Brackets, wires and attachments are still loading. Your choices are kept.Try again
+PASS stalledBrackets | the missing part is named; the crowns stay usable
+   Class II 13–46 · kept, not shown: the brackets and wires have not loaded
+PASS stalledBrackets | a choice made meanwhile is kept and not called shown
+PASS stalledBrackets | Try again restores it
+PASS stalledBrackets | the elastic chosen meanwhile is drawn
+PASS stalledBrackets | nothing unexpected in the console []
+5 passed, 0 failed
+
+## loading-viewer
+   3D viewer unavailable The viewer did not load or stopped unexpectedly. Check the connection and try again. Try again
+PASS viewer | interrupted
+PASS viewer | the failure is announced
+PASS viewer | still offline: the message stays, with another try
+PASS viewer | Try again loads the viewer
+PASS viewer | nothing unexpected in the console []
+5 passed, 0 failed
+
+## rebuild-both
+  10 s open
+  43 s built
+  95 s edited
+  118 s rebuilt
+PASS case 1 both | both pages hold the same crown poses largest difference 1.1102230246251565e-16
+PASS case 1 both | same appliance objects 28
+  148 s read
+PASS case 1 both | same visibility and material for every one
+PASS case 1 both | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 1
+   BM_OTie_13 travel 0.02824 surface 0.00253
+RESULT both: exact group 0.00e+0 | ligatures and chains travel 0.02824 (0.244 local) surface 0.00253 (0.0219 local)
+PASS case 1 both | no blank frame, WebGL error or console message 2349 frames
+5 passed, 0 failed
+
+## rebuild-return
+  11 s open
+  45 s built
+  86 s edited
+  108 s rebuilt
+PASS case 1 return | both pages hold the same crown poses largest difference 0
+PASS case 1 return | same appliance objects 28
+  133 s read
+PASS case 1 return | same visibility and material for every one
+PASS case 1 return | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 0
+RESULT return: exact group 0.00e+0 | ligatures and chains travel 0.00000 (0.000 local) surface 0.00000 (0.0000 local)
+PASS case 1 return | no blank frame, WebGL error or console message 2081 frames
+5 passed, 0 failed
+
+## rebuild-small
+  12 s open
+  47 s built
+  99 s edited
+  121 s rebuilt
+PASS case 1 small | both pages hold the same crown poses largest difference 0
+PASS case 1 small | same appliance objects 28
+  149 s read
+PASS case 1 small | same visibility and material for every one
+PASS case 1 small | same vertex count and triangles for every one
+exact group [["BM_CoilSpring_lower",0],["BM_CoilSpring_upper",0.0003087259156340622],["BM_InterarchElastic_left",0],["BM_InterarchElastic_right",0.0015446723771430193],["Wire1",0],["Wire2",0]]
+largest bracket scale 0.1157; ligatures and chains with any difference: 4
+   BM_OTie_13 travel 0.02262 surface 0.00182
+   BM_OTie_14 travel 0.03217 surface 0.00381
+   BM_OTie_15 travel 0.02339 surface 0.00459
+   BM_PowerChain_upper travel 0.00117 surface 0.00080
+RESULT small: exact group 1.54e-3 | ligatures and chains travel 0.03217 (0.278 local) surface 0.00459 (0.0396 local)
+PASS case 1 small | no blank frame, WebGL error or console message 2221 frames
+5 passed, 0 failed
+
+## geometry-case0
+PASS case 0 | every appliance, Class II: identical 86 meshes, 599828 vertices
+PASS case 0 | teeth 14 and 46 moved and turned: identical 86 meshes, 599548 vertices
+PASS case 0 | Class III instead: identical 86 meshes, 587956 vertices
+PASS case 0 | BFP-3: no blank frame, WebGL error or console message 1473 frames
+4 passed, 0 failed
+
+## geometry-case1
+PASS case 1 | every appliance, Class II: identical 86 meshes, 600864 vertices
+PASS case 1 | teeth 14 and 46 moved and turned: identical 86 meshes, 600864 vertices
+PASS case 1 | Class III instead: identical 86 meshes, 600864 vertices
+PASS case 1 | BFP-3: no blank frame, WebGL error or console message 1256 frames
+4 passed, 0 failed

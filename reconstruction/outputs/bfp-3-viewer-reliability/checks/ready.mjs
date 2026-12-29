@@ -1,0 +1,13 @@
+﻿// Cold and repeat time to a usable viewer on production builds, one browser at a time, builds alternated.
+//   BEFORE=<url> AFTER=<url> node ready.mjs <case> <rounds> [slow]
+// Cold: a new browser profile, empty cache. Repeat: the same page again, cache kept. Usable: crowns on the canvas and every approved
+// appliance file received, then two rendered frames. "slow" limits the link to 1.6 Mbit/s with 150 ms latency.
+import { chromium } from "playwright-core"; const [c = "1", rounds = "5", slow] = process.argv.slice(2); const R = {};
+const arg = { channel: "chrome", headless: true, args: ["--use-angle=d3d11", "--enable-gpu", "--ignore-gpu-blocklist"] };
+for (let i = 0; i < +rounds; i++) for (const [tag, base] of i % 2 ? [["after", process.env.AFTER], ["before", process.env.BEFORE]] : [["before", process.env.BEFORE], ["after", process.env.AFTER]]) {
+  const b = await chromium.launch(arg); const ctx = await b.newContext({ viewport: { width: 1280, height: 800 }, serviceWorkers: "block" }); const page = await ctx.newPage(); if (slow) { const k = await ctx.newCDPSession(page); await k.send("Network.enable"); await k.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200000, uploadThroughput: 90000 }); }
+  for (const kind of ["cold", "repeat"]) { const t = Date.now(); await page.goto(`${base}/appliance-preview?case=${c}`, { waitUntil: "commit", timeout: 90000 }); const crowns = await page.waitForFunction(() => document.querySelector(".clinical-viewer canvas") && !document.querySelector(".clinical-viewer__message"), null, { polling: 25, timeout: 90000 }).then(() => Date.now() - t);
+    await page.waitForFunction(() => performance.getEntriesByType("resource").filter((e) => /\.glb/.test(e.name) && !/case\d|gingiva/.test(e.name) && e.responseEnd > 0).length >= 7, null, { polling: 25, timeout: 90000 }); await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r))))); const usable = Date.now() - t; const bytes = await page.evaluate(() => performance.getEntriesByType("resource").reduce((a, e) => a + e.transferSize, 0)); (((R[tag] ||= {})[kind]) ||= []).push([crowns, usable, bytes]); }
+  await b.close(); }
+const med = (l) => [...l].sort((a, b) => a - b)[l.length >> 1]; for (const kind of ["cold", "repeat"]) for (const tag of ["before", "after"]) { const l = R[tag][kind]; console.log(`case ${c}${slow ? " slow link" : ""} | ${kind.padEnd(6)} | ${tag.padEnd(6)} | crowns median ${med(l.map((x) => x[0]))} ms | usable median ${med(l.map((x) => x[1]))} ms, range ${Math.min(...l.map((x) => x[1]))}-${Math.max(...l.map((x) => x[1]))} | ${(l[0][2] / 1048576).toFixed(2)} MB received`); }
+

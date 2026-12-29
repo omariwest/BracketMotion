@@ -1,0 +1,80 @@
+BFP-3 browser checks. Real controls, picking and gizmo; Chrome, hardware WebGL, Vite dev server.
+
+# Inherited regression, both cases: 822 pass, 0 fail
+clearance-demanding-case0 (2)   0 pass  0 fail
+clearance-demanding-case1 (2)   0 pass  0 fail
+cross-a-case0                 13 pass  0 fail
+cross-a-case1                 13 pass  0 fail
+cross-b-case0                 11 pass  0 fail
+cross-b-case1                 11 pass  0 fail
+cross-c-case1                 14 pass  0 fail
+fresh-a-case0                 12 pass  0 fail
+fresh-a-case1                 12 pass  0 fail
+fresh-b-case0                 11 pass  0 fail
+fresh-b-case1                 11 pass  0 fail
+fresh-c-case0                 10 pass  0 fail
+fresh-c-case1                 10 pass  0 fail
+replan-case0 (1)               0 pass  0 fail
+replan-case1 (1)               0 pass  0 fail
+smoke                         15 pass  0 fail
+ui-1280                       23 pass  0 fail
+ui-1920                       23 pass  0 fail
+ui-390                        23 pass  0 fail
+ui-768                        23 pass  0 fail
+verify-build-case0            20 pass  0 fail
+verify-build-case1            20 pass  0 fail
+verify-cases-case0             9 pass  0 fail
+verify-cases-case1             9 pass  0 fail
+verify-conflicts-case0        45 pass  0 fail
+verify-conflicts-case1        45 pass  0 fail
+verify-edits-case0            55 pass  0 fail
+verify-edits-case1            71 pass  0 fail
+verify-elastics-case0         33 pass  0 fail
+verify-elastics-case1         33 pass  0 fail
+verify-layers-case0           14 pass  0 fail
+verify-layers-case1           14 pass  0 fail
+verify-ligs-case0             31 pass  0 fail
+verify-ligs-case1             31 pass  0 fail
+verify-wires-case0            71 pass  0 fail
+verify-wires-case1            71 pass  0 fail
+walk-case0-seed3               5 pass  0 fail
+walk-case1-seed1               5 pass  0 fail
+walk-case1-seed2               5 pass  0 fail
+
+
+(1) Stopped at once on a wrong server address in the harness; no check ran. Repeated below.
+(2) Prints clearances only, without pass or fail.
+This run used 2915a0b. The repeats and the new checks below used 8bb4ba4, which changes only the page colour behind the loading message.
+
+# Repeated: 14 pass, 0 fail
+replan-case0                   7 pass  0 fail
+replan-case1                   7 pass  0 fail
+
+# New for BFP-3: 304 pass, 0 fail
+1280-case0                    31 pass  0 fail
+1280-case1                    31 pass  0 fail
+390-case0                     31 pass  0 fail
+390-case1                     31 pass  0 fail
+768-case0                     31 pass  0 fail
+768-case1                     31 pass  0 fail
+status-case0                  29 pass  0 fail
+status-case1                  29 pass  0 fail
+loading-brackets               5 pass  0 fail
+loading-context                3 pass  0 fail
+loading-gums                   6 pass  0 fail
+loading-manifest               5 pass  0 fail
+loading-model                  5 pass  0 fail
+loading-stalled                3 pass  0 fail
+loading-stalledBrackets        5 pass  0 fail
+loading-viewer                 5 pass  0 fail
+rebuild-both                   5 pass  0 fail
+rebuild-return                 5 pass  0 fail
+rebuild-small                  5 pass  0 fail
+geometry-case0                 4 pass  0 fail
+geometry-case1                 4 pass  0 fail
+
+
+# Blank frames, tooth 14 dragged and reset again and again with a 13-14 spring (coil) or every appliance (full)
+coil case 1 @1x, Right preset | 12 translate/reset cycles of 14 in 83 s | 1951 frames read back, 0 blank | 24 captures, 0 blank, least filled 16.8% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean
+full case 0 @1x, Right preset | 8 translate/reset cycles of 14 in 60 s | 1250 frames read back, 0 blank | 16 captures, 0 blank, least filled 17.4% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean
+full case 1 @1x, Right preset | 8 translate/reset cycles of 14 in 61 s | 1264 frames read back, 0 blank | 16 captures, 0 blank, least filled 16.8% | spring without room in 0 poses | handle missed 0 | after the last reset identical to the start: true | lost contexts 0, GL errors 0, non-finite 0 | console clean

@@ -1,0 +1,24 @@
+﻿// Three viewer backgrounds at one camera and one light set, on the unchanged viewer:  BM=<dev> node background.mjs <case> <out>
+// The live scene's background colour is the only thing altered. Outline contrast is measured per material, that material alone
+// in view, as the CIE76 colour difference between the pixels just inside its outline and the background.
+import fs from "node:fs"; import { start, helpers, settle, bracketFrame, bracketCamera, D6K, STRESS, crownName } from "./d6klib.mjs";
+const [c = "1", out = "../bg", part = "Front", kindList = "enamel,gums,brackets,wire,elastic"] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true }); const BG = { current: "#edf1f7", white: "#ffffff", neutral: "#f5f5f5" };
+const { browser, page } = await start({ width: 1280, height: 800, dpr: 1 }); const h = helpers(page, out); await h.open(c, D6K);
+const clip = { x: 0, y: 48, width: 1280, height: 712 }; const set = async (hex) => { await page.evaluate((x) => window.__bm3.scene.background.set(x), hex); await page.waitForTimeout(120); };
+const three = async (name, box = clip) => { for (const [k, hex] of Object.entries(BG)) { await set(hex); await page.screenshot({ path: `${out}/c${c}-${name}-${k}.png`, clip: box }); } await set(BG.current); };
+// Only the named material kinds stay drawn.
+const only = (kinds) => page.evaluate((kinds) => { window.__bm3.scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) { const n = m.name || ""; const k = /Enamel/.test(n) ? "enamel" : /Gingiva/.test(n) ? "gums" : /Stainless/.test(n) ? "brackets" : /Interarch/.test(n) ? "elastic" : o.userData.pathKey ? "wire" : null; if (k) m.visible = !kinds || kinds.includes(k); } }); }, kinds);
+const edges = async () => { const shots = {}; for (const [k, hex] of [["m", "#ff00ff"], ["g", "#00ff00"], ...Object.entries(BG)]) { await set(hex); shots[k] = (await page.screenshot({ clip })).toString("base64"); } await set(BG.current);
+  return page.evaluate(async ([shots, BG]) => { const L = async (x) => { const m = await createImageBitmap(await (await fetch("data:image/png;base64," + x)).blob()); const k = new OffscreenCanvas(m.width, m.height), g = k.getContext("2d", { willReadFrequently: true }); g.drawImage(m, 0, 0); return g.getImageData(0, 0, m.width, m.height); };
+    const im = {}; for (const k in shots) im[k] = await L(shots[k]); const { width: W, height: H } = im.m; const solid = new Uint8Array(W * H); for (let i = 0; i < W * H; i++) solid[i] = [0, 1, 2].every((q) => Math.abs(im.m.data[i * 4 + q] - im.g.data[i * 4 + q]) <= 2) ? 1 : 0;
+    const lin = (v) => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4), f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116); const lab = (r, g, b) => { [r, g, b] = [lin(r), lin(g), lin(b)]; const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.95047), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.08883); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+    const rim = []; for (let y = 2; y < H - 2; y++) for (let x = 2; x < W - 2; x++) { const i = y * W + x; if (solid[i] && (!solid[i - 2] || !solid[i + 2] || !solid[i - 2 * W] || !solid[i + 2 * W])) rim.push(i); }
+    const r = { n: rim.length }; for (const [k, hex] of Object.entries(BG)) { const q = lab(parseInt(hex.slice(1, 3), 16), parseInt(hex.slice(3, 5), 16), parseInt(hex.slice(5, 7), 16)); const d = rim.map((i) => { const p = lab(im[k].data[i * 4], im[k].data[i * 4 + 1], im[k].data[i * 4 + 2]); return Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]); }).sort((a, b) => a - b); r[k] = { median: +d[d.length >> 1].toFixed(1), p5: +d[Math.floor(d.length * 0.05)].toFixed(1), faint: +(d.filter((v) => v < 5).length / d.length * 100).toFixed(1) }; } return r; }, [shots, BG]); };
+await h.build({ elastic: { right: "class2", left: "class2" }, wires: { lower: ["ss", ".019 \u00d7 .025"] } });
+if (part !== "boards" && part !== "boards2") for (const v of [part]) { await h.view(v); await settle(page); for (const k of kindList.split(",")) { await only([k]); console.log(`case ${c} | ${v.padEnd(5)} | ${k.padEnd(8)} | ${JSON.stringify(await edges())}`); } await only(null); }
+if (part === "boards") { await h.view("Front"); await settle(page); await h.lig("Both arches", "Pearl"); await h.closeLig(); await three("front");
+await h.layer("Gums", false); await three("front-gums-off"); await h.view("Upper"); await settle(page); await three("upper-gums-off"); await h.layer("Gums", true); }
+if (part === "boards2") { await h.view("Right"); await settle(page); await three("right"); await h.pick("14"); await three("right-selected"); await h.deselect();
+await h.layer("Brackets", false); await h.layer("Gums", false); await h.view("Front"); await settle(page); await three("crowns-wire"); } await browser.close();
+
+

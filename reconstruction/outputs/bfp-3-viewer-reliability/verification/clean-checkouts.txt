@@ -1,0 +1,10 @@
+Fresh clones on Windows 11. "windows" = core.autocrlf true, "lf" = false. before = BFP-2, after = BFP-3. Reproduce: checks/clones.ps1
+sha256 is of the landmark file as checked out. The published manifests record 8ffb215c3f7945d1...
+
+before-windows | i/lf w/crlf | sha256 0ee939a592225da7 | exit 1 | ERROR: test_real_case_pairs_pass_geometric_binding (test_appliance_frames.ApplianceFrameTests.test_real_case_pairs_pass_geometric_binding) ; Ran 23 tests in 24.425s ; FAILED (errors=1) | changed files after checkout and tests: 0
+before-lf | i/lf w/lf | sha256 8ffb215c3f7945d1 | exit 0 | Ran 23 tests in 50.120s ; OK | changed files after checkout and tests: 0
+after-windows | i/lf w/lf | sha256 8ffb215c3f7945d1 | exit 0 | Ran 25 tests in 50.983s ; OK | changed files after checkout and tests: 0
+after-lf | i/lf w/lf | sha256 8ffb215c3f7945d1 | exit 0 | Ran 25 tests in 49.897s ; OK | changed files after checkout and tests: 0
+existing Windows checkout after moving to BFP-3 | i/lf w/crlf attr/text eol=lf reconstruction/landmarks/bracket-landmarks-v2.json
+git status there: 0 changed
+after deleting and restoring that one file | i/lf w/lf attr/text eol=lf reconstruction/landmarks/bracket-landmarks-v2.json | sha256 8ffb215c3f7945d1

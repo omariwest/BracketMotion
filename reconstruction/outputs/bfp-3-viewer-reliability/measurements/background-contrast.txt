@@ -1,0 +1,36 @@
+Outline contrast against three viewer backgrounds. Unchanged BFP-2 viewer; only the live scene's background colour was altered.
+Same camera, lighting and materials. CIE76 colour difference between the pixels just inside a material's outline and the background,
+that material alone in view. Each cell is the median / the weakest 5% of the outline. Higher is easier to see.
+
+case view   material   outline px   #EDF1F7       #FFFFFF       #F5F5F5
+0    Front  enamel       3535     16.8 / 5.8    19.7 / 7.2    16.6 / 4.1
+0    Front  gums         6403    41.1 / 23.9   43.8 / 26.1   41.1 / 23.5
+0    Front  brackets     6288     26.3 / 4.9    31.3 / 8.4    27.8 / 5.0
+0    Front  wire         2314     30.8 / 3.7    35.9 / 6.3    32.4 / 2.9
+0    Front  elastic       611    31.4 / 19.7   32.1 / 19.3   29.7 / 17.4
+0    Right  enamel       2729     21.1 / 6.7    24.4 / 8.0    21.1 / 4.9
+0    Right  gums         6219    48.0 / 21.6   51.0 / 24.1   48.1 / 21.3
+0    Right  brackets     5381     25.5 / 5.1    30.5 / 8.1    27.1 / 4.6
+0    Right  wire         2433     25.3 / 5.9   30.2 / 10.3    26.8 / 6.8
+0    Right  elastic      1894    21.7 / 18.5   21.5 / 18.0   19.5 / 16.1
+0    Upper  enamel       6441     19.1 / 5.7    22.4 / 7.4    19.1 / 4.1
+0    Upper  gums         3827    37.3 / 27.2   39.8 / 29.4   37.1 / 26.7
+0    Upper  brackets     2392     28.6 / 5.3    33.6 / 9.5    30.1 / 6.0
+0    Upper  wire         3014     25.5 / 4.1    30.5 / 7.7    27.1 / 4.3
+1    Front  enamel       4240     17.5 / 6.1    20.4 / 7.6    17.2 / 4.4
+1    Front  gums         6433    41.4 / 24.0   44.1 / 26.4   41.4 / 23.7
+1    Front  brackets     6900     26.6 / 6.2   31.6 / 10.5    28.2 / 7.1
+1    Front  wire         2241     30.9 / 4.9    35.9 / 9.1    32.4 / 5.7
+1    Front  elastic       865    28.7 / 23.0   29.1 / 22.9   26.9 / 20.8
+1    Right  enamel       2962     20.3 / 7.1    23.7 / 8.6    20.4 / 5.5
+1    Right  gums         5784    47.4 / 21.4   50.4 / 23.8   47.6 / 21.1
+1    Right  brackets     5331     25.6 / 4.7    30.5 / 7.7    27.1 / 4.3
+1    Right  wire         2389     28.9 / 5.2    33.9 / 9.5    30.4 / 6.1
+1    Right  elastic      2152    23.4 / 19.0   23.3 / 18.4   21.2 / 16.5
+1    Upper  enamel       6174     19.1 / 6.3    22.5 / 8.2    19.2 / 5.0
+1    Upper  gums         3816    37.8 / 27.0   40.5 / 29.2   37.7 / 26.6
+1    Upper  brackets     2359     29.2 / 5.5    34.3 / 9.5    30.8 / 6.0
+1    Upper  wire         2897     25.6 / 4.4    30.6 / 8.1    27.2 / 4.6
+
+Case 0 and Case 1 were each measured from the front, the right and above. The first jobs hit their time limit before the
+elastic; the missing rows were measured in separate runs. Reproduce: checks/background.mjs

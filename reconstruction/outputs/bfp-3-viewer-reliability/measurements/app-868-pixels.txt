@@ -1,0 +1,8 @@
+The 868-pixel /app difference reported once in BFP-2.
+Reproduce: checks/app-pixels.mjs (both builds), checks/app-cause.mjs (unchanged BFP-2 alone), checks/app-where.mjs (what the pixels are)
+
+- With four pages loading at once, unchanged BFP-2 against itself gave two pictures: 1 load of one kind, 7 of the other. They differ by exactly 868 pixels.
+- BFP-2 and BFP-3 can both show either picture.
+- Every differing pixel is a soft (antialiased) edge of ordinary text, by at most 93 of 255. The same pixels differ at 1.0, 2.0 and 3.5 s.
+- 131 further loads of unchanged BFP-2 gave one picture only. The trigger was not found.
+- The /app comparison in the smoke check differed by 868 pixels in one earlier BFP-3 run, and by 0 in the full regression.
