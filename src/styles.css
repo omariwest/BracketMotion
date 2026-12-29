@@ -472,6 +472,10 @@ a {
   color: var(--ink);
   background: #eef0f4;
 }
+/* White from the first moment, so the viewer does not change colour as it loads. */
+.clinical-app.is-preview {
+  background: #ffffff;
+}
 
 .clinical-app.is-patients {
   grid-template-rows: 54px minmax(0, 1fr);

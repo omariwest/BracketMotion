@@ -403,6 +403,7 @@ for (const [source, required] of [
   [genericViewer, 'assets === "failed"'],
   [genericViewer, "window.setTimeout(() => setSlow(true), SLOW_LOAD_MS)"],
   [app, "<ViewerLoadBoundary>"],
+  [app, 'className="clinical-app is-preview"'],
   [viewerStatus, "brackets are hidden"],
   [archwireSettings, "outOfView(shown,"],
   [ligatureSettings, "outOfView(shown,"],

@@ -4142,7 +4142,7 @@ function ApplianceQuickPreview() {
   };
 
   return (
-    <main className="clinical-app">
+    <main className="clinical-app is-preview">
       <ViewerLoadBoundary>
         <Suspense fallback={<div className="clinical-viewer__message" role="status">
           <span className="clinical-loader" aria-hidden="true" />
