@@ -8,6 +8,8 @@ import {
 import {
   POWER_CHAIN_ARCHES,
   POWER_CHAIN_SEQUENCE,
+  chainIntervalKey,
+  chainIntervals,
   powerChainArchOf,
   powerChainLabel,
   powerChainRange,
@@ -16,9 +18,9 @@ import {
   type PowerChainArch,
   type PowerChainAssignments,
 } from "./powerChains";
-import { NO_COIL_SPRINGS, chainSpringConflict, type CoilSpringAssignments } from "./coilSprings";
-import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
-import { outOfView, type ViewerShown } from "./viewerStatus";
+import { NO_COIL_SPRINGS, chainSpringConflict, coilSpringFitKey, type CoilSpringAssignments } from "./coilSprings";
+import { AppliedCount, Choice, Finding, useViewerPopover, type Inspector } from "./ViewerPopover";
+import { KEPT_NOT_SHOWN, canApply, outOfView, spanAvailability, type SpanReport, type ViewerShown } from "./viewerStatus";
 
 type Draft = { first: string | null; last: string | null; colour: OTieColour };
 const ARCH_OPTIONS = [{ value: "upper" as const, text: "Upper" }, { value: "lower" as const, text: "Lower" }];
@@ -34,14 +36,21 @@ const draftFor = (value: PowerChainAssignments, arch: PowerChainArch, colour: OT
 // stated before Apply. Each arch holds one segment, changed in place by
 // Update or taken off by Remove; the other arch is never touched. An invalid
 // choice is explained and leaves the applied chain as it was. A span over the
-// arch's open-coil spring is refused, keeping both (D6I).
-export default function PowerChainSettings({ value, onChange, bracketed, selectedFdi, springs = NO_COIL_SPRINGS, shown }: {
+// arch's open-coil spring is refused, keeping both (D6I). So is one that would
+// run into a crown of its own arch (V1-02): the ends that lead to it are greyed
+// out, and choosing one says why.
+export default function PowerChainSettings({
+  value, onChange, bracketed, selectedFdi, springs = NO_COIL_SPRINGS, shown, fit, onProbe, inspector,
+}: {
   value: PowerChainAssignments;
   onChange: (next: PowerChainAssignments) => void;
   bracketed: readonly string[];
   selectedFdi: string | null;
   springs?: CoilSpringAssignments;
   shown: ViewerShown;
+  fit: SpanReport; // what the viewer found for each interval, by chainIntervalKey
+  onProbe: (arch: PowerChainArch | null) => void;
+  inspector: Inspector;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
     useViewerPopover({ keepOnCanvasClick: true });
@@ -88,21 +97,47 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
     // Reacts to a new pick only, not to the draft it then changes.
   }, [selectedFdi, open]);
 
+  // The viewer checks every interval of the arch while the panel is open.
+  useEffect(() => { onProbe(open ? arch : null); }, [open, arch]);
+  useEffect(() => () => onProbe(null), []);
+  const foundFor = (key: PowerChainArch, span: readonly string[]) =>
+    spanAvailability("chain", chainIntervals(span).map(({ start, end }) => fit[chainIntervalKey(key, start, end)]), inspector.bite);
+  // Looking at a tooth from here is not picking it as an end.
+  const beforeInspect = (fdi: string) => { lastPick.current = fdi; };
+
   const range = powerChainRange(arch, draft.first, draft.last, bracketed);
   const applied = value[arch];
   const conflict = range.ok ? chainSpringConflict(arch, { start: range.start, end: range.end, colour: draft.colour }, springs) : null;
   const proposed = range.ok && !conflict ? { start: range.start, end: range.end, colour: draft.colour } : null;
   const unchanged = Boolean(proposed && samePowerChain(applied, proposed));
+  const found = range.ok && !conflict ? foundFor(arch, range.teeth) : null;
+  const blocked = found?.state === "unavailable";
+  const checking = Boolean(proposed && (!found || found.checking));
+  const waiting = shown.loaded ? "Checking" : "Not checked: the brackets and wires have not loaded";
+  const springHeld = springs[arch] && spanAvailability("spring", [fit[coilSpringFitKey(arch, springs[arch])]], inspector.bite)?.state === "unavailable";
   const status = !range.ok ? range.message
-    : conflict ?? `${unchanged ? "Applied" : "Proposed"} · ${powerChainLabel(arch, range.teeth, draft.colour)}`;
+    : conflict ? conflict + (springHeld ? KEPT_NOT_SHOWN : "")
+    : `${unchanged ? "Applied" : checking ? waiting : blocked ? "Unavailable" : "Proposed"} · ${powerChainLabel(arch, range.teeth, draft.colour)}${
+      !unchanged ? "" : checking ? " · checking…" : blocked ? " · kept, not shown" : ""}`;
 
   const inRange = new Set(range.ok ? range.teeth : []);
-  const teeth = POWER_CHAIN_SEQUENCE[arch].map((fdi) => {
+  // Whether a chain between two teeth is known to be refused.
+  const refused = (first: string, last: string) => {
+    const span = powerChainRange(arch, first, last, bracketed);
+    return !span.ok || Boolean(chainSpringConflict(arch, { start: span.start, end: span.end, colour: draft.colour }, springs)) ||
+      foundFor(arch, span.teeth)?.state === "unavailable";
+  };
+  // An end is greyed out when no chain to the other end could be drawn from
+  // it or, while there is none, no chain to either neighbour.
+  const teethFor = (other: string | null) => POWER_CHAIN_SEQUENCE[arch].map((fdi, index, all) => {
     const missing = !bracketed.includes(fdi);
+    const dead = !missing && (other && other !== fdi ? refused(fdi, other)
+      : [all[index - 1], all[index + 1]].every((next) => !next || refused(fdi, next)));
     return {
       value: fdi, text: fdi,
-      name: `Tooth ${fdi}${missing ? ", no bracket" : ""}`,
-      className: [inRange.has(fdi) ? "is-in-range" : "", missing ? "is-missing" : ""].filter(Boolean).join(" ") || undefined,
+      name: `Tooth ${fdi}${missing ? ", no bracket" : dead ? `, unavailable${other && other !== fdi ? ` with ${other}` : ""}` : ""}`,
+      className: [inRange.has(fdi) ? "is-in-range" : "", missing ? "is-missing" : "", missing || dead ? "is-unavailable" : ""]
+        .filter(Boolean).join(" ") || undefined,
     };
   });
 
@@ -111,7 +146,7 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
     const chain = value[key];
     if (!chain) return [];
     const span = powerChainRange(key, chain.start, chain.end, bracketed);
-    return span.ok ? [{ arch: key, teeth: span.teeth, colour: chain.colour }] : [];
+    return span.ok ? [{ arch: key, teeth: span.teeth, colour: chain.colour, state: foundFor(key, span.teeth)?.state }] : [];
   });
   const teethOf = (list: typeof engaged) => list.reduce((total, chain) => total + chain.teeth.length, 0);
   const engagedCount = teethOf(engaged);
@@ -146,7 +181,9 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
                 <span key={chain.arch} className={`clinical-viewer__ties-dot is-${chain.colour}`} />
               ))}
             </span>
-            <AppliedCount count={engagedCount} unit="brackets engaged" away={teethOf(awayChains)}
+            <AppliedCount count={engagedCount} unit="brackets engaged"
+              notShown={teethOf(engaged.filter(({ state }) => state === "unavailable"))}
+              review={teethOf(engaged.filter(({ state }) => state === "review"))} away={teethOf(awayChains)}
               reason={awayChains[0] && outOfView(shown, { arch: awayChains[0].arch })} />
           </>
         ) : <span className="clinical-viewer__sr-only">(none)</span>}
@@ -162,7 +199,7 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
               <span className="clinical-viewer__ties-heading" aria-hidden="true">{end === "first" ? "From" : "To"}</span>
               <Choice className="clinical-viewer__chain-teeth"
                 label={`${end === "first" ? "First" : "Last"} tooth of the ${archName} chain`}
-                options={teeth} value={draft[end] ?? ""}
+                options={teethFor(draft[end === "first" ? "last" : "first"])} value={draft[end] ?? ""}
                 onChange={(fdi) => {
                   setDraft((current) => ({ ...current, [end]: fdi }));
                   setNext(end === "first" ? "last" : "first");
@@ -183,12 +220,13 @@ export default function PowerChainSettings({ value, onChange, bracketed, selecte
               </button>
             ))}
           </div>
-          <p className={`clinical-viewer__chain-status${(range.ok && !conflict) || (!range.ok && range.incomplete) ? "" : " is-invalid"}`} role="status">{status}</p>
+          <p className={`clinical-viewer__chain-status${(range.ok && !conflict && (checking || !blocked)) || (!range.ok && range.incomplete) ? "" : " is-invalid"}`} role="status">{status}</p>
+          <Finding found={checking ? null : found} inspector={inspector} before={beforeInspect} />
           {away && <p className="clinical-viewer__away" role="status">Applied chain kept, out of view: {away}.</p>}
           <div className="clinical-viewer__chain-actions">
             <button type="button" className="clinical-viewer__chain-apply"
-              disabled={!proposed || unchanged}
-              onClick={() => proposed && onChange(setPowerChain(value, arch, proposed))}>
+              disabled={!proposed || unchanged || !canApply(found)}
+              onClick={() => proposed && canApply(found) && onChange(setPowerChain(value, arch, proposed))}>
               {applied ? "Update" : "Apply"}<span className="clinical-viewer__sr-only"> the {archName} chain</span>
             </button>
             <button type="button" className="clinical-viewer__chain-remove"

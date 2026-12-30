@@ -11,6 +11,7 @@ import {
   Uint32BufferAttribute,
   Vector3,
 } from "three";
+import type { Availability } from "./viewerStatus";
 
 // ---------------------------------------------------------------------------
 // Assignments. Each patient side is off, Class II or Class III, independent of
@@ -63,8 +64,53 @@ export function elasticMissingEnds(side: ElasticSide, elastic: ElasticClass, pre
 // What the viewer found for a configuration while both its hooks are shown:
 // it can be drawn, or why it cannot be drawn credibly there.
 export type ElasticFitState = "fits" | "close" | "blocked";
-export type ElasticFitReport = Readonly<Record<string, ElasticFitState>>; // by elasticFitKey
+export type ElasticFinding = {
+  fit: ElasticFitState;
+  by?: string; // the one tooth without which there would be a path, once confirmed
+  tight?: true; // drawn, but touching something within the planner's tolerance
+  checking?: true;
+};
+export type ElasticFitReport = Readonly<Record<string, ElasticFinding>>; // by elasticFitKey
 export const elasticFitKey = (side: ElasticSide, elastic: ElasticClass) => `${side}-${elastic}`;
+
+// V1-02: the teeth that can stand right against a hook, likeliest first. A
+// blocked path is planned again without each in turn; the first that frees it
+// is named, and nothing is where none does.
+export function elasticSuspects({ canine, molar }: ElasticEnds): string[] {
+  const beside = (fdi: string, step: number) => fdi[0] + (Number(fdi[1]) + step);
+  return [beside(canine, 1), beside(molar, -1), canine, molar, beside(canine, -1), beside(molar, 1)];
+}
+
+// Whether a configuration can be drawn between these teeth, or null until its
+// path has been looked at.
+export function elasticAvailability(
+  side: ElasticSide, elastic: ElasticClass, present: readonly string[], found: ElasticFinding | undefined,
+): Availability | null {
+  const { canine, molar } = INTERARCH_ELASTIC_ENDS[side][elastic];
+  const missing = elasticMissingEnds(side, elastic, present);
+  if (missing.length) {
+    return {
+      state: "unavailable",
+      reason: `No hook: ${missing.length === 1 ? "tooth" : "teeth"} ${missing.join(" and ")} ${missing.length === 1 ? "is" : "are"} absent.`,
+      teeth: [canine, molar].filter((fdi) => present.includes(fdi)),
+    };
+  }
+  if (!found) return null;
+  const checking = found.checking ? { checking: true as const } : {};
+  if (found.fit === "close") {
+    return { state: "unavailable", reason: "Its two hooks are too close together here.", teeth: [canine, molar], ...checking };
+  }
+  if (found.fit === "blocked") {
+    return {
+      state: "unavailable",
+      reason: `No clear path between its hooks ${found.by ? `while tooth ${found.by} stands where it does` : "with the teeth as they stand"}.`,
+      teeth: found.by ? [found.by] : [canine, molar], ...checking,
+    };
+  }
+  return found.tight
+    ? { state: "review", reason: "Touches something along its path, too little to confirm.", teeth: [canine, molar], ...checking }
+    : { state: "available", reason: null, teeth: [], ...checking };
+}
 
 // ---------------------------------------------------------------------------
 // Hook seats, measured from cross-sections of the frozen GLBs in their own

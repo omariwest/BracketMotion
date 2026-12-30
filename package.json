@@ -16,7 +16,8 @@
     "test:coil-springs": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-coil-springs.mjs",
     "test:interarch-elastics": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-interarch-elastics.mjs",
     "test:viewer": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-viewer.mjs",
-    "test:bite-raisers": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-bite-raisers.mjs"
+    "test:bite-raisers": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-bite-raisers.mjs",
+    "test:availability": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-availability.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

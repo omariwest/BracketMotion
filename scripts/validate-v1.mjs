@@ -140,7 +140,7 @@ for (const [source, required] of [
   [archwire, "axis: new Vector3().setFromMatrixColumn(matrix, 1).normalize(),"],
   [genericViewer, "if (setup.wireMaterials[arch].name !== finish.name) setup.wireMaterials[arch].setValues(finish);"],
   [genericViewer, "setup.wireMaterials[arch].dispose();"],
-  [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown} />"],
+  [genericViewer, "<ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown}"],
   [archwire, '"016x022": { label: ".016 × .022", height: 0.016, depth: 0.022 }'],
   [archwire, '"019x025": { label: ".019 × .025", height: 0.019, depth: 0.025 }'],
   [archwire, 'export const DEFAULT_ARCHWIRE: ArchwireSpec = { material: "niti", size: "016" };'],
@@ -148,7 +148,7 @@ for (const [source, required] of [
   // D6F moved the radio group and popover behaviour into ViewerPopover.tsx,
   // shared with the O-tie control; the wire control must still use them.
   [viewerPopover, 'role="radiogroup"'],
-  [archwireSettings, 'import { Choice, useViewerPopover } from "./ViewerPopover";'],
+  [archwireSettings, 'useViewerPopover, type Inspector } from "./ViewerPopover";'],
   [archwireSettings, "<Choice"],
   [archwireSettings, 'aria-haspopup="dialog"'],
   [archwireSettings, "Nominal inches · illustrative scale"],
@@ -454,6 +454,28 @@ for (const [failed, reason] of [
     "only the clinician opens the bite"],
 ]) {
   if (failed) throw new Error("V1-01 validation failed: " + reason + ".");
+}
+// V1-02: what cannot be drawn as the teeth stand cannot be applied, and says
+// why. The answer is found from the geometry, in the browser, and is no advice:
+// no wire is refused, no tooth or case is named, and no finding opens the bite.
+for (const [source, required] of [
+  [biteRaisers, "export const CROWN_LIMIT = 0.1;"],
+  [viewerStatus, "export const canApply = (found: Availability | null) => Boolean(found && !found.checking && found.state !== \"unavailable\");"],
+  [viewerStatus, "Opening the bite does not change this."],
+  [genericViewer, "const clear = spring && spanClear(setup.spans.get(coilSpringFitKey(arch, spring))?.finding);"],
+  [viewerPopover, "aria-disabled={option.disabled || undefined}"],
+  [viewerPopover, "aria-label={`Inspect tooth ${fdi}`}"],
+  [coilSpringSettings, "disabled={!check.ok || unchanged || !canApply(found)}"],
+  [powerChainSettings, "disabled={!proposed || unchanged || !canApply(found)}"],
+  [elasticSettings, "disabled: elastic !== chosen && !canApply(option),"],
+  [biteSettings, "attachment conflicts"],
+]) {
+  if (!source.includes(required)) throw new Error("V1-02 validation failed: missing availability contract " + required);
+}
+if (/disabled/.test(archwireSettings)) throw new Error("V1-02 validation failed: every wire size and material stays available.");
+if (/localStorage|sessionStorage|indexedDB|fetch\(|recommend|suitab|contraindicat/i.test(
+  viewerStatus.replace("nothing about suitability", "") + viewerPopover)) {
+  throw new Error("V1-02 validation failed: availability is a local finding, never stored, sent or advice.");
 }
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves

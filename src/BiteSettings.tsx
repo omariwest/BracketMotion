@@ -1,23 +1,26 @@
 import { Fragment } from "react";
 import { contactsByTooth, type Bite, type BiteReport } from "./biteRaisers";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import { Choice, InspectTeeth, useViewerPopover, type Inspector } from "./ViewerPopover";
 import type { ViewerShown } from "./viewerStatus";
 
 const LABEL: Record<Bite, string> = { original: "Bite: original", raised: "Bite: raisers" };
-const contactCount = (count: number) => (count === 1 ? "1 contact" : `${count} contacts`);
+// Brackets and tubes inside opposing teeth, each counted once. Wires and crowns
+// have their own findings in the panel.
+const conflictCount = (count: number) => (count === 1 ? "1 attachment conflict" : `${count} attachment conflicts`);
 
 // Compact bite control beside Elastics: the original bite or the bite-raiser
 // preview, and what the check of the teeth as they stand found in the one on
 // show. Contact with an appliance, crowns that already overlap and conflicts
 // inside one arch are kept apart, because opening the bite bears on each
 // differently. The clinician alone changes the bite.
-export default function BiteSettings({ value, onChange, report, selectedFdi, onSelectFdi, shown }: {
+export default function BiteSettings({ value, onChange, report, selectedFdi, onSelectFdi, shown, inspector }: {
   value: Bite;
   onChange: (next: Bite) => void;
   report: BiteReport | null; // null while the bite is being checked
   selectedFdi: string | null;
   onSelectFdi: (fdi: string) => void;
   shown: ViewerShown;
+  inspector: Inspector;
 }) {
   const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } = useViewerPopover({ keepOnCanvasClick: true });
   const blocked = report && "reason" in report.raised ? report.raised.reason : null;
@@ -25,7 +28,7 @@ export default function BiteSettings({ value, onChange, report, selectedFdi, onS
   const drawn: Bite = value === "raised" && !blocked ? "raised" : "original";
   const foundIn = (bite: Bite) =>
     report && (bite === "raised" && "findings" in report.raised ? report.raised.findings : report.original);
-  const contacts = foundIn(drawn) && contactsByTooth(foundIn(drawn)!.attachments).length;
+  const conflicts = foundIn(drawn) && contactsByTooth(foundIn(drawn)!.attachments).length;
   const status = (bite: Bite) => {
     if (bite === "original") return "The bite as reconstructed, unverified";
     const rests = report && "rests" in report.raised ? report.raised.rests : null;
@@ -70,8 +73,13 @@ export default function BiteSettings({ value, onChange, report, selectedFdi, onS
         </div>
         {found.sameArch.length > 0 && (
           <div className="clinical-viewer__bite-finding">
-            <strong>Within one arch · opening does not change this</strong>
-            <p>{listed(found.sameArch.map(({ span, against }) => `Wire ${span} runs through ${against}`))}</p>
+            <div className="clinical-viewer__bite-crossing">
+              <div>
+                <strong>Within one arch · opening does not change this</strong>
+                <p>{listed(found.sameArch.map(({ span, against }) => `Wire ${span} runs through ${against}`))}</p>
+              </div>
+              <InspectTeeth teeth={[...new Set(found.sameArch.map(({ against }) => against))]} inspector={inspector} />
+            </div>
           </div>
         )}
       </>
@@ -87,11 +95,11 @@ export default function BiteSettings({ value, onChange, report, selectedFdi, onS
         {/* The button and the panel keep one size in either bite, so changing
             it never moves the toolbar or the model. */}
         <span className="clinical-viewer__bite-label">
-          <span aria-hidden="true">{LABEL.original} · 00 contacts</span>
+          <span aria-hidden="true">{LABEL.original} · 00 attachment conflicts</span>
           <span>
             {LABEL[value]}
             {refusal ? <span className="clinical-viewer__trigger-note"> · not shown</span>
-              : contacts !== null && <span className={contacts ? "clinical-viewer__trigger-note" : ""}> · {contactCount(contacts)}</span>}
+              : conflicts !== null && <span className={conflicts ? "clinical-viewer__trigger-note" : ""}> · {conflictCount(conflicts)}</span>}
           </span>
         </span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>

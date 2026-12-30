@@ -138,6 +138,12 @@ export function powerChainLayout(chains: PowerChainAssignments, bracketed: reado
   return { arches, covered };
 }
 
+// V1-02: the name of one interval of a chain in what the scene reports, and the
+// intervals of a span. A module and a ribbon are the same whatever the span
+// they belong to, so what is found for its intervals answers for any span.
+export const chainIntervalKey = (arch: PowerChainArch, start: string, end: string) => `chain ${arch}:${start}-${end}`;
+export const chainIntervals = (teeth: readonly string[]) => teeth.slice(1).map((end, i) => ({ start: teeth[i], end }));
+
 // The individual ligatures actually shown: the stored assignments minus the
 // brackets a chain covers. The stored assignments are never changed, so a
 // bracket the chain leaves shows its own ligature (or nothing) again.

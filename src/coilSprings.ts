@@ -149,9 +149,9 @@ export function coilSpringLayout(springs: CoilSpringAssignments, bracketed: read
 }
 
 // What the viewer found for a spring it could evaluate: "fits", or too little
-// room between the facing attachments to show it. Keyed by coilSpringFitKey.
+// room between the facing attachments to show it.
 export type CoilSpringFitState = "fits" | "room";
-export type CoilSpringFitReport = Readonly<Record<string, CoilSpringFitState>>;
+// The name of a spring in what the scene reports.
 export const coilSpringFitKey = (arch: CoilSpringArch, spring: CoilSpring) => `${arch}:${spring.start}-${spring.end}`;
 
 // ---------------------------------------------------------------------------

@@ -7,7 +7,8 @@ import {
   type ArchwireSelection,
   type ArchwireSpec,
 } from "./archwire";
-import { Choice, useViewerPopover } from "./ViewerPopover";
+import type { WireContact } from "./biteRaisers";
+import { Choice, InspectTeeth, useViewerPopover, type Inspector } from "./ViewerPopover";
 import { outOfView, type ViewerShown } from "./viewerStatus";
 
 type Arch = keyof ArchwireSelection;
@@ -21,11 +22,15 @@ const SIZE_OPTIONS = ARCHWIRE_SIZE_ORDER.map((value) => ({ value, text: ARCHWIRE
 
 // Compact, non-modal wire settings beside the Wire toggle. It stays open while
 // the model is orbited or zoomed; a plain click elsewhere, Escape or the
-// trigger closes it.
-export default function ArchwireSettings({ value, onChange, shown }: {
+// trigger closes it. Every size and material stays available. Where the wire
+// runs through a crown of its own arch, that is said and can be looked at: the
+// wire is the reference the teeth are read against, so it is always drawn.
+export default function ArchwireSettings({ value, onChange, shown, crossings = [], inspector }: {
   value: ArchwireSelection;
   onChange: (next: ArchwireSelection) => void;
   shown: ViewerShown;
+  crossings?: readonly WireContact[]; // where a wire runs through its own arch
+  inspector: Inspector;
 }) {
   // Changing one arch leaves the other exactly as it was.
   const update = (arch: Arch, change: Partial<ArchwireSpec>) =>
@@ -67,6 +72,12 @@ export default function ArchwireSettings({ value, onChange, shown }: {
               <Choice className="clinical-viewer__wire-sizes" label={`${label} wire size, nominal inches`}
                 options={SIZE_OPTIONS} value={value[arch].size}
                 onChange={(size) => update(arch, { size })} />
+              {crossings.filter(({ against }) => (/^[12]/.test(against) ? "upper" : "lower") === arch).map(({ span, against, depth }) => (
+                <div className="clinical-viewer__finding is-review" key={`${span} ${against}`}>
+                  <p>The wire between {span.replace("–", " and ")} runs {depth.toFixed(2)} model units into tooth {against} of the same arch. Opening the bite does not change this.</p>
+                  <InspectTeeth teeth={[against]} inspector={inspector} />
+                </div>
+              ))}
             </section>
           ))}
           {awayText && <p className="clinical-viewer__away" role="status">{awayText}.</p>}

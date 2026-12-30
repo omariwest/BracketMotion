@@ -3,7 +3,7 @@
 // checks that say what the opening does and does not change. Illustrative only:
 // model units are uncalibrated, the prepared bites are unverified, and nothing
 // here diagnoses, prescribes a raising height or predicts how a jaw moves.
-import { BufferGeometry, Float32BufferAttribute, Matrix4, Vector3 } from "three";
+import { Box3, BufferGeometry, Float32BufferAttribute, Matrix4, Sphere, Vector3 } from "three";
 import { archwireCurve, ARCHWIRE_STEPS_PER_SPAN, type ArchwireSeat, type WireSection } from "./archwire";
 
 export type Bite = "original" | "raised";
@@ -160,11 +160,12 @@ export class CrownSolid {
 }
 
 // The deepest of `points` (xyz, in the frame `toCrown` starts from) inside the
-// crown, in the crown's own units; 0 when none is.
-export function deepestInside(points: ArrayLike<number>, toCrown: Matrix4, crown: CrownSolid, from = 0, to = points.length): number {
+// crown, in the crown's own units; 0 when none is. The search ends at the first
+// point deeper than `enough`.
+export function deepestInside(points: ArrayLike<number>, toCrown: Matrix4, crown: CrownSolid, from = 0, to = points.length, enough = Infinity): number {
   const e = toCrown.elements;
   let deepest = 0;
-  for (let i = from; i + 2 < to; i += 3) {
+  for (let i = from; i + 2 < to && deepest <= enough; i += 3) {
     const px = points[i], py = points[i + 1], pz = points[i + 2];
     const x = e[0] * px + e[4] * py + e[8] * pz + e[12];
     if (x < crown.lo[0] || x > crown.hi[0]) continue;
@@ -292,6 +293,87 @@ export function* checkBite(teeth: readonly BiteTooth[], wires: readonly BiteWire
   deepestFirst(found.wires);
   deepestFirst(found.crowns);
   deepestFirst(found.sameArch);
+  return found;
+}
+
+// V1-02: one spring, or one interval of a chain, against the crowns. A crown of
+// its own arch keeps its place whichever bite is shown, so running into it is
+// measured and settles the matter. An opposing crown is only named, in each bite.
+export type PartCrown = {
+  fdi: string;
+  arch: BiteArch;
+  centre: Vector3; // a ball round the crown, in its arch's frame
+  radius: number;
+  crownToArch: Matrix4;
+  solid: () => CrownSolid; // filed on first use
+};
+export type PartContact = { at: string; against: string; depth: number };
+export type PartFindings = {
+  own: PartContact[]; // deepest first
+  original: string[]; // opposing teeth met in the original bite
+  raised: string[]; // and in the opened one
+};
+
+// Deeper than this into a crown of its own arch, a part cannot be drawn. It is
+// less than the thickness of the ribbon or the strand, and several times what
+// the facets and the sampling can be out by. In the prepared cases nothing
+// comes near it: a part is at least 0.2 clear or more than 0.5 inside.
+export const CROWN_LIMIT = 0.1;
+
+// `parts` are named stretches of one surface, as points of its arch's frame.
+// Runs in small steps, as `checkBite`.
+export function* checkPart(
+  parts: ReadonlyArray<{ at: string; points: Float32Array }>, arch: BiteArch, crowns: readonly PartCrown[], opening: Matrix4 | null,
+): Generator<void, PartFindings> {
+  const found: PartFindings = { own: [], original: [], raised: [] };
+  const box = new Box3();
+  const p = new Vector3();
+  for (const { points } of parts) for (let i = 0; i < points.length; i += 3) box.expandByPoint(p.fromArray(points, i));
+  const ball = box.getBoundingSphere(new Sphere());
+  const toCrown = new Matrix4();
+  // The crown nearby, once the part's own arch is moved by `motion`.
+  const near = (crown: PartCrown, motion: Matrix4 | null) => {
+    p.copy(ball.center);
+    if (motion) p.applyMatrix4(motion);
+    return p.distanceTo(crown.centre) < ball.radius + crown.radius;
+  };
+  const CHUNK = 900;
+  for (const crown of crowns) {
+    if (crown.arch !== arch || !near(crown, null)) continue;
+    const solid = crown.solid();
+    toCrown.copy(crown.crownToArch).invert();
+    yield;
+    for (const { at, points } of parts) {
+      let depth = 0;
+      for (let from = 0; from < points.length; from += CHUNK) {
+        depth = Math.max(depth, deepestInside(points, toCrown, solid, from, Math.min(points.length, from + CHUNK)) * scaleOf(crown.crownToArch));
+        yield;
+      }
+      if (depth > BITE_TOUCH) found.own.push({ at, against: crown.fdi, depth });
+    }
+  }
+  deepestFirst(found.own);
+  if (found.own.length && found.own[0].depth > CROWN_LIMIT) return found;
+  for (const bite of ["original", "raised"] as const) {
+    if (bite === "raised" && !opening) break;
+    // The part's motion as seen from the opposing arch.
+    const motion = bite === "original" ? null : arch === "lower" ? opening! : opening!.clone().invert();
+    for (const crown of crowns) {
+      if (crown.arch === arch || !near(crown, motion)) continue;
+      const solid = crown.solid();
+      toCrown.copy(crown.crownToArch).invert();
+      if (motion) toCrown.multiply(motion);
+      const enough = BITE_TOUCH / scaleOf(crown.crownToArch);
+      yield;
+      for (const { points } of parts) {
+        const met = deepestInside(points, toCrown, solid, 0, points.length, enough) > enough;
+        yield;
+        if (!met) continue;
+        found[bite].push(crown.fdi);
+        break;
+      }
+    }
+  }
   return found;
 }
 

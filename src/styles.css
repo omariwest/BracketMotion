@@ -3083,9 +3083,10 @@ a {
   outline-offset: 2px;
 }
 
+/* Above the tooth controls: Inspect selects a tooth while a panel is open. */
 .clinical-viewer__toolbar {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   top: 10px;
   right: 10px;
   left: 10px;
@@ -3175,6 +3176,75 @@ a {
   font-size: 0.6rem;
   line-height: 1.35;
 }
+/* V1-02. A choice that cannot be drawn as the teeth stand is greyed out: its
+   reason stands below it. An applied one that asks for a look carries a mark
+   that takes no room. */
+.clinical-viewer__toolbar [role="radio"].is-unavailable,
+.clinical-viewer__toolbar [role="radio"].is-unavailable.is-in-range {
+  color: #68707d;
+  border-color: #dfe2e8;
+  border-style: dashed;
+  background: #eef0f3;
+  font-weight: 500;
+}
+.clinical-viewer__toolbar [role="radio"].is-unavailable.is-active {
+  color: #3f4651;
+  border-color: #6d52cc;
+  border-style: solid;
+  background: #e3e5ea;
+}
+.clinical-viewer__toolbar [role="radio"][aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.clinical-viewer__ties-count.is-review {
+  position: relative;
+}
+.clinical-viewer__ties-count.is-review::after {
+  position: absolute;
+  top: -3px;
+  right: -5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #b7791f;
+  content: "";
+}
+.clinical-viewer__finding.is-unavailable,
+.clinical-viewer__finding.is-review,
+.clinical-viewer__finding.is-available {
+  display: grid;
+  gap: 6px;
+}
+.clinical-viewer__finding:not([class*=" is-"]) {
+  display: contents;
+}
+.clinical-viewer__finding p {
+  margin: 0;
+  color: #4f5866;
+  font-size: 0.6rem;
+  line-height: 1.4;
+}
+.clinical-viewer__finding.is-unavailable p {
+  color: #8a3b3b;
+}
+.clinical-viewer__finding.is-review p {
+  color: #6b5426;
+}
+.clinical-viewer__inspect {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.clinical-viewer__inspect span {
+  color: #6b7380;
+  font-size: 0.58rem;
+  font-weight: 700;
+}
+.clinical-viewer__toolbar .clinical-viewer__inspect button {
+  padding-inline: 7px;
+  font-variant-numeric: tabular-nums;
+}
 /* Archwire, ligature, power chain, spring and elastic settings: a summary beside Wire, opening
    a compact popover under the toolbar's right edge (never wider than the
    viewer). */
@@ -3248,7 +3318,7 @@ a {
   right: 0;
   display: grid;
   width: min(296px, 100%);
-  max-height: min(460px, calc(100dvh - 124px));
+  max-height: min(460px, calc(100dvh - 144px));
   overflow-y: auto;
   gap: 10px;
   padding: 10px;
@@ -3582,6 +3652,16 @@ a {
 .clinical-viewer__bite-finding p span {
   white-space: nowrap;
 }
+/* Beside its finding, so the panel needs no scrolling on a phone. */
+.clinical-viewer__bite-crossing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.clinical-viewer__bite-crossing .clinical-viewer__inspect {
+  flex-wrap: nowrap;
+}
 .clinical-viewer__bite-finding strong {
   color: #2f3742;
   font-size: 0.6rem;
@@ -3721,7 +3801,6 @@ a {
 }
 @media (max-width: 640px) {
   .clinical-viewer--preview .clinical-viewer__toolbar {
-    z-index: 5;
     right: 8px;
     left: 8px;
     gap: 4px;

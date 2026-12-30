@@ -83,12 +83,17 @@ import {
 import LigatureSettings from "./LigatureSettings";
 import {
   NO_POWER_CHAINS,
+  POWER_CHAIN_ARCHES,
+  POWER_CHAIN_SEQUENCE,
   buildPowerChainGeometry,
   buildPowerChainModule,
+  chainIntervalKey,
+  chainIntervals,
   powerChainCrossingPlanes,
   powerChainLayout,
   powerChainModuleKey,
   visibleLigatures,
+  type PowerChainArch,
   type PowerChainAssignments,
   type PowerChainBridgeCache,
   type PowerChainLayout,
@@ -96,13 +101,16 @@ import {
 } from "./powerChains";
 import PowerChainSettings from "./PowerChainSettings";
 import {
+  COIL_SPRING_ARCHES,
   COIL_SPRING_FINISH,
+  COIL_SPRING_INTERVALS,
   NO_COIL_SPRINGS,
   attachmentSurfacePoints,
   buildCoilSpringGeometry,
   coilSpringDimensions,
   coilSpringFitKey,
   coilSpringLayout,
+  coilSpringPairLabel,
   planCoilSpring,
   wireEnvelopeRadius,
   type CoilSpring,
@@ -110,7 +118,6 @@ import {
   type CoilSpringAssignments,
   type CoilSpringDimensions,
   type CoilSpringEnd,
-  type CoilSpringFitReport,
   type CoilSpringFitState,
 } from "./coilSprings";
 import CoilSpringSettings from "./CoilSpringSettings";
@@ -122,10 +129,12 @@ import {
   NO_INTERARCH_ELASTICS,
   buildInterarchElasticGeometry,
   elasticFitKey,
+  elasticSuspects,
   isElasticHookPoint,
   planInterarchElastic,
   surfacePoints,
   type ElasticClass,
+  type ElasticFinding,
   type ElasticFitReport,
   type ElasticFitState,
   type ElasticHook,
@@ -144,18 +153,21 @@ import {
   biteWire,
   buildRaiserGeometry,
   checkBite,
+  checkPart,
   planRaiserPad,
   type Bite,
   type BiteFindings,
   type BiteReport,
   type BiteTooth,
   type BiteWire,
+  type PartCrown,
   type RaiserRests,
   type RaiserTooth,
 } from "./biteRaisers";
 import BiteSettings from "./BiteSettings";
 import { freeAreas, placeView, type Area } from "./viewerFraming";
-import type { ViewerShown } from "./viewerStatus";
+import { spanClear, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
+import type { Inspector } from "./ViewerPopover";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 // Loading longer than this offers another try.
@@ -820,8 +832,17 @@ const emptyCoilBuild = (): CoilBuild => ({ pair: "", pathKey: "", poses: [new Ma
 // What a D6J elastic (or a configuration being checked for the open control)
 // was last planned from: what is shown on its side and the poses there, which
 // also fix both wires' paths along it. `fit` is null until planned.
-type ElasticBuild = { elastic: ElasticClass | null; key: string; poses: Matrix4[]; fit: ElasticFitState | null };
-const emptyElasticBuild = (): ElasticBuild => ({ elastic: null, key: "", poses: [], fit: null });
+// `suspects` are the teeth still to be tried as the cause of a blocked path, and
+// `by` the one found.
+type ElasticBuild = {
+  elastic: ElasticClass | null; key: string; poses: Matrix4[]; fit: ElasticFitState | null;
+  tight: boolean; suspects: string[]; by: string | null;
+};
+const emptyElasticBuild = (): ElasticBuild =>
+  ({ elastic: null, key: "", poses: [], fit: null, tight: false, suspects: [], by: null });
+// V1-02: a spring or one interval of a chain whose way is to be looked at,
+// whether or not it is drawn.
+type SpanSubject = { key: string; kind: "spring" | "chain"; arch: GingivaArch; start: string; end: string };
 type PlacedAppliance = {
   id: string;
   arch: "upper" | "lower";
@@ -849,6 +870,7 @@ type PlacedAppliance = {
 type BiteState = {
   hinge: Matrix4 | null; // the illustrative opening, from the original crowns
   poses: Map<string, Matrix4>;
+  revision: number; // a new number whenever a pose or a wire size changes
   wires: string;
   changedAt: number;
   pads: { rests: RaiserRests } | { reason: string } | null; // null: not planned for these poses
@@ -878,7 +900,13 @@ type ApplianceSetup = {
   coilMaterial: MeshStandardMaterial;
   coilDims: Record<GingivaArch, CoilSpringDimensions>;
   coilBuilds: Record<GingivaArch, CoilBuild>;
-  coilProbe: CoilBuild;
+  // V1-02: what was last found for each spring and chain interval looked at,
+  // with what it was found for; the search under way; and modules made only
+  // to look at a chain that is not drawn.
+  spans: Map<string, { stamp: string; finding: SpanFinding }>;
+  spanJob: { key: string; stamp: string; steps: Generator<void, SpanFinding> } | null;
+  spansDue: boolean;
+  trialModules: Map<string, PowerChainModule>;
   // D6J: one interarch elastic mesh per patient side (world space), one shared
   // rubber material, the last plan of each, and of each configuration checked
   // for the open control.
@@ -886,6 +914,10 @@ type ApplianceSetup = {
   elasticMaterial: MeshStandardMaterial;
   elasticBuilds: Record<ElasticSide, ElasticBuild>;
   elasticProbes: Map<string, ElasticBuild>;
+  // What the upper arch carries and what lies between the arches: hidden, but
+  // kept up to date, while the other arch alone is in view.
+  upper: Group;
+  between: Group;
   // V1-01: everything the lower arch carries, turned with it; the composite
   // pads bonded to it; and the state of the bite check.
   lower: Group;
@@ -1059,7 +1091,7 @@ const BITE_CHECK_BUDGET_MS = 5;
 const AT_REST = new Matrix4();
 
 function ApplianceIllustration({
-  model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, springProbe, onSpringFit,
+  model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, spans, onSpans,
   elastics, elasticProbe, onElasticFit,
   bite, onBite, lowerTissue,
   researchModel, frameManifest, onDiagnostic, attempt, onAssets,
@@ -1070,10 +1102,10 @@ function ApplianceIllustration({
   archwire: boolean;
   wireSpecs: ArchwireSelection;
   ligatures: LigatureAssignments; // shown individual ligatures: none on chain-covered brackets
-  chains: PowerChainLayout["arches"];
+  chains: PowerChainLayout["arches"]; // to draw: nothing of their own arch is in their way
   springs: Partial<Record<CoilSpringArch, CoilSpring>>; // applied springs whose brackets are present
-  springProbe: { arch: CoilSpringArch; spring: CoilSpring } | null; // proposal to check for room
-  onSpringFit?: (report: CoilSpringFitReport) => void;
+  spans: readonly SpanSubject[]; // what to look at, in this order: applied, then the open control's choices
+  onSpans?: (report: SpanReport) => void;
   elastics: InterarchElasticAssignments;
   elasticProbe: boolean; // the elastic control is open: check the other configurations too
   onElasticFit?: (report: ElasticFitReport) => void;
@@ -1119,13 +1151,15 @@ function ApplianceIllustration({
       });
     });
     const group = new Group();
+    const upper = new Group();
+    const between = new Group();
     // The lower arch's appliances are placed and shaped in that arch's own
     // frame and turned with it as one body, so opening the bite rebuilds and
     // changes none of them.
     const lower = new Group();
     lower.name = "BM_Lower_Appliances";
     lower.matrixAutoUpdate = false;
-    const carrier = { upper: group, lower };
+    const carrier = { upper, lower };
     const jaw = model.getObjectByName(LOWER_JAW);
     if (jaw) {
       jaw.matrix.identity();
@@ -1140,7 +1174,8 @@ function ApplianceIllustration({
       roughness: 0.24,
     });
     const wires = { upper: makeWire(), lower: makeWire() };
-    group.add(wires.upper, lower);
+    group.add(upper, lower, between);
+    upper.add(wires.upper);
     lower.add(wires.lower);
     const appliances: PlacedAppliance[] = [];
     let diagnosticError: string | null = null;
@@ -1417,17 +1452,17 @@ function ApplianceIllustration({
     };
     // Never picked; shown with the brackets once a chain is assigned.
     const chains = { upper: makeChain("upper", applianceMaterial), lower: makeChain("lower", applianceMaterial) };
-    group.add(chains.upper);
+    upper.add(chains.upper);
     lower.add(chains.lower);
     // D6I: never picked; shown with both its brackets and the wire.
     const coilMaterial = new MeshStandardMaterial(COIL_SPRING_FINISH);
     const coils = { upper: makeCoil("upper", coilMaterial), lower: makeCoil("lower", coilMaterial) };
-    group.add(coils.upper);
+    upper.add(coils.upper);
     lower.add(coils.lower);
     // D6J: never picked; shown with both its hooks.
     const elasticMaterial = new MeshStandardMaterial(INTERARCH_ELASTIC_FINISH);
     const elasticMeshes = { right: makeElastic("right", elasticMaterial), left: makeElastic("left", elasticMaterial) };
-    group.add(elasticMeshes.right, elasticMeshes.left);
+    between.add(elasticMeshes.right, elasticMeshes.left);
     // V1-01: never picked; shown only with the opening they illustrate.
     const raiserMaterial = new MeshStandardMaterial(RAISER_FINISH);
     const raisers = { 36: makeRaiser("36", raiserMaterial), 46: makeRaiser("46", raiserMaterial) };
@@ -1442,12 +1477,12 @@ function ApplianceIllustration({
       coils, coilMaterial,
       coilDims: { upper: coilSpringDimensions(wireReference.upper), lower: coilSpringDimensions(wireReference.lower) },
       coilBuilds: { upper: emptyCoilBuild(), lower: emptyCoilBuild() },
-      coilProbe: emptyCoilBuild(),
+      spans: new Map(), spanJob: null, spansDue: false, trialModules: new Map(),
       elastics: elasticMeshes, elasticMaterial,
       elasticBuilds: { right: emptyElasticBuild(), left: emptyElasticBuild() },
       elasticProbes: new Map(),
-      lower, raisers, raiserMaterial,
-      bite: { hinge: null, poses: new Map(), wires: "", changedAt: 0, pads: null, job: null, done: false },
+      upper, between, lower, raisers, raiserMaterial,
+      bite: { hinge: null, poses: new Map(), revision: 0, wires: "", changedAt: 0, pads: null, job: null, done: false },
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1490,11 +1525,11 @@ function ApplianceIllustration({
   };
   const toLocal = useMemo(() => new Matrix4(), []);
   const column = useMemo(() => new Vector3(), []);
-  // D6I: spring fit is reported to the controls only when it changes.
-  const springFit = useRef(onSpringFit);
-  useEffect(() => { springFit.current = onSpringFit; }, [onSpringFit]);
-  const springReport = useRef("");
-  useEffect(() => { springReport.current = ""; }, [setup]);
+  // What is found is reported to the controls only when it changes.
+  const spansFound = useRef(onSpans);
+  useEffect(() => { spansFound.current = onSpans; }, [onSpans]);
+  const spanReport = useRef("");
+  useEffect(() => { spanReport.current = ""; }, [setup]);
   // D6J: likewise for the elastics.
   const elasticFit = useRef(onElasticFit);
   useEffect(() => { elasticFit.current = onElasticFit; }, [onElasticFit]);
@@ -1568,12 +1603,10 @@ function ApplianceIllustration({
     };
   };
 
-  // Keeps the check up to date and returns the opening to show, or null. The
-  // pads and the opening are read here once, so they always change together.
-  const followBite = (): Matrix4 | null => {
+  // Where every tooth present stands, in view or not, and when that last
+  // changed: everything checked at rest is checked for these poses.
+  const followPoses = () => {
     const state = setup!.bite;
-    if (!bite || !model.getObjectByName(LOWER_JAW)) return null;
-    const now = performance.now();
     let moved = false;
     for (const item of setup!.appliances) {
       const pose = state.poses.get(item.id);
@@ -1590,13 +1623,22 @@ function ApplianceIllustration({
     const wires = wireSpecs.upper.size + wireSpecs.lower.size;
     if (moved || state.wires !== wires) {
       if (state.done) biteReport.current?.(null);
-      Object.assign(state, { wires, changedAt: now, job: null, done: false });
+      Object.assign(state, { wires, changedAt: performance.now(), revision: state.revision + 1, job: null, done: false });
+      setup!.trialModules.clear();
     }
+  };
+
+  // Keeps the check up to date and returns the opening to show, or null. The
+  // pads and the opening are read here once, so they always change together.
+  const followBite = (): Matrix4 | null => {
+    const state = setup!.bite;
+    if (!bite || !model.getObjectByName(LOWER_JAW)) return null;
+    const now = performance.now();
     state.hinge ??= openingFor(setup!.appliances);
     // Choosing the preview never waits for the check; the check itself waits
     // until an edit has come to rest and then takes a little of each frame.
     if (bite === "raised" && !state.pads) planRaisers(state);
-    if (!state.done && (state.job || now - state.changedAt > BITE_CHECK_WAIT_MS)) {
+    if (!state.done && !setup!.spansDue && (state.job || now - state.changedAt > BITE_CHECK_WAIT_MS)) {
       state.job ??= biteJob(state);
       while (performance.now() - now < BITE_CHECK_BUDGET_MS) {
         const step = state.job.next();
@@ -1612,7 +1654,10 @@ function ApplianceIllustration({
   useFrame(() => {
     if (!setup) return;
     model.updateWorldMatrix(true, true);
+    followPoses();
     const opening = followBite();
+    // Long enough since the last change for what is not on show to be checked.
+    const rested = performance.now() - setup.bite.changedAt > BITE_CHECK_WAIT_MS;
     // The whole lower arch as one body: crowns, gums, and all it carries.
     const jaw = model.getObjectByName(LOWER_JAW);
     const motion = opening ?? AT_REST;
@@ -1627,22 +1672,44 @@ function ApplianceIllustration({
       const molar = setup.appliances.find((item) => item.id === fdi);
       setup.raisers[fdi].visible = Boolean(opening && molar?.tooth.visible);
     }
+    // An arch out of view is hidden as a whole. Its appliances still follow the
+    // teeth, so that a choice there can be checked and nothing about it changes.
+    for (const arch of ["upper", "lower"] as const) {
+      setup[arch].visible = setup.appliances.some((item) => item.arch === arch && item.tooth.visible);
+    }
+    setup.between.visible = setup.upper.visible && setup.lower.visible;
     const slotRows = { upper: [] as PlacedAppliance[], lower: [] as PlacedAppliance[] };
-    // Each arch's shown appliances and wire path, kept for the D6I springs below.
+    // Each arch's present appliances and wire path, kept for the D6I springs below.
     const wirePaths: Partial<Record<GingivaArch, { ordered: PlacedAppliance[]; seats: ArchwireSeat[]; section: WireSection; key: string; radius: number; solid?: ElasticObstacle }>> = {};
     for (const attachment of setup.appliances) {
-      const visible = attachment.tooth.visible && !fit?.absent.includes(attachment.id);
-      attachment.model.visible = brackets && visible;
+      const present = !fit?.absent.includes(attachment.id);
+      attachment.model.visible = brackets && present && attachment.tooth.visible;
       // A tie is shown below, with its bracket, once its shape follows the wire.
       if (attachment.tie) {
         if (ligatures[attachment.id]) attachment.tie.mesh.visible = false;
         else releaseTie(attachment.tie);
       }
-      if (!visible) continue;
+      if (!present) continue;
       attachment.model.matrix.multiplyMatrices(archMatrix(attachment, toArch), attachment.toothRelative);
       attachment.model.matrixWorldNeedsUpdate = true;
       slotRows[attachment.arch].push(attachment);
     }
+    // A bracket's place in a chain: where the wire crosses it there and the
+    // module that asks for.
+    const chainSeat = (item: PlacedAppliance, ordered: PlacedAppliance[], section: WireSection, curve: ReturnType<typeof archwireCurve> | null | undefined) => {
+      const tie = item.tie!;
+      const index = ordered.indexOf(item);
+      toLocal.copy(item.model.matrix).invert();
+      const local = oTieWireSection(section, column.setFromMatrixColumn(item.model.matrix, 0).length());
+      const at = curve
+        ? findOTieWireCrossings(curve, index, ordered.length, toLocal, powerChainCrossingPlanes(tie.family))
+        : { plus: null, minus: null };
+      const crossings = {
+        plus: at.plus && { ...at.plus, ...local },
+        minus: at.minus && { ...at.minus, ...local },
+      };
+      return { crossings, moduleKey: powerChainModuleKey(tie.family, tie.mirrored, crossings), wireT: index / Math.max(1, ordered.length - 1) };
+    };
     for (const arch of ["upper", "lower"] as const) {
       const wire = setup.wires[arch];
       const spec = wireSpecs[arch];
@@ -1730,23 +1797,12 @@ function ApplianceIllustration({
       const wireHalfDepth = section.kind === "round" ? section.radius : section.halfDepth;
       const chainLinks = links.map((item, i) => {
         const tie = item.tie!;
-        const index = ordered.indexOf(item);
-        toLocal.copy(item.model.matrix).invert();
-        const local = oTieWireSection(section, column.setFromMatrixColumn(item.model.matrix, 0).length());
-        const at = curve
-          ? findOTieWireCrossings(curve, index, ordered.length, toLocal, powerChainCrossingPlanes(tie.family))
-          : { plus: null, minus: null };
-        const crossings = {
-          plus: at.plus && { ...at.plus, ...local },
-          minus: at.minus && { ...at.minus, ...local },
-        };
-        const moduleKey = powerChainModuleKey(tie.family, tie.mirrored, crossings);
+        const { crossings, moduleKey, wireT } = chainSeat(item, ordered, section, curve);
         if (tie.module?.key !== moduleKey) tie.module = buildPowerChainModule(tie.family, tie.mirrored, crossings);
         const previous = links[i - 1];
         return {
-          module: tie.module, crossings, matrix: item.model.matrix,
-          wireT: index / Math.max(1, ordered.length - 1),
-          linked: Boolean(previous) && ordered.indexOf(previous) === index - 1 &&
+          module: tie.module, crossings, matrix: item.model.matrix, wireT,
+          linked: Boolean(previous) && ordered.indexOf(previous) === ordered.indexOf(item) - 1 &&
             chain.teeth.indexOf(item.id) - chain.teeth.indexOf(previous.id) === 1,
         };
       });
@@ -1757,11 +1813,12 @@ function ApplianceIllustration({
     }
 
     // D6I open-coil springs, after the ligatures and chain modules they seat
-    // against. An applied spring (or the proposal being checked) is evaluated
-    // again only when its pair, the wire path, either end bracket's pose or
-    // what is shown at either end changes. It is drawn with its brackets and
-    // the wire. Too little room keeps the assignment but draws nothing until
-    // the room returns; a hidden end bracket leaves it unevaluated.
+    // against. An applied spring is evaluated again only when its pair, the
+    // wire path, either end bracket's pose or what is shown at either end
+    // changes. It is drawn with its brackets and the wire. Too little room, or
+    // (V1-02, below) a crown of its own arch in the way, keeps the assignment
+    // but draws nothing, and leaves nothing for an elastic to avoid, until it
+    // can be drawn again.
     const shownAt = (arch: GingivaArch, item: PlacedAppliance) => {
       const tie = item.tie;
       if (!tie) return { key: "-", points: null };
@@ -1769,27 +1826,34 @@ function ApplianceIllustration({
       if (ligatures[item.id] && tie.key) return { key: "t" + tie.key, points: tie.mesh.geometry.getAttribute("position").array };
       return { key: "-", points: null };
     };
-    const evaluate = (arch: GingivaArch, spring: CoilSpring, build: CoilBuild, mesh: Mesh | null) => {
+    // A spring's two brackets, what is shown at them, and its plan between them.
+    const springAt = (arch: GingivaArch, spring: CoilSpring) => {
       const path = wirePaths[arch];
       const ordered = path?.ordered ?? [];
       const ia = ordered.findIndex((item) => item.id === spring.start);
-      const ib = ordered.findIndex((item) => item.id === spring.end);
-      if (!path || ia < 0 || ib !== ia + 1) return null;
-      const ends = [ordered[ia], ordered[ib]] as const;
+      if (!path || ia < 0 || ordered[ia + 1]?.id !== spring.end) return null;
+      const ends = [ordered[ia], ordered[ia + 1]] as const;
       const shown = ends.map((item) => shownAt(arch, item));
+      const end = (i: 0 | 1): CoilSpringEnd => {
+        const { points } = shown[i];
+        return { matrix: ends[i].model.matrix, obstacles: points ? [ends[i].outline(), points] : [ends[i].outline()] };
+      };
+      const last = Math.max(1, ordered.length - 1);
+      return {
+        path, ends, endsKey: shown.map((item) => item.key).join("|"),
+        plan: () => planCoilSpring(archwireCurve(path.seats), ia / last, (ia + 1) / last, end(0), end(1), setup.coilDims[arch], path.radius),
+      };
+    };
+    const evaluate = (arch: GingivaArch, spring: CoilSpring, build: CoilBuild, mesh: Mesh) => {
+      const place = springAt(arch, spring);
+      if (!place) return null;
+      const { path, ends, endsKey } = place;
       const pair = `${spring.start}-${spring.end}`;
-      const endsKey = shown.map((end) => end.key).join("|");
       if (build.fit && build.pair === pair && build.pathKey === path.key && build.ends === endsKey &&
           build.poses[0].equals(ends[0].model.matrix) && build.poses[1].equals(ends[1].model.matrix)) return build.fit;
-      const end = (item: PlacedAppliance, points: ArrayLike<number> | null): CoilSpringEnd =>
-        ({ matrix: item.model.matrix, obstacles: points ? [item.outline(), points] : [item.outline()] });
-      const last = Math.max(1, ordered.length - 1);
-      const result = planCoilSpring(archwireCurve(path.seats), ia / last, ib / last,
-        end(ends[0], shown[0].points), end(ends[1], shown[1].points), setup.coilDims[arch], path.radius);
-      if (mesh) {
-        mesh.geometry.dispose();
-        mesh.geometry = result.ok ? buildCoilSpringGeometry(result.plan) : new BufferGeometry();
-      }
+      const result = place.plan();
+      mesh.geometry.dispose();
+      mesh.geometry = result.ok ? buildCoilSpringGeometry(result.plan) : new BufferGeometry();
       build.pair = pair;
       build.pathKey = path.key;
       build.ends = endsKey;
@@ -1798,35 +1862,98 @@ function ApplianceIllustration({
       build.fit = result.ok ? "fits" : "room";
       return build.fit;
     };
-    const report: Record<string, CoilSpringFitState> = {};
+    const roomNow: Record<string, boolean> = {}; // of the springs drawn, at once
     for (const arch of ["upper", "lower"] as const) {
       const spring = springs[arch];
-      const fitState = spring ? evaluate(arch, spring, setup.coilBuilds[arch], setup.coils[arch]) : null;
+      const clear = spring && spanClear(setup.spans.get(coilSpringFitKey(arch, spring))?.finding);
+      const fitState = clear ? evaluate(arch, spring, setup.coilBuilds[arch], setup.coils[arch]) : null;
       if (!spring || !fitState) {
         releaseCoil(setup, arch);
         continue;
       }
-      report[coilSpringFitKey(arch, spring)] = fitState;
+      roomNow[coilSpringFitKey(arch, spring)] = fitState === "fits";
       setup.coils[arch].visible = brackets && archwire && fitState === "fits";
     }
-    if (springProbe && !(springs[springProbe.arch]?.start === springProbe.spring.start &&
-        springs[springProbe.arch]?.end === springProbe.spring.end)) {
-      const fitState = evaluate(springProbe.arch, springProbe.spring, setup.coilProbe, null);
-      if (fitState) report[coilSpringFitKey(springProbe.arch, springProbe.spring)] = fitState;
+
+    // V1-02: whether each spring and chain interval asked for runs into a
+    // crown. Looked at once the teeth are at rest, a little of each frame, and
+    // again only when what it depends on changes: a pose or wire size, or what
+    // a spring seats against. Until then the last answer is marked as such.
+    const spanSteps = function* ({ kind, arch, start, end }: SpanSubject): Generator<void, SpanFinding> {
+      const between = coilSpringPairLabel({ start, end });
+      const parts: Array<{ at: string; points: Float32Array }> = [];
+      if (kind === "spring") {
+        const result = springAt(arch, { start, end })!.plan();
+        if (!result.ok) return { own: [], original: [], raised: [], room: false };
+        yield;
+        parts.push({ at: between, points: buildCoilSpringGeometry(result.plan).getAttribute("position").array as Float32Array });
+      } else {
+        const { ordered, seats, section } = wirePaths[arch]!;
+        const curve = archwireCurve(seats);
+        const links = [];
+        for (const fdi of [start, end]) {
+          const item = ordered.find(({ id }) => id === fdi)!;
+          const tie = item.tie!;
+          const { crossings, moduleKey, wireT } = chainSeat(item, ordered, section, curve);
+          const module = [tie.module, setup.trialModules.get(moduleKey)].find((made) => made?.key === moduleKey)
+            ?? buildPowerChainModule(tie.family, tie.mirrored, crossings);
+          setup.trialModules.set(moduleKey, module);
+          links.push({ module, crossings, matrix: item.model.matrix, wireT, linked: fdi === end });
+          yield;
+        }
+        const points = buildPowerChainGeometry(links, curve, section.kind === "round" ? section.radius : section.halfDepth)
+          .getAttribute("position").array as Float32Array;
+        const rim = links[0].module.positions.length; // one module's points, then the other's, then the ribbon's
+        parts.push({ at: start, points: points.subarray(0, rim) }, { at: end, points: points.subarray(rim, rim * 2) },
+          { at: between, points: points.subarray(rim * 2) });
+      }
+      yield;
+      const crowns: PartCrown[] = setup.appliances.flatMap((item) => {
+        const pose = setup.bite.poses.get(item.id);
+        if (!pose) return [];
+        const { geometry } = item.tooth;
+        if (!geometry.boundingSphere) geometry.computeBoundingSphere();
+        const ball = geometry.boundingSphere!.clone().applyMatrix4(pose);
+        return [{ fdi: item.id, arch: item.arch, centre: ball.center, radius: ball.radius, crownToArch: pose, solid: item.biteCrown }];
+      });
+      return { ...(yield* checkPart(parts, arch, crowns, setup.bite.hinge)), room: true };
+    };
+    const asked = spans.flatMap((subject) => {
+      const place = springAt(subject.arch, subject);
+      return place ? [{ subject, stamp: `${setup.bite.revision}|${subject.kind === "spring" ? place.endsKey : ""}` }] : [];
+    });
+    const due = asked.filter(({ subject, stamp }) => setup.spans.get(subject.key)?.stamp !== stamp);
+    if (!due.some(({ subject, stamp }) => setup.spanJob?.key === subject.key && setup.spanJob.stamp === stamp)) setup.spanJob = null;
+    const began = performance.now();
+    while (rested && due.length && performance.now() - began < BITE_CHECK_BUDGET_MS) {
+      setup.spanJob ??= { key: due[0].subject.key, stamp: due[0].stamp, steps: spanSteps(due[0].subject) };
+      const { key, stamp, steps } = setup.spanJob;
+      const step = steps.next();
+      if (!step.done) continue;
+      setup.spans.set(key, { stamp, finding: step.value });
+      setup.spanJob = null;
+      due.splice(due.findIndex(({ subject }) => subject.key === key), 1);
     }
-    const reported = JSON.stringify(report);
-    if (reported !== springReport.current) {
-      springReport.current = reported;
-      springFit.current?.(report);
+    setup.spansDue = due.length > 0;
+    const spansNow: Record<string, SpanFinding> = {};
+    for (const { subject: { key }, stamp } of asked) {
+      const known = setup.spans.get(key);
+      if (!known) continue;
+      spansNow[key] = { ...known.finding, room: roomNow[key] ?? known.finding.room, ...(known.stamp === stamp ? {} : { checking: true }) };
+    }
+    const reported = JSON.stringify(spansNow);
+    if (reported !== spanReport.current) {
+      spanReport.current = reported;
+      spansFound.current?.(spansNow);
     }
 
     // D6J interarch elastics, last: they lie over everything above. One is
     // planned again only when its configuration, or a pose, wire size or
     // attachment shown on its side changes, never for the camera or a hidden
-    // layer. It is drawn with its brackets. A hidden end (one arch isolated)
-    // hides it and keeps its shape; where it cannot be drawn credibly the
-    // assignment stays and nothing is drawn until it can be again.
-    const elasticStates: Record<string, ElasticFitState> = {};
+    // layer. It is drawn with its brackets, where both arches are in view;
+    // where it cannot be drawn credibly the assignment stays and nothing is
+    // drawn until it can be again.
+    const elasticStates: Record<string, ElasticFinding> = {};
     let planned = false;
     for (const side of ELASTIC_SIDES) {
       const assigned = elastics[side];
@@ -1844,16 +1971,18 @@ function ApplianceIllustration({
         ...(["upper", "lower"] as const).flatMap((arch) =>
           [setup.chainBuilds[arch].range, setup.coilBuilds[arch].pair, setup.coilBuilds[arch].fit]),
       ].join("|");
-      const plan = (elastic: ElasticClass, build: ElasticBuild) => {
+      // The path as things stand or, to find what blocks it, `without` one tooth.
+      const plan = (elastic: ElasticClass, build: ElasticBuild, now: boolean, without?: string) => {
         const ends = INTERARCH_ELASTIC_ENDS[side][elastic];
         const canine = nearby.find((item) => item.id === ends.canine);
         const molar = nearby.find((item) => item.id === ends.molar);
         if (!canine || !molar) return null;
-        if (build.fit && build.elastic === elastic && build.key === layout &&
+        if (!without && build.fit && build.elastic === elastic && build.key === layout &&
             nearby.every((item, i) => build.poses[i].equals(world(item)))) return build.fit;
+        if (!now) return null;
         const obstacles: ElasticObstacle[] = nearby.flatMap((item) => {
           // The central incisors only steer the wire here.
-          if (item.id[1] === "1") return [];
+          if (item.id[1] === "1" || item.id === without) return [];
           const list = [
             { points: item.elasticSurface(item === canine || item === molar), matrix: world(item) },
             { points: item.crownSurface(), matrix: item.tooth.matrixWorld },
@@ -1887,10 +2016,17 @@ function ApplianceIllustration({
           ({ family, mirrored: item.mirrored, matrix: world(item) });
         const result = planInterarchElastic(hook(canine, "canine"), hook(molar, "molar"), obstacles);
         planned = true;
+        if (without) {
+          if (result.ok) Object.assign(build, { by: without, suspects: [] });
+          return build.fit;
+        }
         build.elastic = elastic;
         build.key = layout;
         build.poses = nearby.map((item) => world(item).clone());
         build.fit = result.ok ? "fits" : result.reason;
+        build.tight = result.ok && result.plan.clearance < 0;
+        build.by = null;
+        build.suspects = build.fit === "blocked" ? elasticSuspects(ends).filter((fdi) => nearby.some(({ id }) => id === fdi)) : [];
         if (build === setup.elasticBuilds[side]) {
           const mesh = setup.elastics[side];
           mesh.geometry.dispose();
@@ -1900,23 +2036,19 @@ function ApplianceIllustration({
       };
       for (const elastic of ELASTIC_CLASSES) {
         const name = elasticFitKey(side, elastic);
-        if (elastic === assigned) {
-          const build = setup.elasticBuilds[side];
-          const state = plan(elastic, build);
-          if (!state) {
-            // One arch is isolated: what was last found still stands.
-            if (build.fit && build.elastic === elastic) elasticStates[name] = build.fit;
-            continue;
-          }
-          elasticStates[name] = state;
-          setup.elastics[side].visible = brackets && state === "fits";
-        } else if (elasticProbe) {
-          // At most one plan per frame for the choices not in use.
-          let probe = setup.elasticProbes.get(name);
-          if (!probe) setup.elasticProbes.set(name, probe = emptyElasticBuild());
-          const state = planned ? probe.fit : plan(elastic, probe);
-          if (state) elasticStates[name] = state;
-        }
+        const probe = elastic !== assigned;
+        if (probe && !elasticProbe) continue;
+        if (probe && !setup.elasticProbes.has(name)) setup.elasticProbes.set(name, emptyElasticBuild());
+        const build = probe ? setup.elasticProbes.get(name)! : setup.elasticBuilds[side];
+        // The one on show follows a drag. The choices not in use, and one out of
+        // view, wait for the teeth to rest: at most one plan per frame.
+        const state = plan(elastic, build, probe ? rested && !planned : setup.between.visible || rested);
+        if (!probe) setup.elastics[side].visible = brackets && state === "fits";
+        if (state === "blocked" && build.suspects.length && rested && !planned) plan(elastic, build, true, build.suspects.shift());
+        if (!build.fit || build.elastic !== elastic) continue;
+        elasticStates[name] = {
+          fit: build.fit, ...(build.by ? { by: build.by } : {}), ...(build.tight ? { tight: true } : {}), ...(state ? {} : { checking: true }),
+        };
       }
     }
     const elasticsReported = JSON.stringify(elasticStates);
@@ -2565,19 +2697,40 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       () => LIGATURE_FDIS.filter((fdi) => modelFdis.has(fdi) && !photoFit?.absent.includes(fdi)),
       [modelFdis, photoFit],
     );
+    // V1-02: what the scene found for each spring and chain interval it was
+    // asked about: the applied ones first, then every one the open control
+    // offers on its arch.
+    const [chainProbe, setChainProbe] = useState<PowerChainArch | null>(null);
+    const [springProbe, setSpringProbe] = useState<CoilSpringArch | null>(null);
+    const [spanFit, setSpanFit] = useState<SpanReport>({});
+    useEffect(() => { setSpanFit({}); }, [model]);
+    const springLayout = useMemo(() => coilSpringLayout(coilSprings, bracketedFdis), [coilSprings, bracketedFdis]);
+    const askedSpans = useMemo(() => {
+      const asked = new Map<string, SpanSubject>();
+      const ask = (kind: SpanSubject["kind"], arch: GingivaArch, pairs: readonly CoilSpring[]) => pairs.forEach(({ start, end }) => {
+        const key = kind === "chain" ? chainIntervalKey(arch, start, end) : coilSpringFitKey(arch, { start, end });
+        asked.set(key, { key, kind, arch, start, end });
+      });
+      const applied = powerChainLayout(powerChains, bracketedFdis).arches;
+      POWER_CHAIN_ARCHES.forEach((arch) => ask("chain", arch, chainIntervals(applied[arch]?.teeth ?? [])));
+      COIL_SPRING_ARCHES.forEach((arch) => ask("spring", arch, springLayout[arch] ? [springLayout[arch]] : []));
+      if (chainProbe) ask("chain", chainProbe, chainIntervals(POWER_CHAIN_SEQUENCE[chainProbe]));
+      if (springProbe) ask("spring", springProbe, COIL_SPRING_INTERVALS[springProbe]);
+      return [...asked.values()];
+    }, [powerChains, springLayout, bracketedFdis, chainProbe, springProbe]);
     // D6H: a chain covers its brackets' individual ligatures while it is on;
-    // the stored ligature assignments are never changed by a chain.
-    const chainLayout = useMemo(() => powerChainLayout(powerChains, bracketedFdis), [powerChains, bracketedFdis]);
+    // the stored ligature assignments are never changed by a chain. One that
+    // cannot be drawn is left out whole, so its brackets show their own again.
+    const chainLayout = useMemo(() => {
+      const { arches } = powerChainLayout(powerChains, bracketedFdis);
+      const clear = POWER_CHAIN_ARCHES.filter((arch) => chainIntervals(arches[arch]?.teeth ?? [])
+        .every(({ start, end }) => spanClear(spanFit[chainIntervalKey(arch, start, end)])));
+      return powerChainLayout(Object.fromEntries(clear.map((arch) => [arch, powerChains[arch]])), bracketedFdis);
+    }, [powerChains, bracketedFdis, spanFit]);
     const shownLigatures = useMemo(() => visibleLigatures(ligatures, chainLayout.covered), [ligatures, chainLayout]);
     const coveredFdis = useMemo(() => bracketedFdis.filter((fdi) => chainLayout.covered.has(fdi)), [bracketedFdis, chainLayout]);
-    // D6I: springs whose two brackets are present, the proposal the open
-    // control is checking, and what the scene found room for.
-    const springLayout = useMemo(() => coilSpringLayout(coilSprings, bracketedFdis), [coilSprings, bracketedFdis]);
     // What the settings may say is on show: a choice outside it is kept.
     const shown: ViewerShown = { brackets: showBrackets, wire: showArchwire, isolated: isolatedArch, loaded: assets === "ready" };
-    const [springProbe, setSpringProbe] = useState<{ arch: CoilSpringArch; spring: CoilSpring } | null>(null);
-    const [springFit, setSpringFit] = useState<CoilSpringFitReport>({});
-    useEffect(() => { setSpringFit({}); }, [model]);
     // D6J: teeth present for an elastic's hooks (the tubes too), whether its
     // control is open, and what the scene could draw.
     const presentFdis = useMemo(
@@ -2591,6 +2744,19 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [biteReport, setBiteReport] = useState<BiteReport | null>(null);
     const biteOpen = Boolean(onBiteChange) && bite === "raised";
     const locked = readOnly || biteOpen;
+    // V1-02: how a finding is looked at from any of the controls: its tooth is
+    // selected and seen from its own side. Only the clinician's own press on the
+    // bite comparison changes the bite.
+    const inspector: Inspector = {
+      selectedFdi: selectedToothFdi,
+      inspect: (fdi) => {
+        selectTooth(fdi);
+        setView(Number(fdi[1]) < 3 ? "Front" : fdi[0] === "1" || fdi[0] === "4" ? "Right" : "Left");
+        setViewNonce((value) => value + 1);
+      },
+      bite: biteOpen && !(biteReport && "reason" in biteReport.raised) ? "raised" : "original",
+      onBiteChange,
+    };
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -2697,7 +2863,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 model={model} fit={photoFit ?? null}
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
                 ligatures={shownLigatures} chains={chainLayout.arches}
-                springs={springLayout} springProbe={springProbe} onSpringFit={setSpringFit}
+                springs={springLayout} spans={askedSpans} onSpans={setSpanFit}
                 elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
                 bite={onBiteChange ? bite : null} onBite={setBiteReport} lowerTissue={tissue?.arches.lower ?? null}
                 researchModel={researchModel}
@@ -2751,27 +2917,29 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       {label}
                     </button>
                   ))}
-                  {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown} />}
+                  {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown}
+                    crossings={biteReport?.original.sameArch} inspector={inspector} />}
                   {onLigaturesChange && (
                     <LigatureSettings value={ligatures} onChange={onLigaturesChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} covered={coveredFdis} shown={shown} />
                   )}
                   {onPowerChainsChange && (
                     <PowerChainSettings value={powerChains} onChange={onPowerChainsChange}
-                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} springs={coilSprings} shown={shown} />
+                      bracketed={bracketedFdis} selectedFdi={selectedToothFdi} springs={coilSprings} shown={shown}
+                      fit={spanFit} onProbe={setChainProbe} inspector={inspector} />
                   )}
                   {onCoilSpringsChange && (
                     <CoilSpringSettings value={coilSprings} onChange={onCoilSpringsChange}
                       bracketed={bracketedFdis} selectedFdi={selectedToothFdi} chains={powerChains}
-                      fit={springFit} onProbe={setSpringProbe} shown={shown} />
+                      fit={spanFit} onProbe={setSpringProbe} shown={shown} inspector={inspector} />
                   )}
                   {onElasticsChange && (
                     <ElasticSettings value={elastics} onChange={onElasticsChange}
-                      present={presentFdis} fit={elasticFit} onProbe={setElasticProbe} shown={shown} />
+                      present={presentFdis} fit={elasticFit} onProbe={setElasticProbe} shown={shown} inspector={inspector} />
                   )}
                   {onBiteChange && (
                     <BiteSettings value={bite} onChange={onBiteChange} report={biteReport}
-                      selectedFdi={selectedToothFdi} onSelectFdi={selectTooth} shown={shown} />
+                      selectedFdi={selectedToothFdi} onSelectFdi={selectTooth} shown={shown} inspector={inspector} />
                   )}
                 </div>
               )}
