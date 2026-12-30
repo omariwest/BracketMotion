@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**30 December 2026 · Ammar approved the [V1-02a power chain](#v1-02a-power-chain-silhouette).** [V1-02 appliance availability](#v1-02-appliance-availability) is next. Keep the approved power chain, bite raisers, other appliances and white viewer intact. The Bug Fix Plan is closed.
+**30 December 2026 · Ammar approved the [V1-02a power chain](#v1-02a-power-chain-silhouette).** [V1-02 appliance availability](#v1-02-appliance-availability) is engineering complete on `claude/v1-02-appliance-availability`, founder approval pending. V1-03 has not started. Keep the approved power chain, bite raisers, other appliances and white viewer intact. The Bug Fix Plan is closed.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -23,7 +23,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | BFP-2 | Appliance appearance and seating | Review complete. Elastics, steel and O-ties approved. The rejected chain was replaced and approved in [V1-02a](#v1-02a-power-chain-silhouette). |
 | BFP-3 | Viewer reliability and clarity | Engineering complete on `claude/bfp-3-viewer-reliability`. Ammar approved white and the viewer changes. |
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
-| V1-02 | [Appliance availability](#v1-02-appliance-availability) | V1-02a approved. Explain available, review and unavailable choices. Verify inspection, edits, preservation and recovery without AI. |
+| V1-02 | [Appliance availability](#v1-02-appliance-availability) | V1-02a approved. **Engineering complete on `claude/v1-02-appliance-availability`, founder approval pending.** Explain available, review and unavailable choices. Verify inspection, edits, preservation and recovery without AI. |
 | V1-03 | Reconstruction integrity review | Compare both prepared cases to their permitted source records. Separate reconstruction, registration and placement errors. Document what can be trusted, what needs correction and what must stay unverified. |
 | V1-04 | Site-wide interface and workflow | Test the simpler viewer and the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
@@ -34,7 +34,18 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 ## V1-02 appliance availability
 
-**Active assignment · Opus · one founder review.** Create `claude/v1-02-appliance-availability` locally from the updated `claude/v1-02a-power-chain-silhouette` carrying this brief. The reviewed code is [953bf35](https://github.com/omariwest/BracketMotion/tree/953bf353e9bd350dbb8522d28324eb8bf2f1934e). Use only the prepared cases in `/appliance-preview`. The goal is for a clinician to see what can be drawn here, why an option is unavailable and what changes after an edit. Preserve the approved geometry.
+**Engineering complete · founder approval pending · 30 December 2026, Manila.** Local branch `claude/v1-02-appliance-availability` from `098f66e`, implementation `7e30704`. [Report and boards](reconstruction/outputs/v1-02-appliance-availability/README.md) · [states and reasons](reconstruction/outputs/v1-02-appliance-availability/state-reason-matrix.md). No appliance geometry changed: every mesh compared with V1-02a is identical.
+
+- **Result.** Each spring, chain and elastic is Available, Review or Unavailable, from the geometry as it stands. Unavailable choices are greyed out and cannot be applied. Their reason and Inspect stay within reach. Opposing contact alone asks for a review and a bite comparison.
+- **Case 0.** Tooth 44 blocks spring 43–44 (1.41 to 1.47 inside), every lower chain that includes 43 or crosses 43–44 (0.55 to 0.91) and right Class III 16–43, in both bites. Springs 42–43 and 44–45 and chain 44–45 are Review in the original bite and clear with raisers. **Case 1:** no tooth blocks anything.
+- **Lost choice.** The lower chain 43–33 shown on the V1-02a boards can no longer be drawn in Case 0. The nearest is 42–33.
+- **Limits used.** Up to 0.02 inside a crown of the same arch is ignored, up to 0.1 is Review, deeper is Unavailable. In the prepared cases every part is at least 0.2 clear or more than 0.5 inside.
+- **Kept choices.** A choice that becomes blocked is kept, not drawn, and returns when it fits unless it was removed or replaced. It returns about a second after the teeth come to rest on a busy computer.
+- **Checks.** Node 154 of 154, Python 25 of 25, inherited browser checks 841 of 841, V1-01 554 of 554, BFP-3 151 of 151, V1-02a 75 of 75, new 170 of 170, after the repeats explained in the report. Loading and fully loaded dragging match V1-02a.
+- **For V1-03.** The ligature on 43 in Case 0 is about 0.5 inside crown 44. It is still drawn, because the ligature rules were to stay.
+- **For V1-04.** The required "attachment conflicts" wording gives a fully loaded toolbar a second row at 1280 pixels. Real touch devices, Safari and Firefox remain untested.
+
+**Assignment as given · one founder review.** Create `claude/v1-02-appliance-availability` locally from the updated `claude/v1-02a-power-chain-silhouette` carrying this brief. The reviewed code is [953bf35](https://github.com/omariwest/BracketMotion/tree/953bf353e9bd350dbb8522d28324eb8bf2f1934e). Use only the prepared cases in `/appliance-preview`. The goal is for a clinician to see what can be drawn here, why an option is unavailable and what changes after an edit. Preserve the approved geometry.
 
 ### Behaviour
 
