@@ -1,0 +1,11 @@
+Springs that share a bracket with a chain. V1-01 -> V1-02a. checks/coils_beside.py. Model units; negative means inside.
+Case 0's lower spring was already inside crown 44, where the wire itself runs.
+
+case 0 upper round: length 4.83, 2592 vertices, from chain +0.129, nearest crown 14 +0.55  ->  length 4.62, 2592 vertices, from chain +0.122, nearest crown 14 +0.55
+case 0 lower round: length 4.54, 2052 vertices, from chain +0.153, nearest crown 44 -1.38  ->  length 4.42, 2052 vertices, from chain +0.169, nearest crown 44 -1.41
+case 0 upper rect: length 4.83, 2592 vertices, from chain +0.114, nearest crown 14 +0.63  ->  length 4.60, 2592 vertices, from chain +0.120, nearest crown 14 +0.63
+case 0 lower rect: length 4.40, 2052 vertices, from chain +0.175, nearest crown 44 -1.41  ->  length 4.28, 2052 vertices, from chain +0.182, nearest crown 44 -1.43
+case 1 upper round: length 5.65, 3152 vertices, from chain +0.062, nearest crown 14 +0.57  ->  length 5.45, 3152 vertices, from chain +0.078, nearest crown 14 +0.57
+case 1 lower round: length 4.38, 2602 vertices, from chain +0.108, nearest crown 44 +0.51  ->  length 4.15, 2602 vertices, from chain +0.109, nearest crown 44 +0.51
+case 1 upper rect: length 5.67, 3152 vertices, from chain +0.062, nearest crown 14 +0.65  ->  length 5.47, 3152 vertices, from chain +0.088, nearest crown 14 +0.65
+case 1 lower rect: length 4.35, 2602 vertices, from chain +0.106, nearest crown 44 +0.57  ->  length 4.10, 2602 vertices, from chain +0.109, nearest crown 44 +0.58

@@ -1,0 +1,52 @@
+Chain against everything near it, in scenes exported from the viewer. V1-01 -> V1-02a.
+Signed clearance in uncalibrated model units: positive clear, negative inside. A bracket is about 2.8 tall. checks/export-v1.mjs, then checks/chain_contacts.py.
+"chains" = 15-25 and 45-35. "front" = 13-23 and 43-33, with springs 14-15 and 44-45. "raised" = bite-raiser preview. Wire .016 round unless named.
+
+case0-chains-raised: parts entered by a chain 1 -> 1
+   lower chain / crown 44: -0.671 -> -0.893
+case0-chains: parts entered by a chain 6 -> 7
+   lower chain / crown 11: -0.834 -> -0.868
+   lower chain / crown 12: -0.877 -> -0.995
+   lower chain / crown 14: -0.481 -> -0.676
+   lower chain / crown 15: -0.945 -> -1.070
+   lower chain / crown 21: -0.951 -> -0.990
+   lower chain / crown 23: clear -> -0.073
+   lower chain / crown 44: -0.671 -> -0.894
+case0-chains-wire_ss__019x_025: parts entered by a chain 6 -> 7
+   lower chain / crown 11: -0.835 -> -0.868
+   lower chain / crown 12: -0.877 -> -0.995
+   lower chain / crown 14: -0.481 -> -0.619
+   lower chain / crown 15: -0.993 -> -1.130
+   lower chain / crown 21: -0.951 -> -0.990
+   lower chain / crown 23: clear -> -0.081
+   lower chain / crown 44: -0.566 -> -0.795
+case0-front-coil_14_15-coil_44_45: parts entered by a chain 4 -> 4
+   lower chain / crown 11: -0.834 -> -0.868
+   lower chain / crown 12: -0.877 -> -0.995
+   lower chain / crown 21: -0.951 -> -0.990
+   lower chain / crown 44: -0.443 -> -0.552
+case0-chains-elastic2-raised: parts entered by a chain 1 -> 1
+   lower chain / crown 44: -0.671 -> -0.893
+   upper chain / elastic left: +0.027 -> +0.033
+   upper chain / elastic right: +0.019 -> +0.040
+case0-chains-wire_ss__019x_025-elastic3: parts entered by a chain 6 -> 7
+   lower chain / crown 11: -0.835 -> -0.868
+   lower chain / crown 12: -0.877 -> -0.995
+   lower chain / crown 14: -0.481 -> -0.619
+   lower chain / crown 15: -0.993 -> -1.130
+   lower chain / crown 21: -0.951 -> -0.990
+   lower chain / crown 23: clear -> -0.081
+   lower chain / crown 44: -0.566 -> -0.795
+   lower chain / elastic left: +0.066 -> +0.034
+   upper chain / elastic left: +0.016 -> +0.004
+case1-chains-raised: parts entered by a chain 0 -> 0
+case1-chains: parts entered by a chain 0 -> 0
+case1-front-coil_14_15-coil_44_45: parts entered by a chain 0 -> 0
+case1-chains-elastic2-raised: parts entered by a chain 0 -> 0
+   upper chain / elastic left: +0.012 -> +0.015
+   upper chain / elastic right: +0.012 -> +0.012
+case1-chains-wire_ss__019x_025-elastic3: parts entered by a chain 0 -> 0
+   lower chain / elastic left: clear -> +0.014
+   lower chain / elastic right: +0.015 -> +0.015
+   upper chain / elastic left: +0.014 -> +0.014
+case1-chains-wire_ss__019x_025: parts entered by a chain 0 -> 0

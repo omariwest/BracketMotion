@@ -1,0 +1,34 @@
+Chain against its own bracket and the round wire, in bracket units (a bracket is 26.4 tall). checks/seat.mjs.
+"Folded" faces lean more than about 78 degrees away from their shading.
+
+# V1-01
+case 0 upper 016: 33488 vertices, 720 folded faces, nearest to the wire 0.04
+case 0 upper 019x025: 33488 vertices, 720 folded faces
+case 0 lower 016: 33488 vertices, 826 folded faces, nearest to the wire 0.03
+case 0 lower 019x025: 33488 vertices, 831 folded faces
+case 1 upper 016: 33488 vertices, 720 folded faces, nearest to the wire 0.04
+case 1 upper 019x025: 33488 vertices, 720 folded faces
+case 1 lower 016: 33488 vertices, 800 folded faces, nearest to the wire 0.03
+case 1 lower 019x025: 33488 vertices, 798 folded faces
+premolar  own bracket: closest 0.08 at (-9.5,-9.5,-1.9) case 0 24 019x025; vertices inside 0
+canine    own bracket: closest 0.39 at (-8.6,-9.1,-2.7) case 1 13 016; vertices inside 0
+standard  own bracket: closest 0.08 at (10.4,-10.5,-3.2) case 1 22 016; vertices inside 0
+172212 points, 18 s
+
+# V1-02a
+case 0 upper 016: 31286 vertices, 0 folded faces, nearest to the wire 0.08
+case 0 upper 019x025: 31286 vertices, 0 folded faces
+case 0 lower 016: 31286 vertices, 8 folded faces, nearest to the wire 0.06
+case 0 lower 019x025: 31286 vertices, 15 folded faces
+case 1 upper 016: 31286 vertices, 0 folded faces, nearest to the wire 0.10
+case 1 upper 019x025: 31286 vertices, 0 folded faces
+case 1 lower 016: 31286 vertices, 2 folded faces, nearest to the wire 0.07
+case 1 lower 019x025: 31286 vertices, 0 folded faces
+premolar  own bracket: closest 0.14 at (-9,9.6,-2.2) case 1 34 016; vertices inside 0
+canine    own bracket: closest 0.47 at (8.1,-9.2,-2.5) case 1 23 019x025; vertices inside 0
+standard  own bracket: closest 0.10 at (10.1,-10.5,-2.9) case 1 32 016; vertices inside 0
+97956 points, 14 s
+
+Faces turned right away from their shading (checks/folds.mjs):
+V1-01   case 0 upper 205 | case 0 lower 253 | case 1 upper 197 | case 1 lower 199
+V1-02a  case 0 upper 0 | case 0 lower 2 | case 1 upper 0 | case 1 lower 0

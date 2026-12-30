@@ -1,0 +1,78 @@
+V1-02a browser checks. Real controls, picking and gizmo; Chrome, Vite dev server.
+Inherited checks ran on 1fc2d6a. 11448dd only drops an unused field: its geometry is identical, bit for bit.
+
+# Inherited regression, both cases: 807 pass, 0 fail, 3 runs stopped at once
+clearance-demanding-case0        0 pass  0 fail
+clearance-demanding-case1        0 pass  0 fail
+cross-a-case0                   13 pass  0 fail
+cross-a-case1                   13 pass  0 fail
+cross-b-case0                   11 pass  0 fail
+cross-b-case1                   11 pass  0 fail
+cross-c-case1                   14 pass  0 fail
+fresh-a-case0                   12 pass  0 fail
+fresh-a-case1                   12 pass  0 fail
+fresh-b-case0                   11 pass  0 fail
+fresh-b-case1                   11 pass  0 fail
+fresh-c-case0                   10 pass  0 fail
+fresh-c-case1                   10 pass  0 fail
+replan-case0                     0 pass  0 fail
+replan-case1                     0 pass  0 fail
+smoke                            0 pass  0 fail
+ui-1280                         23 pass  0 fail
+ui-1920                         23 pass  0 fail
+ui-390                          23 pass  0 fail
+ui-768                          23 pass  0 fail
+verify-build-case0              20 pass  0 fail
+verify-build-case1              20 pass  0 fail
+verify-cases-case0               9 pass  0 fail
+verify-cases-case1               9 pass  0 fail
+verify-conflicts-case0          45 pass  0 fail
+verify-conflicts-case1          45 pass  0 fail
+verify-edits-case0              55 pass  0 fail
+verify-edits-case1              71 pass  0 fail
+verify-elastics-case0           33 pass  0 fail
+verify-elastics-case1           33 pass  0 fail
+verify-layers-case0             14 pass  0 fail
+verify-layers-case1             14 pass  0 fail
+verify-ligs-case0               31 pass  0 fail
+verify-ligs-case1               31 pass  0 fail
+verify-wires-case0              71 pass  0 fail
+verify-wires-case1              71 pass  0 fail
+walk-case0-seed3                 5 pass  0 fail
+walk-case1-seed1                 5 pass  0 fail
+walk-case1-seed2                 5 pass  0 fail
+
+replan-case0, replan-case1 and smoke stopped because they were started without a server address.
+The clearance runs print distances only, without pass or fail.
+
+# Those three, repeated: 29 pass, 0 fail
+replan-case0                     7 pass  0 fail
+replan-case1                     7 pass  0 fail
+smoke                           15 pass  0 fail
+
+Inherited total after repeats: 836 of 836.
+
+# V1-01 checks for the bite and window sizes: 488 pass, 0 fail
+bite-basic-case0                47 pass  0 fail
+bite-basic-case1                46 pass  0 fail
+bite-edits-case0                20 pass  0 fail
+bite-edits-case1                18 pass  0 fail
+bite-loaded-case0               14 pass  0 fail
+bite-loaded-case1               13 pass  0 fail
+sizes-1024x768-case0            33 pass  0 fail
+sizes-1024x768-case1            33 pass  0 fail
+sizes-1280x800-case0            33 pass  0 fail
+sizes-1280x800-case1            33 pass  0 fail
+sizes-1920x1080-case0           33 pass  0 fail
+sizes-1920x1080-case1           33 pass  0 fail
+sizes-390x844-case0             33 pass  0 fail
+sizes-390x844-case1             33 pass  0 fail
+sizes-768x1024-case0            33 pass  0 fail
+sizes-768x1024-case1            33 pass  0 fail
+
+Not run: same-original, which compares the whole scene with its predecessor. The chain changed on purpose. The new checks compare everything except the chain.
+
+# New for V1-02a: 64 pass, 0 fail
+In full in new-checks-in-full.txt.
+
+The first version of the new "others" check reported 8 failures, 4 per case. It wrongly expected springs to be identical byte for byte, although a spring ends against the chain's rim. It now compares springs separately, and was run again in full.

@@ -1,0 +1,26 @@
+On 11448dd.
+
+npm run validate:v1   pass
+tsc -b                pass
+vite build            pass, built outside the repository (existing notice about chunks over 500 kB remains)
+                      ClinicalViewer 207.09 -> 209.54 kB, gzip 68.90 -> 70.29 kB
+
+npm run build was run as its separate steps. Its download step, fetch-ceph-model, was not run: nothing in this task uses it.
+
+ok   validate   BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, A 0.3 s
+ok   gingiva    7 tests, 0 failed 0.9 s
+ok   steel      18 tests, 0 failed 7.8 s
+ok   archwire   20 tests, 0 failed 9.3 s
+ok   o-ties     14 tests, 0 failed 10.9 s
+ok   viewer     6 tests, 0 failed 4.3 s
+ok   chains     24 tests, 0 failed 16.4 s
+ok   raisers    13 tests, 0 failed 8.1 s
+ok   elastics   23 tests, 0 failed 32.8 s
+ok   coils      16 tests, 0 failed 38.6 s
+ok   python     Ran 25 tests in 33.111s
+
+ OK 38.8 s
+Node total 141, 56 s
+
+Earlier run during the work: 140 tests, 1 failed. The viewer suite found a small jump in the chain's shape for a tiny tooth movement. Corrected; every later run passed.
+The free-end wire check was added after that and failed, as intended, on the code before its correction.

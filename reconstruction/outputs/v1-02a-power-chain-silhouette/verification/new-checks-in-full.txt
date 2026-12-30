@@ -1,0 +1,64 @@
+PASS case 0 chain | both chains drawn, 15–25 and 45–35 35948 and 35948 vertices
+PASS case 0 chain | no ligature shows under a chain
+PASS case 0 chain | nothing but ligatures and chains changed
+PASS case 0 chain | new colours: same shapes
+PASS case 0 chain | new colours: only the two chains BM_PowerChain_lower: mat; BM_PowerChain_upper: mat
+PASS case 0 chain | 12 moved: the upper chain follows in one piece
+PASS case 0 chain | 12 moved: the lower chain is untouched
+PASS case 0 chain | 12 reset: everything exactly as before 88 meshes
+PASS case 0 chain | 41 moved: the lower chain follows in one piece
+PASS case 0 chain | 41 moved: the upper chain is untouched
+PASS case 0 chain | 41 reset: everything exactly as before 88 meshes
+PASS case 0 chain | three bite-raiser previews: original bite exactly as before 88 meshes
+PASS case 0 chain | preview: both chains keep their shape and stay on show
+PASS case 0 chain | chains removed: empty, and every saved ligature back exactly 88 meshes
+PASS case 0 chain | no blank frame, WebGL error, bad number or console message 1084 frames
+PASS case 1 chain | both chains drawn, 15–25 and 45–35 35948 and 35948 vertices
+PASS case 1 chain | no ligature shows under a chain
+PASS case 1 chain | nothing but ligatures and chains changed
+PASS case 1 chain | new colours: same shapes
+PASS case 1 chain | new colours: only the two chains BM_PowerChain_lower: mat; BM_PowerChain_upper: mat
+PASS case 1 chain | 12 moved: the upper chain follows in one piece
+PASS case 1 chain | 12 moved: the lower chain is untouched
+PASS case 1 chain | 12 reset: everything exactly as before 88 meshes
+PASS case 1 chain | 41 moved: the lower chain follows in one piece
+PASS case 1 chain | 41 moved: the upper chain is untouched
+PASS case 1 chain | 41 reset: everything exactly as before 88 meshes
+PASS case 1 chain | three bite-raiser previews: original bite exactly as before 88 meshes
+PASS case 1 chain | preview: both chains keep their shape and stay on show
+PASS case 1 chain | chains removed: empty, and every saved ligature back exactly 88 meshes
+PASS case 1 chain | no blank frame, WebGL error, bad number or console message 1095 frames
+PASS case 0 others | as opened: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 526052 vertices
+PASS case 0 others | as opened: same springs on show lower not shown, upper not shown; identical
+PASS case 0 others | as opened: same elastics on show right not shown, left not shown; paths identical
+PASS case 0 others | everything applied, original bite, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 568920 vertices
+PASS case 0 others | everything applied, original bite, Class II: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 0 others | everything applied, original bite, Class II: same elastics on show right shown, left shown; paths identical
+PASS case 0 others | bite-raiser preview, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 568920 vertices
+PASS case 0 others | bite-raiser preview, Class II: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 0 others | bite-raiser preview, Class II: same elastics on show right shown, left shown; paths identical
+PASS case 0 others | original bite, Class III: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 557328 vertices
+PASS case 0 others | original bite, Class III: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 0 others | original bite, Class III: same elastics on show right not shown, left shown; paths identical
+PASS case 0 others | 14 and 46 moved and turned: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 557328 vertices
+PASS case 0 others | 14 and 46 moved and turned: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 0 others | 14 and 46 moved and turned: same elastics on show right not shown, left shown; paths identical
+PASS case 0 others | no blank frame, WebGL error, bad number or console message 1348 frames
+PASS case 0 others | no blank frame, WebGL error, bad number or console message 1361 frames
+PASS case 1 others | as opened: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 526298 vertices
+PASS case 1 others | as opened: same springs on show lower not shown, upper not shown; identical
+PASS case 1 others | as opened: same elastics on show right not shown, left not shown; paths identical
+PASS case 1 others | everything applied, original bite, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices
+PASS case 1 others | everything applied, original bite, Class II: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 1 others | everything applied, original bite, Class II: same elastics on show right shown, left shown; paths re-planned round the new chain: right
+PASS case 1 others | bite-raiser preview, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices
+PASS case 1 others | bite-raiser preview, Class II: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 1 others | bite-raiser preview, Class II: same elastics on show right shown, left shown; paths re-planned round the new chain: right
+PASS case 1 others | original bite, Class III: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices
+PASS case 1 others | original bite, Class III: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 1 others | original bite, Class III: same elastics on show right shown, left shown; paths identical
+PASS case 1 others | 14 and 46 moved and turned: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices
+PASS case 1 others | 14 and 46 moved and turned: same springs on show lower shown, upper shown; seated against the wider rim: lower, upper
+PASS case 1 others | 14 and 46 moved and turned: same elastics on show right shown, left shown; paths identical
+PASS case 1 others | no blank frame, WebGL error, bad number or console message 1330 frames
+PASS case 1 others | no blank frame, WebGL error, bad number or console message 1292 frames
