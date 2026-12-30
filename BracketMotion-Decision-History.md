@@ -305,3 +305,7 @@ Ammar approved BFP-1 and the direction for bite raisers, appliance availability 
 ## 25. 30 December 2026 — Viewer approved and Bug Fix Plan closed
 
 Ammar accepted BFP-3 and chose white for the appliance preview. Responsive framing was demonstrated in emulation. Real-device checks and fully loaded drag performance remain follow-ups. V1-01 starts with the original bite and a clinician-controlled comparison. The power-chain correction stays in V1-02a. Branch approval leaves integration and release separate.
+
+## 26. 30 December 2026 — Bite raisers approved
+
+Ammar approved [V1-01](https://github.com/omariwest/BracketMotion/blob/b60dd713d37a7b2cab7b1f27f5d4d161a7144e0c/reconstruction/outputs/v1-01-bite-raisers/README.md) for the two prepared cases. Keep the original bite as the starting view and the 2° preview reversible. Clarify the attachment count in V1-02 and review the prominence of the Case 0 pad on 36 with reconstruction in V1-03. V1-02a is the next assignment. Review the power-chain silhouette on its own before checking appliance availability against the new shape.
