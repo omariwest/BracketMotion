@@ -13,7 +13,8 @@ import {
   type OTieColour,
 } from "./oTies";
 import { archForFdi } from "./researchGingiva";
-import { AppliedCount, Choice, useViewerPopover } from "./ViewerPopover";
+import ViewerIcon from "./ViewerIcons";
+import { AppliedCount, Choice, InspectorHead, LayerToggle, useViewerPopover } from "./ViewerPopover";
 import { outOfView, type ViewerShown } from "./viewerStatus";
 
 const SCOPE_NAMES: Record<Exclude<LigatureScope, "tooth">, string> = {
@@ -30,7 +31,7 @@ function describe(summary: ReturnType<typeof ligatureSummary>): string {
     ? `${O_TIE_COLOURS[summary.colours[0]].label} O-ties` : "O-ties, mixed colours";
 }
 
-// Compact ligature control beside the archwire settings. Choose where (both
+// Ligature row and settings. Choose where (both
 // arches, one arch or the tooth selected in the model), then a stainless steel
 // ligature, an O-tie colour, or Remove. Each bracket carries at most one
 // ligature: applying one replaces the other, and every tooth outside the
@@ -47,8 +48,7 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
   covered?: readonly string[];
   shown: ViewerShown;
 }) {
-  const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
-    useViewerPopover({ keepOnCanvasClick: true });
+  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("ligatures");
   const [scope, setScope] = useState<LigatureScope>("both");
   const selectedBracket = selectedFdi && ligatureEligible(selectedFdi) && bracketed.includes(selectedFdi)
     ? selectedFdi : null;
@@ -72,10 +72,10 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
   const chainNote = chained.length
     ? ` · ${chained.length} under power chain${chainedKept ? `, ${chainedKept === chained.length ? "their" : chainedKept} ligature${chainedKept === 1 ? "" : "s"} kept for when it is removed` : ""}`
     : "";
-  const awayOf = (list: readonly string[]) => list.filter((fdi) => value[fdi] && outOfView(shown, { arch: archForFdi(fdi) }));
+  const awayOf = (list: readonly string[]) => list.filter((fdi) => value[fdi] && outOfView(shown, { arch: archForFdi(fdi), part: "ligatures" }));
   const awayAll = awayOf(available);
   const awayHere = awayOf(teeth);
-  const reasonFor = (list: readonly string[]) => (list[0] ? outOfView(shown, { arch: archForFdi(list[0]) }) : null);
+  const reasonFor = (list: readonly string[]) => (list[0] ? outOfView(shown, { arch: archForFdi(list[0]), part: "ligatures" }) : null);
 
   const toothLigature = selectedBracket ? value[selectedBracket] : undefined;
   const ligatureName = !toothLigature ? null : toothLigature.type === "steel"
@@ -109,13 +109,14 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
   };
 
   return (
-    <span className="clinical-viewer__ties" ref={rootRef} onBlur={onBlur}>
+    <span className="clinical-viewer__ties clinical-viewer__row">
       <button type="button" ref={triggerRef}
-        className={`clinical-viewer__ties-trigger${open ? " is-open" : ""}`}
+        className={`clinical-viewer__row-button clinical-viewer__ties-trigger${open ? " is-open" : ""}`}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((current) => !current)}>
-        <span className="clinical-viewer__sr-only">Ligature settings: </span>
-        Ligatures
+        onClick={toggle}>
+        <ViewerIcon name="ligatures" />
+        <span className="clinical-viewer__row-name">Ligatures</span>
+        <span className="clinical-viewer__row-state">
         {overall.tied > 0 ? (
           <>
             <span className="clinical-viewer__ties-dots" aria-hidden="true">
@@ -127,17 +128,19 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
             <AppliedCount count={overall.tied} unit={`of ${overall.total} brackets tied`}
               away={awayAll.length} reason={reasonFor(awayAll)} />
           </>
-        ) : kept === 0 && <span className="clinical-viewer__sr-only">(none)</span>}
+        ) : kept === 0 && "None"}
         {kept > 0 && (
           <span className="clinical-viewer__trigger-note">
             {overall.tied > 0 ? " · " : " "}{kept} under chain<span className="clinical-viewer__sr-only">, kept for when it is removed</span>
           </span>
         )}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        </span>
       </button>
+      <LayerToggle tool="ligatures" label="Ligatures shown" />
       {open && (
         <div className="clinical-viewer__ties-panel" id={panelId} ref={panelRef}
           role="dialog" aria-label="Ligature settings">
+          <InspectorHead title="Ligatures" tool="ligatures" />
           <Choice className="clinical-viewer__ties-scope" label="Apply ligatures to"
             options={[
               { value: "both", text: "Both arches" },

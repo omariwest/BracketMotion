@@ -4181,6 +4181,7 @@ function ApplianceQuickPreview() {
             onElasticsChange={setElastics}
             bite={bite}
             onBiteChange={setBite}
+            caseLabel={`Prepared case ${previewCase}`}
           />
         </Suspense>
       </ViewerLoadBoundary>

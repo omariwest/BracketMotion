@@ -19,7 +19,8 @@ import {
   type PowerChainAssignments,
 } from "./powerChains";
 import { NO_COIL_SPRINGS, chainSpringConflict, coilSpringFitKey, type CoilSpringAssignments } from "./coilSprings";
-import { AppliedCount, Choice, Finding, useViewerPopover, type Inspector } from "./ViewerPopover";
+import ViewerIcon from "./ViewerIcons";
+import { AppliedCount, Choice, Finding, InspectorHead, LayerToggle, useViewerPopover, type Inspector } from "./ViewerPopover";
 import { KEPT_NOT_SHOWN, canApply, outOfView, spanAvailability, type SpanReport, type ViewerShown } from "./viewerStatus";
 
 type Draft = { first: string | null; last: string | null; colour: OTieColour };
@@ -30,7 +31,7 @@ const draftFor = (value: PowerChainAssignments, arch: PowerChainArch, colour: OT
   return chain ? { first: chain.start, last: chain.end, colour: chain.colour } : { first: null, last: null, colour };
 };
 
-// Compact power chain control beside Ligatures. Choose the arch, the first and
+// Power chain row and settings. Choose the arch, the first and
 // last bracket (in either order, from the FDI rows or by picking the two teeth
 // in the model) and a colour; the proposed span and its bracket count are
 // stated before Apply. Each arch holds one segment, changed in place by
@@ -52,8 +53,7 @@ export default function PowerChainSettings({
   onProbe: (arch: PowerChainArch | null) => void;
   inspector: Inspector;
 }) {
-  const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
-    useViewerPopover({ keepOnCanvasClick: true });
+  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("chain");
   const [arch, setArch] = useState<PowerChainArch>("upper");
   const [draft, setDraft] = useState<Draft>(() => draftFor(value, "upper", DEFAULT_O_TIE_COLOUR));
   // Which end a tooth picked in the model sets next.
@@ -150,8 +150,8 @@ export default function PowerChainSettings({
   });
   const teethOf = (list: typeof engaged) => list.reduce((total, chain) => total + chain.teeth.length, 0);
   const engagedCount = teethOf(engaged);
-  const awayChains = engaged.filter((chain) => outOfView(shown, { arch: chain.arch }));
-  const away = applied ? outOfView(shown, { arch }) : null;
+  const awayChains = engaged.filter((chain) => outOfView(shown, { arch: chain.arch, part: "chain" }));
+  const away = applied ? outOfView(shown, { arch, part: "chain" }) : null;
 
   // One tab stop for the colours; arrow keys move between them.
   const moveColour = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
@@ -167,13 +167,14 @@ export default function PowerChainSettings({
   const archName = arch === "upper" ? "upper" : "lower";
 
   return (
-    <span className="clinical-viewer__chain" ref={rootRef} onBlur={onBlur}>
+    <span className="clinical-viewer__chain clinical-viewer__row">
       <button type="button" ref={triggerRef}
-        className={`clinical-viewer__chain-trigger${open ? " is-open" : ""}`}
+        className={`clinical-viewer__row-button clinical-viewer__chain-trigger${open ? " is-open" : ""}`}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((current) => !current)}>
-        <span className="clinical-viewer__sr-only">Power chain settings: </span>
-        Power chain
+        onClick={toggle}>
+        <ViewerIcon name="chain" />
+        <span className="clinical-viewer__row-name">Power chain</span>
+        <span className="clinical-viewer__row-state">
         {engagedCount > 0 ? (
           <>
             <span className="clinical-viewer__ties-dots" aria-hidden="true">
@@ -184,14 +185,16 @@ export default function PowerChainSettings({
             <AppliedCount count={engagedCount} unit="brackets engaged"
               notShown={teethOf(engaged.filter(({ state }) => state === "unavailable"))}
               review={teethOf(engaged.filter(({ state }) => state === "review"))} away={teethOf(awayChains)}
-              reason={awayChains[0] && outOfView(shown, { arch: awayChains[0].arch })} />
+              reason={awayChains[0] && outOfView(shown, { arch: awayChains[0].arch, part: "chain" })} />
           </>
-        ) : <span className="clinical-viewer__sr-only">(none)</span>}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        ) : "None"}
+        </span>
       </button>
+      <LayerToggle tool="chain" label="Power chain shown" />
       {open && (
         <div className="clinical-viewer__chain-panel" id={panelId} ref={panelRef}
           role="dialog" aria-label="Power chain settings">
+          <InspectorHead title="Power chain" tool="chain" />
           <Choice className="clinical-viewer__chain-arch" label="Power chain arch"
             options={ARCH_OPTIONS} value={arch} onChange={chooseArch} />
           {(["first", "last"] as const).map((end) => (

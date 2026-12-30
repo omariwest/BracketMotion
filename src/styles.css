@@ -3173,7 +3173,7 @@ a {
 .clinical-viewer__away {
   margin: 0;
   color: #6b5426;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   line-height: 1.35;
 }
 /* V1-02. A choice that cannot be drawn as the teeth stand is greyed out: its
@@ -3221,7 +3221,7 @@ a {
 .clinical-viewer__finding p {
   margin: 0;
   color: #4f5866;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   line-height: 1.4;
 }
 .clinical-viewer__finding.is-unavailable p {
@@ -3238,65 +3238,12 @@ a {
 }
 .clinical-viewer__inspect span {
   color: #6b7380;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 .clinical-viewer__toolbar .clinical-viewer__inspect button {
   padding-inline: 7px;
   font-variant-numeric: tabular-nums;
-}
-/* Archwire, ligature, power chain, spring and elastic settings: a summary beside Wire, opening
-   a compact popover under the toolbar's right edge (never wider than the
-   viewer). */
-.clinical-viewer__wire,
-.clinical-viewer__ties,
-.clinical-viewer__chain,
-.clinical-viewer__coil,
-.clinical-viewer__elastic,
-.clinical-viewer__bite {
-  display: contents;
-}
-.clinical-viewer__toolbar .clinical-viewer__wire-trigger,
-.clinical-viewer__toolbar .clinical-viewer__ties-trigger,
-.clinical-viewer__toolbar .clinical-viewer__chain-trigger,
-.clinical-viewer__toolbar .clinical-viewer__coil-trigger,
-.clinical-viewer__toolbar .clinical-viewer__elastic-trigger,
-.clinical-viewer__toolbar .clinical-viewer__bite-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-.clinical-viewer__toolbar .clinical-viewer__wire-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__ties-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__chain-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__coil-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__elastic-trigger.is-open,
-.clinical-viewer__toolbar .clinical-viewer__bite-trigger.is-open {
-  border-color: #baa9ee;
-}
-.clinical-viewer__wire-trigger svg,
-.clinical-viewer__ties-trigger svg,
-.clinical-viewer__chain-trigger svg,
-.clinical-viewer__coil-trigger svg,
-.clinical-viewer__elastic-trigger svg,
-.clinical-viewer__bite-trigger svg {
-  width: 12px;
-  height: 12px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-.clinical-viewer__wire-trigger.is-open svg,
-.clinical-viewer__ties-trigger.is-open svg,
-.clinical-viewer__chain-trigger.is-open svg,
-.clinical-viewer__coil-trigger.is-open svg,
-.clinical-viewer__elastic-trigger.is-open svg,
-.clinical-viewer__bite-trigger.is-open svg {
-  transform: rotate(180deg);
 }
 .clinical-viewer__sr-only {
   position: absolute;
@@ -3307,27 +3254,30 @@ a {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
-.clinical-viewer__wire-panel,
-.clinical-viewer__ties-panel,
-.clinical-viewer__chain-panel,
-.clinical-viewer__coil-panel,
-.clinical-viewer__elastic-panel,
-.clinical-viewer__bite-panel {
-  position: absolute;
-  top: calc(100% + 6px);
+/* V1-04. The one inspector: the settings of the open control, on the right of
+   the workspace. Its place is measured, so presets fit the model beside it. */
+.clinical-viewer__toolbar [role="dialog"] {
+  position: fixed;
+  z-index: 6;
+  top: 48px;
   right: 0;
+  bottom: 0;
   display: grid;
-  width: min(296px, 100%);
-  max-height: min(460px, calc(100dvh - 144px));
+  width: 300px;
+  align-content: start;
+  gap: 12px;
   overflow-y: auto;
-  gap: 10px;
-  padding: 10px;
-  border: 1px solid #dbe0e9;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, 0.97);
-  box-shadow: 0 12px 30px rgba(20, 25, 35, 0.1);
+  overscroll-behavior: contain;
+  padding: 12px 16px 16px;
+  border-left: 1px solid #e3e6ec;
+  background: #ffffff;
+  animation: clinical-viewer-inspector-in 140ms ease-out;
 }
-.clinical-viewer__wire-arch {
+@keyframes clinical-viewer-inspector-in {
+  from {
+    opacity: 0;
+  }
+}.clinical-viewer__wire-arch {
   display: grid;
   gap: 6px;
 }
@@ -3343,7 +3293,7 @@ a {
 }
 .clinical-viewer__wire-head strong {
   color: #2f3742;
-  font-size: 0.66rem;
+  font-size: 0.78rem;
 }
 .clinical-viewer__wire-materials {
   display: flex;
@@ -3362,7 +3312,7 @@ a {
 .clinical-viewer__wire-note {
   margin: 0;
   color: #6b7380;
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
 }
 /* Ligatures: where (scope), then stainless steel or a named O-tie colour to
    apply, or Remove. The active choice is marked by border, fill and a check,
@@ -3395,7 +3345,7 @@ a {
 .clinical-viewer__ties-heading {
   margin-bottom: -6px;
   color: #6b7380;
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   font-weight: 700;
 }
 .clinical-viewer__ties-kind .clinical-viewer__ties-heading {
@@ -3420,7 +3370,7 @@ a {
   align-items: center;
   flex-direction: column;
   gap: 4px;
-  font-size: 0.56rem;
+  font-size: 0.6875rem;
   line-height: 1.1;
 }
 .clinical-viewer__toolbar .clinical-viewer__ties-colours button.is-active::after,
@@ -3429,7 +3379,7 @@ a {
   top: 2px;
   right: 4px;
   content: "✓";
-  font-size: 0.6rem;
+  font-size: 0.72rem;
 }
 .clinical-viewer__ties-swatch,
 .clinical-viewer__ties-dot {
@@ -3463,7 +3413,7 @@ a {
 .clinical-viewer__ties-foot p {
   margin: 0;
   color: #4f5866;
-  font-size: 0.58rem;
+  font-size: 0.6875rem;
   line-height: 1.35;
 }
 .clinical-viewer__toolbar .clinical-viewer__ties-remove {
@@ -3516,7 +3466,7 @@ a {
 .clinical-viewer__coil-status {
   margin: 0;
   color: #4f5866;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -3575,7 +3525,7 @@ a {
 }
 .clinical-viewer__elastic-side strong {
   color: #2f3742;
-  font-size: 0.66rem;
+  font-size: 0.78rem;
 }
 .clinical-viewer__elastic-side + .clinical-viewer__elastic-side {
   padding-top: 10px;
@@ -3598,33 +3548,14 @@ a {
 .clinical-viewer__elastic-status {
   margin: 0;
   color: #4f5866;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   line-height: 1.35;
 }
 .clinical-viewer__elastic-status.is-invalid {
   color: #8a3b3b;
 }
-/* Bite: the two bites side by side, then what was found in the one on show.
-   The texts for both lie in one cell, so neither the button nor the panel
-   changes size with the bite. */
-.clinical-viewer__bite-label,
-.clinical-viewer__bite-bodies {
-  display: grid;
-  text-align: left;
-}
-.clinical-viewer__bite-label > *,
-.clinical-viewer__bite-bodies > * {
-  grid-area: 1 / 1;
-}
-.clinical-viewer__bite-bodies > * {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-}
-.clinical-viewer__bite-label > [aria-hidden="true"],
-.clinical-viewer__bite-bodies > [aria-hidden="true"] {
-  visibility: hidden;
-}
+/* Bite and findings: the two bites side by side, then each kind of finding in
+   the one on show. */
 .clinical-viewer__bite-choices {
   display: grid;
   grid-template-columns: 1fr 1.2fr;
@@ -3637,7 +3568,7 @@ a {
 .clinical-viewer__bite-finding p {
   margin: 0;
   color: #4f5866;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   line-height: 1.35;
 }
 .clinical-viewer__bite-status.is-invalid {
@@ -3664,7 +3595,7 @@ a {
 }
 .clinical-viewer__bite-finding strong {
   color: #2f3742;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
 }
 .clinical-viewer__bite-teeth {
   display: flex;
@@ -3677,7 +3608,7 @@ a {
 }
 .clinical-viewer__bite-lock {
   color: #4f5866;
-  font-size: 0.6rem;
+  font-size: 0.72rem;
   line-height: 1.35;
 }
 
@@ -3780,55 +3711,700 @@ a {
   outline-offset: 2px;
 }
 
-/* The appliance preview on touch screens and narrow windows: larger targets,
-   wider panels. On a phone a panel opens along the bottom, so the model stays
-   in view above it, and the credit and tooth controls keep their own lines
-   below and behind it. */
-@media (pointer: coarse), (max-width: 640px) {
-  .clinical-viewer--preview .clinical-viewer__toolbar button {
+/* V1-04, the clinical workspace of the appliance preview: a heading with the
+   views, what is on the model down the left, the model on white, and the
+   inspector on the right. /app's viewer uses none of what follows. */
+.clinical-viewer__stage {
+  position: absolute;
+  inset: 0;
+}
+.clinical-viewer__notices {
+  display: contents;
+}
+.clinical-viewer__icon {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clinical-viewer--preview {
+  overflow: clip;
+  color: #1f2733;
+  background: #ffffff;
+}
+.clinical-viewer--preview::before {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 48px;
+  border-bottom: 1px solid #e3e6ec;
+  content: "";
+}
+.clinical-viewer--preview .clinical-viewer__stage {
+  inset: 48px 0 24px 196px;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar {
+  display: contents;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar button {
+  min-height: 30px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar button:not(:disabled, .is-active, .is-unavailable):hover {
+  background: #f6f5fb;
+}
+.clinical-viewer--preview button:focus-visible,
+.clinical-viewer--preview select:focus-visible,
+.clinical-viewer--preview summary:focus-visible,
+.clinical-viewer--preview .clinical-viewer__slider:focus-visible,
+.clinical-viewer--preview .clinical-viewer__credit:focus-visible {
+  outline: 2px solid #6d4cf5;
+  outline-offset: 1px;
+}
+.clinical-viewer__brand {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  display: flex;
+  height: 48px;
+  flex-direction: column;
+  justify-content: center;
+  color: #111827;
+  font-size: 1rem;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+}
+.clinical-viewer__case {
+  color: #5b6472;
+  font-size: 0.6875rem;
+  letter-spacing: 0;
+}
+.clinical-viewer--preview .clinical-viewer__views {
+  position: absolute;
+  top: 8px;
+  left: 204px;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__views button,
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__panel-toggle {
+  display: inline-flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  border-color: transparent;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__panel-toggle {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: none;
+}
+
+/* What is on the model: a row each, with its state and an eye. */
+.clinical-viewer--preview .clinical-viewer__layers {
+  position: absolute;
+  top: 48px;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 196px;
+  margin: 0;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 1px;
+  overflow-y: auto;
+  padding: 8px;
+  border-right: 1px solid #e3e6ec;
+}
+.clinical-viewer__group-title {
+  margin-top: 8px;
+  padding: 8px 8px 4px;
+  border-top: 1px solid #eceff4;
+  color: #5b6472;
+  font-size: 0.6875rem;
+  font-weight: 600;
+}
+.clinical-viewer__row {
+  display: flex;
+  align-items: center;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__row-button {
+  display: grid;
+  min-width: 0;
+  min-height: 34px;
+  flex: 1 1 auto;
+  align-items: center;
+  grid-template-columns: 18px minmax(0, 1fr) auto;
+  column-gap: 9px;
+  padding: 6px 8px;
+  border-color: transparent;
+  background: none;
+  color: #1f2733;
+  text-align: left;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__row-button:not(:disabled):hover {
+  background: #f6f5fb;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__row-button.is-open {
+  color: #4a31a3;
+  background: #f1edff;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__layer {
+  flex: 0 0 auto;
+}
+.clinical-viewer__row-button > .clinical-viewer__icon {
+  color: #5b6472;
+}
+.clinical-viewer__row-button.is-open > .clinical-viewer__icon,
+.clinical-viewer__layer.is-on > .clinical-viewer__icon:last-child {
+  color: #6d4cf5;
+}
+.clinical-viewer__layer:not(.is-on) .clinical-viewer__row-name {
+  color: #6b7380;
+}
+.clinical-viewer__row-state {
+  grid-column: 2 / -1;
+  color: #5b6472;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.clinical-viewer__wire-trigger .clinical-viewer__row-state > span,
+.clinical-viewer__bite-label > span,
+.clinical-viewer__bite-label > span > span {
+  display: block;
+}
+.clinical-viewer__row .clinical-viewer__ties-dots {
+  margin-right: 4px;
+}
+.clinical-viewer__overlap-note {
+  color: #6b5426;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__eye {
+  display: inline-flex;
+  min-width: 32px;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 7px;
+  border-color: transparent;
+  background: none;
+  color: #6b7380;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__eye.is-on {
+  color: #6d4cf5;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__eye.has-text {
+  border-color: #dbe0e9;
+}
+
+/* The inspector's parts. */
+.clinical-viewer__panel-head {
+  display: flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 6px;
+}
+.clinical-viewer__panel-head h2 {
+  margin: 0;
+  margin-right: auto;
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__panel-close {
+  display: inline-flex;
+  width: 30px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-color: transparent;
+}
+.clinical-viewer__section {
+  display: grid;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #eceff4;
+}
+.clinical-viewer__section h3,
+.clinical-viewer__bite-finding h3 {
+  display: flex;
+  margin: 0;
+  align-items: center;
+  gap: 6px;
+  color: #1f2733;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+.clinical-viewer__section p,
+.clinical-viewer__section ul {
+  margin: 0;
+  color: #4f5866;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.clinical-viewer__section ul {
+  padding-left: 16px;
+}
+.clinical-viewer__finding-count {
+  min-width: 20px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: #eef0f3;
+  color: #4f5866;
+  font-size: 0.6875rem;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.is-conflict > h3 .clinical-viewer__finding-count {
+  background: #fbe9e9;
+  color: #8a3b3b;
+}
+.is-review > h3 .clinical-viewer__finding-count {
+  background: #faf1dc;
+  color: #6b5426;
+}
+.clinical-viewer__bite-choice {
+  display: grid;
+  gap: 5px;
+}
+.clinical-viewer__tooth-pick {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 32px;
+  gap: 4px;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__tooth-pick button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+.clinical-viewer__tooth-pick select {
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 6px;
+  border: 1px solid #dbe0e9;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #1f2733;
+  font: inherit;
+  font-size: 0.75rem;
+}
+.clinical-viewer__axes,
+.clinical-viewer__steps,
+.clinical-viewer__decide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+.clinical-viewer__advanced .clinical-viewer__decide {
+  grid-template-columns: 1fr 1fr 1.3fr;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__axes button {
+  padding-inline: 4px;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__axes button[aria-disabled="true"] {
+  opacity: 0.45;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__step {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 5px 4px;
+  color: #4a31a3;
+  border-color: #cfc3f5;
+}
+.clinical-viewer__step small {
+  color: #5b6472;
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+.clinical-viewer__arrow.is-45 { transform: rotate(-45deg); }
+.clinical-viewer__arrow.is-90 { transform: rotate(-90deg); }
+.clinical-viewer__arrow.is-135 { transform: rotate(-135deg); }
+.clinical-viewer__arrow.is-180 { transform: rotate(180deg); }
+.clinical-viewer__arrow.is-225 { transform: rotate(135deg); }
+.clinical-viewer__arrow.is-270 { transform: rotate(90deg); }
+.clinical-viewer__arrow.is-315 { transform: rotate(45deg); }
+.clinical-viewer__slider {
+  width: 100%;
+  height: 24px;
+  margin: 0;
+  accent-color: #6d4cf5;
+  cursor: pointer;
+}
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__turn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.clinical-viewer--preview .clinical-viewer__keep:not(:disabled),
+.clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__keep:not(:disabled):hover {
+  border-color: #5936d8;
+  background: #6d4cf5;
+  color: #ffffff;
+}
+.clinical-viewer__advanced summary {
+  color: #4f5866;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.clinical-viewer__advanced > :not(summary) {
+  margin-top: 8px;
+}
+
+/* Over the model: the selected tooth, the arrows beside its crown, notices. */
+.clinical-viewer__marker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+.clinical-viewer__marker [hidden] {
+  display: none;
+}
+.clinical-viewer__marker text {
+  fill: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.clinical-viewer__tag rect {
+  fill: #4a31a3;
+}
+.clinical-viewer__tag.is-preview rect {
+  fill: #6d4cf5;
+}
+.clinical-viewer__end {
+  cursor: pointer;
+  pointer-events: auto;
+}
+.clinical-viewer__end circle {
+  fill: #ffffff;
+  stroke: #6d4cf5;
+  stroke-width: 1.5;
+}
+.clinical-viewer__end .clinical-viewer__end-reach {
+  fill-opacity: 0;
+  stroke: none;
+}
+.clinical-viewer__end path {
+  fill: none;
+  stroke: #4a31a3;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.clinical-viewer__end text {
+  fill: #4a31a3;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.clinical-viewer__end:hover circle:not(.clinical-viewer__end-reach) {
+  fill: #f1edff;
+}
+.clinical-viewer__end.is-off {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+.clinical-viewer__focusbar {
+  position: absolute;
+  top: 6px;
+  left: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 4px 0 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  font-size: 0.75rem;
+}
+.clinical-viewer__focusbar strong {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #4a31a3;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
+}
+.clinical-viewer__focus-name {
+  color: #1f2733;
+  font-weight: 600;
+}
+.clinical-viewer__focus-preview {
+  color: #4a31a3;
+  font-weight: 700;
+}
+.clinical-viewer__focusbar button {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px 0 8px;
+  border: 1px solid #dbe0e9;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #4a31a3;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: pre;
+  cursor: pointer;
+}
+.clinical-viewer__focusbar button:hover {
+  background: #f6f5fb;
+}
+.clinical-viewer--preview .clinical-viewer__notices {
+  position: absolute;
+  z-index: 4;
+  bottom: 32px;
+  left: 208px;
+  display: grid;
+  max-width: 440px;
+  gap: 6px;
+  pointer-events: none;
+}
+.clinical-viewer--preview .clinical-viewer__notice {
+  justify-content: flex-start;
+}
+.clinical-viewer--preview .clinical-viewer__notice span {
+  font-size: 0.72rem;
+}
+.clinical-viewer--preview .clinical-viewer__credit {
+  bottom: 0;
+  left: 196px;
+  max-width: calc(100% - 510px);
+  padding-left: 12px;
+  color: #4f5866;
+  font-size: 0.6875rem;
+  line-height: 24px;
+  text-align: left;
+}
+
+/* Where there is no room for three columns the rows become a bar of keys along
+   the bottom, and the inspector opens over the model only when asked for. Every
+   key opens or toggles the same thing as its row; the eye moves to the
+   inspector's heading. Keep the first query as WIDE_WORKSPACE's opposite. */
+@media (max-width: 1099.98px), (max-height: 519.98px) {
+  .clinical-viewer--preview .clinical-viewer__stage {
+    inset: 48px 0 94px;
+  }
+  .clinical-viewer--preview .clinical-viewer__layers {
+    top: auto;
+    right: 0;
+    display: grid;
+    width: auto;
+    height: 70px;
+    grid-template-columns: repeat(8, minmax(0, 1fr)) minmax(136px, 1.5fr);
+    overflow: visible;
+    padding: 3px 4px;
+    border-top: 1px solid #e3e6ec;
+    border-right: 0;
+  }
+  .clinical-viewer__group-title,
+  .clinical-viewer--preview .clinical-viewer__row > .clinical-viewer__eye {
+    display: none;
+  }
+  .clinical-viewer__row {
+    min-width: 0;
+    align-items: stretch;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__row-button {
+    align-content: center;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: 1px;
+    padding: 2px;
+    text-align: center;
+  }
+  .clinical-viewer__row-name,
+  .clinical-viewer__row-state {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .clinical-viewer__row-state {
+    grid-column: 1;
+    line-height: 1.2;
+  }
+  .clinical-viewer__row-name {
+    font-size: 0.6875rem;
+  }
+  .clinical-viewer__layer .clinical-viewer__icon:last-child {
+    width: 13px;
+    height: 13px;
+  }
+  .clinical-viewer__row-unit,
+  .clinical-viewer__wire-trigger .clinical-viewer__row-state > span + span,
+  .clinical-viewer__bite-label > span > span:first-child {
+    display: none;
+  }
+  .clinical-viewer__toolbar [role="dialog"] {
+    bottom: 94px;
+    width: 340px;
+  }
+  .clinical-viewer--preview .clinical-viewer__credit {
+    bottom: 70px;
+    left: 0;
+    max-width: 100%;
+  }
+  .clinical-viewer--preview .clinical-viewer__notices {
+    bottom: 102px;
+    left: 12px;
+  }
+}
+@media (max-width: 899.98px) {
+  .clinical-viewer--preview .clinical-viewer__views {
+    left: 132px;
+  }
+  .clinical-viewer__toolbar [role="dialog"] {
+    top: auto;
+    width: 400px;
+    height: 40dvh;
+    border-top: 1px solid #e3e6ec;
+  }
+}
+@media (pointer: coarse) {
+  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] button,
+  .clinical-viewer__tooth-pick select,
+  .clinical-viewer__focusbar button {
+    min-height: 40px;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__views button {
     min-height: 36px;
-  }
-  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] {
-    width: min(360px, 100%);
-  }
-  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] button {
-    min-height: 40px;
-  }
-  .clinical-viewer--preview .viewer-mode-button {
-    min-height: 40px;
-    padding-inline: 14px;
   }
 }
 @media (max-width: 640px) {
-  .clinical-viewer--preview .clinical-viewer__toolbar {
-    right: 8px;
-    left: 8px;
+  .clinical-viewer--preview .clinical-viewer__stage {
+    inset: 48px 0 132px;
+  }
+  .clinical-viewer__brand {
+    display: none;
+  }
+  .clinical-viewer--preview .clinical-viewer__views {
+    right: 4px;
+    left: 4px;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__views button {
+    min-width: 0;
+    min-height: 36px;
+    flex: 1 1 0;
+    justify-content: center;
     gap: 4px;
+    padding: 0 2px;
   }
   .clinical-viewer--preview .clinical-viewer__layers {
-    margin-left: 0;
+    height: 108px;
+    grid-auto-rows: minmax(0, 1fr);
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
-  .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] {
-    position: fixed;
-    top: auto;
-    right: 8px;
-    bottom: 26px;
-    left: 8px;
+  .clinical-viewer__toolbar [role="dialog"] {
+    bottom: 132px;
+    left: 0;
     width: auto;
-    max-height: min(400px, 46dvh);
-    overscroll-behavior: contain;
-  }
-  .clinical-viewer--preview .clinical-viewer__controls {
-    bottom: 26px;
+    height: 44dvh;
+    gap: 9px;
+    padding: 8px 14px 14px;
+    border-left: 0;
   }
   .clinical-viewer--preview .clinical-viewer__credit {
-    bottom: 6px;
+    right: 0;
+    bottom: 108px;
+  }
+  .clinical-viewer--preview .clinical-viewer__notices {
+    right: 12px;
+    bottom: 140px;
+  }
+  .clinical-viewer__focus-name,
+  .clinical-viewer__focus-more {
+    display: none;
+  }
+}
+/* On a phone the findings key takes two places, its icon beside the text. */
+@media (max-width: 640px), (max-height: 519.98px) {
+  .clinical-viewer__bite {
+    grid-column: span 2;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__bite-trigger {
+    grid-template-columns: 18px minmax(0, 1fr);
+    justify-items: start;
+    column-gap: 5px;
+    padding-left: 4px;
+    text-align: left;
+  }
+  .clinical-viewer__bite-trigger .clinical-viewer__row-state {
+    grid-column: 2;
+  }
+}
+/* A phone on its side: the keys stand beside the model instead. */
+@media (max-height: 519.98px) {
+  .clinical-viewer--preview::before {
+    height: 40px;
+  }
+  .clinical-viewer--preview .clinical-viewer__stage {
+    inset: 40px 0 20px 164px;
+  }
+  .clinical-viewer__brand {
+    height: 40px;
+  }
+  .clinical-viewer--preview .clinical-viewer__views {
+    top: 4px;
+    right: auto;
+    left: 164px;
+  }
+  .clinical-viewer--preview .clinical-viewer__layers {
+    top: 40px;
+    right: auto;
+    width: 164px;
+    height: auto;
+    grid-template-columns: 1fr 1fr;
+    border-top: 0;
+    border-right: 1px solid #e3e6ec;
+  }
+  .clinical-viewer__toolbar [role="dialog"] {
+    top: 40px;
+    bottom: 0;
+    width: 290px;
+    height: auto;
+    border-top: 0;
+  }
+  .clinical-viewer--preview .clinical-viewer__credit {
+    bottom: 0;
+    left: 164px;
+    max-width: calc(100% - 166px);
+    line-height: 20px;
+  }
+  .clinical-viewer--preview .clinical-viewer__notices {
+    bottom: 26px;
+    left: 176px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clinical-loader {
+  .clinical-loader,
+  .clinical-viewer__toolbar [role="dialog"] {
     animation: none;
+  }
+  .clinical-viewer--preview .clinical-viewer__toolbar button {
+    transition: none;
   }
 }
 

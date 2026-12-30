@@ -14,7 +14,8 @@ import {
   type CoilSpringAssignments,
 } from "./coilSprings";
 import { chainIntervalKey, chainIntervals, powerChainRange, type PowerChainAssignments } from "./powerChains";
-import { AppliedCount, Choice, Finding, InspectTeeth, useViewerPopover, type Inspector } from "./ViewerPopover";
+import ViewerIcon from "./ViewerIcons";
+import { AppliedCount, Choice, Finding, InspectTeeth, InspectorHead, LayerToggle, useViewerPopover, type Inspector } from "./ViewerPopover";
 import { KEPT_NOT_SHOWN, canApply, outOfView, spanAvailability, type SpanReport, type ViewerShown } from "./viewerStatus";
 
 type Draft = { first: string | null; second: string | null };
@@ -25,7 +26,7 @@ const draftFor = (value: CoilSpringAssignments, arch: CoilSpringArch): Draft => 
   return spring ? { first: spring.start, second: spring.end } : { first: null, second: null };
 };
 
-// Compact open-coil spring control beside Power chain. Choose the arch and
+// Open-coil spring row and settings. Choose the arch and
 // one pair of neighbouring brackets (from the pair row, or by picking the two
 // teeth in the model); the pair is stated before Apply. Each arch holds one
 // spring, moved by Update or taken off by Remove; the other arch is never
@@ -44,8 +45,7 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
   shown: ViewerShown;
   inspector: Inspector;
 }) {
-  const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } =
-    useViewerPopover({ keepOnCanvasClick: true });
+  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("spring");
   const [arch, setArch] = useState<CoilSpringArch>("upper");
   const [draft, setDraft] = useState<Draft>(() => draftFor(value, "upper"));
 
@@ -142,28 +142,31 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
 
   const appliedArches = COIL_SPRING_ARCHES.filter((key) => value[key]);
   const inState = (state: string) => appliedArches.filter((key) => foundFor(key, value[key]!)?.state === state).length;
-  const awayFor = (key: CoilSpringArch) => outOfView(shown, { arch: key, wire: true });
+  const awayFor = (key: CoilSpringArch) => outOfView(shown, { arch: key, wire: true, part: "spring" });
   const awayArches = appliedArches.filter(awayFor);
   const away = applied ? awayFor(arch) : null;
   const archName = arch === "upper" ? "upper" : "lower";
 
   return (
-    <span className="clinical-viewer__coil" ref={rootRef} onBlur={onBlur}>
+    <span className="clinical-viewer__coil clinical-viewer__row">
       <button type="button" ref={triggerRef}
-        className={`clinical-viewer__coil-trigger${open ? " is-open" : ""}`}
+        className={`clinical-viewer__row-button clinical-viewer__coil-trigger${open ? " is-open" : ""}`}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((current) => !current)}>
-        <span className="clinical-viewer__sr-only">Coil spring settings: </span>
-        Coil spring
+        onClick={toggle}>
+        <ViewerIcon name="spring" />
+        <span className="clinical-viewer__row-name">Coil spring</span>
+        <span className="clinical-viewer__row-state">
         {appliedArches.length > 0 ? (
           <AppliedCount count={appliedArches.length} unit="applied" notShown={inState("unavailable")} review={inState("review")}
             away={awayArches.length} reason={awayArches[0] && awayFor(awayArches[0])} />
-        ) : <span className="clinical-viewer__sr-only">(none)</span>}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+        ) : "None"}
+        </span>
       </button>
+      <LayerToggle tool="spring" label="Coil spring shown" />
       {open && (
         <div className="clinical-viewer__coil-panel" id={panelId} ref={panelRef}
           role="dialog" aria-label="Coil spring settings">
+          <InspectorHead title="Coil spring" tool="spring" />
           <Choice className="clinical-viewer__coil-arch" label="Coil spring arch"
             options={ARCH_OPTIONS} value={arch} onChange={chooseArch} />
           <div className="clinical-viewer__coil-between">

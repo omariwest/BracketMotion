@@ -1,6 +1,7 @@
-import { useEffect, useId, useRef, useState, type FocusEvent, type KeyboardEvent } from "react";
+import { createContext, useContext, useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
 import type { Bite } from "./biteRaisers";
 import type { Availability } from "./viewerStatus";
+import ViewerIcon from "./ViewerIcons";
 
 // A radio group with one tab stop (the first option while none is chosen);
 // arrow keys move the choice. An option may carry its own class. A `disabled`
@@ -94,10 +95,10 @@ export function Finding({ found, inspector, before }: {
   );
 }
 
-// What a toolbar trigger says about its applied choices: how many, how many of
+// What a control's row says about its applied choices: how many, how many of
 // those the arrangement cannot show, how many ask for a look, and, for a screen
 // reader, how many are out of view for now. The last two only mark or dim the
-// count, so turning to another view or bite never moves the toolbar.
+// count.
 export function AppliedCount({ count, unit, notShown = 0, review = 0, away = 0, reason }: {
   count: number;
   unit: string;
@@ -109,7 +110,7 @@ export function AppliedCount({ count, unit, notShown = 0, review = 0, away = 0, 
   return (
     <>
       {" "}<span className={`clinical-viewer__ties-count${away >= count ? " is-away" : ""}${review ? " is-review" : ""}`}>{count}</span>
-      <span className="clinical-viewer__sr-only"> {unit}</span>
+      <span className="clinical-viewer__row-unit"> {unit}</span>
       {notShown > 0 && (
         <span className="clinical-viewer__trigger-note"> · {notShown < count ? `${notShown} ` : ""}not shown</span>
       )}
@@ -121,55 +122,70 @@ export function AppliedCount({ count, unit, notShown = 0, review = 0, away = 0, 
   );
 }
 
-// Open state and dismissal for a compact, non-modal toolbar popover. It stays
-// open while the model is orbited or zoomed; a plain click elsewhere, Escape,
-// keyboard focus leaving it, a window resize or the trigger closes it. With
-// keepOnCanvasClick, a plain click on the 3D view (which picks a tooth) keeps
-// it open.
-export function useViewerPopover({ keepOnCanvasClick = false } = {}) {
-  const [open, setOpen] = useState(false);
-  const rootRef = useRef<HTMLSpanElement | null>(null);
+// V1-04: the workspace has one inspector. Each control shows its row in the
+// object list and, while it is the one open, its settings in the inspector.
+export type ViewerTool = "tooth" | "wire" | "ligatures" | "chain" | "spring" | "elastics" | "bite";
+export type ViewerDock = {
+  open: ViewerTool | null;
+  toggle: (tool: ViewerTool) => void; // from its row
+  close: (() => void) | null; // null while the inspector shows what the selection calls for
+  // Whose row takes the keyboard focus back once its settings have closed.
+  refocus: RefObject<ViewerTool | null>;
+  // What can be taken off the model and put back, and whether it is on it.
+  layers: Partial<Record<ViewerTool, { on: boolean; toggle: () => void }>>;
+};
+export const ViewerDockContext = createContext<ViewerDock>({
+  open: null, toggle: () => undefined, close: null, refocus: { current: null }, layers: {},
+});
+
+// Shows or hides something on the model. The choice itself is never changed.
+export function LayerToggle({ tool, label, text = false }: { tool: ViewerTool; label: string; text?: boolean }) {
+  const layer = useContext(ViewerDockContext).layers[tool];
+  if (!layer) return null;
+  return (
+    <button type="button" className={`clinical-viewer__eye${text ? " has-text" : ""}${layer.on ? " is-on" : ""}`}
+      aria-pressed={layer.on} aria-label={label} title={layer.on ? "Hide on the model" : "Show on the model"} onClick={layer.toggle}>
+      <ViewerIcon name={layer.on ? "shown" : "hidden"} />
+      {text && <span aria-hidden="true">{layer.on ? "Shown" : "Hidden"}</span>}
+    </button>
+  );
+}
+
+// The inspector's heading: what it is about, whether that is on the model, and
+// the way back.
+export function InspectorHead({ title, tool }: { title: string; tool: ViewerTool }) {
+  const { close } = useContext(ViewerDockContext);
+  return (
+    <div className="clinical-viewer__panel-head">
+      <h2>{title}</h2>
+      <LayerToggle tool={tool} label={`Show ${title.toLowerCase()} on the model`} text />
+      {close && (
+        <button type="button" className="clinical-viewer__panel-close" aria-label={`Close ${title.toLowerCase()}`} onClick={close}>
+          <ViewerIcon name="close" />
+        </button>
+      )}
+    </div>
+  );
+}
+
+// One control's place in the inspector. Opened from its row, it takes the
+// keyboard focus to the choice in force. It stays open while the model is
+// turned, zoomed or a tooth is picked; Escape, its close button or its row
+// closes it, and the row has the focus again.
+export function useViewerPopover(tool: ViewerTool) {
+  const dock = useContext(ViewerDockContext);
+  const open = dock.open === tool;
+  const pressed = useRef(false);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const panelId = useId();
-  const inside = (target: EventTarget | null) => Boolean(target && rootRef.current?.contains(target as Node));
-
   useEffect(() => {
-    if (!open) return;
-    panelRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
-    let press: { x: number; y: number } | null = null;
-    const onDown = (event: PointerEvent) => {
-      const onCanvas = keepOnCanvasClick && event.target instanceof HTMLCanvasElement;
-      press = inside(event.target) || onCanvas ? null : { x: event.clientX, y: event.clientY };
-    };
-    const onUp = (event: PointerEvent) => {
-      if (press && Math.hypot(event.clientX - press.x, event.clientY - press.y) < 6) setOpen(false);
-      press = null;
-    };
-    const onKey = (event: globalThis.KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      event.preventDefault();
-      setOpen(false);
-      triggerRef.current?.focus();
-    };
-    const onResize = () => setOpen(false);
-    document.addEventListener("pointerdown", onDown, true);
-    document.addEventListener("pointerup", onUp, true);
-    document.addEventListener("keydown", onKey);
-    window.addEventListener("resize", onResize);
-    return () => {
-      document.removeEventListener("pointerdown", onDown, true);
-      document.removeEventListener("pointerup", onUp, true);
-      document.removeEventListener("keydown", onKey);
-      window.removeEventListener("resize", onResize);
-    };
-  }, [open, keepOnCanvasClick]);
-
-  // Keyboard focus leaving the popover closes it; pointer use of the canvas
-  // (which takes no focus) does not.
-  const onBlur = (event: FocusEvent<HTMLSpanElement>) => {
-    if (event.relatedTarget && !inside(event.relatedTarget)) setOpen(false);
-  };
-
-  return { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur };
+    if (open && pressed.current) panelRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
+    pressed.current = false;
+    if (open || dock.refocus.current !== tool) return;
+    dock.refocus.current = null;
+    triggerRef.current?.focus();
+  }, [open]);
+  const toggle = () => { pressed.current = true; dock.toggle(tool); };
+  return { open, toggle, triggerRef, panelRef, panelId };
 }

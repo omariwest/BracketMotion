@@ -477,6 +477,38 @@ if (/localStorage|sessionStorage|indexedDB|fetch\(|recommend|suitab|contraindica
   viewerStatus.replace("nothing about suitability", "") + viewerPopover)) {
   throw new Error("V1-02 validation failed: availability is a local finding, never stored, sent or advice.");
 }
+// V1-04: the workspace moves a tooth only by a named step or a handle that was
+// asked for, keeps nothing until Keep, states no distance, and hides an
+// appliance for a comparison without changing the choice.
+const toothAdjust = read("../src/toothAdjust.ts");
+const toothInspector = read("../src/ToothInspector.tsx");
+const viewerFindings = read("../src/viewerFindings.ts");
+for (const [source, required] of [
+  [genericViewer, "handles={!naturalAppearance || handles}"],
+  [genericViewer, "if (selected?.visible && !readOnly && handles) transform.attach(selected);"],
+  [genericViewer, "if (preview && (preview.fdi !== selectedToothFdi || locked)) cancelPreview();"],
+  [genericViewer, "if (preview) return;"],
+  [genericViewer, "if (heldHandle.current) return;"],
+  [genericViewer, "if (hidden.includes(\"spring\")) setup.coils[arch].visible = false;"],
+  [genericViewer, "saved, () => {"],
+  [genericViewer, "if (state.done || state.job) biteReport.current?.(null);"],
+  [toothAdjust, "export const CLEAR_WITHIN = (35 * Math.PI) / 180;"],
+  [toothInspector, "not a measured distance"],
+  [toothInspector, "No root, force or outcome is implied."],
+  [toothInspector, "Advanced · 3D handles"],
+  [biteSettings, "Attachment conflicts"],
+  [biteSettings, "Neighbouring crowns overlapping"],
+  [biteSettings, "Upper and lower crowns overlapping"],
+  [biteSettings, "says nothing about the crowns below"],
+]) {
+  if (!source.includes(required)) throw new Error("V1-04 validation failed: missing workspace contract " + required);
+}
+if (/localStorage|sessionStorage|indexedDB|fetch\(|\bmm\b|millimet|recommend|suitab/i.test(toothAdjust + toothInspector + viewerFindings)) {
+  throw new Error("V1-04 validation failed: a movement is an unmeasured local illustration, never stored, sent or advised.");
+}
+if (/["'][1-4][1-7]["']/.test(toothAdjust + toothInspector + viewerFindings)) {
+  throw new Error("V1-04 validation failed: directions and findings come from the case, never from a named tooth.");
+}
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.

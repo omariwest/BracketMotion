@@ -8,7 +8,8 @@ import {
   type ArchwireSpec,
 } from "./archwire";
 import type { WireContact } from "./biteRaisers";
-import { Choice, InspectTeeth, useViewerPopover, type Inspector } from "./ViewerPopover";
+import ViewerIcon from "./ViewerIcons";
+import { Choice, InspectTeeth, InspectorHead, LayerToggle, useViewerPopover, type Inspector } from "./ViewerPopover";
 import { outOfView, type ViewerShown } from "./viewerStatus";
 
 type Arch = keyof ArchwireSelection;
@@ -20,9 +21,7 @@ const MATERIAL_OPTIONS = ARCHWIRE_MATERIAL_ORDER.map((value) => ({
 }));
 const SIZE_OPTIONS = ARCHWIRE_SIZE_ORDER.map((value) => ({ value, text: ARCHWIRE_SIZES[value].label }));
 
-// Compact, non-modal wire settings beside the Wire toggle. It stays open while
-// the model is orbited or zoomed; a plain click elsewhere, Escape or the
-// trigger closes it. Every size and material stays available. Where the wire
+// Archwire row and settings. Every size and material stays available. Where the wire
 // runs through a crown of its own arch, that is said and can be looked at: the
 // wire is the reference the teeth are read against, so it is always drawn.
 export default function ArchwireSettings({ value, onChange, shown, crossings = [], inspector }: {
@@ -41,26 +40,26 @@ export default function ArchwireSettings({ value, onChange, shown, crossings = [
   });
   const awayText = away.length
     ? `${away.length === 2 ? "Wires" : `${away[0].label} wire`} kept, out of view: ${away[0].reason}` : null;
-  const { open, setOpen, rootRef, triggerRef, panelRef, panelId, onBlur } = useViewerPopover();
+  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("wire");
 
   return (
-    <span className="clinical-viewer__wire" ref={rootRef} onBlur={onBlur}>
+    <span className="clinical-viewer__wire clinical-viewer__row">
       <button type="button" ref={triggerRef}
-        className={`clinical-viewer__wire-trigger${open ? " is-open" : ""}`}
+        className={`clinical-viewer__row-button clinical-viewer__wire-trigger${open ? " is-open" : ""}`}
         aria-haspopup="dialog" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        onClick={() => setOpen((current) => !current)}>
-        <span className="clinical-viewer__sr-only">Archwire settings: </span>
-        <span className={away.length === 2 ? "is-away" : undefined}>
-          U {archwireLabel(value.upper, true)}
-          <span aria-hidden="true"> · </span>
-          L {archwireLabel(value.lower, true)}
+        onClick={toggle}>
+        <ViewerIcon name="wire" />
+        <span className="clinical-viewer__row-name">Archwire</span>
+        <span className={`clinical-viewer__row-state${away.length === 2 ? " is-away" : ""}`}>
+          <span>U {archwireLabel(value.upper, true)}</span>{" "}<span>L {archwireLabel(value.lower, true)}</span>
         </span>
         {awayText && <span className="clinical-viewer__sr-only">, {awayText}</span>}
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
       </button>
+      <LayerToggle tool="wire" label="Wire" />
       {open && (
         <div className="clinical-viewer__wire-panel" id={panelId} ref={panelRef}
           role="dialog" aria-label="Archwire settings">
+          <InspectorHead title="Archwire" tool="wire" />
           {ARCHES.map(([arch, label]) => (
             <section className="clinical-viewer__wire-arch" key={arch} aria-label={`${label} archwire`}>
               <div className="clinical-viewer__wire-head">

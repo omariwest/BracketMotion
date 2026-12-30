@@ -166,8 +166,15 @@ import {
 } from "./biteRaisers";
 import BiteSettings from "./BiteSettings";
 import { freeAreas, placeView, type Area } from "./viewerFraming";
-import { spanClear, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
-import type { Inspector } from "./ViewerPopover";
+import { spanClear, type HideableAppliance, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
+import { ViewerDockContext, type Inspector, type ViewerDock, type ViewerTool } from "./ViewerPopover";
+import ViewerIcon from "./ViewerIcons";
+import ToothInspector, { type SeenDirection, type ToothPreview } from "./ToothInspector";
+import {
+  NO_OFFSET, adjustChoices, adjusted, isOffered, remember, sameOffset, stepRange, takeBack, toothName,
+  type AdjustAxis, type AdjustDirection, type AdjustHistory,
+} from "./toothAdjust";
+import { choiceFindings, neighbourOverlaps, toothFindings, type ViewerFindings } from "./viewerFindings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 // Loading longer than this offers another try.
@@ -219,6 +226,7 @@ type Props = {
   onElasticsChange?: (next: InterarchElasticAssignments) => void; // Shows the elastic settings
   bite?: Bite; // V1-01: the original bite, or the bite-raiser preview; default the original
   onBiteChange?: (next: Bite) => void; // Shows the bite control and checks the bite
+  caseLabel?: string; // V1-04: what the workspace's heading says is open
 };
 
 export type ViewerLayer = "gingiva" | "brackets" | "archwire";
@@ -874,7 +882,7 @@ type BiteState = {
   wires: string;
   changedAt: number;
   pads: { rests: RaiserRests } | { reason: string } | null; // null: not planned for these poses
-  job: Generator<void, BiteReport> | null;
+  job: Generator<void, ViewerFindings> | null;
   done: boolean;
 };
 type ApplianceSetup = {
@@ -1093,7 +1101,7 @@ const AT_REST = new Matrix4();
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, spans, onSpans,
   elastics, elasticProbe, onElasticFit,
-  bite, onBite, lowerTissue,
+  bite, onBite, lowerTissue, hidden,
   researchModel, frameManifest, onDiagnostic, attempt, onAssets,
 }: {
   model: Group;
@@ -1110,7 +1118,8 @@ function ApplianceIllustration({
   elasticProbe: boolean; // the elastic control is open: check the other configurations too
   onElasticFit?: (report: ElasticFitReport) => void;
   bite: Bite | null; // null: no bite control, nothing is checked
-  onBite?: (report: BiteReport | null) => void; // null while the bite is checked again
+  onBite?: (report: ViewerFindings | null) => void; // null while the bite is checked again
+  hidden: readonly HideableAppliance[]; // taken off the model for a comparison: still built, checked and avoided
   lowerTissue: Mesh | null;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
@@ -1577,7 +1586,7 @@ function ApplianceIllustration({
     state.pads = reason ? { reason } : { rests };
     return state.pads;
   };
-  const biteJob = function* (state: BiteState): Generator<void, BiteReport> {
+  const biteJob = function* (state: BiteState): Generator<void, ViewerFindings> {
     // Crowns are filed one at a time, on the first check only.
     for (const item of setup!.appliances) {
       if (!state.poses.has(item.id)) continue;
@@ -1597,10 +1606,14 @@ function ApplianceIllustration({
     const original: BiteFindings = yield* checkBite(teeth, wires, null);
     const pads = state.pads ?? planRaisers(state);
     yield;
-    return {
+    const report: BiteReport = {
       original,
       raised: "reason" in pads ? pads : { findings: yield* checkBite(teeth, wires, state.hinge), rests: pads.rests },
     };
+    // The bite's own answer never waits for the neighbours'.
+    biteReport.current?.(report);
+    yield;
+    return { ...report, neighbours: yield* neighbourOverlaps(teeth) };
   };
 
   // Where every tooth present stands, in view or not, and when that last
@@ -1622,7 +1635,8 @@ function ApplianceIllustration({
     if (moved) state.pads = null;
     const wires = wireSpecs.upper.size + wireSpecs.lower.size;
     if (moved || state.wires !== wires) {
-      if (state.done) biteReport.current?.(null);
+      // An unfinished check may already have given the bite's own answer.
+      if (state.done || state.job) biteReport.current?.(null);
       Object.assign(state, { wires, changedAt: performance.now(), revision: state.revision + 1, job: null, done: false });
       setup!.trialModules.clear();
     }
@@ -2056,6 +2070,17 @@ function ApplianceIllustration({
       elasticReport.current = elasticsReported;
       elasticFit.current?.(elasticStates);
     }
+
+    // V1-04: a comparison only leaves something undrawn. Everything above has
+    // already treated it as it is, so nothing else changes and it comes back as
+    // it was.
+    if (!hidden.length) return;
+    for (const item of setup.appliances) if (item.tie && hidden.includes("ligatures")) item.tie.mesh.visible = false;
+    for (const arch of ["upper", "lower"] as const) {
+      if (hidden.includes("chain")) setup.chains[arch].visible = false;
+      if (hidden.includes("spring")) setup.coils[arch].visible = false;
+    }
+    for (const side of ELASTIC_SIDES) if (hidden.includes("elastics")) setup.elastics[side].visible = false;
   });
 
   return setup ? <primitive object={setup.group} /> : null;
@@ -2063,6 +2088,22 @@ function ApplianceIllustration({
 
 // How far attachments stand off the crowns, as a share of the crowns' radius.
 const ATTACHMENT_ROOM = 0.05;
+// V1-04, the appliance preview: how near a preset may come, in model radii; the
+// height kept at the top of the stage for the selected tooth's name (CSS px);
+// and how long the camera takes to a tooth and back.
+const WORKSPACE_NEAREST = 1.95;
+const STAGE_TOP = 40;
+const FLIGHT_MS = 380;
+
+// Where the camera stands: `shift` is how far the picture is moved aside for an
+// open panel, `fitted` the free area that was worked out for.
+type Framing = { position: Vector3; target: Vector3; shift: [number, number]; fitted: string };
+export type CameraMoves = {
+  // To a tooth: from its facial side or, to see a movement along that
+  // direction, from beside it. Where the camera stood is kept.
+  focus: (fdi: string, from: "facial" | "beside") => void;
+  back: () => void; // exactly there again
+};
 
 function ViewerControls({
   model,
@@ -2076,6 +2117,11 @@ function ViewerControls({
   tissue = null,
   occlusalViews = false,
   toolbar = null,
+  handles = true,
+  onDrag,
+  frames = null,
+  moves,
+  onAway,
 }: {
   model: Group;
   selected: Object3D | null;
@@ -2088,6 +2134,11 @@ function ViewerControls({
   tissue?: StationaryTissue | null;
   occlusalViews?: boolean;
   toolbar?: RefObject<HTMLDivElement | null> | null; // Fits the presets to the space the toolbar and an open panel leave
+  handles?: boolean; // Whether a selected tooth carries the 3D handles
+  onDrag?: (at: "start" | "end") => void; // A drag of the handles; "end" only if the tooth moved
+  frames?: Map<string, LandmarkFrame> | null;
+  moves?: RefObject<CameraMoves | null>;
+  onAway?: (away: boolean) => void; // The camera has left a framing it can return to
 }) {
   const { camera, gl, scene, size } = useThree();
   const orbitRef = useRef<OrbitControls | null>(null);
@@ -2096,6 +2147,13 @@ function ViewerControls({
   const placedRef = useRef<{ nonce: number; view: ViewName; bounds: object; position: Vector3 } | null>(null);
   const editRef = useRef(onToothEdit);
   useEffect(() => { editRef.current = onToothEdit; }, [onToothEdit]);
+  const dragRef = useRef(onDrag);
+  useEffect(() => { dragRef.current = onDrag; }, [onDrag]);
+  const awayRef = useRef(onAway);
+  useEffect(() => { awayRef.current = onAway; }, [onAway]);
+  const shiftRef = useRef<[number, number]>([0, 0]);
+  const savedRef = useRef<Framing | null>(null);
+  const flightRef = useRef<{ from: Framing; to: Framing; started: number; done?: () => void } | null>(null);
 
   useEffect(() => {
     selectedRef.current = selected;
@@ -2151,8 +2209,8 @@ function ViewerControls({
     return arches;
   }, [model, tissue, toolbar]);
 
-  // The canvas below the toolbar's controls and above the credit, and the open
-  // settings panel. A notice comes and goes over the model without moving it.
+  // The canvas below the selected tooth's name, and the inspector over it. A
+  // notice comes and goes over the model without moving it.
   const [free, setFree] = useState<{ canvas: Area; panel: Area | null } | null>(null);
   useEffect(() => {
     const bar = toolbar?.current;
@@ -2166,15 +2224,9 @@ function ViewerControls({
           right: box.right - origin.left, bottom: box.bottom - origin.top,
         };
       };
-      const controls = [...bar.children].filter((child) => !child.classList.contains("clinical-viewer__notice"));
-      const credit = bar.parentElement?.querySelector(".clinical-viewer__credit");
       const panel = bar.querySelector('[role="dialog"]');
       const next = {
-        canvas: {
-          left: 0, right: origin.width,
-          top: Math.max(0, ...controls.map((child) => within(child).bottom)),
-          bottom: credit ? within(credit).top : origin.height,
-        },
+        canvas: { left: 0, right: origin.width, top: STAGE_TOP, bottom: origin.height },
         panel: panel ? within(panel) : null,
       };
       setFree((current) => (JSON.stringify(current) === JSON.stringify(next) ? current : next));
@@ -2209,16 +2261,25 @@ function ViewerControls({
     scene.add(transform.getHelper());
     transformRef.current = transform;
 
+    // The clinician's own hand on the camera always wins.
+    const onOrbitStart = () => { flightRef.current = null; };
+    orbit.addEventListener("start", onOrbitStart);
+
+    let moved = false;
     const onMouseDown = () => {
       orbit.enabled = false;
+      moved = false;
+      dragRef.current?.("start");
     };
     const onMouseUp = () => {
       orbit.enabled = true;
       refitRef.current();
+      if (moved) dragRef.current?.("end");
     };
     const onObjectChange = () => {
       const current = selectedRef.current;
       if (!current || !isTooth(current)) return;
+      moved = true;
       const fdi = fdiForToothId(String(current.userData.structureId || current.name || ""));
       const base = current.userData.bmBase as StoredTransform | undefined;
       if (fdi && base && editRef.current) {
@@ -2258,7 +2319,9 @@ function ViewerControls({
       transform.removeEventListener("objectChange", onObjectChange);
       scene.remove(transform.getHelper());
       transform.dispose();
+      orbit.removeEventListener("start", onOrbitStart);
       orbit.dispose();
+      flightRef.current = null;
       transformRef.current = null;
       orbitRef.current = null;
     };
@@ -2270,9 +2333,18 @@ function ViewerControls({
     if (!orbit || !transform) return;
 
     transform.setMode(mode);
-    if (selected?.visible && !readOnly) transform.attach(selected);
+    if (selected?.visible && !readOnly && handles) transform.attach(selected);
     else transform.detach();
-  }, [mode, selected, readOnly]);
+  }, [mode, selected, readOnly, handles]);
+
+  // Moves the picture aside in the canvas without turning the camera.
+  const setShift = (x: number, y: number) => {
+    shiftRef.current = [x, y];
+    if (!(camera instanceof PerspectiveCamera)) return;
+    if (x || y) camera.setViewOffset(size.width, size.height, -x, -y, size.width, size.height);
+    else camera.clearViewOffset();
+  };
+  const fitted = JSON.stringify([free, size.width, size.height]);
 
   useEffect(() => {
     const orbit = orbitRef.current;
@@ -2302,6 +2374,7 @@ function ViewerControls({
     const place = () => {
       let distance = bounds.radius * 2.55;
       if (outline && free && camera instanceof PerspectiveCamera) {
+        distance = bounds.radius * WORKSPACE_NEAREST;
         const back = direction;
         const right = new Vector3().crossVectors(camera.up, back).normalize();
         const placement = placeView({
@@ -2312,9 +2385,7 @@ function ViewerControls({
           preferred: distance, farthest: bounds.radius * 7, pad: bounds.toothRadius * ATTACHMENT_ROOM,
         });
         distance = placement.distance;
-        const [x, y] = placement.shift;
-        if (x || y) camera.setViewOffset(size.width, size.height, -x, -y, size.width, size.height);
-        else camera.clearViewOffset();
+        setShift(...placement.shift);
       }
       orbit.target.copy(bounds.center);
       camera.position.copy(bounds.center).addScaledVector(direction, distance);
@@ -2337,12 +2408,215 @@ function ViewerControls({
       const chosen = !placed || placed.nonce !== viewNonce || placed.view !== view || placed.bounds !== bounds;
       const still = placed && camera.position.distanceTo(placed.position) < bounds.radius * 1e-3 &&
         orbit.target.distanceTo(bounds.center) < bounds.radius * 1e-3;
+      if (chosen) {
+        // A preset is a new framing, not one to come back from.
+        flightRef.current = null;
+        savedRef.current = null;
+        orbit.minDistance = bounds.toothRadius * 1.15;
+        awayRef.current?.(false);
+      }
       if (chosen || (toolbar && still && !transformRef.current?.dragging)) place();
     };
     refitRef.current();
   }, [bounds, outline, free, size.width, size.height, camera, view, viewNonce, occlusalViews, toolbar]);
 
-  useFrame(() => orbitRef.current?.update());
+  // V1-04: to a tooth and back.
+  useEffect(() => {
+    if (!moves || !toolbar) return;
+    const standing = (): Framing => ({
+      position: camera.position.clone(), target: orbitRef.current!.target.clone(), shift: [...shiftRef.current], fitted,
+    });
+    const fly = (to: Framing, done?: () => void) => {
+      const orbit = orbitRef.current!;
+      // What is left of the last turn is spent now, so it cannot carry on later.
+      orbit.enableDamping = false;
+      orbit.update();
+      orbit.enableDamping = true;
+      orbit.minDistance = Math.min(orbit.minDistance, to.position.distanceTo(to.target) * 0.5);
+      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      flightRef.current = { from: standing(), to, started: performance.now() - (still ? FLIGHT_MS : 0), done };
+    };
+    moves.current = {
+      focus: (fdi, from) => {
+        let tooth: Mesh | null = null;
+        model.traverse((object) => {
+          if (object instanceof Mesh && isTooth(object) && fdiForToothId(String(object.userData.structureId || object.name || "")) === fdi) tooth = object;
+        });
+        const frame = frames?.get(fdi);
+        if (!tooth || !frame || !free || !(camera instanceof PerspectiveCamera) || !orbitRef.current) return;
+        const crown = tooth as Mesh;
+        crown.updateWorldMatrix(true, false);
+        if (!crown.geometry.boundingSphere) crown.geometry.computeBoundingSphere();
+        const ball = crown.geometry.boundingSphere!.clone().applyMatrix4(crown.matrixWorld);
+        const biting = archForFdi(fdi) === "upper" ? -1 : 1;
+        const direction = new Vector3(...frame.facial).setY(0).normalize();
+        if (from === "beside") {
+          direction.multiplyScalar(0.62).addScaledVector(new Vector3(...frame.mesiodistal).setY(0).normalize(), -0.78);
+        }
+        direction.y = biting * (from === "beside" ? 0.3 : 0.12);
+        direction.normalize();
+        // The crown and the one on either side, in the middle of the free area.
+        const area = freeAreas(free.canvas, free.panel)
+          .reduce((a, b) => ((b.right - b.left) * (b.bottom - b.top) > (a.right - a.left) * (a.bottom - a.top) ? b : a));
+        const room = Math.min(area.right - area.left, area.bottom - area.top) / 2;
+        const focal = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
+        const target = ball.center.clone();
+        savedRef.current ??= standing();
+        awayRef.current?.(true);
+        fly({
+          target, position: target.clone().addScaledVector(direction, (focal * ball.radius * 2.3) / room),
+          shift: [(area.left + area.right - size.width) / 2, (area.top + area.bottom - size.height) / 2], fitted,
+        });
+      },
+      back: () => {
+        const saved = savedRef.current;
+        if (!saved || !orbitRef.current) return;
+        fly(saved, () => {
+          savedRef.current = null;
+          orbitRef.current!.minDistance = bounds.toothRadius * 1.15;
+          awayRef.current?.(false);
+          // A preset left in another free area is fitted to this one.
+          if (saved.fitted !== fitted) refitRef.current();
+        });
+      },
+    };
+    return () => { moves.current = null; };
+  });
+
+  useFrame(() => {
+    const flight = flightRef.current;
+    const orbit = orbitRef.current;
+    if (flight && orbit) {
+      const { from, to } = flight;
+      const passed = Math.min(1, (performance.now() - flight.started) / FLIGHT_MS);
+      const share = passed * passed * (3 - 2 * passed);
+      if (passed === 1) {
+        orbit.target.copy(to.target);
+        camera.position.copy(to.position);
+        setShift(...to.shift);
+        flightRef.current = null;
+        flight.done?.();
+      } else {
+        const [a, b] = [from, to].map(({ position, target }) => position.clone().sub(target));
+        const turn = new Quaternion().setFromUnitVectors(a.clone().normalize(), b.clone().normalize());
+        orbit.target.lerpVectors(from.target, to.target, share);
+        camera.position.copy(a).applyQuaternion(new Quaternion().slerp(turn, share))
+          .setLength(MathUtils.lerp(a.length(), b.length(), share)).add(orbit.target);
+        setShift(MathUtils.lerp(from.shift[0], to.shift[0], share), MathUtils.lerp(from.shift[1], to.shift[1], share));
+      }
+    }
+    orbit?.update();
+  });
+
+  return null;
+}
+
+// V1-04: names the selected tooth beside its crown and, once a direction is
+// chosen, stands an arrow at either end of it, outside the crown. Drawn over the
+// canvas from the camera of the same frame; nothing here is part of the model.
+function ToothMarker({ tooth, arch, frame, direction, marker, onSeen }: {
+  tooth: Object3D | null;
+  arch: GingivaArch;
+  frame: LandmarkFrame | null;
+  direction: AdjustDirection | null;
+  marker: RefObject<SVGSVGElement | null>;
+  onSeen: (seen: SeenDirection | null) => void;
+}) {
+  const { camera, size } = useThree();
+  const reported = useRef("");
+  const seenRef = useRef(onSeen);
+  useEffect(() => { seenRef.current = onSeen; }, [onSeen]);
+  // How far the crown reaches along an axis from its middle, as it stood when
+  // the direction was chosen.
+  const reach = useMemo(() => {
+    if (!(tooth instanceof Mesh) || !frame) return null;
+    tooth.updateWorldMatrix(true, false);
+    const position = tooth.geometry.getAttribute("position");
+    const centre = new Vector3().setFromMatrixPosition(tooth.matrixWorld);
+    const vertex = new Vector3();
+    const along = (axis: Vector3) => {
+      const ends: [number, number] = [0, 0];
+      for (let i = 0; i < position.count; i += 3) {
+        const at = vertex.fromBufferAttribute(position, i).applyMatrix4(tooth.matrixWorld).sub(centre).dot(axis);
+        ends[0] = Math.min(ends[0], at);
+        ends[1] = Math.max(ends[1], at);
+      }
+      return ends;
+    };
+    const facial = new Vector3(...frame.facial).normalize();
+    const long = new Vector3(...frame.long_axis).normalize();
+    const mesial = new Vector3(...frame.mesiodistal).normalize().negate();
+    return {
+      facial, long, facialEnd: along(facial)[1], longEnd: along(long)[1],
+      // A turn is shown at the crown's mesial side, which it carries in or out.
+      from: direction?.about ? mesial.multiplyScalar(along(mesial)[1] * 0.9) : new Vector3(),
+      ends: direction ? (direction.about ? [-0.15, 0.15] : along(direction.along)) : [0, 0],
+    };
+  }, [tooth, frame, direction]);
+
+  useFrame(() => {
+    const svg = marker.current;
+    if (!svg) return;
+    const tag = svg.querySelector<SVGGElement>(".clinical-viewer__tag");
+    const arrows = svg.querySelectorAll<SVGGElement>(".clinical-viewer__end");
+    const report = (seen: SeenDirection | null) => {
+      const next = JSON.stringify(seen);
+      if (next === reported.current) return;
+      reported.current = next;
+      seenRef.current(seen);
+    };
+    const shown = Boolean(tooth && reach && tooth.visible);
+    tag?.toggleAttribute("hidden", !shown);
+    if (!shown || !tooth || !reach) { report(null); return; }
+    const centre = new Vector3().setFromMatrixPosition(tooth.matrixWorld);
+    const onScreen = (offset: Vector3) => {
+      const at = centre.clone().add(offset).project(camera);
+      return { x: ((at.x + 1) / 2) * size.width, y: ((1 - at.y) / 2) * size.height };
+    };
+    const middle = onScreen(new Vector3());
+    // Beyond the gingival end of the crown or, seen from its biting side, beyond
+    // its facial one.
+    const ways = [reach.long.clone().multiplyScalar(reach.longEnd), reach.facial.clone().multiplyScalar(reach.facialEnd)].map((offset) => {
+      const at = onScreen(offset);
+      return { at, length: Math.hypot(at.x - middle.x, at.y - middle.y) };
+    });
+    const { at: edge, length } = ways[0].length > ways[1].length * 0.6 ? ways[0] : ways[1];
+    const reachOut = length > 1 ? 20 / length : 0;
+    const x = edge.x + (edge.x - middle.x) * reachOut;
+    const y = edge.y + (edge.y - middle.y) * reachOut + (length > 1 ? 0 : arch === "upper" ? -24 : 24);
+    tag?.setAttribute("transform", `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    if (!direction) { report(null); return; }
+
+    // The direction as it runs on the screen, against how long it would be seen
+    // from beside it.
+    const sight = centre.clone().sub(camera.position);
+    const away = direction.along.dot(sight.clone().normalize());
+    const focal = size.height / 2 / Math.tan(((camera as PerspectiveCamera).fov * Math.PI) / 360);
+    const [low, high] = reach.ends.map((end) => onScreen(reach.from.clone().addScaledVector(direction.along, end)));
+    const run = { x: high.x - low.x, y: high.y - low.y };
+    const seenLength = Math.hypot(run.x, run.y);
+    const whole = ((reach.ends[1] - reach.ends[0]) * focal) / sight.length();
+    const endOn = seenLength < whole * 0.4;
+    const angle = Math.round((Math.atan2(-run.y, run.x) * 180) / Math.PI / 45) * 45;
+    report({ angle: angle === -180 ? 180 : angle, depth: endOn ? (away > 0 ? "away" : "toward") : null });
+    arrows.forEach((arrow, i) => {
+      arrow.toggleAttribute("hidden", endOn);
+      if (endOn) return;
+      const from = i ? high : low;
+      const sign = i ? 1 : -1;
+      const [dx, dy] = [(run.x / seenLength) * sign, (run.y / seenLength) * sign];
+      const [ax, ay] = [from.x + dx * 26, from.y + dy * 26];
+      arrow.setAttribute("transform", `translate(${ax.toFixed(1)} ${ay.toFixed(1)})`);
+      // Where an arrow would cover the number, the number stands on the crown.
+      if (Math.hypot(ax - x, ay - y) < 34) tag?.setAttribute("transform", `translate(${middle.x.toFixed(1)} ${middle.y.toFixed(1)})`);
+      arrow.querySelector("path")?.setAttribute("transform", `rotate(${((Math.atan2(dy, dx) * 180) / Math.PI).toFixed(1)})`);
+      const label = arrow.querySelector("text");
+      const side = Math.abs(dx) > 0.5 ? Math.sign(dx) : 0;
+      label?.setAttribute("text-anchor", side > 0 ? "start" : side < 0 ? "end" : "middle");
+      label?.setAttribute("x", String(side * 20));
+      label?.setAttribute("y", String(side ? 4 : dy > 0 ? 30 : -21));
+    });
+  });
 
   return null;
 }
@@ -2426,6 +2700,15 @@ function MovementAnimator({
   return null;
 }
 
+// V1-04: where the inspector has a place of its own beside the model. Below
+// this it opens over the model when something is chosen (see styles.css).
+const WIDE_WORKSPACE = "(min-width: 1100px) and (min-height: 520px)";
+// Settings that a tooth picked on the model is meant for.
+const TAKES_A_TOOTH: readonly ViewerTool[] = ["ligatures", "chain", "spring"];
+const fdiOf = (object: Object3D | null) => (object ? fdiForToothId(String(object.userData.structureId || object.name || "")) : null);
+const inArchOrder = (a: string, b: string) => Number(a[0] > "2") - Number(b[0] > "2") ||
+  (/^[14]/.test(a) ? -Number(a[1]) : Number(a[1])) - (/^[14]/.test(b) ? -Number(b[1]) : Number(b[1]));
+
 const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
   function ClinicalViewer({
     onSelectionChange, photoFit, onPhotoToothEdit, selectedFdi, onSelectFdi,
@@ -2436,7 +2719,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     powerChains = NO_POWER_CHAINS, onPowerChainsChange,
     coilSprings = NO_COIL_SPRINGS, onCoilSpringsChange,
     elastics = NO_INTERARCH_ELASTICS, onElasticsChange,
-    bite = "original", onBiteChange,
+    bite = "original", onBiteChange, caseLabel,
   }, ref) {
     const [model, setModel] = useState<Group | null>(null);
     const [tissue, setTissue] = useState<StationaryTissue | null>(null);
@@ -2730,7 +3013,14 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const shownLigatures = useMemo(() => visibleLigatures(ligatures, chainLayout.covered), [ligatures, chainLayout]);
     const coveredFdis = useMemo(() => bracketedFdis.filter((fdi) => chainLayout.covered.has(fdi)), [bracketedFdis, chainLayout]);
     // What the settings may say is on show: a choice outside it is kept.
-    const shown: ViewerShown = { brackets: showBrackets, wire: showArchwire, isolated: isolatedArch, loaded: assets === "ready" };
+    const [hidden, setHidden] = useState<readonly HideableAppliance[]>([]);
+    const shown: ViewerShown = { brackets: showBrackets, wire: showArchwire, isolated: isolatedArch, loaded: assets === "ready", hidden };
+    // V1-04: a changed choice is always shown again, so none is ever made unseen.
+    const showAgain = (part: HideableAppliance) => setHidden((now) => (now.includes(part) ? now.filter((item) => item !== part) : now));
+    useEffect(() => showAgain("ligatures"), [ligatures]);
+    useEffect(() => showAgain("chain"), [powerChains]);
+    useEffect(() => showAgain("spring"), [coilSprings]);
+    useEffect(() => showAgain("elastics"), [elastics]);
     // D6J: teeth present for an elastic's hooks (the tubes too), whether its
     // control is open, and what the scene could draw.
     const presentFdis = useMemo(
@@ -2741,7 +3031,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     // V1-01: what the bite check found, null while it runs. Teeth are edited in
     // the original bite only: in the preview the pads and the opening belong to
     // the teeth as they stand.
-    const [biteReport, setBiteReport] = useState<BiteReport | null>(null);
+    const [biteReport, setBiteReport] = useState<ViewerFindings | null>(null);
     const biteOpen = Boolean(onBiteChange) && bite === "raised";
     const locked = readOnly || biteOpen;
     // V1-02: how a finding is looked at from any of the controls: its tooth is
@@ -2750,13 +3040,189 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const inspector: Inspector = {
       selectedFdi: selectedToothFdi,
       inspect: (fdi) => {
-        selectTooth(fdi);
+        inspectFrom(fdi);
         setView(Number(fdi[1]) < 3 ? "Front" : fdi[0] === "1" || fdi[0] === "4" ? "Right" : "Left");
         setViewNonce((value) => value + 1);
       },
       bite: biteOpen && !(biteReport && "reason" in biteReport.raised) ? "raised" : "original",
       onBiteChange,
     };
+
+    // V1-04: the one inspector. "context" shows what the selection calls for: the
+    // selected tooth or, where there is room, the findings.
+    const [wide, setWide] = useState(() => window.matchMedia(WIDE_WORKSPACE).matches);
+    useEffect(() => {
+      const query = window.matchMedia(WIDE_WORKSPACE);
+      const follow = () => {
+        setWide(query.matches);
+        // A sheet closed on a narrow window leaves no empty side on a wide one.
+        if (query.matches) setTool((now) => now ?? "context");
+      };
+      query.addEventListener("change", follow);
+      return () => query.removeEventListener("change", follow);
+    }, []);
+    const [tool, setTool] = useState<ViewerTool | "context" | null>("context");
+    const openTool = tool !== "context" ? tool : selectedToothFdi ? "tooth" : wide ? "bite" : null;
+    const refocus = useRef<ViewerTool | null>(null);
+    const closeTool = tool === "context" ? (wide || !openTool ? null : () => setTool(null))
+      : tool && (() => setTool(wide ? "context" : null));
+
+    // A tooth clicked in the model, or on empty space none. While a movement is
+    // being previewed a click changes nothing: it is kept or cancelled first.
+    // Letting go of a 3D handle over a crown is not a click on it.
+    const heldHandle = useRef(false);
+    const pick = (object: Object3D | null) => {
+      if (preview) return;
+      if (heldHandle.current) return;
+      setSelected(object);
+      onSelectFdi?.(fdiOf(object));
+      if (object) setTool((now) => (now === null ? (wide ? null : "context") : now !== "context" && TAKES_A_TOOTH.includes(now) ? now : "context"));
+    };
+    // A tooth chosen in the findings or a control's explanation leaves them open.
+    const inspectFrom = (fdi: string) => {
+      setTool(openTool);
+      selectTooth(fdi);
+    };
+
+    // One movement at a time: `preview` is what the steps so far have done to the
+    // tooth, `from` where it stood before them.
+    const [axis, setAxis] = useState<AdjustAxis | null>(null);
+    const [preview, setPreview] = useState<(ToothPreview & { from: PhotoToothOffset }) | null>(null);
+    const [history, setHistory] = useState<AdjustHistory>({});
+    const [handles, setHandles] = useState(false);
+    const [seen, setSeen] = useState<SeenDirection | null>(null);
+    const [away, setAway] = useState(false);
+    const moves = useRef<CameraMoves | null>(null);
+    const markerRef = useRef<SVGSVGElement | null>(null);
+    const offsetOf = (fdi: string) => photoFit?.offsets[fdi] ?? NO_OFFSET;
+    const offsetsNow = useRef(photoFit?.offsets);
+    offsetsNow.current = photoFit?.offsets;
+    const dragged = useRef<{ fdi: string; from: PhotoToothOffset } | null>(null);
+    const choices = useMemo(
+      () => (naturalAppearance && frameManifest && selectedToothFdi ? adjustChoices(selectedToothFdi, frameManifest) : []),
+      [naturalAppearance, frameManifest, selectedToothFdi],
+    );
+    const chosen = choices.find((choice) => choice.axis === axis);
+    // The arrows stand on the model only while the inspector explains them.
+    const direction = !locked && isOffered(chosen) && (preview || openTool === "tooth") ? chosen : null;
+    // The crown's own width and original orientation, from the model.
+    const crown = useMemo(() => {
+      const base = selected?.userData.bmBase as StoredTransform | undefined;
+      const frame = selectedToothFdi && frameManifest?.get(selectedToothFdi);
+      if (!(selected instanceof Mesh) || !base || !frame) return null;
+      const across = new Vector3(...frame.mesiodistal).normalize().applyQuaternion(base.quaternion.clone().invert());
+      const position = selected.geometry.getAttribute("position");
+      const vertex = new Vector3();
+      let [near, far] = [Infinity, -Infinity];
+      for (let i = 0; i < position.count; i++) {
+        const at = vertex.fromBufferAttribute(position, i).multiply(selected.scale).dot(across);
+        near = Math.min(near, at);
+        far = Math.max(far, at);
+      }
+      return {
+        width: far - near, base: base.quaternion,
+        limits: { position: Number(selected.userData.bmCorrectionLimit) || 0.24, rotation: 0.55 },
+      };
+    }, [selected, selectedToothFdi, frameManifest]);
+    const from = selectedToothFdi ? preview?.from ?? offsetOf(selectedToothFdi) : NO_OFFSET;
+    const range = useMemo<[number, number]>(
+      () => (direction && crown ? stepRange(from, direction, crown.width, crown.base, crown.limits) : [0, 0]),
+      [direction, crown, from],
+    );
+    const steps = preview?.steps ?? 0;
+    const takeSteps = (next: number) => {
+      if (!direction || !crown || !selectedToothFdi) return;
+      const within = Math.max(range[0], Math.min(range[1], next));
+      if (within === steps) return;
+      setPreview(within ? { fdi: selectedToothFdi, axis: direction.axis, steps: within, from } : null);
+      onPhotoToothEdit?.(selectedToothFdi, adjusted(from, direction, within, crown.width, crown.base));
+    };
+    const cancelPreview = () => {
+      if (!preview) return;
+      onPhotoToothEdit?.(preview.fdi, preview.from);
+      setPreview(null);
+    };
+    const keepPreview = () => {
+      if (!preview) return;
+      setHistory((now) => remember(now, preview.fdi, preview.from));
+      setPreview(null);
+    };
+    const changeTooth = (fdi: string, next: PhotoToothOffset) => {
+      setHistory((now) => remember(now, fdi, offsetOf(fdi)));
+      onPhotoToothEdit?.(fdi, next);
+    };
+    const undoTooth = selectedToothFdi && history[selectedToothFdi]?.length ? () => {
+      const last = takeBack(history, selectedToothFdi);
+      if (!last) return;
+      setHistory(last.history);
+      onPhotoToothEdit?.(selectedToothFdi, last.offset);
+    } : null;
+    // Selecting a tooth never readies a movement, and a preview never outlives
+    // the selection or the bite it was made in.
+    useEffect(() => {
+      setAxis(null);
+      setHandles(false);
+    }, [selectedToothFdi]);
+    useEffect(() => {
+      if (preview && (preview.fdi !== selectedToothFdi || locked)) cancelPreview();
+    }, [preview, selectedToothFdi, locked]);
+    const movedTeeth = useMemo(
+      () => Object.entries(photoFit?.offsets ?? {}).filter(([, offset]) => !sameOffset(offset, NO_OFFSET)).map(([fdi]) => fdi).sort(inArchOrder),
+      [photoFit],
+    );
+    const teethInView = useMemo(
+      () => presentFdis.filter((fdi) => !isolatedArch || archForFdi(fdi) === isolatedArch).sort(inArchOrder), [presentFdis, isolatedArch]);
+
+    const escape = useRef(() => undefined as void);
+    escape.current = () => {
+      if (preview) cancelPreview();
+      else if (closeTool) {
+        refocus.current = openTool;
+        closeTool();
+      } else if (selected) pick(null);
+    };
+    useEffect(() => {
+      if (!naturalAppearance) return;
+      const onKey = (event: KeyboardEvent) => {
+        if (event.key !== "Escape") return;
+        event.preventDefault();
+        escape.current();
+      };
+      document.addEventListener("keydown", onKey);
+      return () => document.removeEventListener("keydown", onKey);
+    }, [naturalAppearance]);
+
+    const hideable = (part: HideableAppliance, applied: boolean) => (applied ? {
+      [part]: {
+        on: !hidden.includes(part),
+        toggle: () => setHidden((now) => (now.includes(part) ? now.filter((item) => item !== part) : [...now, part])),
+      },
+    } : {});
+    const dock: ViewerDock = {
+      open: openTool, refocus,
+      toggle: (next) => {
+        if (openTool !== next) setTool(next);
+        else closeTool?.();
+      },
+      close: closeTool && (() => { refocus.current = openTool; closeTool(); }),
+      layers: {
+        ...(onToggleLayer ? { wire: { on: showArchwire, toggle: () => onToggleLayer("archwire") } } : {}),
+        ...hideable("ligatures", Object.keys(ligatures).length > 0),
+        ...hideable("chain", Object.keys(powerChains).length > 0),
+        ...hideable("spring", Object.keys(coilSprings).length > 0),
+        ...hideable("elastics", Object.keys(elastics).length > 0),
+      },
+    };
+    const hiddenNow = [
+      ...(([["gingiva", "Gums", showGingiva || !tissue], ["brackets", "Brackets", showBrackets], ["archwire", "Archwire", showArchwire]] as const)
+        .filter(([, , on]) => !on).map(([layer, name]) => ({ name, show: () => onToggleLayer?.(layer) }))),
+      ...hidden.map((part) => ({
+        name: { ligatures: "Ligatures", chain: "Power chain", spring: "Coil spring", elastics: "Elastics" }[part], show: () => showAgain(part),
+      })),
+    ];
+    const heldChoices = useMemo(() => choiceFindings({
+      powerChains, coilSprings, elastics, spanFit, elasticFit, bracketed: bracketedFdis, present: presentFdis, bite: inspector.bite,
+    }), [powerChains, coilSprings, elastics, spanFit, elasticFit, bracketedFdis, presentFdis, inspector.bite]);
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -2828,11 +3294,12 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         )}
 
         {model && !error && (
-          <>
+          <ViewerDockContext.Provider value={dock}>
+            <div className="clinical-viewer__stage" onPointerDownCapture={() => { heldHandle.current = false; }}>
             <Canvas
               camera={{ fov: 35, near: 0.01, far: 1000 }}
               dpr={[1, 1.5]}
-              onPointerMissed={() => { setSelected(null); onSelectFdi?.(null); }}
+              onPointerMissed={() => pick(null)}
             >
               {/* White measured clearest around the natural materials (BFP-3). */}
               <color attach="background" args={[naturalAppearance ? "#ffffff" : "#edf1f7"]} />
@@ -2841,10 +3308,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <SceneModel
                 model={model}
                 selected={selected}
-                onSelect={(object) => {
-                  setSelected(object);
-                  onSelectFdi?.(fdiForToothId(String(object.userData.structureId || object.name || "")));
-                }}
+                onSelect={pick}
               />
               {tissue && (
                 // Visible tissue occludes teeth behind it and is never a selection
@@ -2854,8 +3318,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   onClick={(event: ThreeEvent<MouseEvent>) => {
                     event.stopPropagation();
                     if (event.delta > 2) return;
-                    setSelected(null);
-                    onSelectFdi?.(null);
+                    pick(null);
                   }}
                 />
               )}
@@ -2865,7 +3328,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 ligatures={shownLigatures} chains={chainLayout.arches}
                 springs={springLayout} spans={askedSpans} onSpans={setSpanFit}
                 elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
-                bite={onBiteChange ? bite : null} onBite={setBiteReport} lowerTissue={tissue?.arches.lower ?? null}
+                bite={onBiteChange ? bite : null} onBite={setBiteReport} lowerTissue={tissue?.arches.lower ?? null} hidden={hidden}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -2883,12 +3346,82 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 tissue={tissue}
                 occlusalViews={isolateArchViews}
                 toolbar={naturalAppearance ? toolbarRef : null}
+                handles={!naturalAppearance || handles}
+                onDrag={(at) => {
+                  heldHandle.current = true;
+                  if (at === "start") dragged.current = selectedToothFdi ? { fdi: selectedToothFdi, from: offsetOf(selectedToothFdi) } : null;
+                  else if (dragged.current) {
+                    const { fdi, from: before } = dragged.current;
+                    setHistory((now) => remember(now, fdi, before));
+                  }
+                }}
+                frames={frameManifest} moves={moves} onAway={setAway}
               />
               {naturalAppearance && <InspectionLighting />}
+              {naturalAppearance && (
+                <ToothMarker tooth={selected} arch={selectedToothFdi ? archForFdi(selectedToothFdi) : "upper"}
+                  frame={(selectedToothFdi && frameManifest?.get(selectedToothFdi)) || null}
+                  direction={direction} marker={markerRef} onSeen={setSeen} />
+              )}
               {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
             </Canvas>
+            {naturalAppearance && selectedToothFdi && (
+              // The arrows repeat the inspector's step buttons beside the crown.
+              <svg className="clinical-viewer__marker" ref={markerRef} aria-hidden="true">
+                <g className={`clinical-viewer__tag${preview ? " is-preview" : ""}`}>
+                  <rect x={preview ? -44 : -15} y={-10} width={preview ? 88 : 30} height={20} rx={4} />
+                  <text textAnchor="middle" y={4}>{selectedToothFdi}{preview ? " · preview" : ""}</text>
+                </g>
+                {direction && ([0, 1] as const).map((end) => (
+                  <g key={end} className={`clinical-viewer__end${steps === range[end] ? " is-off" : ""}`}
+                    onClick={() => takeSteps(steps + (end ? 1 : -1))}>
+                    <circle className="clinical-viewer__end-reach" r={20} />
+                    <circle r={13} />
+                    <path d="M-5.5 0h10M1 -4l4 4-4 4" />
+                    <text>{direction.ends[end]}</text>
+                  </g>
+                ))}
+              </svg>
+            )}
+            {naturalAppearance && (selectedToothFdi || away) && (
+              <div className="clinical-viewer__focusbar">
+                {selectedToothFdi && (
+                  <>
+                    <strong>{selectedToothFdi}</strong>
+                    <span className="clinical-viewer__focus-name">{toothName(selectedToothFdi)}</span>
+                    {preview && openTool !== "tooth" && (
+                      <>
+                        <span className="clinical-viewer__focus-preview">Preview</span>
+                        <button type="button" className="clinical-viewer__keep" onClick={keepPreview}>Keep movement</button>
+                        <button type="button" onClick={cancelPreview}>Cancel movement</button>
+                      </>
+                    )}
+                    <button type="button" aria-label={`Focus on tooth ${selectedToothFdi}`} onClick={() => moves.current?.focus(selectedToothFdi, "facial")}>
+                      <ViewerIcon name="focus" />Focus
+                    </button>
+                  </>
+                )}
+                {away && (
+                  <button type="button" aria-label="Back to previous view" onClick={() => moves.current?.back()}>
+                    <ViewerIcon name="back" />Back<span className="clinical-viewer__focus-more">to previous view</span>
+                  </button>
+                )}
+              </div>
+            )}
+            </div>
+            {naturalAppearance && (
+              <span className="clinical-viewer__sr-only" role="status">
+                {selectedToothFdi ? `Tooth ${selectedToothFdi} selected, ${toothName(selectedToothFdi).toLowerCase()}` : "No tooth selected"}
+              </span>
+            )}
 
             <div className="clinical-viewer__toolbar" ref={toolbarRef}>
+              {naturalAppearance && (
+                <div className="clinical-viewer__brand">
+                  <span className="wordmark__text">bracket<strong>motion</strong></span>
+                  {caseLabel && <span className="clinical-viewer__case">{caseLabel}</span>}
+                </div>
+              )}
               <div className="clinical-viewer__views" role="group" aria-label="3D camera view">
                 {(["Front", "Right", "Left", "Upper", "Lower"] as const).map((cameraView) => (
                   <button type="button" key={cameraView}
@@ -2898,23 +3431,55 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       setView(cameraView);
                       setViewNonce((value) => value + 1);
                     }}>
+                    {naturalAppearance && <ViewerIcon name={cameraView} />}
                     {cameraView}
                   </button>
                 ))}
               </div>
+              {naturalAppearance && wide && (
+                <button type="button" className={`clinical-viewer__panel-toggle${openTool ? " is-active" : ""}`}
+                  aria-pressed={Boolean(openTool)} title={openTool ? "Hide the inspector" : "Show the inspector"}
+                  onClick={() => setTool(openTool ? null : "context")}>
+                  <ViewerIcon name="panel" />Inspector
+                </button>
+              )}
               {onToggleLayer && (
                 <div className="clinical-viewer__layers" role="group" aria-label="Model layers">
+                  <ToothInspector fdi={selectedToothFdi} teeth={teethInView} moved={movedTeeth}
+                    onSelect={(fdi) => {
+                      if (fdi) selectTooth(fdi);
+                      else {
+                        setTool("tooth");
+                        setSelected(null);
+                        onSelectFdi?.(null);
+                      }
+                    }}
+                    choices={choices} axis={axis} onAxis={(next) => { setHandles(false); setAxis(next); }}
+                    steps={steps} range={range} seen={direction && seen} onSteps={takeSteps} onKeep={keepPreview} onCancel={cancelPreview}
+                    onTurn={() => selectedToothFdi && moves.current?.focus(selectedToothFdi, axis === "facial" || axis === "turn" ? "beside" : "facial")}
+                    undo={undoTooth}
+                    onReset={selectedToothFdi && !sameOffset(offsetOf(selectedToothFdi), NO_OFFSET) ? () => changeTooth(selectedToothFdi, NO_OFFSET) : null}
+                    atBiteLock={biteOpen} onReturnBite={() => onBiteChange?.("original")}
+                    handles={handles ? mode : null}
+                    onHandles={(next) => {
+                      setAxis(null);
+                      setHandles(Boolean(next));
+                      if (next) setMode(next);
+                    }}
+                    findings={selectedToothFdi && biteReport?.neighbours ? toothFindings(selectedToothFdi, biteReport, inspector.bite) : null} />
+                  <span className="clinical-viewer__group-title" aria-hidden="true">On the model</span>
                   {([
-                    ["gingiva", "Gums", showGingiva && Boolean(tissue)],
-                    ["brackets", "Brackets", showBrackets],
-                    ["archwire", "Wire", showArchwire],
-                  ] as const).map(([layer, label, shown]) => (
+                    ["gingiva", "Gums", "gums", showGingiva && Boolean(tissue)],
+                    ["brackets", "Brackets", "brackets", showBrackets],
+                  ] as const).map(([layer, label, icon, on]) => (
                     <button type="button" key={layer}
-                      className={shown ? "is-active" : ""}
-                      aria-pressed={shown}
+                      className={`clinical-viewer__row-button clinical-viewer__layer${on ? " is-on" : ""}`}
+                      aria-pressed={on} title={on ? "Hide on the model" : "Show on the model"}
                       disabled={layer === "gingiva" && !tissue}
                       onClick={() => onToggleLayer(layer)}>
-                      {label}
+                      <ViewerIcon name={icon} />
+                      <span className="clinical-viewer__row-name">{label}</span>
+                      <ViewerIcon name={on ? "shown" : "hidden"} />
                     </button>
                   ))}
                   {onArchwireChange && <ArchwireSettings value={archwires} onChange={onArchwireChange} shown={shown}
@@ -2938,11 +3503,15 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       present={presentFdis} fit={elasticFit} onProbe={setElasticProbe} shown={shown} inspector={inspector} />
                   )}
                   {onBiteChange && (
-                    <BiteSettings value={bite} onChange={onBiteChange} report={biteReport}
-                      selectedFdi={selectedToothFdi} onSelectFdi={selectTooth} shown={shown} inspector={inspector} />
+                    <>
+                      <span className="clinical-viewer__group-title" aria-hidden="true">Review</span>
+                      <BiteSettings value={bite} onChange={onBiteChange} report={biteReport} choices={heldChoices} hidden={hiddenNow}
+                        selectedFdi={selectedToothFdi} onSelectFdi={inspectFrom} shown={shown} inspector={inspector} />
+                    </>
                   )}
                 </div>
               )}
+              <div className="clinical-viewer__notices">
               {gingivaNotice && (
                 <p className={`clinical-viewer__notice${gingivaError ? " is-error" : ""}`}
                   role={gingivaError ? "alert" : "status"}>
@@ -2961,18 +3530,9 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   </span>
                 </p>
               )}
-            </div>
-            {biteOpen && !readOnly && selected && (
-              <div className="clinical-viewer__controls">
-                <div className="clinical-viewer__control-group">
-                  <span className="clinical-viewer__bite-lock">Teeth move in the original bite only</span>
-                  <button className="viewer-mode-button" type="button" onClick={() => onBiteChange?.("original")}>
-                    Return to original bite
-                  </button>
-                </div>
               </div>
-            )}
-            {!locked && selected && (
+            </div>
+            {!naturalAppearance && !readOnly && selected && (
             <div className="clinical-viewer__controls">
               <div className="clinical-viewer__control-group">
                 <button
@@ -3028,7 +3588,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               </a>
             )}
 
-          </>
+          </ViewerDockContext.Provider>
         )}
       </div>
     );
