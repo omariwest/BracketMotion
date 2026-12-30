@@ -323,3 +323,9 @@ Ammar approved [V1-02](https://github.com/omariwest/BracketMotion/blob/af46d8424
 Ammar approved the [V1-03 audit](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md) of the two prepared cases. The 43–44 obstruction begins before strap-up and persists when the arch moves as a unit. Changing the crowns in a controlled comparison greatly reduced wire penetration, while some obstruction remained. Keep the approved appliances, availability warnings and reversible bite comparison. The true closed bite remains unknown.
 
 A zero attachment count can coexist with overlapping crowns. Make the distinction clear in V1-04. Revisit the weaker Case 0 side-view agreement with permitted records in V1-07. The outline evidence alone cannot establish a records mix-up. [Current State](BracketMotion-Current-State.md#follow-up-within-the-existing-gates) assigns the fitting and test follow-ups. V1-04 is in design discussion. Six gates remain.
+
+## 30. 31 December 2026 — Install before interactive use
+
+Ammar confirmed the website should offer a film and direct PWA installation. The first interactive example belongs inside the installed app, where a clinician can explore it without uploading a patient record. This supersedes optional browser use and public interactive trial proposals. An app icon may help clinicians return. Judge the tradeoff by repeat use and how many people reach the first useful interaction.
+
+At this decision the landing page already prioritizes installation, but direct browser access to `/app` remains possible. Address entry and account link handling later within V1-04. Start with the gated prepared-case viewer. No release or integration is authorized by this decision.
