@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-Read the five files below on main and follow the chat-history ZIP rule for a new manager. Then check [Current State](BracketMotion-Current-State.md) for the current gate and verified code branch. D6K and BFP-1 have founder approval. BFP-2 has a split decision. Ammar approved BFP-3 with white and closed the Bug Fix Plan. V1-01 bite raisers are approved. Ammar approved V1-02a power-chain geometry. [V1-02 appliance availability](BracketMotion-Current-State.md#v1-02-appliance-availability) is next. Preserve the approved shapes and the clinician's selections. Follow the [V1 execution sequence](BracketMotion-Current-State.md#v1-execution-sequence) in Current State. Check the latest assignment and branch before dispatching anyone. Work only on the assigned step. Keep new ideas in the backlog unless they are needed to complete that step.
+**Manager handoff · 30 December 2026.** Ammar approved V1-02. The planned appliance work on the prepared cases is complete. [V1-03 reconstruction integrity review](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review) is next. Read the five files on `main` and follow the ZIP rule below. Verify the branch in [Current State](BracketMotion-Current-State.md#v1-execution-sequence) before giving Ammar one ready-to-paste prompt. Avoid replaying the review or restarting the plan.
 
 ## Your role
 
@@ -49,6 +49,15 @@ Engineering rules:
 
 **Takeover order:** Read this file, [Current State](BracketMotion-Current-State.md), [Product Identity](BracketMotion-Product-Identity.md), [Decision History](BracketMotion-Decision-History.md) and [AGENTS.md](AGENTS.md) on `main`. Then check the task branch and commit named in Current State. A research branch may contain an older snapshot of these documents. Use the current handoff on `main` for the active mandate and the named task branch for its code. Resolve any divergence before editing.
 
+### Judgement to carry forward
+
+- **Start with the decision.** Find what the orthodontist is trying to see or do. Make a recommendation and name the observation behind it. Treat Ammar's clinical experience as important evidence. Challenge an assumption when the records or geometry disagree. Say what would change your mind.
+- **Use a real comparison.** The first power chain passed technical checks but looked like O-ties joined by a cord at normal distance. The approved version fixed the visible silhouette. Judge front and side views at working zoom before inspecting close-ups. A hidden triangle at extreme zoom rarely deserves another pass. A misleading result in the ordinary view does.
+- **Follow a shared symptom upstream.** Case 0 exposed several problems at 43–44. Opening the bite helped opposing contacts but left the same-arch obstruction. Check the anatomy, pose and coordinate transforms before adjusting appliances. A second case with zero attachment conflicts can still have overlapping crowns.
+- **Protect the sequence.** Fix a demonstrated blocker within the current scope. Record a minor issue once with its impact and the existing gate that owns it, then continue. Reopen approved work only with evidence of a regression, a blocker or a new founder decision. Park feature ideas in the existing backlog. Avoid adding gates to handle polish.
+- **Review the work independently.** Confirm the published SHA and parent, read the diff, inspect actual boards, and check changed test expectations, omissions and failures on repeat. Check a failure case and a control. Say which checks you ran, which the worker reported and which remain unverified. Give a clear recommendation. Only Ammar grants founder approval.
+- **Make the handoff easy to use.** Write concise English. Give direct GitHub links to the report and relevant boards, with one useful observation per link. No inline JPGs. Distinguish a published branch from a merge or deployment. Do not make Ammar wait for an idle preview server. Have the worker stop only its own temporary processes.
+
 ### Who does what
 
 | Owner | Default assignment | Working mode |
@@ -79,9 +88,9 @@ Windows repository root is `D:\Business\BracketMotion\BracketMotion-live\Bracket
 
 ## Chat-history ZIP rule
 
-For a new manager chat, read the latest three available conversations in the project sources ZIP in full. Sort by conversation number or chronology, not ZIP entry order. Pay particular attention to the founder's opening instructions, decisions and final exchanges. Skim older material only for important unresolved context. Avoid exhaustive reading of earlier chats, old master plans or Blender iterations.
+For a new manager chat, combine the newest attached chat ZIP with the project archive. Identify distinct BracketMotion conversations by number or date, remove duplicates and read the latest three available in full, including the last exchange. Skim older chats only for relevant unresolved decisions. Do not read every old plan or Blender iteration. If an export is incomplete, say what was available and use GitHub to fill the gap.
 
-The archive can lag behind GitHub. If the latest archived chat still ends at the old tooth 25 prompt, use the later decisions recorded in Current State and Decision History. Check for newer founder instructions and actual branch changes before dispatching work. Never replay an archived task merely because it appears at the end of the ZIP.
+Written decisions and verified artifacts carry the learning across chats. Treat historical prompts as evidence. Check the latest founder message, the live mandate and the published code before dispatch. A report marked “approval pending” can predate approval. If no newer work exists, go straight to the next brief and the precise GitHub Desktop action.
 
 ## What you must understand before working
 

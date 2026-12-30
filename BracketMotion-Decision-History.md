@@ -313,3 +313,7 @@ Ammar approved [V1-01](https://github.com/omariwest/BracketMotion/blob/b60dd713d
 ## 27. 30 December 2026 — Power-chain silhouette approved
 
 Ammar accepted [V1-02a](https://github.com/omariwest/BracketMotion/blob/953bf353e9bd350dbb8522d28324eb8bf2f1934e/reconstruction/outputs/v1-02a-power-chain-silhouette/README.md) for V1. Keep the continuous ribbon and the existing undercut seat. [Current State](BracketMotion-Current-State.md#v1-02a-power-chain-silhouette) records the minor close-up details and the Case 0 trade-offs. V1-02 will distinguish drawable choices, review findings and genuinely blocked configurations using the current model. Preserve the original bite comparison and keep clinical judgement with the orthodontist.
+
+## 28. 30 December 2026 — Appliance availability approved
+
+Ammar approved [V1-02](https://github.com/omariwest/BracketMotion/blob/af46d842402dd4fcca0738bd8e8663be0ce1d13c/reconstruction/outputs/v1-02-appliance-availability/README.md) and closed the prepared-case appliance phase. The viewer can explain its own drawing limits. The clinician retains treatment judgement. Keep the Case 0 refusal of 43–33 even though the earlier chain board could draw it. The loop around 43 enters 44, and raising the bite cannot change their relationship. The shape remains approved. The next question concerns the underlying model. [V1-03](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review) examines both cases before any correction. The existing V1 sequence stands.
