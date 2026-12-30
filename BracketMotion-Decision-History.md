@@ -329,3 +329,7 @@ A zero attachment count can coexist with overlapping crowns. Make the distinctio
 Ammar confirmed the website should offer a film and direct PWA installation. The first interactive example belongs inside the installed app, where a clinician can explore it without uploading a patient record. This supersedes optional browser use and public interactive trial proposals. An app icon may help clinicians return. Judge the tradeoff by repeat use and how many people reach the first useful interaction.
 
 At this decision the landing page already prioritizes installation, but direct browser access to `/app` remains possible. Address entry and account link handling later within V1-04. Start with the gated prepared-case viewer. No release or integration is authorized by this decision.
+
+## 31. 31 December 2026 — Prepared-case workspace approved
+
+Ammar approved [the first V1-04 assignment](https://github.com/omariwest/BracketMotion/blob/795eb6c4264c6e207070e59243ade76a5266fa96/reconstruction/outputs/v1-04-viewer-workspace/README.md). Keep deliberate edit confirmation and per-tooth recovery. He requested smooth inspector and reversible bite transitions, a check of wide-screen centring, and fewer tooth numbers on first view. The screenshot confirms the rightward offset. Use expandable lists inside the inspector to preserve the view of the model. Carry these refinements into [the clinical workflow assignment](BracketMotion-Current-State.md#next-assignment-within-v1-04) with one review. Keep the performance and device limitations visible. V1-04 remains open.
