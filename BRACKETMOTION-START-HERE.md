@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 31 December 2026.** Ammar approved the [V1-03 investigation](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review). The appliance phase and Bug Fix Plan are closed. [V1-04 interface and workflow](BracketMotion-Current-State.md#v1-04-interface-and-workflow) starts with the prepared-case viewer. The public site will offer a film and installation. Interactive examples belong inside the installed app. Read the five files on `main` and follow the ZIP rule below. Use the verified V1-03 task branch as the viewer base. Preserve the six remaining gates.
+**Manager handoff · 31 December 2026.** Ammar approved [the prepared-case viewer](BracketMotion-Current-State.md#v1-04-interface-and-workflow). V1-04 continues with the clinical application workflow and the founder’s viewer refinements in one assignment. Branch from the updated `claude/v1-04-viewer-workspace`. Read the five files on `main` and follow the ZIP rule below. The public film and installed-app entry follow within V1-04. The appliance phase, Bug Fix Plan and V1-03 are closed. Six V1 gates remain.
 
 ## Your role
 
