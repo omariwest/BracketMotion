@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**30 December 2026, Manila · Ammar approved [V1-02 appliance availability](#v1-02-appliance-availability).** The prepared-case appliance work and Bug Fix Plan are closed. [V1-03 reconstruction integrity review](#v1-03-reconstruction-integrity-review) is next, awaiting dispatch. Seven V1 gates remain, V1-03 through V1-09. The approved viewer is [af46d84](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c) on `claude/v1-02-appliance-availability`. Preserve the approved power chain, bite comparison, other appliances and white viewer. Approval covers the two prepared examples. Integration and release remain separate decisions.
+**30 December 2026, Manila · Ammar approved [V1-02 appliance availability](#v1-02-appliance-availability).** The prepared-case appliance work and Bug Fix Plan are closed. [V1-03 reconstruction integrity review](#v1-03-reconstruction-integrity-review) is engineering complete on `claude/v1-03-reconstruction-integrity`, **manager review and founder approval pending**. Seven V1 gates remain, V1-03 through V1-09. The approved viewer is [af46d84](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c) on `claude/v1-02-appliance-availability`. Preserve the approved power chain, bite comparison, other appliances and white viewer. Approval covers the two prepared examples. Integration and release remain separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -24,7 +24,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | BFP-3 | Viewer reliability and clarity | Engineering complete on `claude/bfp-3-viewer-reliability`. Ammar approved white and the viewer changes. |
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
-| V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | Compare both prepared cases to their permitted source records. Separate reconstruction, registration and placement errors. Document what can be trusted, what needs correction and what must stay unverified. |
+| V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Engineering complete, review pending.** Compare both prepared cases to their permitted source records. Separate reconstruction, registration and placement errors. Document what can be trusted, what needs correction and what must stay unverified. |
 | V1-04 | Site-wide interface and workflow | Test the simpler viewer and the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
@@ -34,7 +34,17 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 ## V1-03 reconstruction integrity review
 
-**Next · brief ready · work has not started.** The incoming manager should verify the remote tip of `claude/v1-02-appliance-availability` against the approved viewer [af46d84](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c). The handoff changes only Markdown. Use the updated task branch as the parent, since `main` holds the mandate and does not contain this viewer. If the tip differs, check the actual diff before using it.
+**Engineering complete · manager review and founder approval pending · 31 December 2026, Manila.** On `claude/v1-03-reconstruction-integrity`, from `2f530f9`, committed locally and not pushed. [Report and boards](reconstruction/outputs/v1-03-reconstruction-integrity/README.md). Investigation only: no product file, asset, tooth, bite or appliance changed. Figures are uncalibrated model units.
+
+- **Our processing.** No error found from the saved fit to the live viewer. Tooth identity, size, place and the single lower-jaw pose all hold, with failing controls rejected.
+- **Where the overlaps begin.** In the saved fit, which has no rule against teeth passing through each other. Neighbours overlap by more than 0.2 in 10 places in Case 0 and 15 in Case 1. The authors' reference crowns: none.
+- **Case 0, 43–44.** Mainly wrong tooth position. On reference crowns the wire goes from 1.12 inside tooth 44 to 0.15 and the ligatures clear. No single bracket change of up to 15 degrees or 1 unit clears the wire. Moving the whole lower arch changes nothing here. What remains on the reference crowns, including the blocked 16–43 elastic, is unexplained.
+- **21/31 in Case 0 and 27/37 in Case 1.** 1.51 and 0.96 as fitted, 0.04 and 0.07 with reference crowns. Real contact cannot be decided. No permitted record holds the bite in 3D, and second molars were never compared from the front or side.
+- **Bite.** Uncertain by about 0.8 at the molars. That is enough to explain most of the taller pad on 36 than on 46 in Case 0, and is more than the 0.47 clearance of 45 from 15. That clearance also turns to contact if the assumed axis is a fifth nearer.
+- **Records question for Ammar.** Case 0's two side photographs match neither patient's reference crowns, while its other three and all five of Case 1 match the right patient. Compare the side and front photographs of Case 0 on a local computer. The photographs were not opened in this review.
+- **Proposed, not implemented.** Report overlapping neighbours, mark contacts the photographs do not support, show skipped tests in continuous integration and tighten the wrong-patient check. Refitting belongs to V1-07.
+
+**Brief as dispatched.** The incoming manager should verify the remote tip of `claude/v1-02-appliance-availability` against the approved viewer [af46d84](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c). The handoff changes only Markdown. Use the updated task branch as the parent, since `main` holds the mandate and does not contain this viewer. If the tip differs, check the actual diff before using it.
 
 **One question for Ammar.** Which features of the two prepared models are supported by the original records, which arise somewhere in our pipeline, and which cannot yet be distinguished? A visually plausible model can still have the wrong bite. A collision in the viewer is evidence about that model.
 
