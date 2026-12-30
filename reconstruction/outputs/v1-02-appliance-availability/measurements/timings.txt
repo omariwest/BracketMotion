@@ -1,0 +1,43 @@
+Production builds, one browser at a time. before: 098f66e (V1-02a), after: this branch. Another program kept about 3 of 8 logical processors busy.
+Case 0 uses chain 42-33 and spring 44-45 on both versions.
+
+# Answers after opening a control
+case 0 | spring   | every choice on the lower arch answered: median 225 ms (max 249) | longest frame meanwhile: median 50 ms
+case 0 | chain    | every choice on the lower arch answered: median 351 ms (max 360) | longest frame meanwhile: median 50 ms
+case 0 | elastics | every choice on the lower arch answered: median 759 ms (max 870) | longest frame meanwhile: median 333 ms
+
+# Opening Elastics, both versions
+before blocked choice known: median 625 ms | longest frame median 333 ms | frames over 30 ms, each round: 333+133+133+33  300+133+117+50  333+150+133+133  316+133+117+50
+after blocked choice known: median 488 ms | longest frame median 300 ms | frames over 30 ms, each round: 300+133+67+133  300+150+67+117+33+34  300+150+83+200+50+33  300+133+67+133+50
+
+# Time to a usable viewer
+case 0 | cold   | before | crowns median 1101 ms | usable median 1368 ms, range 1203-2246 | 11.64 MB received
+case 0 | cold   | after  | crowns median 1159 ms | usable median 1436 ms, range 1190-1956 | 11.65 MB received
+case 0 | repeat | before | crowns median 780 ms | usable median 860 ms, range 735-929 | 0.00 MB received
+case 0 | repeat | after  | crowns median 795 ms | usable median 889 ms, range 721-944 | 0.00 MB received
+
+case 1 | cold   | before | crowns median 1124 ms | usable median 1180 ms, range 1099-1733 | 11.66 MB received
+case 1 | cold   | after  | crowns median 1047 ms | usable median 1168 ms, range 1116-1264 | 11.67 MB received
+case 1 | repeat | before | crowns median 752 ms | usable median 830 ms, range 703-913 | 0.00 MB received
+case 1 | repeat | after  | crowns median 779 ms | usable median 862 ms, range 845-931 | 0.00 MB received
+
+# Dragging a tooth, everything applied
+case 0 | 1280x800@1 | everything applied, continuous drag of 12 (Front view) | before 25.2 fps (median 17, p95 133, max 167 ms; frames over 50 ms 23%, over 100 ms 14 of 111) | after 26.0 fps (median 17, p95 133, max 200 ms; frames over 50 ms 23%, over 100 ms 12 of 114)
+case 0 | 1280x800@1 | everything applied, continuous drag of 41 (Front view) | before 21.1 fps (median 17, p95 167, max 217 ms; frames over 50 ms 23%, over 100 ms 19 of 94) | after 21.9 fps (median 17, p95 150, max 233 ms; frames over 50 ms 22%, over 100 ms 21 of 98)
+case 0 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 28.6 fps (median 17, p95 100, max 150 ms; frames over 50 ms 24%, over 100 ms 7 of 127) | after 28.4 fps (median 17, p95 100, max 133 ms; frames over 50 ms 24%, over 100 ms 6 of 125)
+case 0 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 32.1 fps (median 17, p95 83, max 117 ms; frames over 50 ms 22%, over 100 ms 1 of 140) | after 31.0 fps (median 17, p95 83, max 117 ms; frames over 50 ms 23%, over 100 ms 2 of 138)
+
+case 1 | 1280x800@1 | everything applied, continuous drag of 12 (Front view) | before 25.4 fps (median 17, p95 133, max 183 ms; frames over 50 ms 23%, over 100 ms 16 of 111) | after 25.4 fps (median 17, p95 117, max 200 ms; frames over 50 ms 23%, over 100 ms 13 of 112)
+case 1 | 1280x800@1 | everything applied, continuous drag of 41 (Front view) | before 21.1 fps (median 17, p95 167, max 250 ms; frames over 50 ms 24%, over 100 ms 19 of 95) | after 22.0 fps (median 17, p95 167, max 217 ms; frames over 50 ms 23%, over 100 ms 20 of 98)
+case 1 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 27.2 fps (median 17, p95 117, max 166 ms; frames over 50 ms 23%, over 100 ms 7 of 120) | after 26.9 fps (median 17, p95 117, max 133 ms; frames over 50 ms 24%, over 100 ms 8 of 119)
+case 1 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 31.5 fps (median 17, p95 83, max 117 ms; frames over 50 ms 22%, over 100 ms 2 of 138) | after 32.3 fps (median 17, p95 83, max 100 ms; frames over 50 ms 21%, over 100 ms 0 of 141)
+
+# Switching the bite, everything applied
+before
+case 0 full  | longest frame on switching: first preview 117 ms, later previews median 83 ms (max 167), back to original median 117 ms (max 166)
+case 0 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 0 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+after
+case 0 full  | longest frame on switching: first preview 117 ms, later previews median 83 ms (max 100), back to original median 117 ms (max 117)
+case 0 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+case 0 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms

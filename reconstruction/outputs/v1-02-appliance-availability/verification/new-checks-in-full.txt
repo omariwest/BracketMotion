@@ -1,0 +1,303 @@
+# compare
+PASS case 0 compare | Inspect turns to the tooth and leaves the bite alone 
+PASS case 0 compare | and the pair being read 
+PASS case 0 compare | Compare with raisers opens the preview from the finding Bite: raisers · 0 attachment conflicts
+PASS case 0 compare | and back 
+PASS case 0 compare | an applied finding under review never moves the toolbar 
+PASS case 0 compare | wire panel: Inspect 44 selects it from its own side, bite unchanged 
+PASS case 0 compare | bite panel: Inspect 44 selects it from its own side, bite unchanged 
+PASS case 0 compare | elastic panel: Inspect 44 selects it from its own side, bite unchanged 
+PASS case 0 compare | Inspect from the keyboard keeps the chosen span and the focus 
+PASS case 0 compare | no blank frame, WebGL error, bad number or console message 809 frames []
+10 passed, 0 failed in 47 s
+
+# hidden
+Unavailable · Lower · 43–44 | The spring between 43 and 44 would run 1.46 model units into tooth 44 of the same arch. Opening the bite does not change this. | Unavailable · Lower · 43–33 · 6 brackets · Pearl | The chain at 43 would run 0.55 model units into tooth 44 of the same arch. Opening the bite does not change this. | Class III 16–43 cannot be shown: no clear path between its hooks while tooth 44 stands where it does | null | null
+PASS case 0 hidden | Upper alone in view: the same answers 
+PASS case 0 hidden | Lower alone in view: the same answers 
+PASS case 0 hidden | Brackets hidden: the same answers 
+PASS case 0 hidden | Wire hidden: the same answers 
+PASS case 0 hidden | Gums hidden: the same answers 
+PASS case 0 hidden | applied while their arch is out of view: nothing shows 
+PASS case 0 hidden | and nothing is called blocked Power chain 5 | Coil spring 1 | Elastics 1
+PASS case 0 hidden | in view again: all shown, five ties under the chain 34,35,43,44,45
+PASS case 0 hidden | nothing had to change for it 
+PASS case 0 hidden | no blank frame, WebGL error, bad number or console message 1749 frames []
+10 passed, 0 failed in 83 s
+
+# offered-0
+PASS case 0 offered | upper: 9 springs and 14 chains: what is offered is drawn, what is refused is not 23 drawn 
+PASS case 0 offered | upper: refused: {"coil":[],"chain":[]} 
+PASS case 0 offered | lower: 9 springs and 14 chains: what is offered is drawn, what is refused is not 17 drawn 
+PASS case 0 offered | lower: refused: {"coil":["44-43"],"chain":["44-43","43-42","45-35","43-33","45-43"]} 
+PASS case 0 offered | no blank frame, WebGL error, bad number or console message 4739 frames []
+5 passed, 0 failed in 227 s
+
+# offered-1
+PASS case 1 offered | upper: 9 springs and 14 chains: what is offered is drawn, what is refused is not 23 drawn 
+PASS case 1 offered | upper: refused: {"coil":[],"chain":[]} 
+PASS case 1 offered | lower: 9 springs and 14 chains: what is offered is drawn, what is refused is not 23 drawn 
+PASS case 1 offered | lower: refused: {"coil":[],"chain":[]} 
+PASS case 1 offered | no blank frame, WebGL error, bad number or console message 5141 frames []
+5 passed, 0 failed in 239 s
+
+# recover-1
+PASS case 0 recover | 44 moved aside: chain 43–33, spring 43–44 and Class III 16–43 can all be applied 
+PASS case 0 recover | the chain covers its six ties 
+PASS case 0 recover | round 1, 44 back, original bite: none of the three is drawn, not even in part [0,0,0]
+PASS case 0 recover | round 1, 44 back, original bite: all ten saved ties show 31,32,33,34,35,41,42,43,44,45
+PASS case 0 recover | round 1, 44 back, original bite: left Class II is untouched 
+PASS case 0 recover | round 1, 44 back, original bite: the toolbar agrees Power chain 6 · not shown | Coil spring 1 · not shown | Elastics 2 · 1 not shown | Ligatures 20
+PASS case 0 recover | round 1, 44 back, original bite: the chain is kept, explained and removable Applied · Lower · 43–33 · 6 brackets · Teal · kept, not shown
+PASS case 0 recover | round 1, 44 back, original bite: so is the spring Applied · Lower · 43–44 · kept, not shown
+PASS case 0 recover | round 1, 44 back, original bite: and the elastic 
+PASS case 0 recover | round 1, 44 back, original bite: moved aside again: all three return exactly, the ties under the chain again 
+PASS case 0 recover | round 1, 44 back, original bite: and the toolbar no longer says not shown 
+PASS case 0 recover | no blank frame, WebGL error, bad number or console message 916 frames []
+12 passed, 0 failed in 73 s
+
+# recover-2
+PASS case 0 recover | 44 moved aside: chain 43–33, spring 43–44 and Class III 16–43 can all be applied 
+PASS case 0 recover | the chain covers its six ties 
+PASS case 0 recover | round 2, 44 back, raised bite: none of the three is drawn, not even in part [0,0,0]
+PASS case 0 recover | round 2, 44 back, raised bite: all ten saved ties show 31,32,33,34,35,41,42,43,44,45
+PASS case 0 recover | round 2, 44 back, raised bite: left Class II is untouched 
+PASS case 0 recover | round 2, 44 back, raised bite: the toolbar agrees Power chain 6 · not shown | Coil spring 1 · not shown | Elastics 2 · 1 not shown | Ligatures 20
+PASS case 0 recover | round 2, 44 back, raised bite: the chain is kept, explained and removable Applied · Lower · 43–33 · 6 brackets · Teal · kept, not shown
+PASS case 0 recover | round 2, 44 back, raised bite: so is the spring Applied · Lower · 43–44 · kept, not shown
+PASS case 0 recover | round 2, 44 back, raised bite: and the elastic 
+PASS case 0 recover | round 2, 44 back, original bite: none of the three is drawn, not even in part [0,0,0]
+PASS case 0 recover | round 2, 44 back, original bite: all ten saved ties show 31,32,33,34,35,41,42,43,44,45
+PASS case 0 recover | round 2, 44 back, original bite: left Class II is untouched 
+PASS case 0 recover | round 2, 44 back, original bite: the toolbar agrees Power chain 6 · not shown | Coil spring 1 · not shown | Elastics 2 · 1 not shown | Ligatures 20
+PASS case 0 recover | round 2, 44 back, original bite: the chain is kept, explained and removable Applied · Lower · 43–33 · 6 brackets · Teal · kept, not shown
+PASS case 0 recover | round 2, 44 back, original bite: so is the spring Applied · Lower · 43–44 · kept, not shown
+PASS case 0 recover | round 2, 44 back, original bite: and the elastic 
+PASS case 0 recover | round 2, 44 back, original bite: moved aside again: all three return exactly, the ties under the chain again 
+PASS case 0 recover | round 2, 44 back, original bite: and the toolbar no longer says not shown 
+PASS case 0 recover | no blank frame, WebGL error, bad number or console message 1164 frames []
+19 passed, 0 failed in 96 s
+
+# refuse-o
+PASS case 0 refuse | original: spring 43–44 is refused with its cause The spring between 43 and 44 would run 1.46 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | original: it is greyed out and says so in its name 
+PASS case 0 refuse | original: it alone of the nine pairs 1
+PASS case 0 refuse | original: Apply is off 
+PASS case 0 refuse | original: pressing it anyway applies nothing 
+PASS case 0 refuse | original: arrow keys read it like any pair Proposed · Lower · 42–43
+PASS case 0 refuse | original: Enter and Space on it apply nothing 
+PASS case 0 refuse | original: 44–45 beside it can be applied and is drawn Meets opposing tooth 14 in this bite, which is unverified.
+PASS case 0 refuse | original: 44–45: its opposing contact is a review, said for this bite 
+PASS case 0 refuse | original: 42–43 beside it can be applied and is drawn Meets opposing tooth 12 in this bite, which is unverified.
+PASS case 0 refuse | original: 42–43: its opposing contact is a review, said for this bite 
+PASS case 0 refuse | original: chain 43–33 is refused The chain at 43 would run 0.55 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | original: chain 45–35 is refused The chain between 43 and 44 would run 0.89 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | original: chain 44–43 is refused The chain between 43 and 44 would run 0.89 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | original: chain 42–43 is refused The chain at 43 would run 0.55 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | original: no chain is drawn or stored 
+PASS case 0 refuse | original: chain 42–33 can be applied and is drawn Meets opposing teeth 11, 12 and 21 in this bite, which is unverified.
+PASS case 0 refuse | original: so can 44–45 
+PASS case 0 refuse | original: Update to a blocked span is refused 
+PASS case 0 refuse | original: and leaves the applied chain as it was 
+PASS case 0 refuse | original: Class III 16–43 is off, and its name says why 
+PASS case 0 refuse | original: mouse and keys reach it and never choose it 
+PASS case 0 refuse | original: Class II 13–46 passed on the way is chosen and drawn 
+PASS case 0 refuse | original: left Class III 26–33 stays usable 
+PASS case 0 refuse | original: everything as at the start after removal 
+PASS case 0 refuse | no blank frame, WebGL error, bad number or console message 1012 frames []
+26 passed, 0 failed in 57 s
+
+# refuse-r
+PASS case 0 refuse | raised: spring 43–44 is refused with its cause The spring between 43 and 44 would run 1.46 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | raised: it is greyed out and says so in its name 
+PASS case 0 refuse | raised: it alone of the nine pairs 1
+PASS case 0 refuse | raised: Apply is off 
+PASS case 0 refuse | raised: pressing it anyway applies nothing 
+PASS case 0 refuse | raised: arrow keys read it like any pair Proposed · Lower · 42–43
+PASS case 0 refuse | raised: Enter and Space on it apply nothing 
+PASS case 0 refuse | raised: 44–45 beside it can be applied and is drawn Clear in this preview. Meets opposing tooth 14 in the original bite.
+PASS case 0 refuse | raised: 44–45: its opposing contact is a review, said for this bite 
+PASS case 0 refuse | raised: 42–43 beside it can be applied and is drawn Clear in this preview. Meets opposing tooth 12 in the original bite.
+PASS case 0 refuse | raised: 42–43: its opposing contact is a review, said for this bite 
+PASS case 0 refuse | raised: chain 43–33 is refused The chain at 43 would run 0.55 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | raised: chain 45–35 is refused The chain between 43 and 44 would run 0.89 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | raised: chain 44–43 is refused The chain between 43 and 44 would run 0.89 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | raised: chain 42–43 is refused The chain at 43 would run 0.55 model units into tooth 44 of the same arch. Opening the bite does not change this.
+PASS case 0 refuse | raised: no chain is drawn or stored 
+PASS case 0 refuse | raised: chain 42–33 can be applied and is drawn Clear in this preview. Meets opposing teeth 11, 12 and 21 in the original bite.
+PASS case 0 refuse | raised: so can 44–45 
+PASS case 0 refuse | raised: Update to a blocked span is refused 
+PASS case 0 refuse | raised: and leaves the applied chain as it was 
+PASS case 0 refuse | raised: Class III 16–43 is off, and its name says why 
+PASS case 0 refuse | raised: mouse and keys reach it and never choose it 
+PASS case 0 refuse | raised: Class II 13–46 passed on the way is chosen and drawn 
+PASS case 0 refuse | raised: left Class III 26–33 stays usable 
+PASS case 0 refuse | raised: everything as at the start after removal 
+PASS case 0 refuse | no blank frame, WebGL error, bad number or console message 988 frames []
+26 passed, 0 failed in 57 s
+
+# remove
+PASS case 0 remove | each can be removed while it is withheld Power chain | Coil spring | Elastics 1
+PASS case 0 remove | once usable again, nothing removed comes back 
+PASS case 0 remove | and what was not removed is still there 
+PASS case 0 remove | they can be applied anew, exactly as before 
+PASS case 0 remove | each can be replaced by one that fits while it is withheld 
+PASS case 0 remove | the replaced ones stay replaced after another edit and reset 
+PASS case 0 remove | everything removed: the first scene, to the last bit 
+PASS case 0 remove | no blank frame, WebGL error, bad number or console message 2041 frames []
+8 passed, 0 failed in 119 s
+
+# slow
+coil~Choose two neighbouring teeth.~false
+     coil~Checking · Lower · 43–44~false
+     coil~Unavailable · Lower · 43–44~false
+PASS case 0 slow | spring 43–44: never offered, not for one frame 
+PASS case 0 slow | it says it is checking 
+PASS case 0 slow | 44–45: offered only once checked coil~Proposed · Lower · 44–45~true
+PASS case 0 slow | chain 45–35: checking, then refused 
+     oxxoxx ooxoxx ooxooo
+PASS case 0 slow | elastics: each opened by its own answer; 16–43 never 
+PASS case 0 slow | 44 moved aside: checked again, then offered coil~Unavailable · Lower · 43–44~false coil~Checking · Lower · 43–44~false coil~Proposed · Lower · 43–44~true
+PASS case 0 slow | 44 moved back: the earlier yes is not used coil~Proposed · Lower · 43–44~true coil~Checking · Lower · 43–44~false coil~Unavailable · Lower · 43–44~false
+PASS case 0 slow | six quick moves: the answer is for where the tooth ended 
+PASS case 0 slow | no blank frame, WebGL error, bad number or console message 415 frames []
+9 passed, 0 failed in 154 s
+
+# steady-0
+PASS case 0 steady | a new colour: same shapes 
+PASS case 0 steady | a new material: same shapes 
+PASS case 0 steady | .014: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain and 43–44) 5
+PASS case 0 steady | .018: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain and 43–44) 5
+PASS case 0 steady | .016 × .022: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain and 43–44) 5
+PASS case 0 steady | .017 × .025: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain and 43–44) 5
+PASS case 0 steady | .019 × .025: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain and 43–44) 5
+PASS case 0 steady | back on .016: exactly as before 
+PASS case 0 steady | 24 bite changes and 18 panels later: same shapes, no buffer left behind 214 -> 214
+PASS case 0 steady | at rest with a panel open: no message, no redrawn control, no rebuilt shape {"n":0,"uploads":0}
+PASS case 0 steady | no blank frame, WebGL error, bad number or console message 2492 frames []
+11 passed, 0 failed in 143 s
+
+# steady-1
+PASS case 1 steady | a new colour: same shapes 
+PASS case 1 steady | a new material: same shapes 
+PASS case 1 steady | .014: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain) 5
+PASS case 1 steady | .018: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain) 5
+PASS case 1 steady | .016 × .022: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain) 5
+PASS case 1 steady | .017 × .025: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain) 5
+PASS case 1 steady | .019 × .025: chosen freely, chain, spring and elastic stay; the same pairs are greyed (those under the chain) 5
+PASS case 1 steady | back on .016: exactly as before 
+PASS case 1 steady | 24 bite changes and 18 panels later: same shapes, no buffer left behind 211 -> 211
+PASS case 1 steady | at rest with a panel open: no message, no redrawn control, no rebuilt shape {"n":0,"uploads":0}
+PASS case 1 steady | no blank frame, WebGL error, bad number or console message 2506 frames []
+11 passed, 0 failed in 139 s
+
+# touch-o
+PASS case 0 touch | original: a tap reads the reason 
+PASS case 0 touch | original: a tap on Apply applies nothing 
+PASS case 0 touch | original: Inspect is large enough to tap 29x40
+PASS case 0 touch | original: Inspect selects 44, turns to its side and keeps the panel open 
+PASS case 0 touch | original: neither the bite nor the pair being read changes 
+PASS case 0 touch | original: a tap on Class III 16–43 chooses nothing 
+PASS case 0 touch | original: the panel stays inside the phone's window 
+PASS case 0 touch | original: nor does a refused chain 
+PASS case 0 touch | no blank frame, WebGL error, bad number or console message 336 frames []
+9 passed, 0 failed in 29 s
+
+# touch-r
+PASS case 0 touch | raised: a tap reads the reason 
+PASS case 0 touch | raised: a tap on Apply applies nothing 
+PASS case 0 touch | raised: Inspect is large enough to tap 29x40
+PASS case 0 touch | raised: Inspect selects 44, turns to its side and keeps the panel open 
+PASS case 0 touch | raised: neither the bite nor the pair being read changes 
+PASS case 0 touch | raised: a tap on Class III 16–43 chooses nothing 
+PASS case 0 touch | raised: the panel stays inside the phone's window 
+PASS case 0 touch | raised: nor does a refused chain 
+PASS case 0 touch | no blank frame, WebGL error, bad number or console message 355 frames []
+9 passed, 0 failed in 30 s
+
+# chain-live-chain-case0
+PASS case 0 chain | both chains drawn, 15–25 and 42–35 35948 and 24584 vertices
+PASS case 0 chain | no ligature shows under a chain 
+PASS case 0 chain | 43, 44 and 45, outside the chain, keep theirs BM_OTie_43,BM_OTie_44,BM_OTie_45
+PASS case 0 chain | nothing but ligatures and chains changed 
+PASS case 0 chain | new colours: same shapes 
+PASS case 0 chain | new colours: only the two chains BM_PowerChain_upper: mat; BM_PowerChain_lower: mat
+PASS case 0 chain | 12 moved: the upper chain follows in one piece 
+PASS case 0 chain | 12 moved: the lower chain is untouched 
+PASS case 0 chain | 12 reset: everything exactly as before 88 meshes 
+PASS case 0 chain | 41 moved: the lower chain follows in one piece 
+PASS case 0 chain | 41 moved: the upper chain is untouched 
+PASS case 0 chain | 41 reset: everything exactly as before 88 meshes 
+PASS case 0 chain | three bite-raiser previews: original bite exactly as before 88 meshes 
+PASS case 0 chain | preview: both chains keep their shape and stay on show 
+PASS case 0 chain | chains removed: empty, and every saved ligature back exactly 88 meshes 
+PASS case 0 chain | no blank frame, WebGL error, bad number or console message 1280 frames
+16 passed, 0 failed
+
+# chain-live-chain-case1
+PASS case 1 chain | both chains drawn, 15–25 and 45–35 35948 and 35948 vertices
+PASS case 1 chain | no ligature shows under a chain 
+PASS case 1 chain | nothing but ligatures and chains changed 
+PASS case 1 chain | new colours: same shapes 
+PASS case 1 chain | new colours: only the two chains BM_PowerChain_upper: mat; BM_PowerChain_lower: mat
+PASS case 1 chain | 12 moved: the upper chain follows in one piece 
+PASS case 1 chain | 12 moved: the lower chain is untouched 
+PASS case 1 chain | 12 reset: everything exactly as before 88 meshes 
+PASS case 1 chain | 41 moved: the lower chain follows in one piece 
+PASS case 1 chain | 41 moved: the upper chain is untouched 
+PASS case 1 chain | 41 reset: everything exactly as before 88 meshes 
+PASS case 1 chain | three bite-raiser previews: original bite exactly as before 88 meshes 
+PASS case 1 chain | preview: both chains keep their shape and stay on show 
+PASS case 1 chain | chains removed: empty, and every saved ligature back exactly 88 meshes 
+PASS case 1 chain | no blank frame, WebGL error, bad number or console message 1140 frames
+15 passed, 0 failed
+
+# chain-live-others-case0
+PASS case 0 others | as opened: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 526052 vertices 
+PASS case 0 others | as opened: every mesh, chains, springs and elastics included, identical 
+PASS case 0 others | as opened: same springs on show lower not shown, upper not shown; identical
+PASS case 0 others | as opened: same elastics on show left not shown, right not shown; paths identical
+PASS case 0 others | everything applied, original bite, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 572550 vertices 
+PASS case 0 others | everything applied, original bite, Class II: every mesh, chains, springs and elastics included, identical 
+PASS case 0 others | everything applied, original bite, Class II: same springs on show lower shown, upper shown; identical
+PASS case 0 others | everything applied, original bite, Class II: same elastics on show left shown, right shown; paths identical
+PASS case 0 others | bite-raiser preview, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 572550 vertices 
+PASS case 0 others | bite-raiser preview, Class II: every mesh, chains, springs and elastics included, identical 
+PASS case 0 others | bite-raiser preview, Class II: same springs on show lower shown, upper shown; identical
+PASS case 0 others | bite-raiser preview, Class II: same elastics on show left shown, right shown; paths identical
+PASS case 0 others | original bite, Class III: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 560958 vertices 
+PASS case 0 others | original bite, Class III: every mesh, chains, springs and elastics included, identical 
+PASS case 0 others | original bite, Class III: same springs on show lower shown, upper shown; identical
+PASS case 0 others | original bite, Class III: same elastics on show left shown, right not shown; paths identical
+PASS case 0 others | 14 and 46 moved and turned: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 560958 vertices 
+PASS case 0 others | 14 and 46 moved and turned: every mesh, chains, springs and elastics included, identical 
+PASS case 0 others | 14 and 46 moved and turned: same springs on show lower shown, upper shown; identical
+PASS case 0 others | 14 and 46 moved and turned: same elastics on show left shown, right not shown; paths identical
+PASS case 0 others | no blank frame, WebGL error, bad number or console message 1579 frames
+PASS case 0 others | no blank frame, WebGL error, bad number or console message 1555 frames
+22 passed, 0 failed
+
+# chain-live-others-case1
+PASS case 1 others | as opened: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 526298 vertices 
+PASS case 1 others | as opened: every mesh, chains, springs and elastics included, identical 
+PASS case 1 others | as opened: same springs on show lower not shown, upper not shown; identical
+PASS case 1 others | as opened: same elastics on show left not shown, right not shown; paths identical
+PASS case 1 others | everything applied, original bite, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices 
+PASS case 1 others | everything applied, original bite, Class II: every mesh, chains, springs and elastics included, identical 
+PASS case 1 others | everything applied, original bite, Class II: same springs on show lower shown, upper shown; identical
+PASS case 1 others | everything applied, original bite, Class II: same elastics on show left shown, right shown; paths identical
+PASS case 1 others | bite-raiser preview, Class II: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices 
+PASS case 1 others | bite-raiser preview, Class II: every mesh, chains, springs and elastics included, identical 
+PASS case 1 others | bite-raiser preview, Class II: same springs on show lower shown, upper shown; identical
+PASS case 1 others | bite-raiser preview, Class II: same elastics on show left shown, right shown; paths identical
+PASS case 1 others | original bite, Class III: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices 
+PASS case 1 others | original bite, Class III: every mesh, chains, springs and elastics included, identical 
+PASS case 1 others | original bite, Class III: same springs on show lower shown, upper shown; identical
+PASS case 1 others | original bite, Class III: same elastics on show left shown, right shown; paths identical
+PASS case 1 others | 14 and 46 moved and turned: teeth, gums, brackets, wires, ligatures and pads identical to V1-01 88 meshes, 569956 vertices 
+PASS case 1 others | 14 and 46 moved and turned: every mesh, chains, springs and elastics included, identical 
+PASS case 1 others | 14 and 46 moved and turned: same springs on show lower shown, upper shown; identical
+PASS case 1 others | 14 and 46 moved and turned: same elastics on show left shown, right shown; paths identical
+PASS case 1 others | no blank frame, WebGL error, bad number or console message 1507 frames
+PASS case 1 others | no blank frame, WebGL error, bad number or console message 1457 frames
+22 passed, 0 failed

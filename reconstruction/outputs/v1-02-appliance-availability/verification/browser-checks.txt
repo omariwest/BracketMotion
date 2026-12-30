@@ -1,0 +1,93 @@
+V1-02 browser checks. Real controls, picking and gizmo; Chrome, Vite dev server.
+Last run of each check. * ran on the final source, 7e30704. The others ran just before the last small layout edits (panel stacking and height,
+and Inspect placed beside its finding in the Bite panel), which change no geometry, check or rule.
+
+# Inherited regression, both cases: 841 pass, 0 fail
+clearance-demanding-case0        0 pass  0 fail
+clearance-demanding-case1        0 pass  0 fail
+cross-a-case0                   13 pass  0 fail
+cross-a-case1                   13 pass  0 fail
+cross-b-case0                   15 pass  0 fail
+cross-b-case1                   11 pass  0 fail
+cross-c-case1                   15 pass  0 fail *
+fresh-a-case0                   12 pass  0 fail
+fresh-a-case1                   12 pass  0 fail
+fresh-b-case0                   11 pass  0 fail
+fresh-b-case1                   11 pass  0 fail
+fresh-c-case0                   10 pass  0 fail
+fresh-c-case1                   10 pass  0 fail
+replan-case0                     7 pass  0 fail
+replan-case1                     7 pass  0 fail
+smoke                           15 pass  0 fail
+ui-1280                         23 pass  0 fail *
+ui-1920                         23 pass  0 fail
+ui-390                          23 pass  0 fail *
+ui-768                          23 pass  0 fail *
+verify-build-case0              20 pass  0 fail
+verify-build-case1              20 pass  0 fail
+verify-cases-case0               9 pass  0 fail
+verify-cases-case1               9 pass  0 fail
+verify-conflicts-case0          45 pass  0 fail
+verify-conflicts-case1          45 pass  0 fail
+verify-edits-case0              55 pass  0 fail
+verify-edits-case1              71 pass  0 fail
+verify-elastics-case0           33 pass  0 fail
+verify-elastics-case1           33 pass  0 fail
+verify-layers-case0             14 pass  0 fail
+verify-layers-case1             14 pass  0 fail
+verify-ligs-case0               31 pass  0 fail
+verify-ligs-case1               31 pass  0 fail
+verify-wires-case0              71 pass  0 fail
+verify-wires-case1              71 pass  0 fail
+walk-case0-seed3                 5 pass  0 fail
+walk-case1-seed1                 5 pass  0 fail
+walk-case1-seed2                 5 pass  0 fail
+
+# V1-01 bite and window sizes: 554 pass, 0 fail
+bite-basic-case0                47 pass  0 fail *
+bite-basic-case1                46 pass  0 fail
+bite-edits-case0                20 pass  0 fail *
+bite-edits-case1                18 pass  0 fail
+bite-loaded-case0               14 pass  0 fail
+bite-loaded-case1               13 pass  0 fail
+sizes-1024x768-case0            33 pass  0 fail *
+sizes-1024x768-case1            33 pass  0 fail
+sizes-1280x800-case0            33 pass  0 fail *
+sizes-1280x800-case1            33 pass  0 fail
+sizes-1920x1080-case0           33 pass  0 fail *
+sizes-1920x1080-case1           33 pass  0 fail
+sizes-390x844-case0             33 pass  0 fail *
+sizes-390x844-case1             33 pass  0 fail *
+sizes-768x1024-case0            33 pass  0 fail *
+sizes-768x1024-case1            33 pass  0 fail
+sizes-844x390-case0             33 pass  0 fail *
+sizes-844x390-case1             33 pass  0 fail
+
+# BFP-3 status and controls: 151 pass, 0 fail
+controls-1280-case0             31 pass  0 fail
+controls-1280-case1             31 pass  0 fail
+controls-390-case0              31 pass  0 fail *
+status-case0                    29 pass  0 fail *
+status-case1                    29 pass  0 fail
+
+# V1-02a live chain checks; every mesh against V1-02a: 75 pass, 0 fail
+chain-live-chain-case0          16 pass  0 fail *
+chain-live-chain-case1          15 pass  0 fail
+chain-live-others-case0         22 pass  0 fail *
+chain-live-others-case1         22 pass  0 fail *
+
+# New for V1-02: 170 pass, 0 fail
+compare                         10 pass  0 fail *
+hidden                          10 pass  0 fail *
+offered-0                        5 pass  0 fail *
+offered-1                        5 pass  0 fail *
+recover-1                       12 pass  0 fail *
+recover-2                       19 pass  0 fail *
+refuse-o                        26 pass  0 fail *
+refuse-r                        26 pass  0 fail *
+remove                           8 pass  0 fail *
+slow                             9 pass  0 fail *
+steady-0                        11 pass  0 fail *
+steady-1                        11 pass  0 fail *
+touch-o                          9 pass  0 fail *
+touch-r                          9 pass  0 fail *

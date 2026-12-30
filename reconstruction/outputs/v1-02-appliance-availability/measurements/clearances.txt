@@ -1,0 +1,238 @@
+V1-02: every spring, chain interval and wire stretch against the crowns. Model units, uncalibrated.
+Negative is inside a crown, positive is clear of it. Listed: anything inside a crown or within 0.25 of one. Everything else is farther away.
+From spans.mjs: the viewer's bracket poses and the prepared crowns, both cases, both arches, all six wire sizes (600 parts per case).
+(bare) and (chain): the spring beside plain brackets, or beside brackets wearing a chain.
+
+# Case 0: 213 of 600 parts
+case 0 lower 014     chain module 45            same arch: 45 +0.249                                opposing: 15 -1.058                                raised: -
+case 0 lower 014     chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 014     chain module 43            same arch: 44 -0.548                                opposing: -                                        raised: -
+case 0 lower 014     chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 014     chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 014     chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.652                     raised: -
+case 0 lower 014     chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 014     chain bridge 45-44         same arch: -                                        opposing: 14 -0.680                                raised: -
+case 0 lower 014     chain bridge 44-43         same arch: 44 -0.914                                opposing: 13 +0.206                                raised: -
+case 0 lower 014     chain bridge 43-42         same arch: -                                        opposing: 12 -0.767                                raised: -
+case 0 lower 014     chain bridge 42-41         same arch: -                                        opposing: 11 -0.670, 12 -0.309                     raised: -
+case 0 lower 014     chain bridge 41-31         same arch: -                                        opposing: 11 -0.678, 21 +0.118                     raised: -
+case 0 lower 014     chain bridge 31-32         same arch: -                                        opposing: 21 -0.840                                raised: -
+case 0 lower 014     chain bridge 33-34         same arch: -                                        opposing: 23 -0.065                                raised: -
+case 0 lower 014     coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.724                                raised: -
+case 0 lower 014     coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.722                                raised: -
+case 0 lower 014     coil 44-43 (bare)          same arch: 44 -1.469                                opposing: -                                        raised: -
+case 0 lower 014     coil 44-43 (chain)         same arch: 44 -1.462                                opposing: -                                        raised: -
+case 0 lower 014     coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.418                                raised: -
+case 0 lower 014     coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.419                                raised: -
+case 0 lower 014     coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.420, 12 +0.171                     raised: -
+case 0 lower 014     coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.420                                raised: -
+case 0 lower 014     coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.616                                raised: -
+case 0 lower 014     coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.616                                raised: -
+case 0 lower 014     coil 31-32 (bare)          same arch: 31 +0.209                                opposing: 21 -0.625                                raised: -
+case 0 lower 014     coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.564                                raised: -
+case 0 lower 014     coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.037                                raised: -
+case 0 lower 014     coil 33-34 (chain)         same arch: -                                        opposing: 23 +0.049                                raised: -
+case 0 lower 014     wire 46-45                 same arch: -                                        opposing: 15 -0.601                                raised: -
+case 0 lower 014     wire 45-44                 same arch: -                                        opposing: 14 -0.374, 15 +0.106                     raised: -
+case 0 lower 014     wire 44-43                 same arch: 44 -1.106                                opposing: -                                        raised: -
+case 0 lower 014     wire 43-42                 same arch: -                                        opposing: 12 -0.059                                raised: -
+case 0 lower 014     wire 42-41                 same arch: -                                        opposing: 11 -0.102, 12 +0.096                     raised: -
+case 0 lower 014     wire 41-31                 same arch: -                                        opposing: 11 -0.261, 21 -0.133                     raised: -
+case 0 lower 014     wire 31-32                 same arch: -                                        opposing: 21 -0.270                                raised: -
+case 0 lower 016     chain module 45            same arch: 45 +0.249                                opposing: 15 -1.069                                raised: -
+case 0 lower 016     chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 016     chain module 43            same arch: 44 -0.552                                opposing: -                                        raised: -
+case 0 lower 016     chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 016     chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 016     chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.651                     raised: -
+case 0 lower 016     chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 016     chain bridge 45-44         same arch: -                                        opposing: 14 -0.670                                raised: -
+case 0 lower 016     chain bridge 44-43         same arch: 44 -0.893                                opposing: 13 +0.206                                raised: -
+case 0 lower 016     chain bridge 43-42         same arch: -                                        opposing: 12 -0.778                                raised: -
+case 0 lower 016     chain bridge 42-41         same arch: -                                        opposing: 11 -0.664, 12 -0.308                     raised: -
+case 0 lower 016     chain bridge 41-31         same arch: -                                        opposing: 11 -0.672, 21 +0.119                     raised: -
+case 0 lower 016     chain bridge 31-32         same arch: -                                        opposing: 21 -0.834                                raised: -
+case 0 lower 016     chain bridge 33-34         same arch: -                                        opposing: 23 -0.068                                raised: -
+case 0 lower 016     coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.723                                raised: -
+case 0 lower 016     coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.724                                raised: -
+case 0 lower 016     coil 44-43 (bare)          same arch: 44 -1.463                                opposing: -                                        raised: -
+case 0 lower 016     coil 44-43 (chain)         same arch: 44 -1.454                                opposing: -                                        raised: -
+case 0 lower 016     coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.423                                raised: -
+case 0 lower 016     coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.424                                raised: -
+case 0 lower 016     coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.407, 12 +0.174                     raised: -
+case 0 lower 016     coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.407                                raised: -
+case 0 lower 016     coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.607                                raised: -
+case 0 lower 016     coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.608                                raised: -
+case 0 lower 016     coil 31-32 (bare)          same arch: 31 +0.226                                opposing: 21 -0.610                                raised: -
+case 0 lower 016     coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.555                                raised: -
+case 0 lower 016     coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.034                                raised: -
+case 0 lower 016     coil 33-34 (chain)         same arch: -                                        opposing: 23 +0.042                                raised: -
+case 0 lower 016     wire 46-45                 same arch: -                                        opposing: 15 -0.625                                raised: -
+case 0 lower 016     wire 45-44                 same arch: -                                        opposing: 14 -0.390, 15 +0.089                     raised: -
+case 0 lower 016     wire 44-43                 same arch: 44 -1.118                                opposing: -                                        raised: -
+case 0 lower 016     wire 43-42                 same arch: -                                        opposing: 12 -0.078                                raised: -
+case 0 lower 016     wire 42-41                 same arch: -                                        opposing: 11 -0.106, 12 +0.083                     raised: -
+case 0 lower 016     wire 41-31                 same arch: -                                        opposing: 11 -0.271, 21 -0.137                     raised: -
+case 0 lower 016     wire 31-32                 same arch: -                                        opposing: 21 -0.275                                raised: -
+case 0 lower 018     chain module 45            same arch: 45 +0.249                                opposing: 15 -1.081                                raised: -
+case 0 lower 018     chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 018     chain module 43            same arch: 44 -0.551                                opposing: -                                        raised: -
+case 0 lower 018     chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 018     chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 018     chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.649                     raised: -
+case 0 lower 018     chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 018     chain bridge 45-44         same arch: -                                        opposing: 14 -0.660                                raised: -
+case 0 lower 018     chain bridge 44-43         same arch: 44 -0.872                                opposing: 13 +0.206                                raised: -
+case 0 lower 018     chain bridge 43-42         same arch: -                                        opposing: 12 -0.790                                raised: -
+case 0 lower 018     chain bridge 42-41         same arch: -                                        opposing: 11 -0.659, 12 -0.307                     raised: -
+case 0 lower 018     chain bridge 41-31         same arch: -                                        opposing: 11 -0.667, 21 +0.120                     raised: -
+case 0 lower 018     chain bridge 31-32         same arch: -                                        opposing: 21 -0.829                                raised: -
+case 0 lower 018     chain bridge 33-34         same arch: -                                        opposing: 23 -0.070                                raised: -
+case 0 lower 018     coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.729                                raised: -
+case 0 lower 018     coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.730                                raised: -
+case 0 lower 018     coil 44-43 (bare)          same arch: 44 -1.458                                opposing: -                                        raised: -
+case 0 lower 018     coil 44-43 (chain)         same arch: 44 -1.447                                opposing: -                                        raised: -
+case 0 lower 018     coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.426                                raised: -
+case 0 lower 018     coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.425                                raised: -
+case 0 lower 018     coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.395, 12 +0.177                     raised: -
+case 0 lower 018     coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.395                                raised: -
+case 0 lower 018     coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.601                                raised: -
+case 0 lower 018     coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.602                                raised: -
+case 0 lower 018     coil 31-32 (bare)          same arch: 31 +0.243                                opposing: 21 -0.595                                raised: -
+case 0 lower 018     coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.552                                raised: -
+case 0 lower 018     coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.032                                raised: -
+case 0 lower 018     coil 33-34 (chain)         same arch: -                                        opposing: 23 +0.037                                raised: -
+case 0 lower 018     wire 46-45                 same arch: -                                        opposing: 15 -0.649                                raised: -
+case 0 lower 018     wire 45-44                 same arch: -                                        opposing: 14 -0.407, 15 +0.072                     raised: -
+case 0 lower 018     wire 44-43                 same arch: 44 -1.130                                opposing: -                                        raised: -
+case 0 lower 018     wire 43-42                 same arch: -                                        opposing: 12 -0.096                                raised: -
+case 0 lower 018     wire 42-41                 same arch: -                                        opposing: 11 -0.110, 12 +0.070                     raised: -
+case 0 lower 018     wire 41-31                 same arch: -                                        opposing: 11 -0.281, 21 -0.141                     raised: -
+case 0 lower 018     wire 31-32                 same arch: -                                        opposing: 21 -0.280                                raised: -
+case 0 lower 016x022 chain module 45            same arch: 45 +0.249                                opposing: 15 -1.109                                raised: -
+case 0 lower 016x022 chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 016x022 chain module 43            same arch: 44 -0.574                                opposing: -                                        raised: -
+case 0 lower 016x022 chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 016x022 chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 016x022 chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.645                     raised: -
+case 0 lower 016x022 chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 016x022 chain bridge 45-44         same arch: -                                        opposing: 14 -0.639                                raised: -
+case 0 lower 016x022 chain bridge 44-43         same arch: 44 -0.828                                opposing: 13 +0.209                                raised: -
+case 0 lower 016x022 chain bridge 43-42         same arch: -                                        opposing: 12 -0.813                                raised: -
+case 0 lower 016x022 chain bridge 42-41         same arch: -                                        opposing: 11 -0.647, 12 -0.304                     raised: -
+case 0 lower 016x022 chain bridge 41-31         same arch: -                                        opposing: 11 -0.656, 21 +0.123                     raised: -
+case 0 lower 016x022 chain bridge 31-32         same arch: -                                        opposing: 21 -0.817                                raised: -
+case 0 lower 016x022 chain bridge 33-34         same arch: -                                        opposing: 23 -0.075                                raised: -
+case 0 lower 016x022 coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.734                                raised: -
+case 0 lower 016x022 coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.735                                raised: -
+case 0 lower 016x022 coil 44-43 (bare)          same arch: 44 -1.445                                opposing: -                                        raised: -
+case 0 lower 016x022 coil 44-43 (chain)         same arch: 44 -1.427                                opposing: -                                        raised: -
+case 0 lower 016x022 coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.423                                raised: -
+case 0 lower 016x022 coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.423                                raised: -
+case 0 lower 016x022 coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.371, 12 +0.183                     raised: -
+case 0 lower 016x022 coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.371                                raised: -
+case 0 lower 016x022 coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.589                                raised: -
+case 0 lower 016x022 coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.589                                raised: -
+case 0 lower 016x022 coil 31-32 (bare)          same arch: -                                        opposing: 21 -0.579                                raised: -
+case 0 lower 016x022 coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.546                                raised: -
+case 0 lower 016x022 coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.028                                raised: -
+case 0 lower 016x022 coil 33-34 (chain)         same arch: -                                        opposing: 23 +0.027                                raised: -
+case 0 lower 016x022 wire 47-46                 same arch: -                                        opposing: 17 +0.230                                raised: -
+case 0 lower 016x022 wire 46-45                 same arch: -                                        opposing: 15 -0.643                                raised: -
+case 0 lower 016x022 wire 45-44                 same arch: -                                        opposing: 14 -0.388, 15 +0.081                     raised: -
+case 0 lower 016x022 wire 44-43                 same arch: 44 -1.152                                opposing: -                                        raised: -
+case 0 lower 016x022 wire 43-42                 same arch: -                                        opposing: 12 -0.084                                raised: -
+case 0 lower 016x022 wire 42-41                 same arch: -                                        opposing: 11 -0.149, 12 +0.092                     raised: -
+case 0 lower 016x022 wire 41-31                 same arch: -                                        opposing: 11 -0.313, 21 -0.179                     raised: -
+case 0 lower 016x022 wire 31-32                 same arch: -                                        opposing: 21 -0.318                                raised: -
+case 0 lower 017x025 chain module 45            same arch: 45 +0.249                                opposing: 15 -1.130                                raised: -
+case 0 lower 017x025 chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 017x025 chain module 43            same arch: 44 -0.581                                opposing: -                                        raised: -
+case 0 lower 017x025 chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 017x025 chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 017x025 chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.643                     raised: -
+case 0 lower 017x025 chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 017x025 chain bridge 45-44         same arch: -                                        opposing: 14 -0.615                                raised: -
+case 0 lower 017x025 chain bridge 44-43         same arch: 44 -0.795                                opposing: 13 +0.205                                raised: -
+case 0 lower 017x025 chain bridge 43-42         same arch: -                                        opposing: 12 -0.830                                raised: -
+case 0 lower 017x025 chain bridge 42-41         same arch: -                                        opposing: 11 -0.638, 12 -0.301                     raised: -
+case 0 lower 017x025 chain bridge 41-31         same arch: -                                        opposing: 11 -0.648, 21 +0.125                     raised: -
+case 0 lower 017x025 chain bridge 31-32         same arch: -                                        opposing: 21 -0.809                                raised: -
+case 0 lower 017x025 chain bridge 33-34         same arch: -                                        opposing: 23 -0.074                                raised: -
+case 0 lower 017x025 coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.731                                raised: -
+case 0 lower 017x025 coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.730                                raised: -
+case 0 lower 017x025 coil 44-43 (bare)          same arch: 44 -1.435                                opposing: -                                        raised: -
+case 0 lower 017x025 coil 44-43 (chain)         same arch: 44 -1.414                                opposing: -                                        raised: -
+case 0 lower 017x025 coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.425                                raised: -
+case 0 lower 017x025 coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.426                                raised: -
+case 0 lower 017x025 coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.353, 12 +0.188                     raised: -
+case 0 lower 017x025 coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.353                                raised: -
+case 0 lower 017x025 coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.577                                raised: -
+case 0 lower 017x025 coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.576                                raised: -
+case 0 lower 017x025 coil 31-32 (bare)          same arch: -                                        opposing: 21 -0.560                                raised: -
+case 0 lower 017x025 coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.526                                raised: -
+case 0 lower 017x025 coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.023                                raised: -
+case 0 lower 017x025 coil 33-34 (chain)         same arch: -                                        opposing: 23 -0.001                                raised: -
+case 0 lower 017x025 wire 47-46                 same arch: -                                        opposing: 17 +0.214                                raised: -
+case 0 lower 017x025 wire 46-45                 same arch: -                                        opposing: 15 -0.660                                raised: -
+case 0 lower 017x025 wire 45-44                 same arch: -                                        opposing: 14 -0.396, 15 +0.070                     raised: -
+case 0 lower 017x025 wire 44-43                 same arch: 44 -1.167                                opposing: -                                        raised: -
+case 0 lower 017x025 wire 43-42                 same arch: -                                        opposing: 12 -0.099                                raised: -
+case 0 lower 017x025 wire 42-41                 same arch: -                                        opposing: 11 -0.153, 12 +0.088                     raised: -
+case 0 lower 017x025 wire 41-31                 same arch: -                                        opposing: 11 -0.320, 21 -0.183                     raised: -
+case 0 lower 017x025 wire 31-32                 same arch: -                                        opposing: 21 -0.323                                raised: -
+case 0 lower 019x025 chain module 45            same arch: 45 +0.249                                opposing: 15 -1.130                                raised: -
+case 0 lower 019x025 chain module 44            same arch: -                                        opposing: 14 -0.570                                raised: -
+case 0 lower 019x025 chain module 43            same arch: 44 -0.574                                opposing: -                                        raised: -
+case 0 lower 019x025 chain module 42            same arch: 42 +0.243                                opposing: 12 -0.993                                raised: -
+case 0 lower 019x025 chain module 41            same arch: -                                        opposing: 11 -0.868                                raised: -
+case 0 lower 019x025 chain module 31            same arch: -                                        opposing: 21 -0.989, 11 -0.643                     raised: -
+case 0 lower 019x025 chain module 32            same arch: -                                        opposing: 21 -0.147                                raised: -
+case 0 lower 019x025 chain bridge 45-44         same arch: -                                        opposing: 14 -0.615                                raised: -
+case 0 lower 019x025 chain bridge 44-43         same arch: 44 -0.795                                opposing: 13 +0.205                                raised: -
+case 0 lower 019x025 chain bridge 43-42         same arch: -                                        opposing: 12 -0.830                                raised: -
+case 0 lower 019x025 chain bridge 42-41         same arch: -                                        opposing: 11 -0.638, 12 -0.301                     raised: -
+case 0 lower 019x025 chain bridge 41-31         same arch: -                                        opposing: 11 -0.648, 21 +0.125                     raised: -
+case 0 lower 019x025 chain bridge 31-32         same arch: -                                        opposing: 21 -0.809                                raised: -
+case 0 lower 019x025 chain bridge 33-34         same arch: -                                        opposing: 23 -0.074                                raised: -
+case 0 lower 019x025 coil 45-44 (bare)          same arch: -                                        opposing: 14 -0.731                                raised: -
+case 0 lower 019x025 coil 45-44 (chain)         same arch: -                                        opposing: 14 -0.730                                raised: -
+case 0 lower 019x025 coil 44-43 (bare)          same arch: 44 -1.435                                opposing: -                                        raised: -
+case 0 lower 019x025 coil 44-43 (chain)         same arch: 44 -1.414                                opposing: -                                        raised: -
+case 0 lower 019x025 coil 43-42 (bare)          same arch: -                                        opposing: 12 -0.425                                raised: -
+case 0 lower 019x025 coil 43-42 (chain)         same arch: -                                        opposing: 12 -0.426                                raised: -
+case 0 lower 019x025 coil 42-41 (bare)          same arch: -                                        opposing: 11 -0.353, 12 +0.188                     raised: -
+case 0 lower 019x025 coil 42-41 (chain)         same arch: -                                        opposing: 11 -0.353                                raised: -
+case 0 lower 019x025 coil 41-31 (bare)          same arch: -                                        opposing: 11 -0.577                                raised: -
+case 0 lower 019x025 coil 41-31 (chain)         same arch: -                                        opposing: 11 -0.576                                raised: -
+case 0 lower 019x025 coil 31-32 (bare)          same arch: -                                        opposing: 21 -0.560                                raised: -
+case 0 lower 019x025 coil 31-32 (chain)         same arch: -                                        opposing: 21 -0.526                                raised: -
+case 0 lower 019x025 coil 33-34 (bare)          same arch: -                                        opposing: 23 +0.023                                raised: -
+case 0 lower 019x025 coil 33-34 (chain)         same arch: -                                        opposing: 23 -0.001                                raised: -
+case 0 lower 019x025 wire 47-46                 same arch: -                                        opposing: 17 +0.199                                raised: -
+case 0 lower 019x025 wire 46-45                 same arch: -                                        opposing: 15 -0.677                                raised: -
+case 0 lower 019x025 wire 45-44                 same arch: -                                        opposing: 14 -0.414, 15 +0.055                     raised: -
+case 0 lower 019x025 wire 44-43                 same arch: 44 -1.167                                opposing: -                                        raised: -
+case 0 lower 019x025 wire 43-42                 same arch: -                                        opposing: 12 -0.116                                raised: -
+case 0 lower 019x025 wire 42-41                 same arch: -                                        opposing: 11 -0.164, 12 +0.072                     raised: -
+case 0 lower 019x025 wire 41-31                 same arch: -                                        opposing: 11 -0.335, 21 -0.193                     raised: -
+case 0 lower 019x025 wire 31-32                 same arch: -                                        opposing: 21 -0.334                                raised: -
+
+# Case 1: 17 of 600 parts
+case 1 upper 014     coil 12-11 (bare)          same arch: 11 +0.245                                opposing: -                                        raised: -
+case 1 upper 014     coil 12-11 (chain)         same arch: 11 +0.245                                opposing: -                                        raised: -
+case 1 lower 014     chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 014     chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -
+case 1 lower 014     coil 31-32 (bare)          same arch: 31 +0.208                                opposing: -                                        raised: -
+case 1 lower 016     chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 016     chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -
+case 1 lower 016     coil 31-32 (bare)          same arch: 31 +0.224                                opposing: -                                        raised: -
+case 1 lower 018     chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 018     chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -
+case 1 lower 018     coil 31-32 (bare)          same arch: 31 +0.241                                opposing: -                                        raised: -
+case 1 lower 016x022 chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 016x022 chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -
+case 1 lower 017x025 chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 017x025 chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -
+case 1 lower 019x025 chain module 45            same arch: 45 +0.228                                opposing: 14 +0.067                                raised: -
+case 1 lower 019x025 chain module 42            same arch: 42 +0.244                                opposing: -                                        raised: -

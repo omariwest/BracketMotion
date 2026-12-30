@@ -1,0 +1,27 @@
+Suites, on the committed source
+ok   validate   BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, A 0.3 s
+ok   gingiva    7 tests, 0 failed 0.7 s
+ok   steel      18 tests, 0 failed 6.0 s
+ok   archwire   20 tests, 0 failed 7.7 s
+ok   o-ties     14 tests, 0 failed 9.2 s
+ok   viewer     6 tests, 0 failed 4.4 s
+ok   chains     24 tests, 0 failed 14.8 s
+ok   raisers    13 tests, 0 failed 8.1 s
+ok   availability 13 tests, 0 failed 14.0 s
+ok   elastics   23 tests, 0 failed 31.1 s
+ok   coils      16 tests, 0 failed 37.1 s
+ok   python     Ran 25 tests in 28.576s
+ 
+ OK 33.9 s
+Node total 154, 56 s
+tsc -b: exit 0
+
+Production builds (dist-new: this branch, dist-old: 098f66e)
+ok <scratch>\dist-new <scratch>/dist-new/assets/index-Cz_DNGgP.css                             79.02 kB │ gzip:    15.90 kB
+<scratch>/dist-new/assets/ClinicalViewer-Rw8X6c8k.js                    221.07 kB │ gzip:    74.83 kB
+<scratch>/dist-new/assets/index-B0l1qMNq.js                             564.15 kB │ gzip:   162.40 kB
+✓ built in 13.76s
+ok <scratch>\dist-old ../dist-old/assets/index-CH298qyu.css                             77.56 kB │ gzip:    15.64 kB
+../dist-old/assets/ClinicalViewer-Dk-H6lcB.js                    209.54 kB │ gzip:    70.29 kB
+../dist-old/assets/index-DniPjmEy.js                             564.15 kB │ gzip:   162.39 kB
+✓ built in 13.68s
