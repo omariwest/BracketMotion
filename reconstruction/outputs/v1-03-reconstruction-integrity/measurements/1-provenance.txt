@@ -1,0 +1,41 @@
+case 0
+  ok   H5 is the file the frame manifest names  67928512bf4a
+  ok   GLB is the file the frame manifest names
+  ok   H5 is not one of our own five-photo refits
+  ok   H5 equals the published demonstration fit at the pinned commit
+  ok   RELA_R / RELA_T equal the manifest
+  ok   RELA_R is a proper rotation, no scale or mirror
+  ok   all 28 crowns lie on their own fitted cloud  median distance 0.107 to 0.181
+  ok   every crown's best match among all 28 clouds is its own FDI number
+  ok   size kept by export (crown / cloud extents)  0.989 to 1.005
+       largest gap from any fitted point to the drawn crown: 0.308
+  negative controls (each must fail to match)
+  ok   lower pose applied 0 times is rejected  2.09 to 4.48
+  ok   lower pose applied 2 times is rejected  2.48 to 4.51
+       lower rotation transposed: 0.16 to 1.50 (correct pose 0.11 to 0.18)
+  ok   left-right mirror is rejected  median 32.88, least 0.84
+  ok   the other case's fit is rejected  median 0.82, least 0.25
+       the 0.5 limit in appliance_frames.py passes 8 of 28 teeth of the wrong case
+       template-to-fit scale versus stored SCALES: largest difference 0.018 (the rest is shape change)
+  ok   our crowns match the authors' own mesh export of the same fit  median distance up to 0.000
+case 1
+  ok   H5 is the file the frame manifest names  89b381cde932
+  ok   GLB is the file the frame manifest names
+  ok   H5 is not one of our own five-photo refits
+  ok   H5 equals the published demonstration fit at the pinned commit
+  ok   RELA_R / RELA_T equal the manifest
+  ok   RELA_R is a proper rotation, no scale or mirror
+  ok   all 28 crowns lie on their own fitted cloud  median distance 0.110 to 0.183
+  ok   every crown's best match among all 28 clouds is its own FDI number
+  ok   size kept by export (crown / cloud extents)  0.984 to 1.006
+       largest gap from any fitted point to the drawn crown: 0.322
+  negative controls (each must fail to match)
+  ok   lower pose applied 0 times is rejected  3.42 to 4.68
+  ok   lower pose applied 2 times is rejected  3.49 to 5.14
+       lower rotation transposed: 0.36 to 1.48 (correct pose 0.11 to 0.18)
+  ok   left-right mirror is rejected  median 32.58, least 1.11
+  ok   the other case's fit is rejected  median 0.81, least 0.25
+       the 0.5 limit in appliance_frames.py passes 9 of 28 teeth of the wrong case
+       template-to-fit scale versus stored SCALES: largest difference 0.005 (the rest is shape change)
+  ok   our crowns match the authors' own mesh export of the same fit  median distance up to 0.000
+all provenance checks passed

@@ -1,0 +1,114 @@
+===== case 0, bite:fitted:234 =====
+  fitted crowns, photos: left buccal, right buccal, frontal; outline 5.43 px in the published bite -> 5.43 px
+    lower arch moved at front        right-left +0.09, up +0.14, forward +0.01
+    lower arch moved at left molars  right-left -0.11, up +0.10, forward -0.15
+    lower arch moved at right molars right-left -0.10, up +0.48, forward +0.17
+    depth inside: 21/31 1.55 11/41 1.55 12/42 1.41 13/44 1.41 16/46 0.95 17/47 1.31 26/36 0.02 27/37 0.26
+    left buccal: upper arch alone 4.6 px; per tooth 11:4.1 21:6.3 22:3.5 23:5.9 24:4.2 31:9.5 32:7.1 33:2.7 34:4.3
+    right buccal: upper arch alone 6.0 px; per tooth 11:8.2 12:4.5 13:5.5 16:12.9 41:7.7 42:5.1 43:9.0
+    frontal: upper arch alone 3.9 px; per tooth 11:1.9 12:1.9 13:7.4 14:4.9 21:3.6 22:2.9 23:3.4 24:3.9 33:4.3 34:2.4 41:3.9 42:3.3 43:9.0 44:8.4
+
+===== case 1, bite:fitted:234 =====
+  fitted crowns, photos: left buccal, right buccal, frontal; outline 3.33 px in the published bite -> 3.30 px
+    lower arch moved at front        right-left -0.07, up +0.06, forward -0.01
+    lower arch moved at left molars  right-left +0.11, up +0.06, forward +0.15
+    lower arch moved at right molars right-left +0.10, up +0.26, forward -0.16
+    depth inside: 21/31 0.63 11/41 0.06 12/42 -0.15 13/44 -0.22 16/46 0.73 17/47 1.00 26/36 0.39 27/37 1.08
+    left buccal: upper arch alone 3.8 px; per tooth 11:3.1 21:1.8 22:1.7 23:1.5 24:4.0 25:3.4 26:11.1 31:2.3 32:1.7 33:2.4 34:1.7 35:3.7 36:5.9 41:2.1
+    right buccal: upper arch alone 2.6 px; per tooth 11:2.0 12:2.4 13:1.5 14:3.7 15:2.8 21:3.2 31:3.5 41:3.9 42:2.3 43:1.5 44:2.2 45:2.0 46:6.0
+    frontal: upper arch alone 3.8 px; per tooth 11:2.9 12:2.6 13:3.1 14:5.6 21:2.8 22:2.8 23:3.2 24:6.6 31:1.2 32:2.6 33:3.4 34:2.9 41:2.0 42:3.2 43:4.2 44:3.8
+
+===== case 0, bite:reference:234 =====
+  reference crowns, photos: left buccal, right buccal, frontal; outline 6.99 px in the published bite -> 6.82 px
+    lower arch moved at front        right-left +0.24, up +0.09, forward -0.02
+    lower arch moved at left molars  right-left -0.24, up +0.96, forward -0.41
+    lower arch moved at right molars right-left -0.26, up +0.07, forward +0.37
+    depth inside: 21/31 0.12 11/41 -0.04 12/42 -0.02 13/44 0.43 16/46 1.05 17/47 1.03 26/36 0.66 27/37 1.41
+    left buccal: upper arch alone 6.4 px; per tooth 11:4.9 21:5.9 22:4.6 23:9.8 24:7.0 32:13.9 33:3.5 34:5.8
+    right buccal: upper arch alone 8.7 px; per tooth 11:4.5 12:5.9 13:13.8 16:11.6 42:7.4
+    frontal: upper arch alone 2.8 px; per tooth 11:4.1 12:2.9 13:2.8 14:3.7 21:2.6 22:2.4 23:2.9 24:2.6 32:9.6 33:3.3 34:3.1 35:2.7 41:2.6 42:3.3 43:2.7 44:3.3
+
+===== case 1, bite:reference:234 =====
+  reference crowns, photos: left buccal, right buccal, frontal; outline 3.88 px in the published bite -> 3.37 px
+    lower arch moved at front        right-left +0.12, up -0.31, forward +0.13
+    lower arch moved at left molars  right-left -0.14, up +0.63, forward -0.01
+    lower arch moved at right molars right-left -0.12, up +0.77, forward +0.45
+    depth inside: 21/31 -0.60 11/41 -0.53 12/42 -0.27 13/44 0.02 16/46 0.47 17/47 0.64 26/36 0.08 27/37 0.73
+    left buccal: upper arch alone 4.4 px; per tooth 11:2.8 21:4.0 22:1.8 23:2.2 24:3.9 25:3.9 26:11.8 31:3.4 32:1.9 33:2.2 34:2.0 35:3.0 36:3.4 41:2.4
+    right buccal: upper arch alone 2.3 px; per tooth 11:3.0 12:1.8 13:1.4 14:2.9 15:2.7 21:3.4 31:1.9 41:3.0 42:2.4 43:1.7 44:2.1 45:1.7 46:3.0
+    frontal: upper arch alone 3.1 px; per tooth 11:2.2 12:2.2 13:2.7 14:7.4 21:3.4 22:3.1 23:2.5 24:3.0 31:2.0 32:2.9 33:3.2 34:2.6 41:2.1 42:2.3 43:3.5 44:2.9
+
+===== case 0, profile:x =====
+  lower arch held at a fixed offset sideways; cameras and the other five directions re-solved each time
+  -1.5: left buccal 6.79 right buccal 7.41 frontal 5.24 px | 21/31 1.41, 27/37 -0.28, 16/46 1.23
+  -0.8: left buccal 6.27 right buccal 6.73 frontal 4.71 px | 21/31 1.40, 27/37 0.52, 16/46 1.59
+  +0.0: left buccal 6.08 right buccal 6.43 frontal 4.66 px | 21/31 1.42, 27/37 0.36, 16/46 0.94
+  +0.8: left buccal 6.36 right buccal 6.15 frontal 4.86 px | 21/31 1.57, 27/37 -0.01, 16/46 0.83
+  +1.5: left buccal 7.07 right buccal 6.52 frontal 5.55 px | 21/31 1.68, 27/37 0.18, 16/46 0.86
+
+===== case 1, profile:x =====
+  lower arch held at a fixed offset sideways; cameras and the other five directions re-solved each time
+  -1.5: left buccal 3.58 right buccal 4.45 frontal 7.37 px | 21/31 0.29, 27/37 1.03, 16/46 -0.37
+  -0.8: left buccal 2.86 right buccal 4.08 frontal 6.76 px | 21/31 0.39, 27/37 0.80, 16/46 0.33
+  +0.0: left buccal 2.45 right buccal 3.83 frontal 6.28 px | 21/31 0.57, 27/37 1.39, 16/46 0.76
+  +0.8: left buccal 2.50 right buccal 3.95 frontal 6.60 px | 21/31 0.63, 27/37 1.52, 16/46 0.47
+  +1.5: left buccal 3.06 right buccal 4.29 frontal 7.36 px | 21/31 0.60, 27/37 1.27, 16/46 0.38
+
+===== case 0, profile:y =====
+  lower arch held at a fixed offset up; cameras and the other five directions re-solved each time
+  -1.5: left buccal 7.04 right buccal 7.31 frontal 5.58 px | 21/31 0.98, 27/37 -2.01, 16/46 -1.38
+  -0.8: left buccal 6.26 right buccal 6.74 frontal 5.02 px | 21/31 1.22, 27/37 -0.73, 16/46 -0.38
+  +0.0: left buccal 6.07 right buccal 6.43 frontal 4.69 px | 21/31 1.42, 27/37 0.06, 16/46 0.71
+  +0.8: left buccal 6.38 right buccal 6.59 frontal 4.64 px | 21/31 1.66, 27/37 1.13, 16/46 1.99
+  +1.5: left buccal 6.86 right buccal 7.09 frontal 4.63 px | 21/31 1.72, 27/37 2.12, 16/46 2.51
+
+===== case 1, profile:y =====
+  lower arch held at a fixed offset up; cameras and the other five directions re-solved each time
+  -1.5: left buccal 4.26 right buccal 4.89 frontal 6.90 px | 21/31 -0.00, 27/37 -2.42, 16/46 -1.56
+  -0.8: left buccal 2.87 right buccal 4.06 frontal 6.55 px | 21/31 0.27, 27/37 -0.24, 16/46 -0.40
+  +0.0: left buccal 2.45 right buccal 3.83 frontal 6.28 px | 21/31 0.57, 27/37 1.39, 16/46 0.76
+  +0.8: left buccal 2.92 right buccal 4.11 frontal 6.30 px | 21/31 0.74, 27/37 2.23, 16/46 1.68
+  +1.5: left buccal 3.56 right buccal 5.56 frontal 6.15 px | 21/31 0.83, 27/37 2.24, 16/46 2.50
+
+===== case 0, profile:z =====
+  lower arch held at a fixed offset forward; cameras and the other five directions re-solved each time
+  -1.5: left buccal 6.52 right buccal 6.83 frontal 4.44 px | 21/31 0.62, 27/37 -0.02, 16/46 0.92
+  -0.8: left buccal 6.20 right buccal 6.63 frontal 4.54 px | 21/31 1.10, 27/37 0.25, 16/46 0.95
+  +0.0: left buccal 6.10 right buccal 6.46 frontal 4.66 px | 21/31 1.45, 27/37 0.09, 16/46 0.70
+  +0.8: left buccal 6.11 right buccal 6.22 frontal 4.84 px | 21/31 1.65, 27/37 0.34, 16/46 1.16
+  +1.5: left buccal 7.00 right buccal 7.26 frontal 5.84 px | 21/31 1.58, 27/37 0.37, 16/46 1.09
+
+===== case 1, profile:z =====
+  lower arch held at a fixed offset forward; cameras and the other five directions re-solved each time
+  -1.5: left buccal 3.48 right buccal 4.73 frontal 6.42 px | 21/31 -0.66, 27/37 1.02, 16/46 0.94
+  -0.8: left buccal 2.74 right buccal 4.09 frontal 6.31 px | 21/31 -0.08, 27/37 1.24, 16/46 0.97
+  +0.0: left buccal 2.45 right buccal 3.83 frontal 6.28 px | 21/31 0.57, 27/37 1.39, 16/46 0.76
+  +0.8: left buccal 2.84 right buccal 4.28 frontal 6.33 px | 21/31 0.96, 27/37 1.56, 16/46 0.71
+  +1.5: left buccal 3.77 right buccal 5.27 frontal 6.37 px | 21/31 0.88, 27/37 1.73, 16/46 0.63
+
+===== case 1, bite:reference:23 =====
+  reference crowns, photos: left buccal, right buccal; outline 3.42 px in the published bite -> 2.76 px
+    lower arch moved at front        right-left +0.09, up -0.37, forward +0.19
+    lower arch moved at left molars  right-left -0.07, up +0.71, forward +0.15
+    lower arch moved at right molars right-left -0.06, up +0.79, forward +0.44
+    depth inside: 21/31 -0.60 11/41 -0.55 12/42 -0.32 13/44 -0.01 16/46 0.49 17/47 0.68 26/36 0.11 27/37 0.75
+    left buccal: upper arch alone 4.4 px; per tooth 11:2.6 21:3.8 22:1.6 23:2.3 24:4.0 25:3.9 26:11.9 31:3.3 32:1.8 33:2.0 34:1.9 35:2.9 36:3.2 41:2.4
+    right buccal: upper arch alone 2.3 px; per tooth 11:2.9 12:1.8 13:1.4 14:2.9 15:2.6 21:3.2 31:2.0 41:3.2 42:2.5 43:1.5 44:2.1 45:1.7 46:2.8
+
+===== case 1, bite:reference:24 =====
+  reference crowns, photos: left buccal, frontal; outline 3.99 px in the published bite -> 3.67 px
+    lower arch moved at front        right-left +0.02, up -0.28, forward +0.07
+    lower arch moved at left molars  right-left +0.02, up +0.52, forward +0.14
+    lower arch moved at right molars right-left +0.02, up +0.78, forward +0.16
+    depth inside: 21/31 -0.63 11/41 -0.58 12/42 -0.23 13/44 -0.01 16/46 0.62 17/47 0.77 26/36 -0.08 27/37 0.47
+    left buccal: upper arch alone 4.4 px; per tooth 11:2.7 21:3.7 22:1.6 23:2.2 24:4.1 25:4.2 26:12.1 31:3.5 32:1.9 33:2.1 34:1.9 35:2.9 36:3.7 41:2.3
+    frontal: upper arch alone 3.1 px; per tooth 11:2.1 12:2.0 13:2.5 14:7.0 21:3.7 22:3.4 23:2.6 24:2.9 31:2.1 32:2.8 33:3.2 34:2.5 41:2.4 42:2.4 43:3.6 44:2.8
+
+===== case 1, bite:reference:34 =====
+  reference crowns, photos: right buccal, frontal; outline 4.23 px in the published bite -> 3.61 px
+    lower arch moved at front        right-left +0.24, up -0.35, forward +0.06
+    lower arch moved at left molars  right-left -0.31, up +0.63, forward -0.33
+    lower arch moved at right molars right-left -0.27, up +0.79, forward +0.66
+    depth inside: 21/31 -0.66 11/41 -0.57 12/42 -0.33 13/44 0.03 16/46 0.39 17/47 0.58 26/36 0.23 27/37 0.94
+    right buccal: upper arch alone 2.3 px; per tooth 11:2.6 12:1.6 13:1.6 14:3.0 15:2.7 21:3.2 31:1.9 41:3.0 42:2.4 43:1.8 44:2.0 45:1.6 46:3.0
+    frontal: upper arch alone 3.1 px; per tooth 11:2.3 12:2.5 13:2.9 14:7.4 21:3.0 22:2.8 23:2.4 24:3.1 31:2.3 32:3.0 33:3.4 34:2.9 41:2.0 42:2.2 43:3.3 44:2.8

@@ -1,0 +1,101 @@
+===== case 0, raisers =====
+
+as published
+    36: pad thickest 4.26, thinnest 3.16, meets ['26'], stands 2.22 above the highest cusp; room above the chewing surface, preview: least 2.25, median 3.45; tooth leans 17 deg; closed-bite depth into the upper crowns +0.01
+    46: pad thickest 2.22, thinnest 1.84, meets ['16'], stands 1.20 above the highest cusp; room above the chewing surface, preview: least 1.13, median 2.26; tooth leans 11 deg; closed-bite depth into the upper crowns +0.48
+
+reference crown at 36 and 46 only
+    36: pad thickest 4.44, thinnest 2.35, meets ['26'], stands 2.04 above the highest cusp; room above the chewing surface, preview: least 2.16, median 3.59; tooth leans 17 deg; closed-bite depth into the upper crowns -0.49
+    46: pad thickest 2.19, thinnest 1.83, meets ['16'], stands 1.17 above the highest cusp; room above the chewing surface, preview: least 1.11, median 2.02; tooth leans 11 deg; closed-bite depth into the upper crowns +1.10
+
+reference crowns, upper molars and premolars only
+    36: pad thickest 3.95, thinnest 1.86, meets ['26'], stands 1.69 above the highest cusp; room above the chewing surface, preview: least 1.40, median 3.12; tooth leans 17 deg; closed-bite depth into the upper crowns +0.26
+    46: pad thickest 2.14, thinnest 1.19, meets ['16'], stands 1.01 above the highest cusp; room above the chewing surface, preview: least 0.63, median 2.28; tooth leans 11 deg; closed-bite depth into the upper crowns +0.84
+
+reference crowns, both arches
+    36: pad thickest 3.93, thinnest 2.22, meets ['26'], stands 1.69 above the highest cusp; room above the chewing surface, preview: least 1.82, median 3.23; tooth leans 17 deg; closed-bite depth into the upper crowns -0.27
+    46: pad thickest 1.90, thinnest 1.44, meets ['16'], stands 0.94 above the highest cusp; room above the chewing surface, preview: least 0.95, median 2.10; tooth leans 11 deg; closed-bite depth into the upper crowns +0.80
+
+fitted crowns, whole lower arch rolled: 36 -0.5, 46 +0.5
+    36: pad thickest 4.72, thinnest 3.59, meets ['26'], stands 2.60 above the highest cusp; room above the chewing surface, preview: least 2.90, median 3.97; tooth leans 17 deg; closed-bite depth into the upper crowns -0.53
+    46: pad thickest 1.73, thinnest 1.39, meets ['16'], stands 0.85 above the highest cusp; room above the chewing surface, preview: least 0.55, median 1.74; tooth leans 11 deg; closed-bite depth into the upper crowns +0.88
+
+fitted crowns, whole lower arch rolled: 36 +0.5, 46 -0.5
+    36: pad thickest 3.75, thinnest 2.66, meets ['26'], stands 1.78 above the highest cusp; room above the chewing surface, preview: least 1.59, median 2.93; tooth leans 17 deg; closed-bite depth into the upper crowns +0.54
+    46: pad thickest 2.71, thinnest 2.25, meets ['16'], stands 1.56 above the highest cusp; room above the chewing surface, preview: least 1.71, median 2.76; tooth leans 11 deg; closed-bite depth into the upper crowns +0.09
+
+fitted crowns, whole lower arch rolled: 36 +0.8, 46 -0.8
+    36: pad thickest 3.47, thinnest 2.28, meets ['26'], stands 1.57 above the highest cusp; room above the chewing surface, preview: least 1.22, median 2.62; tooth leans 17 deg; closed-bite depth into the upper crowns +0.84
+    46: pad thickest 3.01, thinnest 2.53, meets ['16'], stands 1.78 above the highest cusp; room above the chewing surface, preview: least 2.07, median 3.07; tooth leans 11 deg; closed-bite depth into the upper crowns -0.14
+
+===== case 1, raisers =====
+
+as published
+    36: pad thickest 3.83, thinnest 2.12, meets ['26'], stands 1.50 above the highest cusp; room above the chewing surface, preview: least 1.46, median 3.06; tooth leans 14 deg; closed-bite depth into the upper crowns +0.36
+    46: pad thickest 3.79, thinnest 1.66, meets ['15', '16'], stands 2.54 above the highest cusp; room above the chewing surface, preview: least 1.18, median 3.55; tooth leans 5 deg; closed-bite depth into the upper crowns +0.51
+
+reference crown at 36 and 46 only
+    36: pad thickest 4.43, thinnest 1.93, meets ['26'], stands 2.13 above the highest cusp; room above the chewing surface, preview: least 1.60, median 3.23; tooth leans 14 deg; closed-bite depth into the upper crowns +0.19
+    46: pad thickest 3.70, thinnest 1.41, meets ['15', '16'], stands 2.27 above the highest cusp; room above the chewing surface, preview: least 0.84, median 3.24; tooth leans 5 deg; closed-bite depth into the upper crowns +0.37
+
+reference crowns, upper molars and premolars only
+    36: pad thickest 4.04, thinnest 2.26, meets ['26'], stands 1.76 above the highest cusp; room above the chewing surface, preview: least 1.33, median 3.02; tooth leans 14 deg; closed-bite depth into the upper crowns +0.65
+    46: pad thickest 3.82, thinnest 1.28, meets ['15', '16'], stands 2.20 above the highest cusp; room above the chewing surface, preview: least 1.02, median 3.52; tooth leans 5 deg; closed-bite depth into the upper crowns +0.47
+
+reference crowns, both arches
+    36: pad thickest 4.66, thinnest 2.13, meets ['26'], stands 2.22 above the highest cusp; room above the chewing surface, preview: least 1.58, median 3.37; tooth leans 14 deg; closed-bite depth into the upper crowns -0.24
+    46: pad thickest 3.45, thinnest 1.40, meets ['15', '16'], stands 2.01 above the highest cusp; room above the chewing surface, preview: least 0.66, median 3.14; tooth leans 5 deg; closed-bite depth into the upper crowns +0.10
+
+fitted crowns, whole lower arch rolled: 36 -0.5, 46 +0.5
+    36: pad thickest 4.40, thinnest 2.82, meets ['26'], stands 2.07 above the highest cusp; room above the chewing surface, preview: least 1.93, median 3.58; tooth leans 14 deg; closed-bite depth into the upper crowns -0.07
+    46: pad thickest 3.26, thinnest 1.03, meets ['15', '16'], stands 2.10 above the highest cusp; room above the chewing surface, preview: least 0.74, median 3.05; tooth leans 5 deg; closed-bite depth into the upper crowns +0.95
+
+fitted crowns, whole lower arch rolled: 36 +0.5, 46 -0.5
+    36: pad thickest 3.43, thinnest 1.42, meets ['26'], stands 1.17 above the highest cusp; room above the chewing surface, preview: least 0.89, median 2.57; tooth leans 14 deg; closed-bite depth into the upper crowns +0.87
+    46: pad thickest 4.29, thinnest 2.28, meets ['15', '16'], stands 2.75 above the highest cusp; room above the chewing surface, preview: least 1.63, median 4.03; tooth leans 5 deg; closed-bite depth into the upper crowns +0.07
+
+fitted crowns, whole lower arch rolled: 36 +0.8, 46 -0.8
+    36: pad thickest 3.08, thinnest 0.98, meets ['26'], stands 0.82 above the highest cusp; room above the chewing surface, preview: least 0.53, median 2.28; tooth leans 14 deg; closed-bite depth into the upper crowns +1.19
+    46: pad thickest 4.59, thinnest 2.74, meets ['15', '16'], stands 2.90 above the highest cusp; room above the chewing surface, preview: least 1.90, median 4.33; tooth leans 5 deg; closed-bite depth into the upper crowns -0.20
+
+===== case 0, axis =====
+arch depth 43.1; axis assumed 1.80 depths behind and 0.85 above the lower incisal edge; opening 2 deg. Clearance, + clear, - inside:
+    as the preview                                 45/15 +0.47   closest 45/15 +0.47
+    axis 1.20 depths behind                        45/15 -0.37   closest 45/15 -0.37
+    axis 1.44 depths behind                        45/15 -0.04   closest 45/15 -0.04
+    axis 2.16 depths behind                        45/15 +0.99   closest 47/17 +0.94
+    axis 2.40 depths behind                        45/15 +1.34   closest 47/17 +1.25
+    axis 0.40 depths above                         45/15 +0.40   closest 45/15 +0.40
+    axis 0.68 depths above                         45/15 +0.43   closest 45/15 +0.43
+    axis 1.02 depths above                         45/15 +0.53   closest 45/15 +0.53
+    axis 1.30 depths above                         45/15 +0.64   closest 45/15 +0.64
+    axis rolled -3 deg (one side opens more)       45/15 +0.46   closest 45/15 +0.46
+    axis rolled +3 deg (one side opens more)       45/15 +0.48   closest 47/17 +0.47
+    axis yawed -3 deg                              45/15 +0.53   closest 45/15 +0.53
+    axis yawed +3 deg                              45/15 +0.41   closest 45/15 +0.41
+    opening 1 deg                                  45/15 -0.63   closest 45/15 -0.63
+    opening 1.5 deg                                45/15 -0.09   closest 45/15 -0.09
+    opening 2.5 deg                                45/15 +1.06   closest 47/17 +0.90
+    opening 3 deg                                  45/15 +1.50+  closest 47/17 +1.31
+    every lower attachment is clear from 1.59 deg about the assumed axis
+
+===== case 1, axis =====
+arch depth 41.0; axis assumed 1.80 depths behind and 0.85 above the lower incisal edge; opening 2 deg. Clearance, + clear, - inside:
+    as the preview                                 45/15 +1.50+  closest 37/27 +1.24
+    axis 1.20 depths behind                        45/15 +1.50+  closest 37/27 +0.48
+    axis 1.44 depths behind                        45/15 +1.50+  closest 37/27 +0.78
+    axis 2.16 depths behind                        nothing within 1.5
+    axis 2.40 depths behind                        nothing within 1.5
+    axis 0.40 depths above                         45/15 +1.50+  closest 37/27 +1.26
+    axis 0.68 depths above                         45/15 +1.50+  closest 37/27 +1.25
+    axis 1.02 depths above                         45/15 +1.50+  closest 37/27 +1.24
+    axis 1.30 depths above                         45/15 +1.50+  closest 37/27 +1.27
+    axis rolled -3 deg (one side opens more)       45/15 +1.50+  closest 37/27 +1.21
+    axis rolled +3 deg (one side opens more)       45/15 +1.50+  closest 37/27 +1.27
+    axis yawed -3 deg                              45/15 +1.50+  closest 37/27 +1.22
+    axis yawed +3 deg                              45/15 +1.50+  closest 37/27 +1.27
+    opening 1 deg                                  45/15 +1.50+  closest 37/27 +0.65
+    opening 1.5 deg                                45/15 +1.50+  closest 37/27 +0.94
+    opening 2.5 deg                                nothing within 1.5
+    opening 3 deg                                  nothing within 1.5
+    every lower attachment is clear from 0.00 deg about the assumed axis

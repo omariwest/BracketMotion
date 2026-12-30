@@ -1,0 +1,6 @@
+case 0: live crowns against the GLB, largest coordinate difference 9.6e-07 (no recentring, scaling or axis change); live attachments against the pose file used offline 5.0e-06
+    control: against the other case's file 28 of 28 crowns differ
+    raised preview: upper crowns moved 0.0e+00; lower arch turned 2.000 deg as one rigid body (scale 1.000000, left over 1.9e-06); lower attachments follow within 6.2e-09
+case 1: live crowns against the GLB, largest coordinate difference 9.5e-07 (no recentring, scaling or axis change); live attachments against the pose file used offline 5.0e-06
+    control: against the other case's file 28 of 28 crowns differ
+    raised preview: upper crowns moved 0.0e+00; lower arch turned 2.000 deg as one rigid body (scale 1.000000, left over 1.9e-06); lower attachments follow within 5.9e-09

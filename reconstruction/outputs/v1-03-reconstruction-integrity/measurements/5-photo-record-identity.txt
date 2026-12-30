@@ -1,0 +1,191 @@
+===== case 0, aim:reference:0 =====
+  reference crowns, upper occlusal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.57 px over 10 teeth of that arch, ends 15.8 deg from the saved camera, focal x1.06, height x1.00 | 11:5.0 12:5.0 13:7.8 14:6.8 15:12.8 21:8.8 22:9.4 23:8.2 24:14.3 25:7.6
+    start  +0 deg:  2.31 px over 14 teeth of that arch, ends  2.4 deg from the saved camera, focal x1.17, height x1.00 | 11:2.3 12:3.1 13:3.5 14:2.2 15:1.3 16:1.4 17:2.6 21:1.8 22:2.1 23:2.9 24:2.5 25:2.0 26:2.0 27:2.5
+    start +14 deg: 10.31 px over 11 teeth of that arch, ends 15.8 deg from the saved camera, focal x1.15, height x1.00 | 11:14.4 12:8.6 13:6.9 14:8.2 15:10.7 16:12.3 21:9.5 22:6.0 23:11.3 24:9.4 25:16.3
+
+===== case 1, aim:reference:0 =====
+  reference crowns, upper occlusal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg: 10.45 px over 9 teeth of that arch, ends 10.4 deg from the saved camera, focal x0.96, height x1.00 | 12:9.0 13:15.1 14:9.7 15:12.8 16:9.5 21:14.9 22:5.5 23:6.7 27:10.8
+    start  +0 deg:  2.49 px over 13 teeth of that arch, ends  1.6 deg from the saved camera, focal x1.54, height x1.00 | 11:1.8 12:1.3 13:2.2 14:2.5 15:2.2 16:2.4 17:4.1 21:2.0 22:2.9 23:3.4 25:2.1 26:2.9 27:2.5
+    start +14 deg:  7.61 px over 10 teeth of that arch, ends  8.8 deg from the saved camera, focal x0.67, height x1.00 | 12:15.3 13:8.3 14:6.0 15:5.5 16:3.9 17:4.6 21:15.9 22:4.6 24:6.9 25:5.2
+
+===== case 0, cross:reference:0 =====
+  reference crowns, upper occlusal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  6.62 px over 11 teeth of that arch, ends  7.6 deg from the saved camera, focal x1.26, height x1.00 | 11:4.3 12:4.6 13:4.3 14:9.6 15:6.5 21:2.8 22:8.4 23:4.8 25:4.1 26:13.0 27:10.3
+    start  +0 deg:  6.65 px over 11 teeth of that arch, ends  7.5 deg from the saved camera, focal x1.29, height x1.00 | 11:4.7 12:4.5 13:3.9 14:10.5 15:7.2 21:2.6 22:8.1 23:5.0 25:4.0 26:12.9 27:9.8
+    start +14 deg:  7.90 px over 10 teeth of that arch, ends  9.8 deg from the saved camera, focal x1.59, height x1.00 | 11:9.2 12:4.6 13:8.9 14:11.0 15:4.9 17:13.3 21:6.2 22:7.2 24:6.7 25:7.0
+
+===== case 1, cross:reference:0 =====
+  reference crowns, upper occlusal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.84 px over 12 teeth of that arch, ends 10.8 deg from the saved camera, focal x1.15, height x1.00 | 11:8.6 12:11.7 13:8.8 14:3.7 15:16.5 17:9.0 21:6.3 22:7.3 23:9.2 24:10.7 25:6.3 26:8.0
+    start  +0 deg:  8.02 px over 12 teeth of that arch, ends  9.8 deg from the saved camera, focal x0.67, height x1.00 | 11:8.0 12:9.9 13:16.0 16:12.3 17:6.3 21:5.5 22:5.4 23:5.5 24:5.4 25:5.0 26:8.9 27:8.2
+    start +14 deg:  6.27 px over 12 teeth of that arch, ends  8.1 deg from the saved camera, focal x1.34, height x1.00 | 11:6.3 12:4.9 13:2.5 14:10.4 15:6.4 21:2.9 22:7.6 23:5.8 24:4.4 25:6.8 26:8.5 27:8.7
+
+===== case 0, aim:reference:1 =====
+  reference crowns, lower occlusal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.82 px over 10 teeth of that arch, ends  9.2 deg from the saved camera, focal x1.63, height x1.00 | 31:9.0 32:4.8 33:12.4 36:12.8 37:9.3 41:12.4 44:12.5 45:6.2 46:2.9 47:5.9
+    start  +0 deg:  1.95 px over 14 teeth of that arch, ends  2.3 deg from the saved camera, focal x0.97, height x1.00 | 31:2.2 32:2.4 33:1.6 34:2.0 35:1.6 36:2.0 37:1.8 41:2.9 42:2.3 43:1.6 44:2.1 45:2.2 46:1.6 47:1.3
+    start +14 deg:  8.17 px over 8 teeth of that arch, ends 10.3 deg from the saved camera, focal x11.05, height x1.00 | 32:12.0 33:7.4 34:3.5 35:3.6 36:4.0 37:5.0 45:15.9 46:13.9
+
+===== case 1, aim:reference:1 =====
+  reference crowns, lower occlusal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.65 px over 9 teeth of that arch, ends  7.9 deg from the saved camera, focal x0.64, height x1.00 | 31:13.9 33:13.3 34:8.0 35:3.8 36:5.0 37:7.2 42:6.2 43:9.0 44:11.6
+    start  +0 deg:  2.17 px over 13 teeth of that arch, ends  5.8 deg from the saved camera, focal x0.99, height x1.00 | 31:2.2 32:2.2 33:2.5 34:1.8 35:1.6 36:2.4 37:2.6 41:2.6 43:2.7 44:2.0 45:1.2 46:2.1 47:2.3
+    start +14 deg: 11.11 px over 7 teeth of that arch, ends 10.7 deg from the saved camera, focal x0.71, height x1.00 | 32:4.9 33:14.5 34:10.4 36:18.0 37:12.2 43:7.4 44:10.3
+
+===== case 0, cross:reference:1 =====
+  reference crowns, lower occlusal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.26 px over 7 teeth of that arch, ends 13.6 deg from the saved camera, focal x0.58, height x1.00 | 31:5.8 32:11.7 34:12.6 35:8.2 36:8.3 37:6.6 42:4.7
+    start  +0 deg:  8.07 px over 12 teeth of that arch, ends  4.9 deg from the saved camera, focal x2.73, height x1.00 | 31:7.7 32:6.0 33:7.4 34:8.3 35:5.1 36:6.5 37:11.4 41:4.3 43:12.1 45:8.4 46:13.3 47:6.2
+    start +14 deg: 11.12 px over 10 teeth of that arch, ends  9.5 deg from the saved camera, focal x1.19, height x1.00 | 31:10.0 32:6.0 34:11.6 35:12.5 36:10.9 41:5.0 42:11.8 45:17.7 46:16.7 47:9.0
+
+===== case 1, cross:reference:1 =====
+  reference crowns, lower occlusal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg: 13.52 px over 6 teeth of that arch, ends 11.4 deg from the saved camera, focal x0.91, height x1.00 | 32:13.1 35:15.6 41:13.7 42:13.2 46:13.3 47:12.2
+    start  +0 deg:  8.93 px over 12 teeth of that arch, ends  9.8 deg from the saved camera, focal x0.47, height x1.00 | 31:7.7 32:8.7 33:6.0 34:6.2 35:6.1 36:9.9 37:19.0 41:5.9 42:7.3 45:7.5 46:18.6 47:4.1
+    start +14 deg:  9.12 px over 8 teeth of that arch, ends 12.8 deg from the saved camera, focal x1.52, height x1.00 | 33:8.5 34:9.0 35:5.1 36:5.1 37:7.1 43:13.6 44:12.6 45:12.0
+
+===== case 0, aim:reference:2 =====
+  reference crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  6.62 px over 5 teeth of that arch, ends  9.1 deg from the saved camera, focal x0.65, height x1.00 | 11:4.4 21:5.0 22:5.3 23:8.7 24:9.7 32:11.6 33:7.0 34:11.9
+    start  +0 deg:  6.36 px over 5 teeth of that arch, ends  7.7 deg from the saved camera, focal x0.44, height x1.00 | 11:4.9 21:5.7 22:4.3 23:9.6 24:7.2 32:12.0 33:6.7 34:10.2
+    start +14 deg:  6.93 px over 5 teeth of that arch, ends  7.1 deg from the saved camera, focal x0.34, height x1.00 | 11:5.5 21:6.4 22:4.0 23:9.3 24:9.5 32:12.0 33:7.9 34:10.9
+
+===== case 1, aim:reference:2 =====
+  reference crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  4.31 px over 7 teeth of that arch, ends  3.4 deg from the saved camera, focal x1.10, height x1.00 | 11:2.2 21:3.0 22:1.7 23:2.3 24:3.8 25:4.6 26:12.5 31:5.0 32:4.1 33:3.9 34:2.7 35:3.0 36:4.5 41:3.3
+    start  +0 deg:  4.36 px over 7 teeth of that arch, ends  3.2 deg from the saved camera, focal x0.87, height x1.00 | 11:2.2 21:3.1 22:1.6 23:2.5 24:3.9 25:5.0 26:12.2 31:4.7 32:3.8 33:3.6 34:2.6 35:3.0 36:5.3 41:3.2
+    start +14 deg:  3.11 px over 5 teeth of that arch, ends  1.4 deg from the saved camera, focal x0.47, height x1.00 | 11:2.6 21:3.4 22:1.9 23:3.4 24:4.2 31:3.4 32:2.8 33:3.1 34:3.2 35:8.6 41:3.5
+
+===== case 0, cross:reference:2 =====
+  reference crowns, left buccal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg: 10.61 px over 2 teeth of that arch, ends 22.1 deg from the saved camera, focal x0.24, height x1.00 | 21:7.6 22:13.6 32:13.2
+    start  +0 deg:  6.64 px over 7 teeth of that arch, ends  3.9 deg from the saved camera, focal x1.12, height x1.00 | 11:4.0 21:4.4 22:3.3 23:4.4 24:6.1 25:8.3 26:16.0 34:12.9 36:14.0
+    start +14 deg:  6.65 px over 7 teeth of that arch, ends  4.5 deg from the saved camera, focal x1.05, height x1.00 | 11:3.9 21:4.4 22:3.5 23:4.3 24:5.6 25:8.9 26:16.1 33:17.2 34:12.2 36:13.0
+
+===== case 1, cross:reference:2 =====
+  reference crowns, left buccal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg: 14.05 px over 4 teeth of that arch, ends 27.8 deg from the saved camera, focal x13.29, height x1.00 | 11:13.8 23:22.0 24:11.4 25:9.1 32:14.0 35:14.5 36:14.4
+    start  +0 deg:  9.34 px over 5 teeth of that arch, ends  6.4 deg from the saved camera, focal x0.29, height x1.00 | 11:9.0 21:9.2 22:5.9 23:6.9 24:15.8 33:12.1 34:4.9 41:11.1
+    start +14 deg:  9.18 px over 5 teeth of that arch, ends  6.7 deg from the saved camera, focal x0.30, height x1.00 | 11:8.5 21:9.2 22:6.8 23:5.8 24:15.6 33:12.5 34:5.2 41:11.3
+
+===== case 0, aim:reference:3 =====
+  reference crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  9.24 px over 3 teeth of that arch, ends  3.4 deg from the saved camera, focal x0.32, height x1.00 | 11:9.7 12:8.5 13:9.4 42:11.5
+    start  +0 deg:  8.65 px over 4 teeth of that arch, ends  5.8 deg from the saved camera, focal x0.88, height x1.00 | 11:4.2 12:5.9 13:13.7 16:10.8 42:8.5
+    start +14 deg:  8.76 px over 4 teeth of that arch, ends  5.8 deg from the saved camera, focal x0.89, height x1.00 | 11:4.2 12:6.0 13:13.9 16:11.0 42:8.4
+
+===== case 1, aim:reference:3 =====
+  reference crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  2.54 px over 6 teeth of that arch, ends  3.3 deg from the saved camera, focal x0.47, height x1.00 | 11:2.6 12:1.3 13:2.0 14:2.6 15:4.1 21:2.5 31:4.9 41:5.6 42:5.6 43:5.0 44:4.3 45:2.6 46:4.7
+    start  +0 deg:  2.28 px over 6 teeth of that arch, ends  3.8 deg from the saved camera, focal x0.57, height x1.00 | 11:2.5 12:1.6 13:1.5 14:3.2 15:2.6 21:2.3 31:4.6 41:6.1 42:5.9 43:4.8 44:4.3 45:3.7 46:5.3
+    start +14 deg:  2.28 px over 6 teeth of that arch, ends  3.8 deg from the saved camera, focal x0.57, height x1.00 | 11:2.5 12:1.6 13:1.5 14:3.2 15:2.6 21:2.3 31:4.6 41:6.1 42:5.9 43:4.9 44:4.3 45:3.7 46:5.3
+
+===== case 0, cross:reference:3 =====
+  reference crowns, right buccal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  5.92 px over 5 teeth of that arch, ends 12.8 deg from the saved camera, focal x0.42, height x1.00 | 11:5.0 12:4.6 13:5.8 14:11.2 21:3.0
+    start  +0 deg:  5.91 px over 5 teeth of that arch, ends 12.8 deg from the saved camera, focal x0.42, height x1.00 | 11:5.1 12:4.7 13:5.8 14:11.1 21:3.0
+    start +14 deg:  6.56 px over 6 teeth of that arch, ends 16.9 deg from the saved camera, focal x0.64, height x1.00 | 11:5.7 12:5.3 13:5.5 14:13.6 15:6.4 21:2.9
+
+===== case 1, cross:reference:3 =====
+  reference crowns, right buccal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  9.13 px over 4 teeth of that arch, ends  9.6 deg from the saved camera, focal x0.53, height x1.00 | 11:9.9 12:6.3 13:11.1 16:9.2
+    start  +0 deg:  6.89 px over 2 teeth of that arch, ends  6.9 deg from the saved camera, focal x0.82, height x1.00 | 11:5.0 12:8.7
+    start +14 deg:  6.31 px over 4 teeth of that arch, ends 15.6 deg from the saved camera, focal x0.41, height x1.00 | 12:3.5 13:7.3 14:9.3 16:5.1
+
+===== case 0, aim:reference:4 =====
+  reference crowns, frontal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  5.51 px over 7 teeth of that arch, ends  3.5 deg from the saved camera, focal x0.52, height x1.00 | 11:9.6 12:8.4 13:5.2 21:4.2 22:3.1 23:4.1 24:4.0 32:8.4 33:4.3 34:4.1 35:3.1 41:4.3 42:8.1 43:3.1 44:4.6
+    start  +0 deg:  2.78 px over 8 teeth of that arch, ends  2.3 deg from the saved camera, focal x0.79, height x1.00 | 11:3.4 12:2.7 13:2.9 14:2.5 21:2.4 22:2.6 23:3.2 24:2.7 32:9.5 33:4.3 34:4.3 35:3.4 41:2.0 42:4.0 43:3.5 44:4.3
+    start +14 deg:  3.35 px over 7 teeth of that arch, ends  5.7 deg from the saved camera, focal x0.55, height x1.00 | 11:2.0 12:2.9 13:3.9 14:2.3 21:3.5 22:2.8 23:5.9 32:9.2 33:5.2 41:2.3 42:4.5 43:4.1 44:5.3
+
+===== case 1, aim:reference:4 =====
+  reference crowns, frontal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  3.47 px over 7 teeth of that arch, ends  3.3 deg from the saved camera, focal x0.54, height x1.00 | 11:3.0 12:2.5 13:7.7 21:2.7 22:3.1 23:2.9 24:2.4 31:3.2 32:3.4 33:3.3 34:3.1 41:4.5 42:3.0 43:3.4 44:7.6
+    start  +0 deg:  3.10 px over 8 teeth of that arch, ends  0.8 deg from the saved camera, focal x0.75, height x1.00 | 11:2.2 12:2.6 13:3.0 14:6.2 21:3.3 22:2.8 23:2.4 24:2.4 31:3.3 32:3.5 33:3.8 34:3.6 41:3.6 42:3.1 43:4.5 44:3.4
+    start +14 deg:  3.17 px over 8 teeth of that arch, ends  0.9 deg from the saved camera, focal x0.73, height x1.00 | 11:2.3 12:2.6 13:3.0 14:6.4 21:3.3 22:2.9 23:2.4 24:2.5 31:3.2 32:3.4 33:3.8 34:3.6 41:3.6 42:3.2 43:4.4 44:3.3
+
+===== case 0, cross:reference:4 =====
+  reference crowns, frontal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg: 10.37 px over 5 teeth of that arch, ends 17.0 deg from the saved camera, focal x1.66, height x1.00 | 13:9.6 22:19.4 23:7.7 24:8.2 25:7.0
+    start  +0 deg:  5.30 px over 7 teeth of that arch, ends  7.2 deg from the saved camera, focal x0.59, height x1.00 | 11:4.1 12:2.7 13:5.1 14:7.1 21:4.1 22:7.5 23:6.5
+    start +14 deg:  7.57 px over 6 teeth of that arch, ends 15.7 deg from the saved camera, focal x0.49, height x1.00 | 11:7.8 12:5.6 13:7.2 14:12.5 21:6.4 22:5.9 42:13.2 43:12.9
+
+===== case 1, cross:reference:4 =====
+  reference crowns, frontal teeth against the OTHER case record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.21 px over 8 teeth of that arch, ends 13.5 deg from the saved camera, focal x0.84, height x1.00 | 11:7.5 12:10.8 13:10.6 21:9.6 22:6.9 23:3.3 24:9.1 25:7.9 41:8.9
+    start  +0 deg:  4.95 px over 6 teeth of that arch, ends  5.6 deg from the saved camera, focal x0.82, height x1.00 | 11:3.7 12:3.6 13:6.5 21:5.5 22:4.3 23:6.1
+    start +14 deg: 12.25 px over 6 teeth of that arch, ends 12.9 deg from the saved camera, focal x0.35, height x1.00 | 12:16.5 13:10.6 14:10.0 21:19.0 22:11.1 23:6.4
+
+===== case 0, aim:fitted:2 =====
+  fitted crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  4.63 px over 5 teeth of that arch, ends  4.0 deg from the saved camera, focal x0.70, height x1.00 | 11:3.6 21:5.1 22:4.2 23:5.7 24:4.5 31:9.1 32:7.2 33:3.7 34:4.7
+    start  +0 deg:  4.65 px over 5 teeth of that arch, ends  4.0 deg from the saved camera, focal x0.61, height x1.00 | 11:3.8 21:5.7 22:3.6 23:5.8 24:4.3 31:8.8 32:7.0 33:3.7 34:4.7
+    start +14 deg:  4.65 px over 5 teeth of that arch, ends  3.8 deg from the saved camera, focal x0.60, height x1.00 | 11:3.9 21:5.7 22:3.6 23:5.8 24:4.3 31:8.8 32:7.0 33:3.6 34:4.6
+
+===== case 1, aim:fitted:2 =====
+  fitted crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  3.74 px over 7 teeth of that arch, ends  1.8 deg from the saved camera, focal x0.85, height x1.00 | 11:2.4 21:1.7 22:1.7 23:1.2 24:4.3 25:4.1 26:10.7 31:2.2 32:1.7 33:2.5 34:2.0 35:4.4 36:7.6 41:1.9
+    start  +0 deg:  3.79 px over 7 teeth of that arch, ends  1.5 deg from the saved camera, focal x0.85, height x1.00 | 11:2.7 21:1.6 22:1.7 23:1.5 24:4.0 25:3.5 26:11.7 31:2.2 32:1.6 33:2.4 34:1.9 35:3.5 36:6.3 41:2.1
+    start +14 deg:  2.80 px over 5 teeth of that arch, ends  1.6 deg from the saved camera, focal x0.44, height x1.00 | 11:2.1 21:3.0 22:2.0 23:1.8 24:5.1 31:2.5 32:2.0 33:1.9 34:3.6 35:10.2 41:2.4
+
+===== case 0, aim:fitted:3 =====
+  fitted crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  6.64 px over 3 teeth of that arch, ends  1.4 deg from the saved camera, focal x0.44, height x1.00 | 11:10.3 12:4.6 13:5.0 41:7.8 42:6.2 43:9.3
+    start  +0 deg:  5.96 px over 3 teeth of that arch, ends  3.4 deg from the saved camera, focal x0.86, height x1.00 | 11:7.9 12:4.7 13:5.2 41:7.9 42:5.5 43:8.4
+    start +14 deg:  5.92 px over 3 teeth of that arch, ends  3.7 deg from the saved camera, focal x0.84, height x1.00 | 11:7.9 12:4.6 13:5.3 41:7.8 42:5.3 43:8.4
+
+===== case 1, aim:fitted:3 =====
+  fitted crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  3.23 px over 6 teeth of that arch, ends  1.3 deg from the saved camera, focal x0.49, height x1.00 | 11:2.5 12:2.2 13:1.6 14:3.7 15:5.9 21:3.5 31:5.1 41:5.3 42:3.6 43:2.8 44:2.4 45:3.2 46:8.9
+    start  +0 deg:  2.60 px over 6 teeth of that arch, ends  1.1 deg from the saved camera, focal x0.60, height x1.00 | 11:2.1 12:2.4 13:1.5 14:3.7 15:2.7 21:3.3 31:4.5 41:4.8 42:3.4 43:2.5 44:2.6 45:2.1 46:7.0
+    start +14 deg:  2.59 px over 6 teeth of that arch, ends  1.1 deg from the saved camera, focal x0.60, height x1.00 | 11:2.1 12:2.4 13:1.5 14:3.7 15:2.6 21:3.3 31:4.5 41:4.7 42:3.3 43:2.5 44:2.5 45:2.1 46:7.0
+
+===== case 0, stretch:reference:2 =====
+  reference crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  6.53 px over 5 teeth of that arch, ends  9.1 deg from the saved camera, focal x0.78, height x1.06 | 11:3.1 21:4.6 22:5.2 23:9.3 24:10.4 32:10.1 33:8.3 34:14.7
+    start  +0 deg:  6.38 px over 5 teeth of that arch, ends  7.6 deg from the saved camera, focal x0.44, height x1.02 | 11:4.6 21:5.7 22:4.3 23:9.8 24:7.5 32:11.5 33:6.9 34:10.8
+    start +14 deg:  5.66 px over 4 teeth of that arch, ends  3.4 deg from the saved camera, focal x0.33, height x1.07 | 11:3.9 21:6.3 22:4.5 23:7.9 32:11.2 33:11.0
+
+===== case 1, stretch:reference:2 =====
+  reference crowns, left buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  3.95 px over 7 teeth of that arch, ends  3.2 deg from the saved camera, focal x1.36, height x1.09 | 11:1.8 21:1.5 22:1.3 23:1.0 24:4.0 25:5.2 26:12.9 31:4.5 32:1.8 33:1.6 34:2.1 35:5.5 36:8.4 41:2.5
+    start  +0 deg:  4.02 px over 7 teeth of that arch, ends  3.1 deg from the saved camera, focal x1.16, height x1.08 | 11:1.7 21:1.6 22:1.4 23:1.1 24:4.0 25:4.8 26:13.6 31:4.3 32:1.9 33:1.6 34:1.9 35:5.2 36:7.5 41:2.5
+    start +14 deg:  2.67 px over 5 teeth of that arch, ends  2.7 deg from the saved camera, focal x0.54, height x1.08 | 11:1.9 21:2.4 22:2.0 23:1.5 24:5.5 31:3.9 32:1.9 33:1.4 34:4.6 35:12.8 41:2.4
+
+===== case 0, stretch:reference:3 =====
+  reference crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.50 px over 3 teeth of that arch, ends  3.0 deg from the saved camera, focal x0.30, height x0.92 | 11:8.3 12:9.6 13:7.6 42:11.7
+    start  +0 deg:  8.92 px over 4 teeth of that arch, ends  5.6 deg from the saved camera, focal x0.96, height x1.03 | 11:4.5 12:5.7 13:15.1 16:10.3 42:8.4
+    start +14 deg:  8.98 px over 4 teeth of that arch, ends  5.6 deg from the saved camera, focal x0.96, height x1.03 | 11:4.5 12:5.7 13:15.2 16:10.6 42:8.4
+
+===== case 1, stretch:reference:3 =====
+  reference crowns, right buccal teeth against their own record; camera re-aimed on one arch from three directions
+    start -14 deg:  2.10 px over 6 teeth of that arch, ends  3.3 deg from the saved camera, focal x0.54, height x1.06 | 11:1.4 12:1.5 13:1.3 14:2.5 15:3.8 21:2.0 31:5.8 41:7.5 42:6.6 43:4.8 44:4.0 45:4.8 46:7.0
+    start  +0 deg:  1.97 px over 6 teeth of that arch, ends  4.2 deg from the saved camera, focal x0.62, height x1.06 | 11:1.3 12:1.5 13:1.1 14:3.2 15:2.8 21:2.0 31:5.9 41:7.9 42:6.8 43:4.4 44:4.0 45:5.3 46:7.3
+    start +14 deg:  1.96 px over 6 teeth of that arch, ends  4.2 deg from the saved camera, focal x0.62, height x1.06 | 11:1.3 12:1.5 13:1.1 14:3.2 15:2.8 21:2.0 31:5.9 41:7.9 42:6.8 43:4.5 44:4.0 45:5.2 46:7.3
+
+===== case 0, flip:reference:2 =====
+  reference crowns, left buccal teeth against the MIRRORED opposite record; camera re-aimed on one arch from three directions
+    start -14 deg:  7.82 px over 4 teeth of that arch, ends 20.7 deg from the saved camera, focal x0.79, height x1.00 | 22:3.5 23:4.1 24:10.4 26:13.4 34:18.9
+    start  +0 deg:  9.59 px over 3 teeth of that arch, ends  4.2 deg from the saved camera, focal x0.76, height x1.00 | 21:12.2 22:5.9 23:10.8
+    start +14 deg:  9.17 px over 3 teeth of that arch, ends  6.3 deg from the saved camera, focal x0.39, height x1.00 | 21:9.3 22:8.1 23:10.1
+
+===== case 1, flip:reference:2 =====
+  reference crowns, left buccal teeth against the MIRRORED opposite record; camera re-aimed on one arch from three directions
+    start -14 deg:  4.66 px over 5 teeth of that arch, ends 12.1 deg from the saved camera, focal x0.32, height x1.00 | 11:6.5 21:3.6 22:3.1 23:1.7 24:8.5 32:18.2 33:19.2 34:14.0 35:9.9
+    start  +0 deg:  4.05 px over 5 teeth of that arch, ends 14.4 deg from the saved camera, focal x0.34, height x1.00 | 11:7.3 21:3.4 22:2.6 23:2.4 24:4.6 32:16.7 33:18.8 34:13.8 35:7.8 36:16.4
+    start +14 deg: 10.91 px over 4 teeth of that arch, ends 16.9 deg from the saved camera, focal x32.21, height x1.00 | 11:8.6 22:16.0 23:11.3 26:7.8 31:10.3 35:13.2 41:10.2
+
+===== case 0, flip:reference:3 =====
+  reference crowns, right buccal teeth against the MIRRORED opposite record; camera re-aimed on one arch from three directions
+    start -14 deg:  6.34 px over 5 teeth of that arch, ends 11.1 deg from the saved camera, focal x0.33, height x1.00 | 11:6.8 12:6.1 13:8.1 14:6.2 21:4.5 31:9.2 43:15.8 44:9.3
+    start  +0 deg:  7.14 px over 5 teeth of that arch, ends  9.1 deg from the saved camera, focal x0.42, height x1.00 | 11:6.8 12:6.2 13:8.1 14:6.9 21:7.6 31:8.3 43:15.0 44:9.6
+    start +14 deg:  8.70 px over 5 teeth of that arch, ends 29.5 deg from the saved camera, focal x0.41, height x1.00 | 11:13.2 12:5.6 13:3.5 14:15.8 15:5.3 44:18.5
+
+===== case 1, flip:reference:3 =====
+  reference crowns, right buccal teeth against the MIRRORED opposite record; camera re-aimed on one arch from three directions
+    start -14 deg:  8.04 px over 5 teeth of that arch, ends  7.7 deg from the saved camera, focal x0.76, height x1.00 | 11:5.4 12:5.6 13:13.8 16:12.4 21:3.0 42:17.1 43:17.2
+    start  +0 deg:  4.69 px over 7 teeth of that arch, ends 13.0 deg from the saved camera, focal x1.03, height x1.00 | 11:4.4 12:3.0 13:4.0 14:5.5 15:3.6 16:9.9 21:2.3 31:11.3 42:14.7 43:14.9 44:12.3 46:13.4
+    start +14 deg:  9.22 px over 5 teeth of that arch, ends 11.1 deg from the saved camera, focal x0.17, height x1.00 | 11:9.0 12:12.3 14:13.9 15:3.9 16:6.9

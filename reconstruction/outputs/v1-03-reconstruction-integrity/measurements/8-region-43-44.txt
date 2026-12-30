@@ -1,0 +1,251 @@
+===== case 0, region =====
+
+as published: crowns 43/44 +0.82
+    wire 44-43       same arch: 44 +1.12                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.51                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.24                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.55                                 opposing: nothing near
+    chain 44-43      same arch: 44 +0.89                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: 14 +0.57
+    spring 44-43     same arch: 44 +1.46                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.08
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.39
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without crown 44
+    elastic 16–43 if crown 44 were absent: that path would be inside 44 +0.98
+
+whole lower arch moved (4,-3,2 deg; 0.8,-1.1,0.6): crowns 43/44 +0.82
+    wire 44-43       same arch: 44 +1.12                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.51                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.24                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.55                                 opposing: nothing near
+    chain 44-43      same arch: 44 +0.89                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +1.46                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without crown 44
+    elastic 16–43 if crown 44 were absent: that path would be inside 44 +0.90
+
+reference crown at 43 only: crowns 43/44 +0.33
+    wire 44-43       same arch: 44 +0.22                                 opposing: 13 +0.44
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 +0.04                                 opposing: 13 +0.85
+    chain on 44      same arch: nothing near                             opposing: 14 +0.57
+    spring 44-43     same arch: 44 +0.56                                 opposing: 13 +0.79
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.09
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.39
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crown at 44 only: crowns 43/44 +0.40
+    wire 44-43       same arch: 44 +0.81                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.71                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.43                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.75                                 opposing: nothing near
+    chain 44-43      same arch: 44 +1.27                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +1.16                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.08
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.28
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without attachment 44 and crown 44
+    elastic 16–43 if attachment 44 and crown 44 were absent: that path would be inside 44 +2.53
+
+reference crowns at 43 and 44: crowns 43/44 -0.06
+    wire 44-43       same arch: 44 +0.15                                 opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 +0.31                                 opposing: 13 +0.28
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +0.47                                 opposing: 13 +0.12
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.09
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.28
+    elastic 13–46: clear path
+    elastic 16–43: blocked
+
+reference crowns 42 to 45: crowns 43/44 -0.06
+    wire 44-43       same arch: 44 +0.15                                 opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 +0.31                                 opposing: 13 +0.28
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +0.47                                 opposing: 13 +0.12
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.05
+    elastic 13–46: clear path
+    elastic 16–43: blocked
+
+===== case 1, region =====
+
+as published: crowns 43/44 +0.25
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: nothing near                             opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+whole lower arch moved (4,-3,2 deg; 0.8,-1.1,0.6): crowns 43/44 +0.25
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: nothing near                             opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crown at 43 only: crowns 43/44 +0.53
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: nothing near                             opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crown at 44 only: crowns 43/44 -0.39
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 -0.30                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crowns at 43 and 44: crowns 43/44 -0.16
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 -0.26                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crowns 42 to 45: crowns 43/44 -0.16
+    wire 44-43       same arch: nothing near                             opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: nothing near                             opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 -0.26                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+===== case 0, region =====
+
+as published: crowns 43/44 +0.82
+    wire 44-43       same arch: 44 +1.17                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.51                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.25                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.57                                 opposing: nothing near
+    chain 44-43      same arch: 44 +0.80                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: 14 +0.57
+    spring 44-43     same arch: 44 +1.44                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.12
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.41
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without crown 44
+    elastic 16–43 if crown 44 were absent: that path would be inside 44 +0.98
+
+whole lower arch moved (4,-3,2 deg; 0.8,-1.1,0.6): crowns 43/44 +0.82
+    wire 44-43       same arch: 44 +1.17                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.51                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.25                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.57                                 opposing: nothing near
+    chain 44-43      same arch: 44 +0.80                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +1.44                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: nothing near
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without crown 44
+    elastic 16–43 if crown 44 were absent: that path would be inside 44 +0.90
+
+reference crown at 43 only: crowns 43/44 +0.33
+    wire 44-43       same arch: 44 +0.25                                 opposing: 13 +0.56
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 -0.09                                 opposing: 13 +0.98
+    chain on 44      same arch: nothing near                             opposing: 14 +0.57
+    spring 44-43     same arch: 44 +0.51                                 opposing: 13 +0.82
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.15
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.41
+    elastic 13–46: clear path
+    elastic 16–43: clear path
+
+reference crown at 44 only: crowns 43/44 +0.40
+    wire 44-43       same arch: 44 +0.88                                 opposing: nothing near
+    elastic tie 43   same arch: 44 +0.75                                 opposing: nothing near
+    steel tie 43     same arch: 44 +0.46                                 opposing: nothing near
+    chain on 43      same arch: 44 +0.76                                 opposing: nothing near
+    chain 44-43      same arch: 44 +1.26                                 opposing: nothing near
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +1.15                                 opposing: nothing near
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.12
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.30
+    elastic 13–46: clear path
+    elastic 16–43: blocked; clear without attachment 44 and crown 44
+    elastic 16–43 if attachment 44 and crown 44 were absent: that path would be inside 44 +2.53
+
+reference crowns at 43 and 44: crowns 43/44 -0.06
+    wire 44-43       same arch: 44 +0.20                                 opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 +0.22                                 opposing: 13 +0.41
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +0.44                                 opposing: 13 +0.18
+    wire 43-42       same arch: nothing near                             opposing: 12 +0.15
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.30
+    elastic 13–46: clear path
+    elastic 16–43: blocked
+
+reference crowns 42 to 45: crowns 43/44 -0.06
+    wire 44-43       same arch: 44 +0.20                                 opposing: nothing near
+    elastic tie 43   same arch: nothing near                             opposing: nothing near
+    steel tie 43     same arch: nothing near                             opposing: nothing near
+    chain on 43      same arch: nothing near                             opposing: nothing near
+    chain 44-43      same arch: 44 +0.22                                 opposing: 13 +0.41
+    chain on 44      same arch: nothing near                             opposing: nothing near
+    spring 44-43     same arch: 44 +0.44                                 opposing: 13 +0.18
+    wire 43-42       same arch: nothing near                             opposing: nothing near
+    wire 45-44       same arch: nothing near                             opposing: 14 +0.12
+    elastic 13–46: clear path
+    elastic 16–43: blocked
+
+===== case 0, brackets =====
+wire 43-44 in crown 44: +1.12 published; steel tie 43: +0.24
+over 60 single changes of one bracket (up to 15 deg or 1.0 unit): wire +0.52 to +1.74; tie -0.60 to +1.23
+  shallowest wire: 43 moved +1.0 along the slot +0.52; 43 moved +1.0 off the crown +0.75; 43 turned -15 deg +0.78; 43 moved +0.5 along the slot +0.80; 44 moved +1.0 along the slot +0.82; 43 turned -10 deg +0.90
+  deepest wire:    44 moved -1.0 along the slot +1.42; 43 moved -0.5 along the slot +1.43; 43 moved -1.0 along the slot +1.74
