@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**31 December 2026, Manila · Ammar approved the [V1-03 reconstruction integrity review](#v1-03-reconstruction-integrity-review).** Six V1 gates remain, V1-04 through V1-09. [V1-04](#v1-04-interface-and-workflow) is in design discussion. The prepared-case appliance phase and Bug Fix Plan remain closed. The [approved viewer](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c) is unchanged. Integration and release remain separate decisions.
+**31 December 2026, Manila · Ammar approved the [V1-03 reconstruction integrity review](#v1-03-reconstruction-integrity-review).** Six V1 gates remain, V1-04 through V1-09. [V1-04](#v1-04-interface-and-workflow) starts with the prepared-case viewer. The prepared-case appliance phase and Bug Fix Plan remain closed. The [approved viewer](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c) is unchanged. Integration and release remain separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -34,7 +34,11 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 ## V1-04 interface and workflow
 
-**Current · design discussion with Ammar.** No prompt sent or implementation started. The layout is a proposal. Keep the existing sequence and the free manual path. The working branch is `claude/v1-03-reconstruction-integrity`. When assigned, verify its clean tip against [227b82c](https://github.com/omariwest/BracketMotion/commit/227b82cf0f69cecd57916bb49f98d90f7391f4bc) before branching. The approval update changes documentation only. The stable branch holds the mandate and lacks this viewer.
+**First assignment · prepared-case viewer, founder review pending.** Create `claude/v1-04-viewer-workspace` from the updated `claude/v1-03-reconstruction-integrity` after verifying that only handoff documents changed since [227b82c](https://github.com/omariwest/BracketMotion/commit/227b82cf0f69cecd57916bb49f98d90f7391f4bc). The stable branch holds the mandate and lacks this viewer. Keep `/appliance-preview` gated. Leave the public site, install flow, sign-in and patient data unchanged in this assignment.
+
+Give the model the largest area on a white canvas. Use compact labelled controls, restrained purple accents and one contextual inspector. Keep five views. Select without moving, focus on 13 and return to the previous framing. Preview a single clearly labelled direction at a time with Keep, Cancel, Undo and selected-tooth reset. Retain precision handles under Advanced. Compare Case 1 with and without its spring at the same camera pose. In Case 0, inspect the obstruction near 44, preserve the blocked 16–43 explanation and distinguish attachment conflicts from crown overlaps in both original and raised views. Use only supported findings for the current configuration.
+
+**Later within V1-04.** Public landing page with installation and a demonstration film. Interactive examples and clinical work require the installed app. Preserve verification and recovery links. Test ordinary browser entry, standalone launch and unsupported platforms separately. See [Decision 30](BracketMotion-Decision-History.md#30-31-december-2026--install-before-interactive-use).
 
 Start with a prepared example. Compare camera focus, return to the prior view, tooth adjustment and recovery with the existing controls. Check wrong-side and wrong-direction edits on both arches. Preserve advanced precision tools. Carry the same white interface and compact navigation through records, diagnosis, editable plans, setup, mechanics, Patients, Settings and account flows. Keep prepared demonstrations separate from patient records. See [the interaction study](https://github.com/omariwest/BracketMotion/blob/main/The-Canva-Effect.md) and [scope notes](#scope-notes-for-the-execution-sequence).
 
