@@ -1,9 +1,9 @@
 // D6H elastomeric short-link power chain: one continuous moulded elastic per
 // arch, with one occupied module per bracket (a closed ring seated in the
 // tie-wing undercuts and passing facial to the archwire, like an O-tie) and
-// one narrowed solid bridge between each pair of neighbouring modules, riding
-// facially along the live archwire. Illustrative only: physical units are
-// unverified and nothing here implies force, activation, anchorage, fit,
+// one flat ribbon between each pair of neighbouring modules, continuing their
+// rims and riding facially along the live archwire. Illustrative only: physical
+// units are unverified and nothing here implies force, activation, anchorage, fit,
 // tooth movement or a treatment outcome.
 import {
   BufferGeometry,
@@ -154,38 +154,57 @@ export function visibleLigatures(ligatures: LigatureAssignments, covered: Readon
 // depth (-Z facial), wire anchor at z = -4.8; left variants are built in this
 // frame and mirrored. Bridges span two brackets, so the assembled chain is in
 // world space, each module placed by its bracket's live matrix.
+//
+// V1-02a: the chain is one moulded ribbon, not rings joined by cords. Each
+// module is a rim that keeps its seat in the tie-wing undercuts and grows
+// outward from it, so that it shows all round the wings. Toward a linked
+// neighbour the rim is open from its gingival to its occlusal corner, and the
+// ribbon continues it from there as the same surface.
 
-// A moulded chain strand is flatter than an O-tie: wider than deep along the
-// runs, nearly round where a leg crosses the wire.
-export const POWER_CHAIN_SECTION: ElasticSection = {
-  run: { depth: 1.35, width: 1.9 },
-  side: { depth: 1.55, width: 1.6 },
+// The rim's section about its seat line, in bracket-local units: toward the
+// bracket it is as slim as the undercut asks, away from it a flat flange.
+export const POWER_CHAIN_RIM = {
+  run: { depth: 1.35, inner: 1.8 }, // half-thickness, and reach toward the stem
+  side: { depth: 1.15, inner: 1.55 },
+  // Reach away from the bracket: fullest over the middle of a run and easing off
+  // evenly to the end of the corner, so that the outline is an oval. The
+  // middle of a side reaches less far where the wire beyond it comes steeply
+  // forward.
+  flange: { middle: 4.8, side: 2.4, steep: 1.2 },
+  softness: 2.4, // superellipse exponent of the flange (2: ellipse)
+  // Where the rim, clear of the wing's corner, starts to come forward, and over
+  // what length it reaches its crest: a broad arch, not a tent on the wire.
+  arch: { from: 4, over: 9.5, least: 3 },
+} as const;
+// What the shared control loop needs of it: the legs clear the wire over the
+// flange's whole reach.
+const LOOP_SECTION: ElasticSection = {
+  run: { depth: POWER_CHAIN_RIM.run.depth, width: POWER_CHAIN_RIM.run.inner },
+  side: { depth: POWER_CHAIN_RIM.side.depth, width: POWER_CHAIN_RIM.flange.side },
 };
-// The O-tie seats (D6F measurements) with the runs and legs moved in by the
-// thinner strand: runs in the same undercuts, legs just outside the wings.
+// The O-tie seats (D6F measurements) with the runs moved in by the thinner
+// strand, in the same undercuts. The legs stand a little further off the wings
+// than an O-tie's and the corners are rounder: the opening of a moulded chain.
 export const POWER_CHAIN_PATHS: Record<OTieFamily, OTiePath> = {
-  standard: { top: 12.4, bottom: -12.4, depth: -2.9, side: 14.0, corner: 4 },
-  canine: { top: 10.9, bottom: -10.9, depth: -3.0, side: 12.75, corner: 4 },
-  premolar: { top: 11.5, bottom: -11.5, depth: -2.25, side: 12.9, corner: 4 },
+  standard: { top: 12.4, bottom: -12.4, depth: -2.9, side: 15.0, corner: 5.5 },
+  canine: { top: 10.9, bottom: -10.9, depth: -3.0, side: 13.75, corner: 5.5 },
+  premolar: { top: 11.5, bottom: -11.5, depth: -2.25, side: 13.9, corner: 5.5 },
 };
 
-// The bridge, in bracket-local units at each end: one flat, soft-edged band
-// that grows out of the facing module legs. It wraps a leg as the leg's own
-// surface, starting on the side that faces the bracket, so there is no collar
-// or seam between them; from there it narrows over the whole of its half of
-// the span, so a wide span tapers slowly and a tight one still shows a waist.
-export const POWER_CHAIN_BRIDGE = {
-  rootHalfWidth: 6.4, // where it leaves a leg, less where the span is tight
-  waistHalfWidth: 2.5,
-  tightSpan: 9, // half-span below which the root starts to narrow
-  taperLength: 26, // longest taper, measured from the leg's outer face
-  corner: 0.3, // share of the taper turned in the corner beside the leg
-  cornerLength: 3.2,
-  thickness: 0.95, // at the waist; a leg's own depth where it leaves one
-  softness: 2.5, // superellipse exponent of the section (2: ellipse)
-  wrap: 1.25, // how far past a leg's crest, toward the bracket, it starts
-  wireGap: 0.1,
-  legMargin: 0.4, // kept clear of the module corners along the leg
+// The ribbon between two modules, in bracket-local units: it leaves each rim
+// along the rim's own surface and flows into one flat waist at mid-span.
+export const POWER_CHAIN_RIBBON = {
+  // The waist's half-width; how long the ribbon follows the waist's direction, as
+  // a share of the half-span; and how much sooner it comes level with the waist
+  // than it narrows. Between neighbours this close there is no room for a long
+  // flat waist; from one half-span to the other each eases over.
+  tight: { halfSpan: 6, halfWidth: 5.5, settle: 0.8, flatten: 1.5 },
+  wide: { halfSpan: 16, halfWidth: 4.9, settle: 1.3, flatten: 3.2 },
+  thickness: 1, // half-thickness at the waist
+  edge: 1.3, // length of its rounded edges
+  wireGap: 0.12,
+  leave: 0.85, // how long it follows the rim's direction, likewise
+  spread: 0.3, // how steeply its faces narrow at a shoulder, of the rim's own way there
 } as const;
 
 export function powerChainCrossingPlanes(family: OTieFamily) {
@@ -198,80 +217,131 @@ export function powerChainModuleKey(family: OTieFamily, mirrored: boolean, cross
   return `chain|${oTieGeometryKey(family, mirrored, crossings)}`;
 }
 
-// The centreline of a module leg in the bracket's actual local frame: its
-// plane x and (y ascending, z) samples, from corner to corner.
-export type PowerChainLeg = { x: number; ys: number[]; zs: number[] };
+// The rim's grid: stations round the loop, counted by part so that every
+// module's opening toward a neighbour has the same vertices, and points round
+// the section (0 facial, AROUND / 4 the outer edge, AROUND / 2 lingual).
+const HALF_RUN = 7;
+const CORNER = 9;
+const LEG = 26;
+const ALONG = 4 * (HALF_RUN + CORNER) + 2 * LEG;
+const RUN_SHARE = 0.52; // a half run's part of the way to the end of its corner
+const AROUND = 16;
+const OUTER = AROUND / 2;
+// Where the rim opens into the ribbon: this many stations into each corner.
+const SHOULDER = 3;
+// Vertices round an opening: its facial and lingual lines and its two ends.
+const LINE = 2 * (CORNER - SHOULDER) + LEG + 1;
+const END = OUTER - 1;
+const AROUND_OPENING = 2 * (LINE + END);
+
+// One module's opening on one side: ring stations from its gingival shoulder
+// to its occlusal one.
+type Opening = { gingival: number; occlusal: number };
 export type PowerChainModule = {
   key: string;
   positions: Float32Array;
   normals: Float32Array;
-  index: Uint32Array;
-  legs: { plus: PowerChainLeg; minus: PowerChainLeg };
+  index: Uint32Array; // the closed rim, `AROUND` quads per station
+  openings: { plus: Opening; minus: Opening };
 };
 
-const ALONG = 160;
-const AROUND = 14;
+const PLUS_OPENING: Opening = { gingival: HALF_RUN + SHOULDER, occlusal: HALF_RUN + 2 * CORNER + LEG - SHOULDER };
+const MINUS_OPENING: Opening = { gingival: ALONG - PLUS_OPENING.gingival, occlusal: ALONG - PLUS_OPENING.occlusal };
 
-function legOf(samples: readonly Vector3[], x: number): Omit<PowerChainLeg, "x"> {
-  const points = samples.filter((p) => Math.abs(p.x - x) < 1e-3).sort((a, b) => a.y - b.y);
-  const ys: number[] = [];
-  const zs: number[] = [];
-  for (const p of points) {
-    if (ys.length && p.y - ys[ys.length - 1] < 1e-4) continue;
-    ys.push(p.y);
-    zs.push(p.z);
+const smooth = (q: number) => (q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q));
+const smoothAt = (level: number) => 0.5 - Math.sin(Math.asin(1 - 2 * Math.min(1, level)) / 3); // its inverse
+
+// The seat line at the rim's stations, evenly spaced in front view within each
+// part of the loop: half a run, a corner, a leg, a corner and so on round the
+// bracket.
+function rimStations(path: OTiePath, plus: OTieWireCrossing | null, minus: OTieWireCrossing | null): Vector3[] {
+  const loop = controlLoop(path, plus, minus, LOOP_SECTION);
+  const curve = new CatmullRomCurve3(loop, true, "centripetal");
+  // The loop's control points: a run's middle, four to each corner, and each
+  // leg's own in between.
+  const occlusal = loop.findIndex((p, i) => i > 0 && p.x === 0 && p.y === path.bottom);
+  const marks = [0, 1, 4, occlusal - 4, occlusal - 1, occlusal, occlusal + 1, occlusal + 4, loop.length - 4, loop.length - 1, loop.length];
+  const counts = [HALF_RUN, CORNER, LEG, CORNER, HALF_RUN, HALF_RUN, CORNER, LEG, CORNER, HALF_RUN];
+  const stations: Vector3[] = [];
+  counts.forEach((count, part) => {
+    const fine = count * 6;
+    const points = Array.from({ length: fine + 1 }, (_, k) =>
+      curve.getPoint(((marks[part] + (marks[part + 1] - marks[part]) * (k / fine)) / loop.length) % 1));
+    const run = [0];
+    for (let k = 1; k <= fine; k++) run.push(run[k - 1] + Math.hypot(points[k].x - points[k - 1].x, points[k].y - points[k - 1].y));
+    let at = 0;
+    for (let k = 0; k < count; k++) {
+      const want = run[fine] * (k / count);
+      while (at < fine - 1 && run[at + 1] < want) at++;
+      stations.push(points[at].clone().lerp(points[at + 1], (want - run[at]) / ((run[at + 1] - run[at]) || 1)));
+    }
+  });
+  // Each side comes forward as one broad arch, sooner where the wire crosses
+  // nearer a corner: never behind the taut line over the wire.
+  const { from, over, least } = POWER_CHAIN_RIM.arch;
+  const last = 2 * CORNER + LEG;
+  for (const first of [HALF_RUN, ALONG / 2 + HALF_RUN]) {
+    const taut = stations.slice(first, first + last + 1).map((p) => p.clone());
+    const crest = Math.min(...taut.map((p) => p.z));
+    for (const end of [0, last]) {
+      const half = Array.from({ length: last / 2 + 1 }, (_, k) => Math.abs(end - k));
+      let run = 0; // front-view length from this end of the side
+      const lengths = half.map((k, i) => (run += i ? Math.hypot(taut[k].x - taut[half[i - 1]].x, taut[k].y - taut[half[i - 1]].y) : 0));
+      const arch = (i: number, reach: number) => path.depth + (crest - path.depth) * smooth((lengths[i] - from) / reach);
+      // As long as it may be and still come level with the taut line in time.
+      const reach = Math.max(least, Math.min(over, ...half.map((k, i) => {
+        const level = (path.depth - taut[k].z - 1e-3) / ((path.depth - crest) || 1);
+        return level > 0 ? (lengths[i] - from) / smoothAt(level) : over;
+      })));
+      half.forEach((k, i) => { stations[first + k].z = Math.min(arch(i, reach), taut[k].z); });
+    }
   }
-  return { ys, zs };
+  return stations;
 }
 
-// One module: a closed elastic ring in the bracket's local frame, with the
-// same seat, wire clearance and corner rules as the O-tie (shared control
-// loop) at the chain's strand section.
+// One module: a closed rim in the bracket's local frame, with the same seat,
+// wire clearance and corner rules as the O-tie (shared control loop).
 export function buildPowerChainModule(family: OTieFamily, mirrored: boolean, crossings: OTieCrossings): PowerChainModule {
   const path = POWER_CHAIN_PATHS[family];
-  const section = POWER_CHAIN_SECTION;
+  const { run, side, flange, softness } = POWER_CHAIN_RIM;
   const flip = (c: OTieWireCrossing | null) => (c ? { ...c, slopeY: -c.slopeY, slopeZ: -c.slopeZ } : null);
   const plus = mirrored ? flip(crossings.minus) : crossings.plus;
   const minus = mirrored ? flip(crossings.plus) : crossings.minus;
-  const curve = new CatmullRomCurve3(controlLoop(path, plus, minus, section), true, "centripetal");
-  const samples = curve.getSpacedPoints(ALONG).slice(0, ALONG);
+  const stations = rimStations(path, plus, minus);
+  const [plusTrim, minusTrim] = [plus ? -plus.slopeZ : 0, minus ? minus.slopeZ : 0]
+    .map((forward) => (flange.side - flange.steep) * smooth((forward - 0.2) / 0.3));
 
   const positions = new Float32Array(ALONG * AROUND * 3);
-  const normals = new Float32Array(ALONG * AROUND * 3);
   const tangent = new Vector3();
   const depthAxis = new Vector3();
   const widthAxis = new Vector3();
   const towardFacial = new Vector3(0, 0, -1);
   for (let i = 0; i < ALONG; i++) {
-    const point = samples[i];
-    tangent.subVectors(samples[(i + 1) % ALONG], samples[(i + ALONG - 1) % ALONG]).normalize();
+    const point = stations[i];
+    tangent.subVectors(stations[(i + 1) % ALONG], stations[(i + ALONG - 1) % ALONG]).normalize();
     depthAxis.copy(towardFacial).addScaledVector(tangent, -towardFacial.dot(tangent)).normalize();
-    widthAxis.crossVectors(tangent, depthAxis).normalize();
-    const t = Math.abs(tangent.x);
-    const run = t <= 0.45 ? 0 : t >= 0.9 ? 1 : ((t - 0.45) / 0.45) ** 2 * (3 - 2 * (t - 0.45) / 0.45);
-    const a = section.side.depth + (section.run.depth - section.side.depth) * run;
-    const b = section.side.width + (section.run.width - section.side.width) * run;
+    widthAxis.crossVectors(tangent, depthAxis).normalize(); // away from the bracket
+    // How far this station has turned from a run (0) to a leg (1).
+    const folded = Math.min(i % (ALONG / 2), ALONG / 2 - i % (ALONG / 2));
+    const turned = smooth((folded - HALF_RUN) / CORNER);
+    // How far along its quarter of the outline, by length: run, then corner.
+    const quarter = folded <= HALF_RUN ? (folded / HALF_RUN) * RUN_SHARE
+      : Math.min(1, RUN_SHARE + ((folded - HALF_RUN) / CORNER) * (1 - RUN_SHARE));
+    const depth = run.depth + (side.depth - run.depth) * turned;
+    const inner = run.inner + (side.inner - run.inner) * turned;
+    const outer = flange.middle + (flange.side - flange.middle) * smooth(quarter)
+      - (point.x >= 0 ? plusTrim : minusTrim) * smooth((folded - HALF_RUN - CORNER) / (LEG / 4));
     for (let j = 0; j < AROUND; j++) {
       const angle = (j / AROUND) * Math.PI * 2;
       const c = Math.cos(angle);
       const s = Math.sin(angle);
+      const power = 2 / (s > 0 ? softness : 2);
+      const a = Math.abs(c) < 1e-9 ? 0 : depth * Math.sign(c) * Math.abs(c) ** power;
+      const b = Math.abs(s) < 1e-9 ? 0 : (s > 0 ? outer : inner) * Math.sign(s) * Math.abs(s) ** power;
       const k = (i * AROUND + j) * 3;
-      const nx = depthAxis.x * c / a + widthAxis.x * s / b;
-      const ny = depthAxis.y * c / a + widthAxis.y * s / b;
-      const nz = depthAxis.z * c / a + widthAxis.z * s / b;
-      const length = Math.hypot(nx, ny, nz) || 1;
-      positions[k] = point.x + depthAxis.x * a * c + widthAxis.x * b * s;
-      positions[k + 1] = point.y + depthAxis.y * a * c + widthAxis.y * b * s;
-      positions[k + 2] = point.z + depthAxis.z * a * c + widthAxis.z * b * s;
-      normals[k] = nx / length;
-      normals[k + 1] = ny / length;
-      normals[k + 2] = nz / length;
-    }
-  }
-  if (mirrored) {
-    for (let k = 0; k < positions.length; k += 3) {
-      positions[k] = -positions[k];
-      normals[k] = -normals[k];
+      positions[k] = (mirrored ? -1 : 1) * (point.x + depthAxis.x * a + widthAxis.x * b);
+      positions[k + 1] = point.y + depthAxis.y * a + widthAxis.y * b;
+      positions[k + 2] = point.z + depthAxis.z * a + widthAxis.z * b;
     }
   }
   const index = new Uint32Array(ALONG * AROUND * 6);
@@ -288,32 +358,47 @@ export function buildPowerChainModule(family: OTieFamily, mirrored: boolean, cro
       n += 6;
     }
   }
-
-  // The leg centrelines, read from the same curve, in the actual frame: a
-  // mirrored module's +X leg is the build frame's -X leg.
-  const dense = curve.getSpacedPoints(ALONG * 4);
-  const buildPlus = legOf(dense, path.side);
-  const buildMinus = legOf(dense, -path.side);
-  const legs = mirrored
-    ? { plus: { x: path.side, ...buildMinus }, minus: { x: -path.side, ...buildPlus } }
-    : { plus: { x: path.side, ...buildPlus }, minus: { x: -path.side, ...buildMinus } };
-  return { key: powerChainModuleKey(family, mirrored, crossings), positions, normals, index, legs };
+  const normals = new Float32Array(positions.length);
+  addFaceNormals(positions, index, normals);
+  unitNormals(normals);
+  // A mirrored module's +X side is the build frame's -X side.
+  const openings = mirrored
+    ? { plus: MINUS_OPENING, minus: PLUS_OPENING }
+    : { plus: PLUS_OPENING, minus: MINUS_OPENING };
+  return { key: powerChainModuleKey(family, mirrored, crossings), positions, normals, index, openings };
 }
 
-// Leg depth at a height, interpolated along its samples (clamped at the ends).
-export function legDepthAt(leg: PowerChainLeg, y: number): number {
-  const { ys, zs } = leg;
-  if (y <= ys[0]) return zs[0];
-  if (y >= ys[ys.length - 1]) return zs[zs.length - 1];
-  let lo = 0;
-  let hi = ys.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if (ys[mid] <= y) lo = mid;
-    else hi = mid;
+// Area-weighted vertex normals.
+function addFaceNormals(p: ArrayLike<number>, index: ArrayLike<number>, normals: Float32Array) {
+  for (let t = 0; t < index.length; t += 3) {
+    const a = index[t] * 3, b = index[t + 1] * 3, c = index[t + 2] * 3;
+    const ux = p[b] - p[a], uy = p[b + 1] - p[a + 1], uz = p[b + 2] - p[a + 2];
+    const vx = p[c] - p[a], vy = p[c + 1] - p[a + 1], vz = p[c + 2] - p[a + 2];
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+    for (const at of [a, b, c]) { normals[at] += nx; normals[at + 1] += ny; normals[at + 2] += nz; }
   }
-  const f = (y - ys[lo]) / (ys[hi] - ys[lo]);
-  return zs[lo] + (zs[hi] - zs[lo]) * f;
+}
+function unitNormals(normals: Float32Array) {
+  for (let k = 0; k < normals.length; k += 3) {
+    const length = Math.hypot(normals[k], normals[k + 1], normals[k + 2]) || 1;
+    normals[k] /= length; normals[k + 1] /= length; normals[k + 2] /= length;
+  }
+}
+
+// The ring vertices round an opening, in one order for every module: along the
+// facial line from the first shoulder to the last, round the last end, back
+// along the lingual line and round the first end.
+function openingVertices({ gingival, occlusal }: Opening, fromOcclusal = false): number[] {
+  const [first, last] = fromOcclusal ? [occlusal, gingival] : [gingival, occlusal];
+  const step = Math.sign(last - first);
+  const line = Array.from({ length: LINE }, (_, k) => first + step * k);
+  const end = Array.from({ length: END }, (_, k) => k + 1);
+  return [
+    ...line.map((i) => i * AROUND),
+    ...end.map((j) => last * AROUND + j),
+    ...line.slice().reverse().map((i) => i * AROUND + OUTER),
+    ...end.slice().reverse().map((j) => first * AROUND + j),
+  ];
 }
 
 // One engaged bracket of an assembled chain.
@@ -326,42 +411,33 @@ export type PowerChainLink = {
 };
 type CurveLike = { getPoint(t: number, target?: Vector3): Vector3 };
 
-// Where one end of a bridge sits: the facing module leg, the height on it
-// where the bridge is centred (the wire's crossing, kept clear of the
-// corners) and the archwire parameter where the wire crosses that leg.
+// Where one end of a bridge sits: the module side that faces the neighbour and
+// the archwire parameter where the wire crosses that side's plane.
 type BridgeEnd = {
   matrix: Matrix4;
   scale: number;
   height: Vector3; // bracket +Y, unit
   facial: Vector3; // bracket -Z, unit
-  leg: PowerChainLeg;
-  y: number;
-  halfWidth: number; // local
-  attach: Vector3; // world, on the leg centreline at y
-  away: Vector3; // from the leg toward the other bracket along the slot, unit
+  away: Vector3; // toward the other bracket along the slot, unit
+  module: PowerChainModule;
+  side: "plus" | "minus";
   t: number;
 };
 
 function bridgeEnd(self: PowerChainLink, other: PowerChainLink, curve: CurveLike): BridgeEnd {
-  const { matrix } = self;
+  const { matrix, module } = self;
   const scale = new Vector3().setFromMatrixColumn(matrix, 0).length();
   const height = new Vector3().setFromMatrixColumn(matrix, 1).normalize();
   const facial = new Vector3().setFromMatrixColumn(matrix, 2).normalize().negate();
   const toLocal = matrix.clone().invert();
   const neighbour = curve.getPoint(other.wireT, new Vector3()).applyMatrix4(toLocal);
   const sign = neighbour.x >= 0 ? 1 : -1;
-  const leg = sign > 0 ? self.module.legs.plus : self.module.legs.minus;
-  const crossing = sign > 0 ? self.crossings.plus : self.crossings.minus;
-  const low = leg.ys[0] + POWER_CHAIN_BRIDGE.legMargin;
-  const high = leg.ys[leg.ys.length - 1] - POWER_CHAIN_BRIDGE.legMargin;
-  const { rootHalfWidth, waistHalfWidth, tightSpan } = POWER_CHAIN_BRIDGE;
-  const halfSpan = Math.max(0, (Math.abs(neighbour.x) - 2 * Math.abs(leg.x)) / 2);
-  const root = waistHalfWidth + (rootHalfWidth - waistHalfWidth) * Math.min(1, 0.45 + 0.55 * halfSpan / tightSpan);
-  const halfWidth = Math.max(0.5, Math.min(root, (high - low) / 2));
-  const y = Math.min(high - halfWidth, Math.max(low + halfWidth, crossing?.y ?? 0));
-  const attach = new Vector3(leg.x, y, legDepthAt(leg, y)).applyMatrix4(matrix);
-  // The archwire parameter where the wire crosses this leg's plane, walking
-  // from this bracket's anchor toward the neighbour's.
+  const side = sign > 0 ? "plus" : "minus";
+  // The leg's plane, read from the rim: the facial crest at mid-leg.
+  const { gingival, occlusal } = module.openings[side];
+  const plane = Math.abs(module.positions[((gingival + occlusal) / 2) * AROUND * 3]);
+  // The archwire parameter where the wire crosses it, walking from this
+  // bracket's anchor toward the neighbour's.
   let t = self.wireT + 0.3 * (other.wireT - self.wireT);
   const steps = 64;
   const point = new Vector3();
@@ -369,262 +445,253 @@ function bridgeEnd(self: PowerChainLink, other: PowerChainLink, curve: CurveLike
   for (let step = 1; step <= steps; step++) {
     const u = self.wireT + (other.wireT - self.wireT) * (step / steps);
     const x = sign * curve.getPoint(u, point).applyMatrix4(toLocal).x;
-    if (x >= Math.abs(leg.x)) {
+    if (x >= plane) {
       const u0 = self.wireT + (other.wireT - self.wireT) * ((step - 1) / steps);
-      const f = (Math.abs(leg.x) - previous) / ((x - previous) || 1e-9);
+      const f = (plane - previous) / ((x - previous) || 1e-9);
       t = u0 + (u - u0) * Math.min(1, Math.max(0, f));
       break;
     }
     previous = x;
   }
   const away = new Vector3().setFromMatrixColumn(matrix, 0).normalize().multiplyScalar(sign);
-  return { matrix, scale, height, facial, leg, y, halfWidth, attach, away, t };
+  return { matrix, scale, height, facial, away, module, side, t };
 }
 
-// Quarter-ellipse fillet: 1 at q = 0 (leaving the leg tangentially), 0 with
-// zero slope at q = 1.
-const fillet = (q: number) => (q <= 0 ? 1 : q >= 1 ? 0 : 1 - Math.sqrt(1 - (1 - q) * (1 - q)));
-const smooth = (q: number) => (q <= 0 ? 0 : q >= 1 ? 1 : q * q * (3 - 2 * q));
+// Rings of a bridge between the two openings, the waist in the middle.
+const HALF_RINGS = 11;
+const RINGS = 2 * HALF_RINGS - 1;
+// How finely the wire's frame is tabulated along a bridge, and how far past
+// its ends (the shoulders reach back beside the wings).
+const FRAMES = 72;
+const BEYOND = 0.4;
 
-const STATIONS = 44;
-const RING = 28;
-const LEG_STEP = 0.6;
+// A bridge's own vertices. Its index names the vertices of the two openings it
+// joins first (those of `from`, then those of `to`), then its own; `seam` is
+// how its surface faces at those openings.
+type Part = { positions: Float32Array; normals: Float32Array; seam: Float32Array; index: Uint32Array };
 
-type Part = { positions: number[]; normals: number[]; index: number[] };
-
-// One bridge: a lofted band from the facing leg of `from` to that of `to`.
-// Each section is a flat superellipse around a curve that, at the ends, is the
-// leg centreline itself and flattens toward the waist. The centre rides facial
-// to the wire by the wire's half-depth, a gap and the section's half-thickness,
-// and is blended onto each leg's attachment point.
+// One bridge: the ribbon that continues the rim of `a` into that of `b`. Every
+// vertex of an opening starts a line that leaves the rim within the rim's own
+// surface and flows into its place on the waist's flat section. The lines are
+// drawn in the wire's frame (along it, across it, off it facially), so that the
+// ribbon turns with the wire and rides over it.
 function buildBridge(a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): Part {
-  const B = POWER_CHAIN_BRIDGE;
+  const R = POWER_CHAIN_RIBBON;
+  const M = AROUND_OPENING;
   // Brackets of one arch share their axis senses; guard the blend anyway.
-  const flipB = b.height.dot(a.height) < 0 ? -1 : 1;
-  const heightB = b.height.clone().multiplyScalar(flipB);
+  const opposed = b.height.dot(a.height) < 0;
+  const heightB = b.height.clone().multiplyScalar(opposed ? -1 : 1);
   const facialB = b.facial.dot(a.facial) < 0 ? b.facial.clone().negate() : b.facial;
 
-  const scaleAt = (s: number) => a.scale + (b.scale - a.scale) * s;
-  const frameAt = (s: number, height: Vector3, facial: Vector3) => {
-    // Each leg keeps its own bracket's frame; the turn is made between them.
-    height.copy(a.height).lerp(heightB, smooth(s)).normalize();
-    facial.copy(a.facial).lerp(facialB, smooth(s));
-    facial.addScaledVector(height, -facial.dot(height)).normalize();
-  };
-  // The offset is taken square to the wire, not along the brackets' facial
-  // direction: between two rotated teeth the wire turns well away from it, and
-  // the same offset would no longer clear the wire.
-  const wirePoint = new Vector3();
-  const wireAhead = new Vector3();
-  const offWire = new Vector3();
-  const base = (s: number, h: number, target: Vector3, height: Vector3, facial: Vector3) => {
-    frameAt(s, height, facial);
-    const t = a.t + (b.t - a.t) * s;
-    const dt = (b.t - a.t) * 1e-3;
-    curve.getPoint(t - dt, wirePoint);
-    curve.getPoint(t + dt, wireAhead).sub(wirePoint).normalize();
-    offWire.copy(facial).addScaledVector(wireAhead, -facial.dot(wireAhead)).normalize();
-    curve.getPoint(t, wirePoint);
-    return target.copy(wirePoint).addScaledVector(offWire, wireHalfDepth + B.wireGap * scaleAt(s) + h);
-  };
-
-  // Path length for the fillets, from the uncorrected path.
-  const tmpH = new Vector3();
-  const tmpF = new Vector3();
-  const probe: Vector3[] = [];
-  for (let k = 0; k <= 16; k++) probe.push(base(k / 16, B.thickness * scaleAt(k / 16), new Vector3(), tmpH, tmpF));
+  // The wire's frame along the bridge: s is 0 and 1 at the two leg planes. The
+  // facial axis is square to the wire: between two rotated teeth the wire turns
+  // well away from the brackets' own facial direction.
+  const table = Array.from({ length: FRAMES + 1 }, (_, k) => {
+    const s = -BEYOND + (1 + 2 * BEYOND) * (k / FRAMES);
+    const at = (u: number) => Math.min(1, Math.max(0, a.t + (b.t - a.t) * u));
+    const origin = curve.getPoint(at(s), new Vector3());
+    const along = curve.getPoint(at(s + 1e-3), new Vector3()).sub(curve.getPoint(at(s - 1e-3), new Vector3())).normalize();
+    const facial = a.facial.clone().lerp(facialB, smooth(s));
+    facial.addScaledVector(along, -facial.dot(along)).normalize();
+    const height = new Vector3().crossVectors(along, facial);
+    if (height.dot(a.height.clone().lerp(heightB, smooth(s))) < 0) height.negate();
+    return { origin, along, facial, height };
+  });
   let length = 0;
-  for (let k = 1; k < probe.length; k++) length += probe[k].distanceTo(probe[k - 1]);
+  for (let k = 1; k <= FRAMES; k++) {
+    const s = -BEYOND + (1 + 2 * BEYOND) * ((k - 0.5) / FRAMES);
+    if (s > 0 && s < 1) length += table[k].origin.distanceTo(table[k - 1].origin);
+  }
   length = Math.max(length, 1e-6);
+  const frame = { origin: new Vector3(), along: new Vector3(), facial: new Vector3(), height: new Vector3() };
+  const frameAt = (s: number) => {
+    const x = Math.min(FRAMES - 1e-6, Math.max(0, ((s + BEYOND) / (1 + 2 * BEYOND)) * FRAMES));
+    const k = Math.floor(x);
+    for (const axis of ["origin", "along", "facial", "height"] as const) frame[axis].copy(table[k][axis]).lerp(table[k + 1][axis], x - k);
+    return frame;
+  };
 
-  // Distance from each leg's centre plane, in that bracket's own units.
-  const from = (s: number, end: BridgeEnd) => ((end === a ? s : 1 - s) * length) / end.scale;
-  const section = POWER_CHAIN_SECTION.side;
-  const legFace = section.width;
-  const taperOf = (end: BridgeEnd) => Math.max(1, Math.min(B.taperLength, length / end.scale / 2 - legFace));
-  const taperA = taperOf(a);
-  const taperB = taperOf(b);
-  // 1 at a leg's outer face, 0 at the waist: a small turn in the corner, then
-  // an even narrowing over the rest.
-  const taper = (distance: number, over: number) => {
-    const q = Math.min(1, Math.max(0, (distance - legFace) / over));
-    return (1 - B.corner) * (1 - q) * (1 - q) + B.corner * fillet((distance - legFace) / Math.min(B.cornerLength, over));
+  // The waist, a flat strip with rounded edges just facial to the wire.
+  const scale = (a.scale + b.scale) / 2;
+  const halfSpan = length / scale / 2;
+  const room = smooth((halfSpan - R.tight.halfSpan) / (R.wide.halfSpan - R.tight.halfSpan));
+  const [halfWidth, settling, flatten] = (["halfWidth", "settle", "flatten"] as const).map((k) => R.tight[k] + (R.wide[k] - R.tight[k]) * room);
+  const waist = scale * halfWidth;
+  const thickness = R.thickness * scale;
+  const edge = R.edge * scale;
+  const floor = wireHalfDepth + R.wireGap * scale;
+
+  // Opening vertex m on the waist: [across the wire, off it].
+  const flat = waist - edge;
+  const onWaist = (m: number, across: number): [number, number] => {
+    if (m < LINE) return [flat * across, floor + 2 * thickness];
+    if (m >= LINE + END && m < 2 * LINE + END) return [flat * across, floor];
+    const last = m < LINE + END;
+    const angle = ((last ? m - LINE + 1 : 2 * LINE + 2 * END - m) / OUTER) * Math.PI;
+    return [(last ? -1 : 1) * (flat + edge * Math.sin(angle)), floor + thickness * (1 + Math.cos(angle))];
   };
-  const widthAt = (s: number) => {
-    const waist = B.waistHalfWidth * scaleAt(s);
-    return waist + Math.max(taper(from(s, a), taperA) * (a.halfWidth * a.scale - waist), taper(from(s, b), taperB) * (b.halfWidth * b.scale - waist));
-  };
-  // The leg's own half-thickness at a station, from its crest (its section is
-  // an ellipse), and what the band adds along its middle, so that the two
-  // together thin evenly from the crest to the waist.
-  const legHalf = (s: number) => {
-    const half = (end: BridgeEnd) => {
-      const x = Math.abs(from(s, end)) / legFace;
-      return x >= 1 ? 0 : section.depth * end.scale * Math.sqrt(1 - x * x);
+
+  // A line of the ribbon: its place in the wire's frame [along (s), across, off]
+  // at the rim and at the waist, and its directions there. It comes off the wire
+  // sooner than it narrows, so the ribbon is flat before its waist.
+  const hermite = (x: number) => [(1 + 2 * x) * (1 - x) ** 2, x * (1 - x) ** 2, x * x * (3 - 2 * x), x * x * (x - 1)];
+  type Line = { from: number[]; to: number[]; leave: number[]; settle: number };
+  // One half: every opening vertex's line, from the rim to the waist.
+  const half = (end: BridgeEnd, first: boolean) => {
+    const { positions, normals, openings } = end.module;
+    const opening = openings[end.side];
+    const vertices = openingVertices(opening, !first && opposed);
+    const place = (v: number) => new Vector3().fromArray(positions, v * 3).applyMatrix4(end.matrix);
+    const offset = new Vector3();
+    const locate = (point: Vector3) => {
+      let s = first ? 0 : 1;
+      for (let pass = 0; pass < 3; pass++) s += offset.copy(point).sub(frameAt(s).origin).dot(frame.along) / length;
+      offset.copy(point).sub(frameAt(s).origin);
+      return [s, offset.dot(frame.height), offset.dot(frame.facial)];
     };
-    return Math.max(half(a), half(b));
-  };
-  const bandHalf = (s: number) => {
-    if (s <= 0 || s >= 1) return 0;
-    const mid = B.thickness * scaleAt(s);
-    const rise = (end: BridgeEnd, over: number) => (1 - smooth(from(s, end) / (legFace + over))) * (section.depth * end.scale - mid);
-    const middle = mid + Math.max(0, rise(a, taperA), rise(b, taperB));
-    return Math.cbrt(Math.max(0, middle ** 3 - legHalf(s) ** 3));
-  };
-  // Both together, rounded into each other where the leg falls away.
-  const joined = (leg: number, band: number) => Math.cbrt(leg ** 3 + band ** 3);
-  const thicknessAt = (s: number) => joined(legHalf(s), bandHalf(s));
-  // How much of each leg's profile the section still follows.
-  const legWeight = (distance: number, end: BridgeEnd) => 1 - smooth((distance / end.scale - legFace) / (end === a ? taperA : taperB) / 0.8);
-  const legOffset = (end: BridgeEnd, u: number) => {
-    const z0 = legDepthAt(end.leg, end.y);
-    return -(legDepthAt(end.leg, end.y + u / end.scale) - z0) * end.scale;
-  };
-
-  // What each end still needs to land on its leg, held in the wire's own frame
-  // (off the wire, along it, across it) so that it turns with the wire.
-  const acrossWire = new Vector3();
-  const landing = (s: number, attach: Vector3) => {
-    const rest = attach.clone().sub(base(s, thicknessAt(s), new Vector3(), tmpH, tmpF));
-    acrossWire.crossVectors(wireAhead, offWire);
-    return [rest.dot(offWire), rest.dot(wireAhead), rest.dot(acrossWire)];
-  };
-  const startOffset = landing(0, a.attach);
-  const endOffset = landing(1, b.attach);
-
-  const startWrap = (B.wrap * a.scale) / length;
-  const endWrap = (B.wrap * b.scale) / length;
-  const positions: number[] = [];
-  const onLeg = new Map<number, Vector3>(); // vertices that take the leg's own normal
-  const centre = new Vector3();
-  const height = new Vector3();
-  const facial = new Vector3();
-  const along = new Vector3();
-  const across = new Vector3();
-  const point = new Vector3();
-  for (let k = 0; k < STATIONS; k++) {
-    const q = 0.5 - 0.5 * Math.cos((Math.PI * k) / (STATIONS - 1));
-    const s = q * (1 + startWrap + endWrap) - startWrap;
-    const h = thicknessAt(s);
-    const w = widthAt(s);
-    base(s, h, centre, height, facial);
-    const blend = smooth(s);
-    acrossWire.crossVectors(wireAhead, offWire);
-    [offWire, wireAhead, acrossWire].forEach((axis, i) =>
-      centre.addScaledVector(axis, startOffset[i] * (1 - blend) + endOffset[i] * blend));
-    // Over a leg the band keeps the leg's own line, never nearer the wire.
-    for (const end of [a, b]) {
-      const distance = from(s, end);
-      const hold = 1 - smooth((distance - 0.6 * legFace) / (1.6 * legFace));
-      if (hold <= 0) continue;
-      point.copy(end.attach).addScaledVector(end.away, distance * end.scale);
-      centre.lerp(point, hold);
-      const short = wireHalfDepth + B.wireGap * end.scale + h - point.copy(centre).sub(wirePoint).dot(offWire);
-      if (distance > 0.6 * legFace && short > 0) centre.addScaledVector(offWire, short);
-    }
-    const wa = legWeight(s * length, a);
-    const wb = legWeight((1 - s) * length, b);
-    const depth = (u: number) => wa * legOffset(a, u) + wb * legOffset(b, flipB * u);
-    // The section curve c(u) = centre + height u + facial depth(u), its unit
-    // tangent `along` and facial normal `across` at u.
-    // The slope is read over the ring's own station spacing, so that both
-    // surfaces turn alike where the band lies on the leg.
-    const e = LEG_STEP * scaleAt(s);
-    const frame = (u: number) => {
-      const slope = (depth(u + e) - depth(u - e)) / (2 * e);
-      along.copy(height).addScaledVector(facial, slope).normalize();
-      across.copy(facial).addScaledVector(height, -slope).normalize();
-      return point.copy(centre).addScaledVector(height, u).addScaledVector(facial, depth(u));
+    const from = vertices.map((v) => locate(place(v)));
+    const middle = (opening.gingival + opening.occlusal) / 2;
+    const forward = first ? 1 : -1;
+    // How the rim itself is heading, per unit along the wire: [across, off].
+    const carryOn = (m: number) => {
+      const v = vertices[m];
+      const inward = Math.sign(middle - Math.floor(v / AROUND)) * AROUND;
+      const heading = place(v + inward).sub(place(v - inward));
+      frameAt(from[m][0]);
+      const along = Math.max(0.2 * heading.length(), forward * heading.dot(frame.along));
+      return [heading.dot(frame.height) / along, heading.dot(frame.facial) / along];
     };
-    // Where it wraps a leg: its place across that leg's section.
-    const wrapped = from(s, a) <= 0 ? a : from(s, b) <= 0 ? b : null;
-    const x = wrapped ? from(s, wrapped) / legFace : 0;
-    const leg = legHalf(s);
-    // Behind, it stays inside the leg, whose own face clears the wire; on its
-    // facial side it lies just over the leg's facets, sinking in where
-    // it starts.
-    const over = 1 + 0.04 * (1 + 2.6 * Math.min(0, x));
-    const band = bandHalf(s);
-    // Counter-clockwise in (along, across): upper edge, facial face, lower
-    // edge, lingual face. The band thins to a soft edge; over a leg the edge
-    // sinks just inside the leg's own surface.
-    for (let j = 0; j < RING; j++) {
-      const angle = (j / RING) * Math.PI * 2;
-      const c = Math.cos(angle);
-      const d = Math.sin(angle);
-      const u = Math.sign(c) * Math.abs(c) ** (2 / B.softness);
-      const half = joined(leg * (1 - 0.06 * u ** 8) * (d > 0 ? over : 0.94), band * Math.abs(d) ** (2 / B.softness));
-      const face = Math.abs(d) < 1e-9 ? 0 : Math.sign(d);
-      const p = frame(w * u).addScaledVector(across, face * half);
-      if (wrapped) {
-        onLeg.set(positions.length, across.clone().multiplyScalar(face * Math.sqrt(1 - x * x) / section.depth)
-          .addScaledVector(wrapped.away, x / section.width).normalize());
+    const line = (m: number, across: number, narrows: number, off: number): Line => {
+      const distance = Math.max(0.25 * scale, Math.abs(0.5 - from[m][0]) * length);
+      return {
+        from: from[m], to: [0.5, ...onWaist(m, across)],
+        leave: [forward / length, narrows, off].map((v) => v * distance * R.leave),
+        settle: (forward * distance * settling) / length,
+      };
+    };
+    // What a line's direction off the wire must be to lie in the rim's surface.
+    const normal = new Vector3();
+    const within = (m: number, narrows: number) => {
+      normal.fromArray(normals, vertices[m] * 3).transformDirection(end.matrix);
+      frameAt(from[m][0]);
+      const facing = normal.dot(frame.facial);
+      return -(forward * normal.dot(frame.along) + narrows * normal.dot(frame.height)) / (Math.sign(facing) * Math.max(0.35, Math.abs(facing)));
+    };
+    // The four corners of the opening, where its lines meet its ends, lead: the
+    // facial and lingual surfaces lie between them. They narrow less steeply than
+    // the rim's outer edge, or they would run back over the edge beside them.
+    const leads = [0, LINE - 1, 2 * LINE + END - 1, LINE + END].map((m) => {
+      const narrows = carryOn(m)[0] * R.spread;
+      const lead = line(m, Math.sign(from[m][1]), narrows, within(m, narrows));
+      const steps = 48;
+      const at = Array.from({ length: steps + 1 }, (_, k) => {
+        const [p, l, w, e] = hermite(k / steps);
+        return [p * lead.from[0] + l * lead.leave[0] + w * 0.5 + e * lead.settle, p * lead.from[1] + l * lead.leave[1] + w * lead.to[1]];
+      });
+      // Its height at a place along the wire, and how it narrows there.
+      const height = (s: number): [number, number] => {
+        let k = 0;
+        while (k < steps - 1 && forward * (at[k + 1][0] - s) < 0) k++;
+        const slope = (at[k + 1][1] - at[k][1]) / ((at[k + 1][0] - at[k][0]) || forward * 1e-9);
+        return [at[k][1] + slope * (s - at[k][0]), (slope * forward) / length];
+      };
+      return { m, lead, height };
+    });
+    return from.map((start, m): Line & { height?: (s: number) => number } => {
+      const own = leads.find((l) => l.m === m);
+      if (own) return own.lead;
+      const facialLine = m < LINE;
+      if (facialLine || (m >= LINE + END && m < 2 * LINE + END)) {
+        // Always the same share of its lead's height at that place, so no two
+        // ever cross; and never heading toward the wire.
+        const { height } = leads[(facialLine ? 0 : 2) + (start[1] >= 0 ? 0 : 1)];
+        const [there, slope] = height(start[0]);
+        const share = start[1] / there;
+        return { ...line(m, Math.sign(start[1]) * share, 0, Math.max(0, within(m, slope * share))), height: (s) => height(s)[0] * share };
       }
-      positions.push(p.x, p.y, p.z);
+      // Round an end: from the leads' way to the outer edge's own.
+      const [rim, off] = carryOn(m);
+      const slope = R.spread + (1 - R.spread) * Math.sin(((vertices[m] % AROUND) / OUTER) * Math.PI);
+      return line(m, 1, rim * slope, slope < 1 ? off + within(m, rim * slope) - within(m, rim) : off);
+    });
+  };
+  const lines = [half(a, true), half(b, false)];
+
+  const positions = new Float32Array(RINGS * M * 3);
+  const point = new Vector3();
+  for (let ring = 0; ring < RINGS; ring++) {
+    const first = ring < HALF_RINGS;
+    const q = (first ? ring + 1 : RINGS - ring) / HALF_RINGS;
+    const plan = hermite(q);
+    const depth = hermite(1 - (1 - q) ** flatten);
+    for (let m = 0; m < M; m++) {
+      const { from, to, leave, settle, height: shared } = lines[first ? 0 : 1][m];
+      const s = plan[0] * from[0] + plan[1] * leave[0] + plan[2] * to[0] + plan[3] * settle;
+      const h = shared ? shared(s) : plan[0] * from[1] + plan[1] * leave[1] + plan[2] * to[1];
+      const f = depth[0] * from[2] + depth[1] * leave[2] / flatten + depth[2] * to[2];
+      const { origin, height, facial } = frameAt(s);
+      point.copy(origin).addScaledVector(height, h).addScaledVector(facial, f).toArray(positions, (ring * M + m) * 3);
     }
   }
-  const index: number[] = [];
-  for (let k = 0; k < STATIONS - 1; k++) {
-    for (let j = 0; j < RING; j++) {
-      const p = k * RING + j;
-      const q = (k + 1) * RING + j;
-      const r = (k + 1) * RING + (j + 1) % RING;
-      const t = k * RING + (j + 1) % RING;
-      index.push(p, q, t, q, r, t);
+  // Rings joined in turn: the opening of `a`, the bridge's own, that of `b`.
+  const ringAt = (ring: number, m: number) => (ring < 0 ? m : ring === RINGS ? M + m : (2 + ring) * M + m);
+  const index = new Uint32Array((RINGS + 1) * M * 6);
+  let n = 0;
+  for (let ring = -1; ring < RINGS; ring++) {
+    for (let m = 0; m < M; m++) {
+      const [p, q] = [ringAt(ring, m), ringAt(ring + 1, m)];
+      const [r, t] = [ringAt(ring + 1, (m + 1) % M), ringAt(ring, (m + 1) % M)];
+      index.set([p, q, t, q, r, t], n);
+      n += 6;
     }
   }
-  const geometry = new BufferGeometry();
-  geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));
-  geometry.setIndex(index);
-  geometry.computeVertexNormals();
-  // Outward normals: the facial face (a quarter round the ring, at mid-span) must face the lip; otherwise reverse the winding.
-  const normal = geometry.getAttribute("normal");
-  const mid = Math.floor(STATIONS / 2) * RING + RING / 4;
-  frameAt(0.5, height, facial);
-  if (new Vector3().fromBufferAttribute(normal, mid).dot(facial) < 0) {
-    for (let i = 0; i < index.length; i += 3) [index[i + 1], index[i + 2]] = [index[i + 2], index[i + 1]];
-    geometry.setIndex(index);
-    geometry.computeVertexNormals();
+  const all = new Float32Array((RINGS + 2) * M * 3);
+  [a, b].forEach((end, which) => openingVertices(end.module.openings[end.side], which === 1 && opposed).forEach((v, m) =>
+    point.fromArray(end.module.positions, v * 3).applyMatrix4(end.matrix).toArray(all, (which * M + m) * 3)));
+  all.set(positions, 2 * M * 3);
+  // Outward: at the waist the facial line faces the lip.
+  const normals = new Float32Array(all.length);
+  addFaceNormals(all, index, normals);
+  const mid = (2 + HALF_RINGS - 1) * M + (LINE - 1) / 2;
+  if (point.fromArray(normals, mid * 3).dot(frameAt(0.5).facial) < 0) {
+    for (let k = 0; k < index.length; k += 3) [index[k + 1], index[k + 2]] = [index[k + 2], index[k + 1]];
+    for (let k = 0; k < normals.length; k++) normals[k] = -normals[k];
   }
-  const normals = Array.from(geometry.getAttribute("normal").array as Float32Array);
-  geometry.dispose();
-  onLeg.forEach((n, at) => n.toArray(normals, at));
-  return { positions, normals, index };
+  unitNormals(normals);
+  return { positions, normals: normals.slice(2 * M * 3), seam: normals.slice(0, 2 * M * 3), index };
 }
 
 // Bridges already built, by everything a bridge depends on, so editing one
 // tooth rebuilds only the bridges next to it.
 export type PowerChainBridgeCache = Map<string, Part>;
 
-// A bridge reads its two ends (pose, the facing module leg, the height on it
-// and the wire parameter there), the wire section and the archwire between
-// the two anchors. A leg is sampled from its whole ring, so the module key
-// stands for it. That stretch of archwire is fixed by its two seats (set by the
-// poses and the wire section) and by the way the arch runs past them, read back
-// from the curve one anchor step beyond each end.
+// A bridge reads its two ends (pose, the facing side of the module and the wire
+// parameter there), the wire section and the archwire between the two anchors.
+// The module key stands for its rim. That stretch of archwire is fixed by its
+// two seats (set by the poses and the wire section) and by the way the arch
+// runs past them, read back from the curve one anchor step beyond each end.
 function bridgeKey(from: PowerChainLink, to: PowerChainLink, a: BridgeEnd, b: BridgeEnd, curve: CurveLike, wireHalfDepth: number): string {
   const step = to.wireT - from.wireT;
   const outer = [Math.max(0, from.wireT - step), Math.min(1, to.wireT + step)]
     .flatMap((t) => curve.getPoint(t, new Vector3()).toArray());
-  const side = (link: PowerChainLink, end: BridgeEnd) => (end.leg === link.module.legs.plus ? "+" : "-");
   return [
-    wireHalfDepth, from.wireT, to.wireT, from.module.key, side(from, a), to.module.key, side(to, b),
-    a.y, a.halfWidth, a.t, b.y, b.halfWidth, b.t,
+    wireHalfDepth, from.wireT, to.wireT, from.module.key, a.side, to.module.key, b.side, a.t, b.t,
     ...from.matrix.elements, ...to.matrix.elements, ...outer,
   ].join(",");
 }
 
 // The chain of one arch as one mesh in world space: every link's module, put
 // in place by its bracket's live matrix, and a bridge between each pair of
-// linked neighbours. With no wire curve (fewer than two anchors) there are no
-// bridges.
+// linked neighbours, sharing the vertices of the openings it joins. With no
+// wire curve (fewer than two anchors) there are no bridges.
 export function buildPowerChainGeometry(
   links: readonly PowerChainLink[],
   curve: CurveLike | null,
   wireHalfDepth: number,
   cache?: PowerChainBridgeCache,
 ): BufferGeometry {
-  const bridges: Part[] = [];
+  const bridges: { part: Part; at: number; ends: [number[], number[]] }[] = [];
+  const open: Opening[][] = links.map(() => []); // the openings in use
   const kept: PowerChainBridgeCache = new Map();
   if (curve) {
     links.forEach((link, i) => {
@@ -635,7 +702,10 @@ export function buildPowerChainGeometry(
       const key = bridgeKey(from, link, a, b, curve, wireHalfDepth);
       const part = cache?.get(key) ?? buildBridge(a, b, curve, wireHalfDepth);
       kept.set(key, part);
-      bridges.push(part);
+      const sides = [a.module.openings[a.side], b.module.openings[b.side]] as const;
+      open[i - 1].push(sides[0]);
+      open[i].push(sides[1]);
+      bridges.push({ part, at: i, ends: [openingVertices(sides[0]), openingVertices(sides[1], a.height.dot(b.height) < 0)] });
     });
   }
   // The cache keeps only the bridges of this build.
@@ -643,19 +713,21 @@ export function buildPowerChainGeometry(
     cache.clear();
     kept.forEach((part, key) => cache.set(key, part));
   }
-  let vertices = 0;
-  let indices = 0;
-  for (const { module } of links) { vertices += module.positions.length / 3; indices += module.index.length; }
-  for (const part of bridges) { vertices += part.positions.length / 3; indices += part.index.length; }
+  const ring = ALONG * AROUND;
+  const openQuads = Math.abs(PLUS_OPENING.occlusal - PLUS_OPENING.gingival) * OUTER;
+  let vertices = links.length * ring;
+  let indices = links.length * ring * 6 - open.reduce((sum, sides) => sum + sides.length, 0) * openQuads * 6;
+  for (const { part } of bridges) { vertices += part.positions.length / 3; indices += part.index.length; }
   const positions = new Float32Array(vertices * 3);
   const normals = new Float32Array(vertices * 3);
   const index = new Uint32Array(indices);
   let v = 0;
   let n = 0;
   // Modules: each placed by its bracket's matrix (affine: rotation x uniform
-  // scale + translation), written straight into the merged arrays.
+  // scale + translation), written straight into the merged arrays, without the
+  // faces a ribbon takes over.
   const normalMatrix = new Matrix3();
-  for (const link of links) {
+  links.forEach((link, i) => {
     const e = link.matrix.elements;
     const m = normalMatrix.getNormalMatrix(link.matrix).elements;
     const { positions: p, normals: q, index: local } = link.module;
@@ -672,16 +744,27 @@ export function buildPowerChainGeometry(
       const s = 1 / (Math.sqrt(nx * nx + ny * ny + nz * nz) || 1);
       normals[o + k] = nx * s; normals[o + k + 1] = ny * s; normals[o + k + 2] = nz * s;
     }
-    for (let k = 0; k < local.length; k++) index[n + k] = local[k] + v;
-    v += p.length / 3;
-    n += local.length;
-  }
-  for (const part of bridges) {
+    for (let station = 0; station < ALONG; station++) {
+      const opened = open[i].some(({ gingival, occlusal }) =>
+        station >= Math.min(gingival, occlusal) && station < Math.max(gingival, occlusal));
+      for (let k = (station * AROUND + (opened ? OUTER : 0)) * 6; k < (station + 1) * AROUND * 6; k++) index[n++] = local[k] + v;
+    }
+    v += ring;
+  });
+  for (const { part, at, ends } of bridges) {
     positions.set(part.positions, v * 3);
     normals.set(part.normals, v * 3);
-    for (let k = 0; k < part.index.length; k++) index[n + k] = part.index[k] + v;
+    const M = AROUND_OPENING;
+    const opening = (k: number) => (k < M ? (at - 1) * ring + ends[0][k] : at * ring + ends[1][k - M]);
+    for (const k of part.index) index[n++] = k < 2 * M ? opening(k) : v + k - 2 * M;
+    // Shaded across the join as the one surface it is.
+    for (let k = 0; k < 2 * M; k++) {
+      const o = opening(k) * 3;
+      const facing = [0, 1, 2].map((axis) => normals[o + axis] + part.seam[k * 3 + axis]);
+      const size = Math.hypot(facing[0], facing[1], facing[2]) || 1;
+      facing.forEach((value, axis) => { normals[o + axis] = value / size; });
+    }
     v += part.positions.length / 3;
-    n += part.index.length;
   }
   const geometry = new BufferGeometry();
   geometry.setAttribute("position", new Float32BufferAttribute(positions, 3));

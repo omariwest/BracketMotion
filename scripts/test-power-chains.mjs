@@ -10,6 +10,7 @@ import {
   O_TIE_COLOURS,
   O_TIE_COLOUR_ORDER,
   O_TIE_PATHS,
+  O_TIE_SECTION,
   STEEL_LIGATURE,
   findOTieWireCrossings,
   oTieWireSection,
@@ -17,14 +18,13 @@ import {
 import {
   NO_POWER_CHAINS,
   POWER_CHAIN_ARCHES,
-  POWER_CHAIN_BRIDGE,
   POWER_CHAIN_PATHS,
-  POWER_CHAIN_SECTION,
+  POWER_CHAIN_RIBBON,
+  POWER_CHAIN_RIM,
   POWER_CHAIN_SEQUENCE,
   archPosition,
   buildPowerChainGeometry,
   buildPowerChainModule,
-  legDepthAt,
   powerChainArchOf,
   powerChainCrossingPlanes,
   powerChainLabel,
@@ -44,39 +44,70 @@ const MOLARS = ["16", "17", "26", "27", "36", "37", "46", "47"];
 const FAMILIES = ["standard", "canine", "premolar"];
 const familyOf = (fdi) => (Number(fdi[1]) <= 2 ? "standard" : fdi[1] === "3" ? "canine" : "premolar");
 const leftSide = (fdi) => fdi[0] === "2" || fdi[0] === "3";
-// Geometry sizes (powerChains.ts): module 160 x 14 ring, bridge 44 x 28.
-const MODULE = { vertices: 160 * 14, triangles: 160 * 14 * 2 };
-const BRIDGE = { vertices: 44 * 28, triangles: 43 * 28 * 2 };
-// Frozen GLB hooks (canine and premolar) start at local y 13.5 (D6H GLB scan).
-const HOOK_BASE_Y = 13.5;
+// Geometry sizes (powerChains.ts): a rim of 116 stations x 16 points, of which
+// 38 x 8 faces give way to the ribbon on a linked side, and a ribbon of 21 rings
+// x 92 points between two openings.
+const STATIONS = 116;
+const AROUND = 16;
+const MODULE = { vertices: STATIONS * AROUND, triangles: STATIONS * AROUND * 2, opened: 38 * 8 * 2 };
+const BRIDGE = { rings: 21, around: 92, vertices: 21 * 92, triangles: 22 * 92 * 2 };
+
+// A frozen bracket's own vertices (patient-right variant), read from its GLB.
+const GLB = { standard: "BracketMotion_Twin_Standard_D2R2.glb", canine: "Canine_Right.glb", premolar: "Premolar_Right.glb" };
+const brackets = {};
+function bracketVertices(family) {
+  return (brackets[family] ??= (() => {
+    const buffer = fs.readFileSync(new URL(`../public/appliances/${GLB[family]}`, import.meta.url));
+    const length = buffer.readUInt32LE(12);
+    const json = JSON.parse(buffer.subarray(20, 20 + length).toString("utf8"));
+    const accessor = json.accessors[json.meshes[0].primitives[0].attributes.POSITION];
+    const at = 28 + length + (json.bufferViews[accessor.bufferView].byteOffset || 0) + (accessor.byteOffset || 0);
+    return Array.from({ length: accessor.count }, (_, i) => [0, 4, 8].map((o) => buffer.readFloatLE(at + i * 12 + o)));
+  })());
+}
+// Front-view extent of the tie wings, which stand facial to the undercut. They
+// are as high as they are deep; the hook, beyond the gingival one, is left out.
+const wingTips = (family) => {
+  const wings = bracketVertices(family).filter(([, y, z]) => z < POWER_CHAIN_PATHS[family].depth - POWER_CHAIN_RIM.run.depth && y < 0);
+  const bottom = Math.min(...wings.map((v) => v[1]));
+  return { top: -bottom, bottom, side: Math.max(...wings.map((v) => Math.abs(v[0]))) };
+};
 
 function meshStats(geometry) {
   const position = geometry.getAttribute("position");
   const normal = geometry.getAttribute("normal");
   const index = geometry.getIndex().array;
+  const used = [...new Set(index)];
   const parent = Array.from({ length: position.count }, (_, i) => i);
   const find = (i) => { while (parent[i] !== i) i = parent[i] = parent[parent[i]]; return i; };
+  const edges = new Map(); // each directed edge once, and its reverse once: closed and consistently wound
   for (let t = 0; t < index.length; t += 3) {
-    for (let k = 0; k < 3; k++) parent[find(index[t + k])] = find(index[t + (k + 1) % 3]);
+    for (let k = 0; k < 3; k++) {
+      const [a, b] = [index[t + k], index[t + (k + 1) % 3]];
+      parent[find(a)] = find(b);
+      edges.set(a * position.count + b, (edges.get(a * position.count + b) ?? 0) + 1);
+    }
   }
-  let finite = true;
-  let unitNormals = true;
-  for (let i = 0; i < position.count; i++) {
-    for (let k = 0; k < 3; k++) if (!Number.isFinite(position.getComponent(i, k))) finite = false;
-    if (Math.abs(new Vector3().fromBufferAttribute(normal, i).length() - 1) > 1e-3) unitNormals = false;
-  }
-  const p = (i) => new Vector3().fromBufferAttribute(position, i);
-  const agree = { good: 0, total: 0 };
+  const closed = [...edges].every(([key, n]) =>
+    n === 1 && edges.get((key % position.count) * position.count + Math.floor(key / position.count)) === 1);
+  const p = position.array;
+  const q = normal.array;
+  const finite = p.every(Number.isFinite);
+  const unitNormals = used.every((i) => Math.abs(Math.hypot(q[i * 3], q[i * 3 + 1], q[i * 3 + 2]) - 1) < 1e-3);
+  // Faces turned away from their own vertices' normals: folds. Slivers too small
+  // to see (under a twentieth of a square bracket unit) are not counted.
+  let folds = 0;
   for (let t = 0; t < index.length; t += 3) {
-    const n = new Vector3().crossVectors(p(index[t + 1]).sub(p(index[t])), p(index[t + 2]).sub(p(index[t])));
-    if (n.lengthSq() < 1e-14) continue;
-    agree.total++;
-    if (n.dot(new Vector3().fromBufferAttribute(normal, index[t])) > 0) agree.good++;
+    const [a, b, c] = [index[t] * 3, index[t + 1] * 3, index[t + 2] * 3];
+    const [ux, uy, uz, vx, vy, vz] = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2], p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]];
+    const [nx, ny, nz] = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+    const size = Math.hypot(nx, ny, nz);
+    if (size / 2 < 0.05 * SCALE ** 2) continue;
+    if ([a, b, c].some((k) => nx * q[k] + ny * q[k + 1] + nz * q[k + 2] <= 0)) folds++;
   }
   return {
-    vertices: position.count, triangles: index.length / 3,
-    components: new Set(Array.from({ length: position.count }, (_, i) => find(i))).size,
-    finite, unitNormals, normalAgreement: agree.good / agree.total,
+    vertices: position.count, triangles: index.length / 3, closed, folds,
+    components: new Set(used.map(find)).size, finite, unitNormals,
   };
 }
 
@@ -136,18 +167,6 @@ const span = (arch, a, b) => {
   assert.ok(range.ok, `${a}–${b}`);
   return range.teeth;
 };
-
-// Distance from a local point to a leg centreline, in the leg's (y, z) plane.
-function legDistance(leg, p) {
-  let best = Infinity;
-  for (let i = 1; i < leg.ys.length; i++) {
-    const ay = leg.ys[i - 1], az = leg.zs[i - 1], by = leg.ys[i], bz = leg.zs[i];
-    const dy = by - ay, dz = bz - az;
-    const f = Math.min(1, Math.max(0, ((p.y - ay) * dy + (p.z - az) * dz) / (dy * dy + dz * dz)));
-    best = Math.min(best, Math.hypot(p.y - ay - f * dy, p.z - az - f * dz));
-  }
-  return best;
-}
 
 // The vertices of the part-th part of an assembled chain (modules first).
 function partVertices(geometry, links, part) {
@@ -360,8 +379,12 @@ const CROSSINGS = {
   oneSided: { plus: crossing(), minus: null },
 };
 
-test("every module is a closed ring of consistent orientation, legs at both planes", () => {
+test("every module is a closed rim: seated in the undercut, clear of the hook, open to both sides alike", () => {
   for (const family of FAMILIES) {
+    const path = POWER_CHAIN_PATHS[family];
+    // The hook of a canine or premolar bracket stands facial to the rim, which
+    // passes behind it: its back face there.
+    const hookBack = family === "standard" ? null : Math.max(...bracketVertices(family).filter(([, y, z]) => y > 12.5 && z < 0).map((v) => v[2]));
     for (const mirrored of [false, true]) {
       for (const [name, crossings] of Object.entries(CROSSINGS)) {
         const label = `${family}${mirrored ? " mirrored" : ""} ${name}`;
@@ -370,45 +393,79 @@ test("every module is a closed ring of consistent orientation, legs at both plan
         assert.equal(module.positions.length / 3, MODULE.vertices, label);
         assert.equal(module.index.length / 3, MODULE.triangles, label);
         assert.ok(module.positions.every(Number.isFinite), label);
-        const { side } = POWER_CHAIN_PATHS[family];
-        assert.equal(module.legs.plus.x, side);
-        assert.equal(module.legs.minus.x, -side);
-        for (const leg of [module.legs.plus, module.legs.minus]) {
-          assert.ok(leg.ys.length > 10, `${label}: leg sampled`);
-          assert.ok(leg.ys.every((y, i) => i === 0 || y > leg.ys[i - 1]), `${label}: leg ascending`);
-          assert.ok(leg.ys[leg.ys.length - 1] - leg.ys[0] > 9, `${label}: leg spans the slot`);
+        const at = (station, j) => [0, 1, 2].map((k) => module.positions[(station * AROUND + j) * 3 + k]);
+        for (const [run, sign] of [[0, 1], [STATIONS / 2, -1]]) {
+          // Mid-run: the same seat as before, behind the wings and outside the
+          // stem, with only its outer edge reaching further.
+          const [facial, outer, lingual, inner] = [0, 4, 8, 12].map((j) => at(run, j));
+          assert.ok(Math.abs((facial[2] + lingual[2]) / 2 - path.depth) < 0.02, `${label}: seat depth`);
+          assert.ok(Math.abs(sign * inner[1] - (path.top - POWER_CHAIN_RIM.run.inner)) < 0.05, `${label}: seat beside the stem`);
+          assert.ok(Math.abs(sign * outer[1] - (path.top + POWER_CHAIN_RIM.flange.middle)) < 0.05, `${label}: rim`);
         }
         for (const side of ["plus", "minus"]) {
-          const c = crossings[side]; // crossings and legs are both in the actual frame
-          const leg = module.legs[side];
-          if (c) assert.ok(leg.ys[0] < c.y - 2 && leg.ys[leg.ys.length - 1] > c.y + 2, `${label} ${side}: leg spans its wire crossing`);
+          const { gingival, occlusal } = module.openings[side];
+          assert.equal(Math.abs(gingival - occlusal), 38, label);
+          const [high, low] = [at(gingival, 4), at(occlusal, 4)];
+          assert.ok(high[1] > 0 && low[1] < 0, `${label} ${side}: from the gingival to the occlusal corner`);
+          assert.ok([high, low].every((v) => (side === "plus") === v[0] > 0), `${label} ${side}: on its own side`);
         }
-        // Hook clearance: the ring stays below the frozen hooks' base.
-        let top = -Infinity;
-        for (let k = 1; k < module.positions.length; k += 3) top = Math.max(top, module.positions[k]);
-        if (family !== "standard") assert.ok(top < HOOK_BASE_Y, `${label}: top ${top.toFixed(2)} clears the hook`);
+        if (hookBack !== null) {
+          for (let k = 0; k < module.positions.length; k += 3) {
+            if (module.positions[k + 1] > 12.2) assert.ok(module.positions[k + 2] > hookBack + 0.6, `${label}: behind the hook`);
+          }
+        }
       }
     }
   }
-  // The chain strand is no thicker than an O-tie and its seat no wider.
-  for (const family of FAMILIES) {
-    assert.ok(POWER_CHAIN_PATHS[family].side <= O_TIE_PATHS[family].side + 0.5);
-    assert.ok(POWER_CHAIN_PATHS[family].top <= O_TIE_PATHS[family].top + 0.5);
+  // Where it is seated the strand is no thicker than an O-tie's.
+  for (const part of ["run", "side"]) {
+    assert.ok(POWER_CHAIN_RIM[part].depth < O_TIE_SECTION[part].depth);
+    assert.ok(POWER_CHAIN_RIM[part].inner < O_TIE_SECTION[part].width);
   }
-  assert.ok(POWER_CHAIN_SECTION.side.depth > POWER_CHAIN_BRIDGE.thickness, "the band is thinner than the leg it leaves");
-  assert.ok(POWER_CHAIN_BRIDGE.waistHalfWidth < POWER_CHAIN_BRIDGE.rootHalfWidth, "bridge narrows");
 });
 
-test("a module's leg passes facial to the wire at its crossing", () => {
+test("V1-02a: the rim shows all round the tie wings and leaves the bracket's face open", () => {
+  for (const family of FAMILIES) {
+    const wings = wingTips(family);
+    for (const [name, crossings] of Object.entries(CROSSINGS)) {
+      const { positions } = buildPowerChainModule(family, false, crossings);
+      const outline = Array.from({ length: STATIONS }, (_, i) => [positions[(i * AROUND + 4) * 3], positions[(i * AROUND + 4) * 3 + 1]]);
+      const beyond = (x, y) => Math.max(Math.abs(x) - wings.side, y > 0 ? y - wings.top : wings.bottom - y);
+      for (const [x, y] of outline) assert.ok(beyond(x, y) > 0.9, `${family} ${name}: rim visible at (${x.toFixed(1)}, ${y.toFixed(1)}), ${beyond(x, y).toFixed(2)}`);
+      // A tenth of the bracket's height above and below it (D6H and BFP-2: 1.1 units).
+      for (const station of [0, STATIONS / 2]) assert.ok(beyond(...outline[station]) >= 0.13 * wings.top, `${family} ${name}: ${beyond(...outline[station]).toFixed(2)}`);
+      // Nothing of the chain lies in front of the wings or the slot between them.
+      for (let k = 0; k < positions.length; k += 3) {
+        const [x, y, z] = [positions[k], positions[k + 1], positions[k + 2]];
+        if (Math.abs(x) < wings.side && y < wings.top && y > wings.bottom) assert.ok(z > -4.6, `${family} ${name}: (${x.toFixed(1)}, ${y.toFixed(1)}, ${z.toFixed(1)}) in front of the bracket`);
+      }
+    }
+  }
+});
+
+test("a module's side passes facial to the wire at its crossing", () => {
   for (const family of FAMILIES) {
     for (const [name, crossings] of Object.entries(CROSSINGS)) {
-      const module = buildPowerChainModule(family, false, crossings);
+      const { positions, openings } = buildPowerChainModule(family, false, crossings);
       for (const side of ["plus", "minus"]) {
         const c = crossings[side];
         if (!c) continue;
-        const z = legDepthAt(module.legs[side], c.y);
-        assert.ok(c.z - z >= c.halfDepth + POWER_CHAIN_SECTION.side.depth - 0.05,
-          `${family} ${name} ${side}: leg z ${z.toFixed(2)} vs wire ${c.z.toFixed(2)}`);
+        const { gingival, occlusal } = openings[side];
+        let checked = 0;
+        for (let i = Math.min(gingival, occlusal); i <= Math.max(gingival, occlusal); i++) {
+          for (let j = 0; j < AROUND; j++) {
+            const [x, y, z] = [0, 1, 2].map((k) => positions[(i * AROUND + j) * 3 + k]);
+            const dx = x - POWER_CHAIN_PATHS[family].side * Math.sign(x);
+            const off = Math.abs(y - c.y - c.slopeY * dx);
+            if (off > c.halfHeight) continue;
+            checked++;
+            // The wire's own half-depth at this height: less toward a rounded edge.
+            const round = Math.max(0, off - (c.halfHeight - c.corner));
+            const wire = c.halfDepth - c.corner + Math.sqrt(c.corner ** 2 - round ** 2);
+            assert.ok(c.z + c.slopeZ * dx - z >= wire - 0.02, `${family} ${name} ${side}: z ${z.toFixed(2)} at y ${y.toFixed(1)}, wire ${c.z.toFixed(2)}`);
+          }
+        }
+        assert.ok(checked >= AROUND, `${family} ${name} ${side}: over the wire`);
       }
     }
   }
@@ -416,7 +473,7 @@ test("a module's leg passes facial to the wire at its crossing", () => {
 
 // ------------------------------------------------------- assembled chains
 
-test("N brackets give N modules and N−1 bridges, one valid mesh per arch", () => {
+test("N brackets give N modules and N−1 bridges in one closed, continuous body per arch", () => {
   for (const caseId of [0, 1]) {
     for (const [arch, a, b] of [["upper", "11", "21"], ["upper", "13", "23"], ["upper", "15", "13"], ["upper", "15", "25"],
       ["lower", "43", "33"], ["lower", "45", "43"], ["lower", "45", "35"]]) {
@@ -427,100 +484,112 @@ test("N brackets give N modules and N−1 bridges, one valid mesh per arch", () 
       const stats = meshStats(geometry);
       const n = teeth.length;
       assert.equal(stats.vertices, n * MODULE.vertices + (n - 1) * BRIDGE.vertices, label);
-      assert.equal(stats.triangles, n * MODULE.triangles + (n - 1) * BRIDGE.triangles, label);
-      assert.equal(stats.components, 2 * n - 1, `${label}: ${n} modules + ${n - 1} bridges`);
+      assert.equal(stats.triangles, n * MODULE.triangles + (n - 1) * (BRIDGE.triangles - 2 * MODULE.opened), label);
+      assert.equal(stats.components, 1, `${label}: rims and ribbons are one body`);
+      assert.ok(stats.closed, `${label}: watertight`);
+      // Of some 40,000 faces: one on the hidden side of 41–31 in case 0.
+      assert.ok(stats.folds <= 1, `${label}: ${stats.folds} folded faces`);
       assert.ok(stats.finite, label);
       assert.ok(stats.unitNormals, label);
-      assert.ok(stats.normalAgreement > 0.97, `${label}: normals ${stats.normalAgreement.toFixed(3)}`);
       assert.ok(geometry.boundingSphere.radius > 0 && Number.isFinite(geometry.boundingSphere.radius));
       geometry.dispose();
     }
   }
 });
 
-test("bridges: rooted inside the facing legs, narrow at the waist, facial to the wire", () => {
-  for (const caseId of [0, 1]) {
-    for (const size of ["016", "019x025"]) {
-      for (const arch of ["upper", "lower"]) {
-        const teeth = POWER_CHAIN_SEQUENCE[arch];
-        const built = assemble(caseArch(caseId, arch, { size }), teeth);
-        const { geometry, links, curve, halfDepth } = built;
-        const dense = curve.getSpacedPoints(4000);
-        for (let i = 1; i < links.length; i++) {
-          const label = `case ${caseId} ${size} ${links[i - 1].fdi}–${links[i].fdi}`;
-          const verts = partVertices(geometry, links, links.length + i - 1);
-          // End rings lie inside the facing leg tubes (no open seam shows).
-          for (const [ring, link, other] of [[verts.slice(0, 28), links[i - 1], links[i]], [verts.slice(-28), links[i], links[i - 1]]]) {
-            const toLocal = link.matrix.clone().invert();
-            const neighbour = curve.getPoint(other.wireT).applyMatrix4(toLocal);
-            const leg = neighbour.x >= 0 ? link.module.legs.plus : link.module.legs.minus;
-            for (const v of ring) {
-              const p = v.clone().applyMatrix4(toLocal);
-              // BFP-2: the band wraps the leg, so it starts past the crest, inside the leg's own section.
-              const { depth, width } = POWER_CHAIN_SECTION.side;
-              assert.ok(Math.abs(Math.abs(p.x - leg.x) - POWER_CHAIN_BRIDGE.wrap) < 0.05 && Math.abs(p.x) < Math.abs(leg.x), `${label}: root on the leg's bracket side (${p.x.toFixed(2)} vs ${leg.x})`);
-              assert.ok(Math.hypot((p.x - leg.x) / width, legDistance(leg, p) / depth) <= 1.01, `${label}: root inside the leg (${legDistance(leg, p).toFixed(3)})`);
-              assert.ok(p.y >= leg.ys[0] && p.y <= leg.ys[leg.ys.length - 1], `${label}: root within the leg`);
-            }
-          }
-          // Mid-span: narrower than the root, and clear of the wire.
-          const width = (ring) => Math.max(...ring.map((v) => Math.max(...ring.map((w) => v.distanceTo(w)))));
-          const mid = verts.slice(22 * 28, 23 * 28);
-          assert.ok(width(mid) < 0.6 * width(verts.slice(0, 28)), `${label}: waist narrower than root`);
-          for (const v of verts.slice(10 * 28, 34 * 28)) {
-            let best = Infinity;
-            for (const q of dense) best = Math.min(best, q.distanceToSquared(v));
-            assert.ok(Math.sqrt(best) >= halfDepth * 0.98, `${label}: bridge clear of the wire`);
-          }
-        }
-        geometry.dispose();
-      }
-    }
-  }
-});
+// The front-view outline of a bridge: its upper and lower edge at each ring, in
+// the frame of the bracket it leaves, with the opening it starts from.
+const edges = (vertices, ring) => {
+  const points = vertices.slice(ring * BRIDGE.around, (ring + 1) * BRIDGE.around);
+  return { points, width: Math.max(...points.map((v) => Math.max(...points.map((w) => v.distanceTo(w))))) / SCALE };
+};
 
-test("BFP-2: each bridge is one moulded band, narrowing and thinning steadily over its own half of the span", () => {
-  const tapers = [];
+test("V1-02a: broad shoulders flow from the rim's corners into one flat waist, with no neck or step", () => {
+  const { wide, tight, thickness } = POWER_CHAIN_RIBBON;
   for (const caseId of [0, 1]) for (const arch of ["upper", "lower"]) {
     const { geometry, links } = assemble(caseArch(caseId, arch), POWER_CHAIN_SEQUENCE[arch]);
     for (let i = 1; i < links.length; i++) {
       const label = `case ${caseId} ${links[i - 1].fdi}–${links[i].fdi}`;
       const verts = partVertices(geometry, links, links.length + i - 1);
-      // Per station: the two edges, the facial and the lingual face.
-      const rings = Array.from({ length: 44 }, (_, k) => [0, 14, 7, 21].map((j) => verts[k * 28 + j]));
-      const width = rings.map(([upper, lower]) => upper.distanceTo(lower) / SCALE);
-      const thickness = rings.map((ring) => ring[2].distanceTo(ring[3]) / SCALE);
-      const along = [0];
-      for (let k = 1; k < 44; k++) along.push(along[k - 1] + rings[k][2].distanceTo(rings[k - 1][2]) / SCALE);
-      const waist = width.indexOf(Math.min(...width));
-      for (const side of [1, -1]) {
-        // From just past the leg's crest to the waist: never wider, never
-        // thicker, and no sudden step (a collar or a tube would show one).
-        const end = side > 0 ? 0 : 43;
-        for (let k = end; k !== waist; k += side) {
-          const [here, next] = [k, k + side];
-          if (Math.abs(along[here] - along[end]) < 2 * POWER_CHAIN_BRIDGE.wrap) continue;
-          assert.ok(width[next] <= width[here] * 1.02, `${label}: width rises at station ${next}`);
-          assert.ok(thickness[next] <= thickness[here] * 1.04, `${label}: thickness rises at station ${next}`);
-          assert.ok(width[here] - width[next] < 0.2 * width[here], `${label}: width steps at station ${next}`);
+      const width = Array.from({ length: BRIDGE.rings }, (_, ring) => edges(verts, ring).width);
+      const middle = (BRIDGE.rings - 1) / 2;
+      assert.ok(width[middle] >= 2 * wide.halfWidth * 0.98 && width[middle] <= 2 * tight.halfWidth * 1.05, `${label}: waist ${width[middle].toFixed(1)}`);
+      for (const [end, link] of [[0, links[i - 1]], [BRIDGE.rings - 1, links[i]]]) {
+        const rim = 2 * (POWER_CHAIN_PATHS[familyOf(link.fdi)].top + POWER_CHAIN_RIM.flange.middle);
+        const step = Math.sign(middle - end);
+        // Its first ring past the rim is still most of the rim's full height.
+        assert.ok(width[end] > 0.7 * rim, `${label}: shoulder ${width[end].toFixed(1)} of ${rim.toFixed(1)}`);
+        assert.ok(width[middle] < 0.45 * rim, `${label}: a distinct waist`);
+        for (let ring = end; ring !== middle; ring += step) {
+          assert.ok(width[ring + step] <= width[ring] * 1.005, `${label}: widens at ring ${ring + step}`);
+          assert.ok(width[ring] - width[ring + step] < 0.2 * width[ring], `${label}: steps at ring ${ring + step}`);
         }
       }
-      // How far from the waist it is already a fifth wider: the open span decides.
-      const wide = width.findIndex((v) => v < 1.2 * width[waist]);
-      tapers.push([along[43], along[waist] - along[wide]]);
-      assert.ok(width[waist] < 0.85 * width[0], `${label}: still shows a waist`);
+      // Flat at the waist: far wider than thick.
+      const ring = edges(verts, middle).points;
+      const facialToLingual = ring[19].distanceTo(ring[65]) / SCALE;
+      assert.ok(Math.abs(facialToLingual - 2 * thickness) < 0.05, `${label}: ${facialToLingual.toFixed(2)} thick`);
+      assert.ok(width[middle] > 4 * facialToLingual, `${label}: a ribbon, not a cord`);
     }
     geometry.dispose();
   }
-  // Span-sensitive: the straight-looking middle never grows into a long tube.
-  for (const [length, middle] of tapers) assert.ok(2 * middle < 0.62 * length, `middle ${(2 * middle).toFixed(1)} of ${length.toFixed(1)}`);
+});
+
+for (const caseId of [0, 1]) test(`case ${caseId}: ribbons stay clear of the wire and off the bracket faces`, () => {
+  for (const size of ["016", "019x025"]) for (const arch of ["upper", "lower"]) {
+    const { geometry, links, curve, halfDepth } = assemble(caseArch(caseId, arch, { size }), POWER_CHAIN_SEQUENCE[arch]);
+    const dense = curve.getSpacedPoints(2400);
+    for (let i = 1; i < links.length; i++) {
+      const label = `case ${caseId} ${size} ${links[i - 1].fdi}–${links[i].fdi}`;
+      const verts = partVertices(geometry, links, links.length + i - 1);
+      // The vertices that face the wire, and halfway from each to the next ring.
+      for (let ring = 0; ring < BRIDGE.rings; ring++) for (let m = 46; m < 85; m += 2) {
+        const v = verts[ring * BRIDGE.around + m];
+        const next = verts[Math.min(BRIDGE.rings - 1, ring + 1) * BRIDGE.around + m];
+        for (const p of [v, v.clone().lerp(next, 0.5)]) {
+          let best = Infinity;
+          for (const q of dense) { const d = (q.x - p.x) ** 2 + (q.y - p.y) ** 2 + (q.z - p.z) ** 2; if (d < best) best = d; }
+          assert.ok(Math.sqrt(best) >= halfDepth, `${label}: ribbon ${((Math.sqrt(best) - halfDepth) / SCALE).toFixed(2)} units from the wire at ring ${ring}`);
+        }
+      }
+      for (const link of [links[i - 1], links[i]]) {
+        const wings = wingTips(familyOf(link.fdi));
+        const toLocal = link.matrix.clone().invert();
+        for (const v of verts) {
+          const p = v.clone().applyMatrix4(toLocal);
+          assert.ok(Math.abs(p.x) > wings.side || p.y > wings.top || p.y < wings.bottom || p.z > -4.6, `${label}: over the face of ${link.fdi} (${p.toArray().map((n) => n.toFixed(1))})`);
+        }
+      }
+    }
+    geometry.dispose();
+  }
+});
+
+test("rims stay clear of the wire, also where it turns away just past the end of a chain", () => {
+  for (const caseId of [0, 1]) for (const size of ["016", "019x025"]) for (const [arch, a, b] of [["upper", "13", "23"], ["lower", "43", "33"], ["lower", "42", "32"]]) {
+    const { geometry, links, curve, halfDepth } = assemble(caseArch(caseId, arch, { size }), span(arch, a, b));
+    const dense = curve.getSpacedPoints(2400);
+    const used = new Set(geometry.getIndex().array);
+    for (const [i, link] of links.entries()) {
+      const anchor = curve.getPoint(link.wireT);
+      const near = dense.filter((q) => q.distanceTo(anchor) < 26 * SCALE);
+      partVertices(geometry, links, i).forEach((v, k) => {
+        if (!used.has(i * MODULE.vertices + k)) return;
+        const gap = Math.min(...near.map((q) => q.distanceTo(v))) - halfDepth;
+        assert.ok(gap >= 0.05 * SCALE, `case ${caseId} ${size} ${a}–${b}: rim of ${link.fdi} ${(gap / SCALE).toFixed(2)} units from the wire, station ${Math.floor(k / AROUND)}`);
+      });
+    }
+    geometry.dispose();
+  }
 });
 
 test("terminal modules finish the chain: no bridge past either end", () => {
   const { geometry, links } = assemble(caseArch(1, "upper"), span("upper", "13", "23"));
   assert.equal(links[0].linked, false);
   assert.ok(links.slice(1).every((l) => l.linked));
-  assert.equal(meshStats(geometry).components, 11);
+  const { components, closed } = meshStats(geometry);
+  assert.equal(components, 1);
+  assert.ok(closed, "both ends are finished rims");
   geometry.dispose();
 });
 
@@ -530,7 +599,8 @@ test("a hidden tooth inside the span leaves no floating connector", () => {
   assert.deepEqual(links.map((l) => l.fdi), ["13", "12", "21", "22", "23"]);
   assert.deepEqual(links.map((l) => l.linked), [false, true, false, true, true]);
   const stats = meshStats(geometry);
-  assert.equal(stats.components, 5 + 3, "five modules, three bridges, nothing across 11");
+  assert.equal(stats.components, 2, "13–12 and 21–23, nothing across 11");
+  assert.ok(stats.closed, "the rims beside the gap are whole");
   geometry.dispose();
 });
 
@@ -555,10 +625,11 @@ test("modules follow their brackets: translate, rotate and reset", () => {
       const expected = new Vector3(local[k * 3], local[k * 3 + 1], local[k * 3 + 2]).applyMatrix4(link.matrix);
       assert.ok(verts[k].distanceTo(expected) < 1e-4, `${name}: module on its bracket`);
     }
-    // Its bridges still start inside its legs, and the chain stays one piece per part.
+    // Its ribbons still leave its rim, and the chain stays one body.
     const stats = meshStats(edited.geometry);
-    assert.equal(stats.components, 11, name);
-    assert.ok(stats.finite && stats.normalAgreement > 0.97, name);
+    assert.equal(stats.components, 1, name);
+    assert.ok(stats.finite && stats.closed, name);
+    assert.equal(stats.folds, 0, `${name}: no folded surface`);
     edited.geometry.dispose();
   }
   // Reset: the original poses give the original geometry, bit for bit.
@@ -600,7 +671,7 @@ test("wire size and material: rectangular wires keep the bridge facial, gauge ch
   const round = assemble(caseArch(0, "lower", { size: "016" }), teeth);
   const rect = assemble(caseArch(0, "lower", { size: "019x025" }), teeth);
   assert.notDeepEqual(round.links.map((l) => l.module.key), rect.links.map((l) => l.module.key), "the wire section enters the module key");
-  assert.equal(meshStats(rect.geometry).components, 11);
+  assert.equal(meshStats(rect.geometry).components, 1);
   round.geometry.dispose();
   rect.geometry.dispose();
 });
