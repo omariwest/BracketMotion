@@ -418,7 +418,6 @@ type BridgeEnd = {
   scale: number;
   height: Vector3; // bracket +Y, unit
   facial: Vector3; // bracket -Z, unit
-  away: Vector3; // toward the other bracket along the slot, unit
   module: PowerChainModule;
   side: "plus" | "minus";
   t: number;
@@ -453,8 +452,7 @@ function bridgeEnd(self: PowerChainLink, other: PowerChainLink, curve: CurveLike
     }
     previous = x;
   }
-  const away = new Vector3().setFromMatrixColumn(matrix, 0).normalize().multiplyScalar(sign);
-  return { matrix, scale, height, facial, away, module, side, t };
+  return { matrix, scale, height, facial, module, side, t };
 }
 
 // Rings of a bridge between the two openings, the waist in the middle.
