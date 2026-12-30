@@ -317,3 +317,9 @@ Ammar accepted [V1-02a](https://github.com/omariwest/BracketMotion/blob/953bf353
 ## 28. 30 December 2026 — Appliance availability approved
 
 Ammar approved [V1-02](https://github.com/omariwest/BracketMotion/blob/af46d842402dd4fcca0738bd8e8663be0ce1d13c/reconstruction/outputs/v1-02-appliance-availability/README.md) and closed the prepared-case appliance phase. The viewer can explain its own drawing limits. The clinician retains treatment judgement. Keep the Case 0 refusal of 43–33 even though the earlier chain board could draw it. The loop around 43 enters 44, and raising the bite cannot change their relationship. The shape remains approved. The next question concerns the underlying model. [V1-03](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review) examines both cases before any correction. The existing V1 sequence stands.
+
+## 29. 31 December 2026 — Reconstruction integrity review approved
+
+Ammar approved the [V1-03 audit](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md) of the two prepared cases. The 43–44 obstruction begins before strap-up and persists when the arch moves as a unit. Changing the crowns in a controlled comparison greatly reduced wire penetration, while some obstruction remained. Keep the approved appliances, availability warnings and reversible bite comparison. The true closed bite remains unknown.
+
+A zero attachment count can coexist with overlapping crowns. Make the distinction clear in V1-04. Revisit the weaker Case 0 side-view agreement with permitted records in V1-07. The outline evidence alone cannot establish a records mix-up. [Current State](BracketMotion-Current-State.md#follow-up-within-the-existing-gates) assigns the fitting and test follow-ups. V1-04 is in design discussion. Six gates remain.

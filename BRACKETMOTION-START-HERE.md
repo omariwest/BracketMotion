@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 30 December 2026.** Ammar approved V1-02. The planned appliance work on the prepared cases is complete. [V1-03 reconstruction integrity review](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review) is next. Read the five files on `main` and follow the ZIP rule below. Verify the branch in [Current State](BracketMotion-Current-State.md#v1-execution-sequence) before giving Ammar one ready-to-paste prompt. Avoid replaying the review or restarting the plan.
+**Manager handoff · 31 December 2026.** Ammar approved the [V1-03 investigation](BracketMotion-Current-State.md#v1-03-reconstruction-integrity-review). The appliance phase and Bug Fix Plan are closed. [V1-04 interface and workflow](BracketMotion-Current-State.md#v1-04-interface-and-workflow) is in design discussion with Ammar. No implementation has been assigned. Read the five files on `main` and follow the ZIP rule below. Use the verified V1-03 task branch for the viewer when work resumes. Preserve the six remaining gates.
 
 ## Your role
 
