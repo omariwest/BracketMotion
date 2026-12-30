@@ -1,0 +1,2 @@
+import { chromium } from "playwright-core"; const b = await chromium.launch({ channel: "chrome", headless: true });
+for (const [n, u] of [["public build", "http://localhost:5621"], ["research preview build", "http://localhost:5623"]]) { const p = await b.newPage(); await p.goto(u + "/appliance-preview?case=1"); await p.waitForTimeout(6000); console.log(n, "| url", new URL(p.url()).pathname, "| viewers", await p.locator(".clinical-viewer").count(), "| text:", (await p.locator("body").innerText()).replace(/\s+/g, " ").slice(0, 110)); await p.close(); } await b.close();

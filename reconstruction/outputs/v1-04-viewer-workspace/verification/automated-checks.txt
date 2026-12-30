@@ -1,0 +1,24 @@
+On the final source.
+
+ok   validate   BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, A 0.2 s
+ok   gingiva    7 tests, 0 failed 0.7 s
+ok   steel      18 tests, 0 failed 5.3 s
+ok   archwire   20 tests, 0 failed 6.5 s
+ok   o-ties     14 tests, 0 failed 8.0 s
+ok   viewer     6 tests, 0 failed 3.7 s
+ok   chains     24 tests, 0 failed 12.6 s
+ok   raisers    13 tests, 0 failed 7.2 s
+ok   workspace  15 tests, 0 failed 1.9 s
+ok   availability 13 tests, 0 failed 13.1 s
+ok   elastics   23 tests, 0 failed 28.7 s
+ok   coils      16 tests, 0 failed 34.1 s
+ok   python     Ran 25 tests in 25.138s
+ 
+ OK 30.0 s
+Node total 169, 51 s
+
+tsc -b: exit 0
+
+Production builds, compressed viewer: 74.83 kB before, 85.27 kB after. Pages bundle: 162.40 kB both.
+Public build (no preview flag): /appliance-preview answers Page not found, no viewer on the page.
+The build's model download step was not run.

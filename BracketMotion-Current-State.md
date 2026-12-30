@@ -14,6 +14,8 @@
 
 **31 December 2026, Manila · Ammar approved the [V1-03 reconstruction integrity review](#v1-03-reconstruction-integrity-review).** Six V1 gates remain, V1-04 through V1-09. [V1-04](#v1-04-interface-and-workflow) starts with the prepared-case viewer. The prepared-case appliance phase and Bug Fix Plan remain closed. The [approved viewer](https://github.com/omariwest/BracketMotion/tree/af46d842402dd4fcca0738bd8e8663be0ce1d13c) is unchanged. Integration and release remain separate decisions.
 
+**31 December 2026, Manila · Engineering is complete for the [first V1-04 assignment](#v1-04-interface-and-workflow), the viewer workspace. Founder review is pending.** Nothing is pushed. The rest of V1-04 has not started.
+
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
 The V1 numbers below start **after BFP-3**. They organize the remaining work under the [existing product plan](BracketMotion-Product-Identity.md#build-to-opportunity-approach). These are work packages, not a new set of screens. Use existing work wherever it already meets the checks. Keep the first five packages on prepared examples until new-case validation.
@@ -25,7 +27,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
-| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | Test the simpler viewer and the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
+| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Viewer workspace: engineering complete, founder review pending.** Then test the simpler viewer and the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
@@ -34,7 +36,16 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 ## V1-04 interface and workflow
 
-**First assignment · prepared-case viewer, founder review pending.** Create `claude/v1-04-viewer-workspace` from the updated `claude/v1-03-reconstruction-integrity` after verifying that only handoff documents changed since [227b82c](https://github.com/omariwest/BracketMotion/commit/227b82cf0f69cecd57916bb49f98d90f7391f4bc). The stable branch holds the mandate and lacks this viewer. Keep `/appliance-preview` gated. Leave the public site, install flow, sign-in and patient data unchanged in this assignment.
+**First assignment · engineering complete 31 December 2026, founder review pending.** On local branch `claude/v1-04-viewer-workspace`, implementation `d886e61`. [Report and boards](reconstruction/outputs/v1-04-viewer-workspace/README.md).
+
+- **Result.** The model has the canvas, with views above, appliances at the left and one inspector at the right. Narrow windows use a bar and a sheet. The view buttons stay in one row at 1280 pixels with everything applied. The crowns are 728 pixels wide at 1366 × 768, from 619.
+- **Teeth.** A click selects and cannot move a tooth. Focus returns to the exact previous framing. Movement is one named direction at a time, with Keep, Cancel, Undo and Reset. The 3D handles remain under Advanced.
+- **Withheld directions.** Case 0: 37 (lingual – facial, rotate) and 47 (all but mesial – distal). Case 1: 47 (occlusal – gingival, rotate). Their clinical frames differ by more than 35° from the arch around them.
+- **Findings.** Attachment conflicts, obstructions, neighbouring overlaps (10 pairs in Case 0, 17 in Case 1), opposing overlaps, uncertain findings and hidden parts are listed apart. Case 0 still goes from seven attachment conflicts to none, and 16–43 stays blocked with its reason.
+- **Checks.** Node 169 of 169, Python 25 of 25, inherited browser checks 1,554 of 1,554, new 535 of 535. No crown, appliance, clinical frame, bite calculation or availability limit changed.
+- **Unresolved.** No clinician has tested it. Real devices, Safari and Firefox are untested. Answers after an edit still take 1.2 to 1.3 seconds and fully loaded dragging still runs at 22 to 33 fps, on a computer already partly busy. The first visit is 0.05 to 0.15 seconds slower. Keeping a movement takes four actions, from two.
+
+**Assignment as given.** Create `claude/v1-04-viewer-workspace` from the updated `claude/v1-03-reconstruction-integrity` after verifying that only handoff documents changed since [227b82c](https://github.com/omariwest/BracketMotion/commit/227b82cf0f69cecd57916bb49f98d90f7391f4bc). The stable branch holds the mandate and lacks this viewer. Keep `/appliance-preview` gated. Leave the public site, install flow, sign-in and patient data unchanged in this assignment.
 
 Give the model the largest area on a white canvas. Use compact labelled controls, restrained purple accents and one contextual inspector. Keep five views. Select without moving, focus on 13 and return to the previous framing. Preview a single clearly labelled direction at a time with Keep, Cancel, Undo and selected-tooth reset. Retain precision handles under Advanced. Compare Case 1 with and without its spring at the same camera pose. In Case 0, inspect the obstruction near 44, preserve the blocked 16–43 explanation and distinguish attachment conflicts from crown overlaps in both original and raised views. Use only supported findings for the current configuration.
 

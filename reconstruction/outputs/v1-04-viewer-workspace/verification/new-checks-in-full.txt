@@ -1,0 +1,603 @@
+New interaction checks (work.mjs) 535 pass, touch and ordinary pages (smoke-d6k.mjs) 15 pass, on the final source.
+
+=== new work.mjs 1 select (58 s)
+PASS case 1 select | a click selects tooth 13 and the inspector is about it 
+PASS case 1 select | nothing moved: no tooth, no camera 
+PASS case 1 select | its number stands beside the crown and no 3D handle appears 
+PASS case 1 select | one inspector 
+PASS case 1 select | a drag from tooth 21 turns the model, selects nothing and moves no tooth 
+PASS case 1 select | focus from a hand-turned, zoomed camera: nearer 93 to 38
+PASS case 1 select | the crown stands in the middle of the free canvas -0, 0 px
+PASS case 1 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 1 select | the way back is gone and the tooth is still selected 
+PASS case 1 select | focus from the Right preset: nearer 104 to 38
+PASS case 1 select | the crown stands in the middle of the free canvas -0, 0 px
+PASS case 1 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 1 select | the way back is gone and the tooth is still selected 
+PASS case 1 select | focus from the Upper preset: nearer 103 to 38
+PASS case 1 select | the crown stands in the middle of the free canvas -0, 0 px
+PASS case 1 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 1 select | the way back is gone and the tooth is still selected 
+PASS case 1 select | turning the model during the flight takes over, and Back is still exact 
+PASS case 1 select | a preset is a new framing: nothing to go back to 
+PASS case 1 select | and it is the model's own 
+PASS case 1 select | a click beside the model deselects; the findings return 
+PASS case 1 select | every tooth is where it was 
+PASS case 1 select | no blank frame, lost context or WebGL error 1544 frames
+PASS case 1 select | console clean 
+24 passed, 0 failed
+
+=== new work.mjs 1 history (64 s)
+PASS case 1 history | before a direction is chosen there is no step, nothing to undo and nothing to reset 
+PASS case 1 history | ready: nothing to keep or cancel yet 
+PASS case 1 history | three steps are a preview, not a kept change 
+PASS case 1 history | clicking another tooth during a preview changes nothing 
+PASS case 1 history | nor does a click beside the model 
+PASS case 1 history | nor turning the model 
+PASS case 1 history | nor a preset 
+PASS case 1 history | no second direction until the first is kept or cancelled 
+PASS case 1 history | Cancel: exactly where it was 
+PASS case 1 history | Keep: it stays, and can be undone 
+PASS case 1 history | it is listed under Moved teeth 
+PASS case 1 history | only tooth 13 has moved 
+PASS case 1 history | Undo takes back the turn only 
+PASS case 1 history | Undo again: the gingival steps 
+PASS case 1 history | Undo again: the tooth is as it was, and no more to undo 
+PASS case 1 history | Reset tooth: every tooth is as delivered 
+PASS case 1 history | a reset can itself be undone 
+PASS case 1 history | tooth 23 has nothing to undo 
+PASS case 1 history | Escape cancels a preview and keeps the tooth selected 
+PASS case 1 history | leaving the arch deselects the tooth and cancels its preview: nothing unfinished stays out of sight 
+PASS case 1 history | steps end at ten or the correction limit; the way back stays Preview · 10 steps · mesial
+PASS case 1 history | the slider's right end moves the tooth right on the screen distal, 2.4 px
+PASS case 1 history | opening the bite cancels an unfinished preview 
+PASS case 1 history | and nothing of it comes back 
+PASS case 1 history | no blank frame, lost context or WebGL error 1351 frames
+PASS case 1 history | console clean 
+26 passed, 0 failed
+
+=== new work.mjs 1 keys (29 s)
+PASS case 1 keys | the views come first 
+PASS case 1 keys | then the tooth row 
+PASS case 1 keys | Enter opens it without a click on the model 
+PASS case 1 keys | a tooth can be chosen from a list 
+PASS case 1 keys | tooth 13 by keyboard 
+PASS case 1 keys | to the directions 
+PASS case 1 keys | choosing one moves nothing 
+PASS case 1 keys | to the steps 
+PASS case 1 keys | Enter takes one step Preview · 1 step · distal
+PASS case 1 keys | to Keep 
+PASS case 1 keys | to Undo 
+PASS case 1 keys | and the tooth is back 
+PASS case 1 keys | the focus is visible solid 2px
+PASS case 1 keys | Archwire: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Ligatures: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Power chain: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Coil spring: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Elastics: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Bite & findings: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | every control has a name 
+PASS case 1 keys | the selection is announced Tooth 13 selected, upper right canine
+PASS case 1 keys | Escape once more clears the selection 
+PASS case 1 keys | no blank frame, lost context or WebGL error 214 frames
+PASS case 1 keys | console clean 
+24 passed, 0 failed
+
+=== new work.mjs 0 findings (51 s)
+PASS case 0 findings | the row counts conflicts and overlaps apart Bite: original 7 attachment conflicts 21 crown overlaps
+PASS case 0 findings | five kinds of finding, each under its own heading 
+PASS case 0 findings | 43–44: the obstruction is within one arch and opening does not change it 
+PASS case 0 findings | what the photographs cannot support is named 
+PASS case 0 findings | Inspect 44 selects it, turns to its side and leaves the finding open 
+PASS case 0 findings | and moves nothing 
+PASS case 0 findings | tooth 44's own page lists the obstruction and the crown overlap apart 
+PASS case 0 findings | 16–43 is refused with its reason, not applied 
+PASS case 0 findings | Inspect from there keeps the explanation open 
+PASS case 0 findings | raised: seven conflicts become none Bite: raisers 0 attachment conflicts 10 crown overlaps
+PASS case 0 findings | none is said of attachments only: neighbours and 43–44 are still listed 
+PASS case 0 findings | what the preview assumes stays in view 
+PASS case 0 findings | same camera in both bites 
+PASS case 0 findings | no movement is offered in the preview; the way back is 
+PASS case 0 findings | back in the original bite the directions return 
+PASS case 0 findings | the original bite returns exactly, with its seven conflicts 
+PASS case 0 findings | with 44 moved the findings are worked out again, and again after Cancel moved: Bite: original 7 attachment conflicts 20 crown overlaps
+PASS case 0 findings | no blank frame, lost context or WebGL error 719 frames
+PASS case 0 findings | console clean 
+19 passed, 0 failed
+
+=== new work.mjs 1 spring (73 s)
+PASS case 1 spring | hiding the coil spring changes only whether it is drawn BM_CoilSpring_upper: shown BM_CoilSpring_lower: shown
+PASS case 1 spring | coil spring hidden: same camera, same selection 
+PASS case 1 spring | coil spring hidden: every choice still reads as applied 
+PASS case 1 spring | coil spring shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the power chain changes only whether it is drawn BM_PowerChain_upper: shown BM_PowerChain_lower: shown
+PASS case 1 spring | power chain hidden: same camera, same selection 
+PASS case 1 spring | power chain hidden: every choice still reads as applied 
+PASS case 1 spring | power chain shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the ligatures changes only whether it is drawn 8 parts
+PASS case 1 spring | ligatures hidden: same camera, same selection 
+PASS case 1 spring | ligatures hidden: every choice still reads as applied 
+PASS case 1 spring | ligatures shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the elastics changes only whether it is drawn BM_InterarchElastic_right: shown BM_InterarchElastic_left: shown
+PASS case 1 spring | elastics hidden: same camera, same selection 
+PASS case 1 spring | elastics hidden: every choice still reads as applied 
+PASS case 1 spring | elastics shown again: every mesh, material and pose is identical 
+PASS case 1 spring | its own settings say it is hidden for comparison 
+PASS case 1 spring | the findings list it under Hidden now 
+PASS case 1 spring | and bring it back 
+PASS case 1 spring | changing the choice shows what remains of it 
+PASS case 1 spring | no blank frame, lost context or WebGL error 1921 frames
+PASS case 1 spring | console clean 
+22 passed, 0 failed
+
+=== new work.mjs 1 handles (37 s)
+PASS case 1 handles | selecting shows no 3D handle 
+PASS case 1 handles | Move under Advanced shows them 
+PASS case 1 handles | dragging one moves tooth 13 and not the camera 
+PASS case 1 handles | and it can be undone 
+PASS case 1 handles | Rotate turns it 
+PASS case 1 handles | Undo: one drag at a time 
+PASS case 1 handles | Undo: as delivered 
+PASS case 1 handles | choosing a named direction puts the handles away 
+PASS case 1 handles | so does selecting another tooth 
+PASS case 1 handles | no blank frame, lost context or WebGL error 466 frames
+PASS case 1 handles | console clean 
+11 passed, 0 failed
+
+=== new work.mjs 1 interrupt (38 s)
+PASS case 1 interrupt | a count is withdrawn at once when a tooth moves before the check has finished Bite: original 0 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 0 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 0 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 0 attachment conflicts comparing crowns… -> Bite: original checking…
+PASS case 1 interrupt | no blank frame, lost context or WebGL error 541 frames
+PASS case 1 interrupt | console clean 
+3 passed, 0 failed
+
+=== new work.mjs 0 interrupt (41 s)
+PASS case 0 interrupt | a count is withdrawn at once when a tooth moves before the check has finished Bite: original 7 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 7 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 7 attachment conflicts comparing crowns… -> Bite: original checking… | Bite: original 7 attachment conflicts comparing crowns… -> Bite: original checking…
+PASS case 0 interrupt | no blank frame, lost context or WebGL error 560 frames
+PASS case 0 interrupt | console clean 
+3 passed, 0 failed
+
+=== new work.mjs 1 release (22 s)
+PASS case 1 release | a handle is found 
+PASS case 1 release | the drag moved 14 
+PASS case 1 release | and 14 is still the selected tooth 14
+PASS case 1 release | Undo takes the drag back 
+PASS case 1 release | the next click selects as usual 
+PASS case 1 release | narrow: closing a sheet leaves the model 
+PASS case 1 release | wide again: the inspector is back 
+PASS case 1 release | no blank frame, lost context or WebGL error 365 frames
+PASS case 1 release | console clean 
+9 passed, 0 failed
+
+=== new work.mjs 0 release (24 s)
+PASS case 0 release | a handle is found 
+PASS case 0 release | the drag moved 14 
+PASS case 0 release | and 14 is still the selected tooth 14
+PASS case 0 release | Undo takes the drag back 
+PASS case 0 release | the next click selects as usual 
+PASS case 0 release | narrow: closing a sheet leaves the model 
+PASS case 0 release | wide again: the inspector is back 
+PASS case 0 release | no blank frame, lost context or WebGL error 384 frames
+PASS case 0 release | console clean 
+9 passed, 0 failed
+
+=== new smoke-d6k.mjs (57 s)
+PASS /: same text and pixels as D6J 0 pixels differ
+PASS /: no appliance controls 
+PASS /app: same text and pixels as D6J 0 pixels differ
+PASS /app: no appliance controls 
+PASS /research-correction: same text and pixels as D6J 0 pixels differ
+PASS /research-correction: no appliance controls 
+PASS /research-landmark-picker: same text and pixels as D6J 0 pixels differ
+PASS /research-landmark-picker: no appliance controls 
+PASS ordinary routes: console clean []
+PASS touch: O-ties applied 
+PASS touch: tapping another control swaps the panel 
+PASS touch: chain, spring and elastic applied  | Ligatures 14 of 14 brackets tied · 6 under chain, kept for when it is removed |  | Power chain 6 brackets engaged |  | Coil spring 1 applied |  | Elastics 1 applied |  | Shown |  | Off | Class II 13–46 | Class III 16–43 | Off | Class II 23–36 | Class III 26–33 | Bite & findingsBite: original 0 attachment conflicts 29 crown overlaps
+PASS touch: its close button closes the sheet 
+PASS touch: tapping a crown selects it 
+PASS touch: console clean []
+smoke: 15 passed, 0 failed
+
+
+=== new work.mjs 1 steps 13,23 (54 s)
+PASS case 1 steps | 13 Mesial: choosing the direction moves nothing 
+PASS case 1 steps | 13 two steps mesial: goes mesial 12° from the arch's own mesial
+PASS case 1 steps | 13 mesial: on the screen as its arrow says Mesial
+PASS case 1 steps | 13 mesial: its button stands on the side it moves to 2.1, 0.0 px
+PASS case 1 steps | 13 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 1 steps | 13 mesial: Cancel puts it back exactly 
+PASS case 1 steps | 13 two steps distal: goes distal 12° from the arch's own distal
+PASS case 1 steps | 13 distal: on the screen as its arrow says Distal
+PASS case 1 steps | 13 distal: its button stands on the side it moves to -2.0, -0.0 px
+PASS case 1 steps | 13 distal: the preview says so Preview · 2 steps · distal
+PASS case 1 steps | 13 distal: Cancel puts it back exactly 
+PASS case 1 steps | 13 Palatal: choosing the direction moves nothing 
+PASS case 1 steps | 13 two steps facial: goes facial 11° from the arch's own facial
+PASS case 1 steps | 13 facial: on the screen as its arrow says Facial
+PASS case 1 steps | 13 facial: its button stands on the side it moves to -3.7, 0.1 px
+PASS case 1 steps | 13 facial: the preview says so Preview · 2 steps · facial
+PASS case 1 steps | 13 facial: Cancel puts it back exactly 
+PASS case 1 steps | 13 two steps palatal: goes palatal 11° from the arch's own palatal
+PASS case 1 steps | 13 palatal: on the screen as its arrow says Palatal
+PASS case 1 steps | 13 palatal: its button stands on the side it moves to 3.7, -0.1 px
+PASS case 1 steps | 13 palatal: the preview says so Preview · 2 steps · palatal
+PASS case 1 steps | 13 palatal: Cancel puts it back exactly 
+PASS case 1 steps | 13 Incisal: choosing the direction moves nothing 
+PASS case 1 steps | 13 two steps gingival: goes gingival 3° from the arch's own gingival
+PASS case 1 steps | 13 gingival: on the screen as its arrow says Gingival
+PASS case 1 steps | 13 gingival: its button stands on the side it moves to -0.1, -4.2 px
+PASS case 1 steps | 13 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 1 steps | 13 gingival: Cancel puts it back exactly 
+PASS case 1 steps | 13 two steps incisal: goes incisal 3° from the arch's own incisal
+PASS case 1 steps | 13 incisal: on the screen as its arrow says Incisal
+PASS case 1 steps | 13 incisal: its button stands on the side it moves to 0.1, 4.2 px
+PASS case 1 steps | 13 incisal: the preview says so Preview · 2 steps · incisal
+PASS case 1 steps | 13 incisal: Cancel puts it back exactly 
+PASS case 1 steps | 13 mesial side out: it comes out and the crown's centre stays 
+PASS case 1 steps | 13 turn: Cancel puts it back exactly 
+PASS case 1 steps | 23 Mesial: choosing the direction moves nothing 
+PASS case 1 steps | 23 two steps mesial: goes mesial 22° from the arch's own mesial
+PASS case 1 steps | 23 mesial: on the screen as its arrow says Mesial towards you
+PASS case 1 steps | 23 mesial: its button stands on the side it moves to -1.6, -0.1 px
+PASS case 1 steps | 23 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 1 steps | 23 mesial: Cancel puts it back exactly 
+PASS case 1 steps | 23 two steps distal: goes distal 22° from the arch's own distal
+PASS case 1 steps | 23 distal: on the screen as its arrow says Distal away from you
+PASS case 1 steps | 23 distal: its button stands on the side it moves to 1.6, 0.1 px
+PASS case 1 steps | 23 distal: the preview says so Preview · 2 steps · distal
+PASS case 1 steps | 23 distal: Cancel puts it back exactly 
+PASS case 1 steps | 23 Palatal: choosing the direction moves nothing 
+PASS case 1 steps | 23 two steps facial: goes facial 5° from the arch's own facial
+PASS case 1 steps | 23 facial: on the screen as its arrow says Facial
+PASS case 1 steps | 23 facial: its button stands on the side it moves to 3.9, 0.1 px
+PASS case 1 steps | 23 facial: the preview says so Preview · 2 steps · facial
+PASS case 1 steps | 23 facial: Cancel puts it back exactly 
+PASS case 1 steps | 23 two steps palatal: goes palatal 5° from the arch's own palatal
+PASS case 1 steps | 23 palatal: on the screen as its arrow says Palatal
+PASS case 1 steps | 23 palatal: its button stands on the side it moves to -3.9, -0.1 px
+PASS case 1 steps | 23 palatal: the preview says so Preview · 2 steps · palatal
+PASS case 1 steps | 23 palatal: Cancel puts it back exactly 
+PASS case 1 steps | 23 Incisal: choosing the direction moves nothing 
+PASS case 1 steps | 23 two steps gingival: goes gingival 3° from the arch's own gingival
+PASS case 1 steps | 23 gingival: on the screen as its arrow says Gingival
+PASS case 1 steps | 23 gingival: its button stands on the side it moves to 0.2, -4.2 px
+PASS case 1 steps | 23 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 1 steps | 23 gingival: Cancel puts it back exactly 
+PASS case 1 steps | 23 two steps incisal: goes incisal 3° from the arch's own incisal
+PASS case 1 steps | 23 incisal: on the screen as its arrow says Incisal
+PASS case 1 steps | 23 incisal: its button stands on the side it moves to -0.2, 4.2 px
+PASS case 1 steps | 23 incisal: the preview says so Preview · 2 steps · incisal
+PASS case 1 steps | 23 incisal: Cancel puts it back exactly 
+PASS case 1 steps | 23 mesial side out: it comes out and the crown's centre stays 
+PASS case 1 steps | 23 turn: Cancel puts it back exactly 
+PASS case 1 steps | no blank frame, lost context or WebGL error 1124 frames
+PASS case 1 steps | console clean 
+72 passed, 0 failed
+
+=== new work.mjs 1 steps 47,31 (67 s)
+PASS case 1 steps | 47 Mesial: choosing the direction moves nothing 
+PASS case 1 steps | 47 two steps mesial: goes mesial 7° from the arch's own mesial
+PASS case 1 steps | 47 mesial: on the screen as its arrow says Mesial
+PASS case 1 steps | 47 mesial: its button stands on the side it moves to 6.0, 0.9 px
+PASS case 1 steps | 47 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 1 steps | 47 mesial: Cancel puts it back exactly 
+PASS case 1 steps | 47 two steps distal: goes distal 7° from the arch's own distal
+PASS case 1 steps | 47 distal: on the screen as its arrow says Distal
+PASS case 1 steps | 47 distal: its button stands on the side it moves to -6.0, -0.9 px
+PASS case 1 steps | 47 distal: the preview says so Preview · 2 steps · distal
+PASS case 1 steps | 47 distal: Cancel puts it back exactly 
+PASS case 1 steps | 47 Lingual: choosing the direction moves nothing 
+PASS case 1 steps | 47 two steps facial: goes facial 58° from the arch's own facial
+PASS case 1 steps | 47 facial: on the screen as its arrow says Facial
+PASS case 1 steps | 47 facial: its button stands on the side it moves to 0.5, -3.4 px
+PASS case 1 steps | 47 facial: the preview says so Preview · 2 steps · facial
+PASS case 1 steps | 47 facial: Cancel puts it back exactly 
+PASS case 1 steps | 47 two steps lingual: goes lingual 58° from the arch's own lingual
+PASS case 1 steps | 47 lingual: on the screen as its arrow says Lingual
+PASS case 1 steps | 47 lingual: its button stands on the side it moves to -0.5, 3.3 px
+PASS case 1 steps | 47 lingual: the preview says so Preview · 2 steps · lingual
+PASS case 1 steps | 47 lingual: Cancel puts it back exactly 
+PASS case 1 steps | 47 Occlusal: withheld, with the reason and no step 
+PASS case 1 steps | 47 Rotate: withheld 
+PASS case 1 steps | 31 Mesial: choosing the direction moves nothing 
+PASS case 1 steps | 31 two steps mesial: goes mesial 2° from the arch's own mesial
+PASS case 1 steps | 31 mesial: on the screen as its arrow says Mesial
+PASS case 1 steps | 31 mesial: its button stands on the side it moves to -3.0, -0.1 px
+PASS case 1 steps | 31 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 1 steps | 31 mesial: Cancel puts it back exactly 
+PASS case 1 steps | 31 two steps distal: goes distal 2° from the arch's own distal
+PASS case 1 steps | 31 distal: on the screen as its arrow says Distal
+PASS case 1 steps | 31 distal: its button stands on the side it moves to 3.0, 0.1 px
+PASS case 1 steps | 31 distal: the preview says so Preview · 2 steps · distal
+PASS case 1 steps | 31 distal: Cancel puts it back exactly 
+PASS case 1 steps | 31 Lingual: choosing the direction moves nothing 
+PASS case 1 steps | 31 two steps facial: goes facial 10° from the arch's own facial
+PASS case 1 steps | 31 facial: on the screen as its arrow says Facial towards you
+PASS case 1 steps | 31 facial: the preview says so Preview · 2 steps · facial
+PASS case 1 steps | 31 facial: Cancel puts it back exactly 
+PASS case 1 steps | 31 two steps lingual: goes lingual 10° from the arch's own lingual
+PASS case 1 steps | 31 lingual: on the screen as its arrow says Lingual away from you
+PASS case 1 steps | 31 lingual: the preview says so Preview · 2 steps · lingual
+PASS case 1 steps | 31 lingual: Cancel puts it back exactly 
+PASS case 1 steps | 31 Incisal: choosing the direction moves nothing 
+PASS case 1 steps | 31 two steps gingival: goes gingival 2° from the arch's own gingival
+PASS case 1 steps | 31 gingival: on the screen as its arrow says Gingival
+PASS case 1 steps | 31 gingival: its button stands on the side it moves to -0.1, 3.0 px
+PASS case 1 steps | 31 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 1 steps | 31 gingival: Cancel puts it back exactly 
+PASS case 1 steps | 31 two steps incisal: goes incisal 2° from the arch's own incisal
+PASS case 1 steps | 31 incisal: on the screen as its arrow says Incisal
+PASS case 1 steps | 31 incisal: its button stands on the side it moves to 0.1, -3.0 px
+PASS case 1 steps | 31 incisal: the preview says so Preview · 2 steps · incisal
+PASS case 1 steps | 31 incisal: Cancel puts it back exactly 
+PASS case 1 steps | 31 mesial side out: it comes out and the crown's centre stays 
+PASS case 1 steps | 31 turn: Cancel puts it back exactly 
+PASS case 1 steps | no blank frame, lost context or WebGL error 1097 frames
+PASS case 1 steps | console clean 
+59 passed, 0 failed
+
+=== new work.mjs 0 steps 17,27 (78 s)
+PASS case 0 steps | 17 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 17 two steps mesial: goes mesial 7° from the arch's own mesial
+PASS case 0 steps | 17 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 17 mesial: its button stands on the side it moves to 5.7, 1.4 px
+PASS case 0 steps | 17 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 17 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 17 two steps distal: goes distal 7° from the arch's own distal
+PASS case 0 steps | 17 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 17 distal: its button stands on the side it moves to -5.7, -1.4 px
+PASS case 0 steps | 17 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 17 distal: Cancel puts it back exactly 
+PASS case 0 steps | 17 Palatal: choosing the direction moves nothing 
+PASS case 0 steps | 17 two steps facial: goes facial 54° from the arch's own facial
+PASS case 0 steps | 17 facial: on the screen as its arrow says Facial towards you
+PASS case 0 steps | 17 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 17 facial: Cancel puts it back exactly 
+PASS case 0 steps | 17 two steps palatal: goes palatal 54° from the arch's own palatal
+PASS case 0 steps | 17 palatal: on the screen as its arrow says Palatal away from you
+PASS case 0 steps | 17 palatal: the preview says so Preview · 2 steps · palatal
+PASS case 0 steps | 17 palatal: Cancel puts it back exactly 
+PASS case 0 steps | 17 Occlusal: choosing the direction moves nothing 
+PASS case 0 steps | 17 two steps gingival: goes gingival 13° from the arch's own gingival
+PASS case 0 steps | 17 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 17 gingival: its button stands on the side it moves to 1.3, -5.6 px
+PASS case 0 steps | 17 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 17 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 17 two steps occlusal: goes occlusal 13° from the arch's own occlusal
+PASS case 0 steps | 17 occlusal: on the screen as its arrow says Occlusal
+PASS case 0 steps | 17 occlusal: its button stands on the side it moves to -1.3, 5.6 px
+PASS case 0 steps | 17 occlusal: the preview says so Preview · 2 steps · occlusal
+PASS case 0 steps | 17 occlusal: Cancel puts it back exactly 
+PASS case 0 steps | 17 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 17 turn: Cancel puts it back exactly 
+PASS case 0 steps | 27 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 27 two steps mesial: goes mesial 29° from the arch's own mesial
+PASS case 0 steps | 27 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 27 mesial: its button stands on the side it moves to -6.4, 0.2 px
+PASS case 0 steps | 27 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 27 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 27 two steps distal: goes distal 29° from the arch's own distal
+PASS case 0 steps | 27 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 27 distal: its button stands on the side it moves to 6.4, -0.2 px
+PASS case 0 steps | 27 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 27 distal: Cancel puts it back exactly 
+PASS case 0 steps | 27 Palatal: choosing the direction moves nothing 
+PASS case 0 steps | 27 two steps facial: goes facial 38° from the arch's own facial
+PASS case 0 steps | 27 facial: on the screen as its arrow says Facial towards you
+PASS case 0 steps | 27 facial: its button stands on the side it moves to 1.3, -0.3 px
+PASS case 0 steps | 27 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 27 facial: Cancel puts it back exactly 
+PASS case 0 steps | 27 two steps palatal: goes palatal 38° from the arch's own palatal
+PASS case 0 steps | 27 palatal: on the screen as its arrow says Palatal away from you
+PASS case 0 steps | 27 palatal: its button stands on the side it moves to -1.3, 0.3 px
+PASS case 0 steps | 27 palatal: the preview says so Preview · 2 steps · palatal
+PASS case 0 steps | 27 palatal: Cancel puts it back exactly 
+PASS case 0 steps | 27 Occlusal: choosing the direction moves nothing 
+PASS case 0 steps | 27 two steps gingival: goes gingival 2° from the arch's own gingival
+PASS case 0 steps | 27 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 27 gingival: its button stands on the side it moves to -0.2, -6.5 px
+PASS case 0 steps | 27 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 27 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 27 two steps occlusal: goes occlusal 2° from the arch's own occlusal
+PASS case 0 steps | 27 occlusal: on the screen as its arrow says Occlusal
+PASS case 0 steps | 27 occlusal: its button stands on the side it moves to 0.2, 6.5 px
+PASS case 0 steps | 27 occlusal: the preview says so Preview · 2 steps · occlusal
+PASS case 0 steps | 27 occlusal: Cancel puts it back exactly 
+PASS case 0 steps | 27 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 27 turn: Cancel puts it back exactly 
+PASS case 0 steps | no blank frame, lost context or WebGL error 1233 frames
+PASS case 0 steps | console clean 
+70 passed, 0 failed
+
+=== new work.mjs 0 steps 37,47 (57 s)
+PASS case 0 steps | 37 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 37 two steps mesial: goes mesial 16° from the arch's own mesial
+PASS case 0 steps | 37 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 37 mesial: its button stands on the side it moves to -6.0, 0.6 px
+PASS case 0 steps | 37 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 37 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 37 two steps distal: goes distal 16° from the arch's own distal
+PASS case 0 steps | 37 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 37 distal: its button stands on the side it moves to 6.1, -0.6 px
+PASS case 0 steps | 37 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 37 distal: Cancel puts it back exactly 
+PASS case 0 steps | 37 Lingual: withheld, with the reason and no step 
+PASS case 0 steps | 37 Occlusal: choosing the direction moves nothing 
+PASS case 0 steps | 37 two steps gingival: goes gingival 32° from the arch's own gingival
+PASS case 0 steps | 37 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 37 gingival: its button stands on the side it moves to -0.2, 5.3 px
+PASS case 0 steps | 37 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 37 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 37 two steps occlusal: goes occlusal 32° from the arch's own occlusal
+PASS case 0 steps | 37 occlusal: on the screen as its arrow says Occlusal
+PASS case 0 steps | 37 occlusal: its button stands on the side it moves to 0.2, -5.2 px
+PASS case 0 steps | 37 occlusal: the preview says so Preview · 2 steps · occlusal
+PASS case 0 steps | 37 occlusal: Cancel puts it back exactly 
+PASS case 0 steps | 37 Rotate: withheld 
+PASS case 0 steps | 47 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 47 two steps mesial: goes mesial 9° from the arch's own mesial
+PASS case 0 steps | 47 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 47 mesial: its button stands on the side it moves to 6.2, 0.4 px
+PASS case 0 steps | 47 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 47 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 47 two steps distal: goes distal 9° from the arch's own distal
+PASS case 0 steps | 47 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 47 distal: its button stands on the side it moves to -6.2, -0.4 px
+PASS case 0 steps | 47 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 47 distal: Cancel puts it back exactly 
+PASS case 0 steps | 47 Lingual: withheld, with the reason and no step 
+PASS case 0 steps | 47 Occlusal: withheld, with the reason and no step 
+PASS case 0 steps | 47 Rotate: withheld 
+PASS case 0 steps | no blank frame, lost context or WebGL error 713 frames
+PASS case 0 steps | console clean 
+40 passed, 0 failed
+
+=== new work.mjs 0 steps 33,43 (69 s)
+PASS case 0 steps | 33 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 33 two steps mesial: goes mesial 19° from the arch's own mesial
+PASS case 0 steps | 33 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 33 mesial: its button stands on the side it moves to -2.4, 0.1 px
+PASS case 0 steps | 33 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 33 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 33 two steps distal: goes distal 19° from the arch's own distal
+PASS case 0 steps | 33 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 33 distal: its button stands on the side it moves to 2.4, -0.1 px
+PASS case 0 steps | 33 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 33 distal: Cancel puts it back exactly 
+PASS case 0 steps | 33 Lingual: choosing the direction moves nothing 
+PASS case 0 steps | 33 two steps facial: goes facial 15° from the arch's own facial
+PASS case 0 steps | 33 facial: on the screen as its arrow says Facial
+PASS case 0 steps | 33 facial: its button stands on the side it moves to 2.9, -0.5 px
+PASS case 0 steps | 33 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 33 facial: Cancel puts it back exactly 
+PASS case 0 steps | 33 two steps lingual: goes lingual 15° from the arch's own lingual
+PASS case 0 steps | 33 lingual: on the screen as its arrow says Lingual
+PASS case 0 steps | 33 lingual: its button stands on the side it moves to -2.9, 0.5 px
+PASS case 0 steps | 33 lingual: the preview says so Preview · 2 steps · lingual
+PASS case 0 steps | 33 lingual: Cancel puts it back exactly 
+PASS case 0 steps | 33 Incisal: choosing the direction moves nothing 
+PASS case 0 steps | 33 two steps gingival: goes gingival 9° from the arch's own gingival
+PASS case 0 steps | 33 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 33 gingival: its button stands on the side it moves to 0.5, 3.8 px
+PASS case 0 steps | 33 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 33 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 33 two steps incisal: goes incisal 9° from the arch's own incisal
+PASS case 0 steps | 33 incisal: on the screen as its arrow says Incisal
+PASS case 0 steps | 33 incisal: its button stands on the side it moves to -0.5, -3.8 px
+PASS case 0 steps | 33 incisal: the preview says so Preview · 2 steps · incisal
+PASS case 0 steps | 33 incisal: Cancel puts it back exactly 
+PASS case 0 steps | 33 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 33 turn: Cancel puts it back exactly 
+PASS case 0 steps | 43 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 43 two steps mesial: goes mesial 22° from the arch's own mesial
+PASS case 0 steps | 43 mesial: on the screen as its arrow says Mesial towards you
+PASS case 0 steps | 43 mesial: its button stands on the side it moves to 1.3, 0.4 px
+PASS case 0 steps | 43 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 43 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 43 two steps distal: goes distal 22° from the arch's own distal
+PASS case 0 steps | 43 distal: on the screen as its arrow says Distal away from you
+PASS case 0 steps | 43 distal: its button stands on the side it moves to -1.2, -0.4 px
+PASS case 0 steps | 43 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 43 distal: Cancel puts it back exactly 
+PASS case 0 steps | 43 Lingual: choosing the direction moves nothing 
+PASS case 0 steps | 43 two steps facial: goes facial 11° from the arch's own facial
+PASS case 0 steps | 43 facial: on the screen as its arrow says Facial
+PASS case 0 steps | 43 facial: its button stands on the side it moves to -3.7, -0.7 px
+PASS case 0 steps | 43 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 43 facial: Cancel puts it back exactly 
+PASS case 0 steps | 43 two steps lingual: goes lingual 11° from the arch's own lingual
+PASS case 0 steps | 43 lingual: on the screen as its arrow says Lingual
+PASS case 0 steps | 43 lingual: its button stands on the side it moves to 3.7, 0.7 px
+PASS case 0 steps | 43 lingual: the preview says so Preview · 2 steps · lingual
+PASS case 0 steps | 43 lingual: Cancel puts it back exactly 
+PASS case 0 steps | 43 Incisal: choosing the direction moves nothing 
+PASS case 0 steps | 43 two steps gingival: goes gingival 12° from the arch's own gingival
+PASS case 0 steps | 43 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 43 gingival: its button stands on the side it moves to -0.8, 3.9 px
+PASS case 0 steps | 43 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 43 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 43 two steps incisal: goes incisal 12° from the arch's own incisal
+PASS case 0 steps | 43 incisal: on the screen as its arrow says Incisal
+PASS case 0 steps | 43 incisal: its button stands on the side it moves to 0.8, -3.9 px
+PASS case 0 steps | 43 incisal: the preview says so Preview · 2 steps · incisal
+PASS case 0 steps | 43 incisal: Cancel puts it back exactly 
+PASS case 0 steps | 43 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 43 turn: Cancel puts it back exactly 
+PASS case 0 steps | no blank frame, lost context or WebGL error 1110 frames
+PASS case 0 steps | console clean 
+72 passed, 0 failed
+
+=== new work.mjs 0 steps 46,26 (80 s)
+PASS case 0 steps | 46 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 46 two steps mesial: goes mesial 11° from the arch's own mesial
+PASS case 0 steps | 46 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 46 mesial: its button stands on the side it moves to 5.7, 0.2 px
+PASS case 0 steps | 46 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 46 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 46 two steps distal: goes distal 11° from the arch's own distal
+PASS case 0 steps | 46 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 46 distal: its button stands on the side it moves to -5.8, -0.2 px
+PASS case 0 steps | 46 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 46 distal: Cancel puts it back exactly 
+PASS case 0 steps | 46 Lingual: choosing the direction moves nothing 
+PASS case 0 steps | 46 two steps facial: goes facial 54° from the arch's own facial
+PASS case 0 steps | 46 facial: on the screen as its arrow says Facial
+PASS case 0 steps | 46 facial: its button stands on the side it moves to 2.4, -1.0 px
+PASS case 0 steps | 46 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 46 facial: Cancel puts it back exactly 
+PASS case 0 steps | 46 two steps lingual: goes lingual 54° from the arch's own lingual
+PASS case 0 steps | 46 lingual: on the screen as its arrow says Lingual
+PASS case 0 steps | 46 lingual: its button stands on the side it moves to -2.4, 1.0 px
+PASS case 0 steps | 46 lingual: the preview says so Preview · 2 steps · lingual
+PASS case 0 steps | 46 lingual: Cancel puts it back exactly 
+PASS case 0 steps | 46 Occlusal: choosing the direction moves nothing 
+PASS case 0 steps | 46 two steps gingival: goes gingival 11° from the arch's own gingival
+PASS case 0 steps | 46 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 46 gingival: its button stands on the side it moves to 0.2, 6.2 px
+PASS case 0 steps | 46 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 46 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 46 two steps occlusal: goes occlusal 11° from the arch's own occlusal
+PASS case 0 steps | 46 occlusal: on the screen as its arrow says Occlusal
+PASS case 0 steps | 46 occlusal: its button stands on the side it moves to -0.2, -6.1 px
+PASS case 0 steps | 46 occlusal: the preview says so Preview · 2 steps · occlusal
+PASS case 0 steps | 46 occlusal: Cancel puts it back exactly 
+PASS case 0 steps | 46 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 46 turn: Cancel puts it back exactly 
+PASS case 0 steps | 26 Mesial: choosing the direction moves nothing 
+PASS case 0 steps | 26 two steps mesial: goes mesial 14° from the arch's own mesial
+PASS case 0 steps | 26 mesial: on the screen as its arrow says Mesial
+PASS case 0 steps | 26 mesial: its button stands on the side it moves to -6.3, 1.2 px
+PASS case 0 steps | 26 mesial: the preview says so Preview · 2 steps · mesial
+PASS case 0 steps | 26 mesial: Cancel puts it back exactly 
+PASS case 0 steps | 26 two steps distal: goes distal 14° from the arch's own distal
+PASS case 0 steps | 26 distal: on the screen as its arrow says Distal
+PASS case 0 steps | 26 distal: its button stands on the side it moves to 6.3, -1.2 px
+PASS case 0 steps | 26 distal: the preview says so Preview · 2 steps · distal
+PASS case 0 steps | 26 distal: Cancel puts it back exactly 
+PASS case 0 steps | 26 Palatal: choosing the direction moves nothing 
+PASS case 0 steps | 26 two steps facial: goes facial 40° from the arch's own facial
+PASS case 0 steps | 26 facial: on the screen as its arrow says Facial towards you
+PASS case 0 steps | 26 facial: its button stands on the side it moves to -0.6, 0.8 px
+PASS case 0 steps | 26 facial: the preview says so Preview · 2 steps · facial
+PASS case 0 steps | 26 facial: Cancel puts it back exactly 
+PASS case 0 steps | 26 two steps palatal: goes palatal 40° from the arch's own palatal
+PASS case 0 steps | 26 palatal: on the screen as its arrow says Palatal away from you
+PASS case 0 steps | 26 palatal: its button stands on the side it moves to 0.6, -0.8 px
+PASS case 0 steps | 26 palatal: the preview says so Preview · 2 steps · palatal
+PASS case 0 steps | 26 palatal: Cancel puts it back exactly 
+PASS case 0 steps | 26 Occlusal: choosing the direction moves nothing 
+PASS case 0 steps | 26 two steps gingival: goes gingival 14° from the arch's own gingival
+PASS case 0 steps | 26 gingival: on the screen as its arrow says Gingival
+PASS case 0 steps | 26 gingival: its button stands on the side it moves to -1.3, -6.3 px
+PASS case 0 steps | 26 gingival: the preview says so Preview · 2 steps · gingival
+PASS case 0 steps | 26 gingival: Cancel puts it back exactly 
+PASS case 0 steps | 26 two steps occlusal: goes occlusal 14° from the arch's own occlusal
+PASS case 0 steps | 26 occlusal: on the screen as its arrow says Occlusal
+PASS case 0 steps | 26 occlusal: its button stands on the side it moves to 1.3, 6.3 px
+PASS case 0 steps | 26 occlusal: the preview says so Preview · 2 steps · occlusal
+PASS case 0 steps | 26 occlusal: Cancel puts it back exactly 
+PASS case 0 steps | 26 mesial side out: it comes out and the crown's centre stays 
+PASS case 0 steps | 26 turn: Cancel puts it back exactly 
+PASS case 0 steps | no blank frame, lost context or WebGL error 1222 frames
+PASS case 0 steps | console clean 
+72 passed, 0 failed

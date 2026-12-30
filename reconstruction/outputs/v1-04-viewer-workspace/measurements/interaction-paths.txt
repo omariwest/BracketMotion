@@ -1,0 +1,38 @@
+Automated demonstrations of each path, not a usability test with clinicians. Number of pointer actions, then the outcome.
+
+=== paths.mjs old (80 s)
+old | select 13 and read which tooth it is | 1 | the viewer does not name it
+old | turn the model from around the selected crown | 25 | 11 of 25 drags moved the tooth instead
+old | move 13 mesially and keep it | 2 | tooth, one unlabelled handle; kept as soon as it is let go
+old | take the last movement back | 1 | Reset tooth only: every earlier movement of the tooth goes too
+old | look closely at 13 and come back | 3 | zoom, pan, preset; a framing of one's own cannot be returned to
+old | see the view without the spring, and with it again | 5 | open, Remove, choose the arch and pair again, Apply; 0 meshes differ at the end
+old | Case 0: find the obstruction and look at 44 | 2 | in the Bite panel; neighbouring crown overlaps are not reported
+
+=== paths.mjs new (70 s)
+new | select 13 and read which tooth it is | 1 | named on the canvas and in the inspector
+new | turn the model from around the selected crown | 25 | 0 of 25 drags moved the tooth instead
+new | move 13 mesially and keep it | 4 | tooth, named direction, step, Keep; every step undoable
+new | take the last movement back | 1 | exact; earlier movements stay
+new | look closely at 13 and come back | 2 | the same framing exactly
+new | see the view without the spring, and with it again | 2 | its eye, twice; the choice is never removed; 0 meshes differ at the end
+new | Case 0: find the obstruction and look at 44 | 1 | listed on opening; crown overlaps of neighbours listed too
+
+=== paths.mjs axes D:\Business\BracketMotion\BracketMotion-live\BracketMotion (3 s)
+case 0 mesiodistal nearest handle is off by a median of 21° (13: 36°), at most 44°; more than 15° on 19 of 28 teeth (front 7/12, back 12/16)
+case 0 facial      nearest handle is off by a median of 27° (13: 36°), at most 44°; more than 15° on 20 of 28 teeth (front 8/12, back 12/16)
+case 0 long_axis   nearest handle is off by a median of 12° (13: 7°), at most 43°; more than 15° on 8 of 28 teeth (front 0/12, back 8/16)
+case 1 mesiodistal nearest handle is off by a median of 25° (13: 39°), at most 44°; more than 15° on 20 of 28 teeth (front 8/12, back 12/16)
+case 1 facial      nearest handle is off by a median of 27° (13: 39°), at most 45°; more than 15° on 21 of 28 teeth (front 8/12, back 13/16)
+case 1 long_axis   nearest handle is off by a median of 10° (13: 3°), at most 36°; more than 15° on 7 of 28 teeth (front 0/12, back 7/16)
+
+=== backcheck.mjs 500 1 (100 s)
+case 1 Right | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 Right | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 Right | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 Front | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 Front | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 Front | still before: 0.0e+0 | after Back, every 0.4 s: 0.0e+0 0.0e+0 0.0e+0 0.0e+0 0.0e+0
+case 1 own | still before: 9.9e-7 | after Back, every 0.4 s: 4.7e-9 4.7e-9 4.7e-9 4.7e-9 4.7e-9
+case 1 own | still before: 9.7e-7 | after Back, every 0.4 s: 4.6e-9 4.6e-9 4.6e-9 4.6e-9 4.6e-9
+case 1 own | still before: 3.8e-8 | after Back, every 0.4 s: 1.3e-10 1.3e-10 1.3e-10 1.3e-10 1.3e-10

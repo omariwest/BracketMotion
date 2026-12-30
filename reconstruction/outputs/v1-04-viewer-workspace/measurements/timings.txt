@@ -1,0 +1,45 @@
+Production builds: before = 7c5fa67, after = this branch. One browser at a time, 1280 x 800. Another program used about 3 of 8 logical processors throughout.
+
+# Fully loaded drag (perf-drag.mjs, each build twice)
+case 0 | 1280x800@1 | everything applied, continuous drag of 12 (Front view) | before 26.3 fps (median 17, p95 117, max 167 ms; frames over 50 ms 23%, over 100 ms 8 of 116) | after 27.2 fps (median 17, p95 117, max 183 ms; frames over 50 ms 22%, over 100 ms 11 of 119)
+case 0 | 1280x800@1 | everything applied, continuous drag of 41 (Front view) | before 21.0 fps (median 17, p95 150, max 217 ms; frames over 50 ms 24%, over 100 ms 20 of 93) | after 22.3 fps (median 17, p95 150, max 200 ms; frames over 50 ms 22%, over 100 ms 18 of 98)
+case 0 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 29.1 fps (median 17, p95 100, max 133 ms; frames over 50 ms 22%, over 100 ms 5 of 128) | after 28.9 fps (median 17, p95 100, max 167 ms; frames over 50 ms 22%, over 100 ms 4 of 127)
+case 0 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 30.6 fps (median 17, p95 83, max 117 ms; frames over 50 ms 24%, over 100 ms 2 of 136) | after 32.3 fps (median 17, p95 83, max 117 ms; frames over 50 ms 21%, over 100 ms 2 of 141)
+case 1 | 1280x800@1 | everything applied, continuous drag of 12 (Front view) | before 25.1 fps (median 17, p95 117, max 167 ms; frames over 50 ms 24%, over 100 ms 14 of 110) | after 26.4 fps (median 17, p95 117, max 183 ms; frames over 50 ms 22%, over 100 ms 14 of 116)
+case 1 | 1280x800@1 | everything applied, continuous drag of 41 (Front view) | before 22.6 fps (median 17, p95 150, max 183 ms; frames over 50 ms 24%, over 100 ms 18 of 101) | after 22.3 fps (median 17, p95 167, max 183 ms; frames over 50 ms 22%, over 100 ms 20 of 98)
+case 1 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 27.3 fps (median 17, p95 117, max 150 ms; frames over 50 ms 24%, over 100 ms 8 of 120) | after 27.9 fps (median 17, p95 117, max 150 ms; frames over 50 ms 23%, over 100 ms 9 of 122)
+case 1 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 32.3 fps (median 17, p95 83, max 117 ms; frames over 50 ms 23%, over 100 ms 1 of 141) | after 33.0 fps (median 17, p95 83, max 117 ms; frames over 50 ms 21%, over 100 ms 2 of 145)
+
+# First and repeat visit (ready.mjs)
+Case 0: 5 rounds. Case 1 cold: 9 rounds, repeat: 5 rounds.
+case 0 | cold   | before | crowns median 1128 ms | usable median 1273 ms, range 1034-1819 | 10.36 MB received
+case 0 | cold   | after  | crowns median 1094 ms | usable median 1323 ms, range 1205-1798 | 10.38 MB received
+case 0 | repeat | before | crowns median 816 ms | usable median 879 ms, range 795-911 | 0.00 MB received
+case 0 | repeat | after  | crowns median 812 ms | usable median 909 ms, range 783-1012 | 0.00 MB received
+case 1 | cold   | before | crowns median 1023 ms | usable median 1138 ms, range 1058-1479
+case 1 | cold   | after  | crowns median 1090 ms | usable median 1286 ms, range 1151-1399
+case 1 | repeat | before | crowns median 826 ms | usable median 896 ms, range 848-945 | 0.00 MB received
+case 1 | repeat | after  | crowns median 824 ms | usable median 925 ms, range 858-1012 | 0.00 MB received
+case 1 | cold, an earlier 5 rounds: before 1165 ms, after 1370 ms
+
+# Switching bite, everything applied (perf-toggle.mjs): longest frame
+case 0 before | first preview 117 ms, later previews median 100, back to original median 100
+case 0 after  | first preview 83 ms, later previews median 100, back to original median 100
+case 1 before | first preview 117 ms, later previews median 117, back to original median 116
+case 1 after  | first preview 133 ms, later previews median 100, back to original median 117
+Turning the model, both cases, both bites, both builds: 60.0 fps, longest frame 17 ms
+
+# After a tooth is reset (recover.mjs)
+before | case 1 | everything applied, after resetting 14: conflicts and appliances answered in 1238 ms, neighbouring crowns too in 1238 ms, longest frame 100 ms (6 times)
+after  | case 1 | everything applied, after resetting 14: conflicts and appliances answered in 1215 ms, neighbouring crowns too in 1504 ms, longest frame 100 ms (6 times)
+before | case 0 | everything applied, after resetting 46: conflicts and appliances answered in 1353 ms, neighbouring crowns too in 1353 ms, longest frame 83 ms (6 times)
+after  | case 0 | everything applied, after resetting 46: conflicts and appliances answered in 1273 ms, neighbouring crowns too in 1556 ms, longest frame 67 ms (6 times)
+
+# After opening a control, Case 0 (response.mjs): before
+case 0 | spring   | every choice on the lower arch answered: median 239 ms (max 368) | longest frame meanwhile: median 50 ms
+case 0 | chain    | every choice on the lower arch answered: median 341 ms (max 350) | longest frame meanwhile: median 50 ms
+case 0 | elastics | every choice on the lower arch answered: median 778 ms (max 793) | longest frame meanwhile: median 317 ms
+# after
+case 0 | spring   | every choice on the lower arch answered: median 242 ms (max 255) | longest frame meanwhile: median 50 ms
+case 0 | chain    | every choice on the lower arch answered: median 360 ms (max 369) | longest frame meanwhile: median 50 ms
+case 0 | elastics | every choice on the lower arch answered: median 761 ms (max 851) | longest frame meanwhile: median 350 ms

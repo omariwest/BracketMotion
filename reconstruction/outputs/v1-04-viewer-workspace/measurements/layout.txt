@@ -1,0 +1,34 @@
+Width of the crowns at Front (layout.mjs). plain: brackets and wires only. full: everything applied. Inspector open where it rests (1100 px and wider).
+
+new case 0 full 1920x1080 | crowns 1025 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 1440x900 | crowns 782 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 1366x768 | crowns 707 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 1280x800 | crowns 650 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 1024x768 | crowns 636 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 844x390 | crowns 335 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 768x1024 | crowns 642 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 0 full 390x844 | crowns 319 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 1920x1080 | crowns 829 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 1440x900 | crowns 691 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 1366x768 | crowns 590 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 1280x800 | crowns 614 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 1024x768 | crowns 590 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 844x390 | crowns 299 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 768x1024 | crowns 646 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 0 full 390x844 | crowns 321 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 1920x1080 | crowns 1054 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 1440x900 | crowns 802 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 1366x768 | crowns 728 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 1280x800 | crowns 664 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 1024x768 | crowns 654 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 844x390 | crowns 339 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 768x1024 | crowns 654 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+new case 1 plain 390x844 | crowns 326 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 1920x1080 | crowns 871 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 1440x900 | crowns 726 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 1366x768 | crowns 619 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 1280x800 | crowns 645 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 1024x768 | crowns 619 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 844x390 | crowns 314 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 768x1024 | crowns 656 px wide | rows of view buttons 1 | buttons covered 0, outside 0
+old case 1 plain 390x844 | crowns 328 px wide | rows of view buttons 1 | buttons covered 0, outside 0
