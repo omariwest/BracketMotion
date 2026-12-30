@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { Vector3 } from "three";
 import { freeAreas, placeView } from "../src/viewerFraming.ts";
+import { BITE_MS, swingAt, swingOn } from "../src/viewerMotion.ts";
 import { outOfView } from "../src/viewerStatus.ts";
 import { buildOTieGeometry, oTieGeometryKey } from "../src/oTies.ts";
 import { buildPowerChainModule } from "../src/powerChains.ts";
@@ -18,12 +19,12 @@ const place = (width, height, areas, extra = {}) => placeView({
   fov: FOV, width, height, areas, preferred: 116, farthest: 320, pad: 1.5, ...extra,
 });
 // The block's box on the canvas once placed, in CSS px.
-const seen = (width, height, { distance, shift }) => {
+const seen = (width, height, { distance, shift }, from = 0) => {
   const focal = height / 2 / Math.tan((FOV * Math.PI) / 360);
   const xs = [], ys = [];
   for (let i = 0; i < BLOCK.length; i += 3) {
     const scale = focal / (distance - BLOCK[i + 2]);
-    xs.push(width / 2 + BLOCK[i] * scale + shift[0]);
+    xs.push(width / 2 + (BLOCK[i] - from) * scale + shift[0]);
     ys.push(height / 2 - BLOCK[i + 1] * scale + shift[1]);
   }
   return { left: Math.min(...xs), right: Math.max(...xs), top: Math.min(...ys), bottom: Math.max(...ys) };
@@ -44,7 +45,20 @@ test("framing: portrait and phone canvases hold the whole model", () => {
   }
 });
 
-test("framing: an open panel moves the model only as far as it must, to its roomiest side", () => {
+test("framing: the model stands in the middle of the area from side to side, whatever is open", () => {
+  for (const [width, height] of [[1918, 829], [1366, 768], [2558, 1105], [390, 844]]) {
+    for (const panel of [null, { left: width - 300, top: 0, right: width, bottom: height }, { left: 0, top: height * 0.6, right: width, bottom: height }]) {
+      const canvas = { left: 0, top: 40, right: width, bottom: height };
+      const areas = freeAreas(canvas, panel);
+      // Off to one side in the model's own frame, as a dentition seen askew is.
+      const box = seen(width, height, place(width, height, areas, { centre: new Vector3(7, 0, 0), pad: 0 }), 7);
+      const middle = (box.left + box.right) / 2;
+      assert.ok(areas.some((area) => Math.abs(middle - (area.left + area.right) / 2) < 1e-6 && inside(box, area)), `${width}x${height}`);
+    }
+  }
+});
+
+test("framing: an open panel moves the model up or down only as far as it must, to its roomiest side", () => {
   const canvas = { left: 0, top: 38, right: 1280, bottom: 778 };
   const panel = { left: 974, top: 44, right: 1270, bottom: 460 };
   const beside = place(1280, 800, freeAreas(canvas, panel), { preferred: 125 });
@@ -63,6 +77,26 @@ test("framing: never beyond the zoom limit, and centred where even that is too n
   const placed = place(200, 800, [canvas]);
   assert.ok(Math.abs(placed.distance - 320) < 1e-3);
   assert.ok(Math.abs(placed.shift[0]) < 1e-6);
+});
+
+test("motion: the bite opens, turns back from where it is and ends exactly at either end", () => {
+  let swing = swingAt(0);
+  let now = 1000;
+  const run = (to, ms, still = false) => { for (const until = now + ms; now < until; now += 16) swing = swingOn(swing, to, now, still); };
+  assert.equal(swingOn(swing, 0, now, false), swing, "nothing asked, nothing changes");
+  run(1, BITE_MS / 2);
+  assert.ok(swing.at > 0.2 && swing.at < 0.8);
+  const turned = swing.at;
+  swing = swingOn(swing, 0, now, false);
+  assert.equal(swing.at, turned, "no jump when it turns back");
+  run(0, BITE_MS * 1.2);
+  assert.deepEqual(swing, swingAt(0));
+  for (let i = 0; i < 25; i++) run(i % 2 ? 0 : 1, 40);
+  run(1, BITE_MS * 1.2);
+  assert.deepEqual(swing, swingAt(1), "no drift after many changes of mind");
+  let last = 1;
+  for (let i = 0; i < 60; i++) { run(0, 16); assert.ok(swing.at <= last && swing.at >= 0); last = swing.at; }
+  assert.deepEqual(swingOn(swingAt(0), 1, now, true), swingAt(1), "at once where less motion is asked for");
 });
 
 test("status: what hides a choice is named, and a choice in view is not called hidden", () => {

@@ -483,6 +483,8 @@ if (/localStorage|sessionStorage|indexedDB|fetch\(|recommend|suitab|contraindica
 const toothAdjust = read("../src/toothAdjust.ts");
 const toothInspector = read("../src/ToothInspector.tsx");
 const viewerFindings = read("../src/viewerFindings.ts");
+const viewerMotion = read("../src/viewerMotion.ts");
+const viewerFraming = read("../src/viewerFraming.ts");
 for (const [source, required] of [
   [genericViewer, "handles={!naturalAppearance || handles}"],
   [genericViewer, "if (selected?.visible && !readOnly && handles) transform.attach(selected);"],
@@ -490,7 +492,15 @@ for (const [source, required] of [
   [genericViewer, "if (preview) return;"],
   [genericViewer, "if (heldHandle.current) return;"],
   [genericViewer, "if (hidden.includes(\"spring\")) setup.coils[arch].visible = false;"],
-  [genericViewer, "saved, () => {"],
+  [genericViewer, "fly(saved, FLIGHT_MS, { done: () => {"],
+  // Movement on the screen never reaches a finding: everything is worked out for
+  // the bite and the free area that were chosen.
+  [genericViewer, "swingOn(state.swing, target, performance.now(), prefersStill())"],
+  [genericViewer, "matrix: crownWorld(item) }"],
+  [genericViewer, "'[role=\"dialog\"]:not([data-leaving])'"],
+  [viewerMotion, 'matchMedia("(prefers-reduced-motion: reduce)")'],
+  [viewerFraming, "centred(model.left, model.right, area.left, area.right)"],
+  [biteSettings, "A tooth you moved is part of it."],
   [genericViewer, "if (state.done || state.job) biteReport.current?.(null);"],
   [toothAdjust, "export const CLEAR_WITHIN = (35 * Math.PI) / 180;"],
   [toothInspector, "not a measured distance"],

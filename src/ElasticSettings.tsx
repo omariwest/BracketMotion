@@ -32,7 +32,7 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
   shown: ViewerShown;
   inspector: Inspector;
 }) {
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("elastics");
+  const { open, inView, toggle, triggerRef, panelId, panel } = useViewerPopover("elastics");
 
   // The viewer checks the choices not in use only while the panel is open.
   useEffect(() => { onProbe(open); }, [open]);
@@ -63,8 +63,8 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
         </span>
       </button>
       <LayerToggle tool="elastics" label="Elastics shown" />
-      {open && (
-        <div className="clinical-viewer__elastic-panel" id={panelId} ref={panelRef}
+      {inView && (
+        <div className="clinical-viewer__elastic-panel" {...panel}
           role="dialog" aria-label="Interarch elastic settings">
           <InspectorHead title="Elastics" tool="elastics" />
           {ELASTIC_SIDES.map((side) => {

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useId, useRef, type KeyboardEvent, type RefObject } from "react";
+import { createContext, useContext, useEffect, useId, useRef, type KeyboardEvent, type ReactNode, type RefObject } from "react";
 import type { Bite } from "./biteRaisers";
 import type { Availability } from "./viewerStatus";
 import ViewerIcon from "./ViewerIcons";
@@ -127,6 +127,8 @@ export function AppliedCount({ count, unit, notShown = 0, review = 0, away = 0, 
 export type ViewerTool = "tooth" | "wire" | "ligatures" | "chain" | "spring" | "elastics" | "bite";
 export type ViewerDock = {
   open: ViewerTool | null;
+  leaving: ViewerTool | null; // closed, and still sliding out of view
+  arriving: boolean; // the open one came in from a closed inspector
   toggle: (tool: ViewerTool) => void; // from its row
   close: (() => void) | null; // null while the inspector shows what the selection calls for
   // Whose row takes the keyboard focus back once its settings have closed.
@@ -135,7 +137,7 @@ export type ViewerDock = {
   layers: Partial<Record<ViewerTool, { on: boolean; toggle: () => void }>>;
 };
 export const ViewerDockContext = createContext<ViewerDock>({
-  open: null, toggle: () => undefined, close: null, refocus: { current: null }, layers: {},
+  open: null, leaving: null, arriving: false, toggle: () => undefined, close: null, refocus: { current: null }, layers: {},
 });
 
 // Shows or hides something on the model. The choice itself is never changed.
@@ -171,7 +173,8 @@ export function InspectorHead({ title, tool }: { title: string; tool: ViewerTool
 // One control's place in the inspector. Opened from its row, it takes the
 // keyboard focus to the choice in force. It stays open while the model is
 // turned, zoomed or a tooth is picked; Escape, its close button or its row
-// closes it, and the row has the focus again.
+// closes it, and the row has the focus again at once. What slides out can be
+// neither reached nor read, and keeps what it said (`held`).
 export function useViewerPopover(tool: ViewerTool) {
   const dock = useContext(ViewerDockContext);
   const open = dock.open === tool;
@@ -179,6 +182,12 @@ export function useViewerPopover(tool: ViewerTool) {
   const triggerRef = useRef<HTMLButtonElement | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const panelId = useId();
+  const leaving = !open && dock.leaving === tool;
+  const said = useRef<ReactNode>(null);
+  const held = (content: ReactNode) => {
+    if (open) said.current = content;
+    return open ? content : said.current;
+  };
   useEffect(() => {
     if (open && pressed.current) panelRef.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
     pressed.current = false;
@@ -187,5 +196,9 @@ export function useViewerPopover(tool: ViewerTool) {
     triggerRef.current?.focus();
   }, [open]);
   const toggle = () => { pressed.current = true; dock.toggle(tool); };
-  return { open, toggle, triggerRef, panelRef, panelId };
+  const panel = {
+    id: panelId, ref: panelRef, inert: leaving,
+    "data-leaving": leaving || undefined, "data-arriving": (open && dock.arriving) || undefined,
+  };
+  return { open, inView: open || leaving, toggle, triggerRef, panelId, panel, held };
 }

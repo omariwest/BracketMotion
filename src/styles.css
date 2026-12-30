@@ -3255,7 +3255,9 @@ a {
   white-space: nowrap;
 }
 /* V1-04. The one inspector: the settings of the open control, on the right of
-   the workspace. Its place is measured, so presets fit the model beside it. */
+   the workspace. Its place at rest is measured, so presets fit the model beside
+   it. It slides in from its own edge and out again, from wherever it is; the
+   time and the curve are viewerMotion.ts's, for the model moves along. */
 .clinical-viewer__toolbar [role="dialog"] {
   position: fixed;
   z-index: 6;
@@ -3271,13 +3273,17 @@ a {
   padding: 12px 16px 16px;
   border-left: 1px solid #e3e6ec;
   background: #ffffff;
-  animation: clinical-viewer-inspector-in 140ms ease-out;
+  transition: transform 240ms cubic-bezier(0.333, 0, 0.667, 1), clip-path 240ms cubic-bezier(0.333, 0, 0.667, 1);
 }
-@keyframes clinical-viewer-inspector-in {
-  from {
-    opacity: 0;
+.clinical-viewer__toolbar [role="dialog"][data-leaving] {
+  transform: translateX(100%);
+}
+@starting-style {
+  .clinical-viewer__toolbar [role="dialog"][data-arriving] {
+    transform: translateX(100%);
   }
-}.clinical-viewer__wire-arch {
+}
+.clinical-viewer__wire-arch {
   display: grid;
   gap: 6px;
 }
@@ -3591,7 +3597,71 @@ a {
   gap: 8px;
 }
 .clinical-viewer__bite-crossing .clinical-viewer__inspect {
-  flex-wrap: nowrap;
+  flex: 0 0 auto;
+}
+/* The counts stand together, one line each; their details open below them. */
+.clinical-viewer__bite-counts {
+  border-bottom: 1px solid #eceff4;
+}
+.clinical-viewer__bite-counts .clinical-viewer__bite-finding {
+  gap: 0;
+  padding: 0;
+}
+.clinical-viewer__bite-counts h3 {
+  min-height: 34px;
+  letter-spacing: -0.01em;
+}
+.clinical-viewer__toolbar .clinical-viewer__unfold {
+  display: flex;
+  width: 100%;
+  min-height: 34px;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-weight: 700;
+  text-align: left;
+}
+.clinical-viewer__unfold .clinical-viewer__icon {
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  color: #6b7380;
+  transition: transform 160ms ease;
+}
+.clinical-viewer__unfold[aria-expanded="true"] .clinical-viewer__icon {
+  transform: rotate(180deg);
+}
+.clinical-viewer__unfolded {
+  display: grid;
+  gap: 6px;
+}
+.clinical-viewer__bite-counts .clinical-viewer__unfolded,
+.clinical-viewer__bite-counts .clinical-viewer__bite-choice {
+  padding-bottom: 10px;
+}
+.clinical-viewer__bite-pairs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.clinical-viewer__toolbar .clinical-viewer__bite-pairs button {
+  padding-inline: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.clinical-viewer__bite-limit {
+  margin: 0;
+  color: #4f5866;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+.clinical-viewer__bite-about p {
+  margin: 6px 0 0;
+  color: #5b6472;
+  font-size: 0.72rem;
+  line-height: 1.4;
 }
 .clinical-viewer__bite-finding strong {
   color: #2f3742;
@@ -4089,6 +4159,9 @@ a {
 .clinical-viewer__tag rect {
   fill: #4a31a3;
 }
+.clinical-viewer__marker.is-partner rect {
+  fill: #0b6f7a;
+}
 .clinical-viewer__tag.is-preview rect {
   fill: #6d4cf5;
 }
@@ -4275,11 +4348,23 @@ a {
   .clinical-viewer--preview .clinical-viewer__views {
     left: 132px;
   }
+  /* A sheet rises from behind the keys: what is below its place is cut off. */
   .clinical-viewer__toolbar [role="dialog"] {
     top: auto;
     width: 400px;
     height: 40dvh;
     border-top: 1px solid #e3e6ec;
+    clip-path: inset(0);
+  }
+  .clinical-viewer__toolbar [role="dialog"][data-leaving] {
+    clip-path: inset(0 0 100%);
+    transform: translateY(100%);
+  }
+  @starting-style {
+    .clinical-viewer__toolbar [role="dialog"][data-arriving] {
+      clip-path: inset(0 0 100%);
+      transform: translateY(100%);
+    }
   }
 }
 @media (pointer: coarse) {
@@ -4385,6 +4470,17 @@ a {
     width: 290px;
     height: auto;
     border-top: 0;
+    clip-path: none;
+  }
+  .clinical-viewer__toolbar [role="dialog"][data-leaving] {
+    clip-path: none;
+    transform: translateX(100%);
+  }
+  @starting-style {
+    .clinical-viewer__toolbar [role="dialog"][data-arriving] {
+      clip-path: none;
+      transform: translateX(100%);
+    }
   }
   .clinical-viewer--preview .clinical-viewer__credit {
     bottom: 0;
@@ -4399,10 +4495,11 @@ a {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .clinical-loader,
-  .clinical-viewer__toolbar [role="dialog"] {
+  .clinical-loader {
     animation: none;
   }
+  .clinical-viewer__toolbar [role="dialog"],
+  .clinical-viewer__unfold .clinical-viewer__icon,
   .clinical-viewer--preview .clinical-viewer__toolbar button {
     transition: none;
   }

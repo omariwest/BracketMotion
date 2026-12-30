@@ -40,7 +40,7 @@ export default function ArchwireSettings({ value, onChange, shown, crossings = [
   });
   const awayText = away.length
     ? `${away.length === 2 ? "Wires" : `${away[0].label} wire`} kept, out of view: ${away[0].reason}` : null;
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("wire");
+  const { open, inView, toggle, triggerRef, panelId, panel } = useViewerPopover("wire");
 
   return (
     <span className="clinical-viewer__wire clinical-viewer__row">
@@ -56,8 +56,8 @@ export default function ArchwireSettings({ value, onChange, shown, crossings = [
         {awayText && <span className="clinical-viewer__sr-only">, {awayText}</span>}
       </button>
       <LayerToggle tool="wire" label="Wire" />
-      {open && (
-        <div className="clinical-viewer__wire-panel" id={panelId} ref={panelRef}
+      {inView && (
+        <div className="clinical-viewer__wire-panel" {...panel}
           role="dialog" aria-label="Archwire settings">
           <InspectorHead title="Archwire" tool="wire" />
           {ARCHES.map(([arch, label]) => (

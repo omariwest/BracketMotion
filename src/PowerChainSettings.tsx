@@ -53,7 +53,7 @@ export default function PowerChainSettings({
   onProbe: (arch: PowerChainArch | null) => void;
   inspector: Inspector;
 }) {
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("chain");
+  const { open, inView, toggle, triggerRef, panelId, panel } = useViewerPopover("chain");
   const [arch, setArch] = useState<PowerChainArch>("upper");
   const [draft, setDraft] = useState<Draft>(() => draftFor(value, "upper", DEFAULT_O_TIE_COLOUR));
   // Which end a tooth picked in the model sets next.
@@ -191,8 +191,8 @@ export default function PowerChainSettings({
         </span>
       </button>
       <LayerToggle tool="chain" label="Power chain shown" />
-      {open && (
-        <div className="clinical-viewer__chain-panel" id={panelId} ref={panelRef}
+      {inView && (
+        <div className="clinical-viewer__chain-panel" {...panel}
           role="dialog" aria-label="Power chain settings">
           <InspectorHead title="Power chain" tool="chain" />
           <Choice className="clinical-viewer__chain-arch" label="Power chain arch"

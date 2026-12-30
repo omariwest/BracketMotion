@@ -48,7 +48,7 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
   covered?: readonly string[];
   shown: ViewerShown;
 }) {
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("ligatures");
+  const { open, inView, toggle, triggerRef, panelId, panel } = useViewerPopover("ligatures");
   const [scope, setScope] = useState<LigatureScope>("both");
   const selectedBracket = selectedFdi && ligatureEligible(selectedFdi) && bracketed.includes(selectedFdi)
     ? selectedFdi : null;
@@ -137,8 +137,8 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
         </span>
       </button>
       <LayerToggle tool="ligatures" label="Ligatures shown" />
-      {open && (
-        <div className="clinical-viewer__ties-panel" id={panelId} ref={panelRef}
+      {inView && (
+        <div className="clinical-viewer__ties-panel" {...panel}
           role="dialog" aria-label="Ligature settings">
           <InspectorHead title="Ligatures" tool="ligatures" />
           <Choice className="clinical-viewer__ties-scope" label="Apply ligatures to"

@@ -54,7 +54,7 @@ export default function ToothInspector({
   onHandles: (mode: "translate" | "rotate" | null) => void;
   findings: readonly string[] | null; // null while the teeth are being checked
 }) {
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("tooth");
+  const { open, inView, toggle, triggerRef, panelId, panel, held } = useViewerPopover("tooth");
   const chosen = choices.find((choice) => choice.axis === axis);
   const offered = isOffered(chosen) ? chosen : null;
   // The end that lies to the right (or up) on the screen stands on the right,
@@ -89,8 +89,8 @@ export default function ToothInspector({
           {fdi ? toothName(fdi) : "None selected"}
         </span>
       </button>
-      {open && (
-        <div className="clinical-viewer__tooth-panel" id={panelId} ref={panelRef} role="dialog" aria-label="Tooth settings">
+      {inView && (
+        <div className="clinical-viewer__tooth-panel" {...panel} role="dialog" aria-label="Tooth settings">{held(<>
           <InspectorHead title={fdi ? `Tooth ${fdi}` : "Tooth"} tool="tooth" />
           <div className="clinical-viewer__tooth-pick">
             <button type="button" aria-label="Previous tooth" disabled={!teeth.length} onClick={() => onSelect(place < 0 ? teeth[0] : other(-1))}>
@@ -190,7 +190,7 @@ export default function ToothInspector({
               </div>
             </div>
           )}
-        </div>
+        </>)}</div>
       )}
     </span>
   );

@@ -45,7 +45,7 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
   shown: ViewerShown;
   inspector: Inspector;
 }) {
-  const { open, toggle, triggerRef, panelRef, panelId } = useViewerPopover("spring");
+  const { open, inView, toggle, triggerRef, panelId, panel } = useViewerPopover("spring");
   const [arch, setArch] = useState<CoilSpringArch>("upper");
   const [draft, setDraft] = useState<Draft>(() => draftFor(value, "upper"));
 
@@ -163,8 +163,8 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
         </span>
       </button>
       <LayerToggle tool="spring" label="Coil spring shown" />
-      {open && (
-        <div className="clinical-viewer__coil-panel" id={panelId} ref={panelRef}
+      {inView && (
+        <div className="clinical-viewer__coil-panel" {...panel}
           role="dialog" aria-label="Coil spring settings">
           <InspectorHead title="Coil spring" tool="spring" />
           <Choice className="clinical-viewer__coil-arch" label="Coil spring arch"

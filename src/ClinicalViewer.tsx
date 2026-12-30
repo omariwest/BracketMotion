@@ -12,6 +12,7 @@ import { Canvas, useFrame, useThree, type ThreeEvent } from "@react-three/fiber"
 import {
   AmbientLight,
   Box3,
+  type BufferAttribute,
   BufferGeometry,
   DirectionalLight,
   DoubleSide,
@@ -27,6 +28,7 @@ import {
   PerspectiveCamera,
   Quaternion,
   Raycaster,
+  Sphere,
   Vector3,
   type Intersection,
 } from "three";
@@ -148,6 +150,7 @@ import {
   RAISER_OPPOSING,
   RAISER_TEETH,
   CrownSolid,
+  BITE_OPENING,
   biteHinge,
   biteOpening,
   biteWire,
@@ -156,6 +159,8 @@ import {
   checkPart,
   planRaiserPad,
   type Bite,
+  type BiteContact,
+  type BiteHinge,
   type BiteFindings,
   type BiteReport,
   type BiteTooth,
@@ -166,6 +171,7 @@ import {
 } from "./biteRaisers";
 import BiteSettings from "./BiteSettings";
 import { freeAreas, placeView, type Area } from "./viewerFraming";
+import { INSPECTOR_MS, between, eased, prefersStill, swingAt, swingOn, type Swing } from "./viewerMotion";
 import { spanClear, type HideableAppliance, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
 import { ViewerDockContext, type Inspector, type ViewerDock, type ViewerTool } from "./ViewerPopover";
 import ViewerIcon from "./ViewerIcons";
@@ -174,7 +180,7 @@ import {
   NO_OFFSET, adjustChoices, adjusted, isOffered, remember, sameOffset, stepRange, takeBack, toothName,
   type AdjustAxis, type AdjustDirection, type AdjustHistory,
 } from "./toothAdjust";
-import { choiceFindings, neighbourOverlaps, toothFindings, type ViewerFindings } from "./viewerFindings";
+import { choiceFindings, neighbourOverlaps, samePair, toothFindings, type ViewerFindings } from "./viewerFindings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
 // Loading longer than this offers another try.
@@ -496,10 +502,12 @@ async function buildStationaryTissue(
 function SceneModel({
   model,
   selected,
+  partner,
   onSelect,
 }: {
   model: Group;
   selected: Object3D | null;
+  partner: Object3D | null; // the crown the selected one is being compared with
   onSelect: (object: Object3D) => void;
 }) {
   useEffect(() => {
@@ -516,11 +524,12 @@ function SceneModel({
         if (!(material instanceof MeshStandardMaterial)) return;
 
         const selectedTooth = object === selected;
-        material.emissive.set(selectedTooth ? "#6d4cf5" : "#000000");
-        material.emissiveIntensity = selectedTooth ? 0.34 : 0;
+        const compared = object === partner;
+        material.emissive.set(selectedTooth ? "#6d4cf5" : compared ? "#0f8f9d" : "#000000");
+        material.emissiveIntensity = selectedTooth ? 0.34 : compared ? 0.26 : 0;
       });
     });
-  }, [model, selected]);
+  }, [model, selected, partner]);
 
   return (
     <primitive
@@ -845,9 +854,15 @@ const emptyCoilBuild = (): CoilBuild => ({ pair: "", pathKey: "", poses: [new Ma
 type ElasticBuild = {
   elastic: ElasticClass | null; key: string; poses: Matrix4[]; fit: ElasticFitState | null;
   tight: boolean; suspects: string[]; by: string | null;
+  // V1-04: its shape in the bite it comes from and in the one it goes to, while
+  // the lower arch is drawn on the way.
+  passage: { from: ElasticShape; to: ElasticShape } | null;
 };
+type ElasticShape = { position: Float32Array; normal: Float32Array };
+const elasticShape = ({ attributes }: BufferGeometry): ElasticShape =>
+  ({ position: Float32Array.from(attributes.position.array), normal: Float32Array.from(attributes.normal.array) });
 const emptyElasticBuild = (): ElasticBuild =>
-  ({ elastic: null, key: "", poses: [], fit: null, tight: false, suspects: [], by: null });
+  ({ elastic: null, key: "", poses: [], fit: null, tight: false, suspects: [], by: null, passage: null });
 // V1-02: a spring or one interval of a chain whose way is to be looked at,
 // whether or not it is drawn.
 type SpanSubject = { key: string; kind: "spring" | "chain"; arch: GingivaArch; start: string; end: string };
@@ -876,7 +891,9 @@ type PlacedAppliance = {
 // V1-01: what the bite was last checked for, and what was found. The poses are
 // those of every tooth present, shown or not, in its own arch's frame.
 type BiteState = {
-  hinge: Matrix4 | null; // the illustrative opening, from the original crowns
+  axis: BiteHinge | null; // from the original crowns
+  hinge: Matrix4 | null; // the illustrative opening about it
+  swing: Swing | null; // how much of it is drawn; null before the first frame
   poses: Map<string, Matrix4>;
   revision: number; // a new number whenever a pose or a wire size changes
   wires: string;
@@ -1029,9 +1046,9 @@ function makeRaiser(fdi: RaiserTooth, material: MeshStandardMaterial): Mesh {
   return mesh;
 }
 
-// The opening of the lower arch, from the original crowns alone: editing a
-// tooth never moves the axis.
-function openingFor(appliances: readonly PlacedAppliance[]): Matrix4 | null {
+// The axis the lower arch opens about, from the original crowns alone: editing
+// a tooth never moves it.
+function hingeFor(appliances: readonly PlacedAppliance[]): BiteHinge | null {
   const tips: Array<{ y: number; z: number }> = [];
   let front = -Infinity;
   let back = Infinity;
@@ -1052,7 +1069,7 @@ function openingFor(appliances: readonly PlacedAppliance[]): Matrix4 | null {
     if (id === "31" || id === "41") tips.push(tip);
   }
   if (tips.length !== 2) return null;
-  return biteOpening(biteHinge({ y: (tips[0].y + tips[1].y) / 2, z: (tips[0].z + tips[1].z) / 2 }, front - back));
+  return biteHinge({ y: (tips[0].y + tips[1].y) / 2, z: (tips[0].z + tips[1].z) / 2 }, front - back);
 }
 
 function makeWire(): Mesh {
@@ -1491,7 +1508,7 @@ function ApplianceIllustration({
       elasticBuilds: { right: emptyElasticBuild(), left: emptyElasticBuild() },
       elasticProbes: new Map(),
       upper, between, lower, raisers, raiserMaterial,
-      bite: { hinge: null, poses: new Map(), revision: 0, wires: "", changedAt: 0, pads: null, job: null, done: false },
+      bite: { axis: null, hinge: null, swing: null, poses: new Map(), revision: 0, wires: "", changedAt: 0, pads: null, job: null, done: false },
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1648,7 +1665,8 @@ function ApplianceIllustration({
     const state = setup!.bite;
     if (!bite || !model.getObjectByName(LOWER_JAW)) return null;
     const now = performance.now();
-    state.hinge ??= openingFor(setup!.appliances);
+    state.axis ??= hingeFor(setup!.appliances);
+    state.hinge ??= state.axis && biteOpening(state.axis);
     // Choosing the preview never waits for the check; the check itself waits
     // until an edit has come to rest and then takes a little of each frame.
     if (bite === "raised" && !state.pads) planRaisers(state);
@@ -1670,21 +1688,34 @@ function ApplianceIllustration({
     model.updateWorldMatrix(true, true);
     followPoses();
     const opening = followBite();
+    // The bite on show is `opening`, and everything below is worked out for it.
+    // Only what is drawn takes its time to get there.
+    const state = setup.bite;
+    const target = opening ? 1 : 0;
+    state.swing = state.swing ? swingOn(state.swing, target, performance.now(), prefersStill()) : swingAt(target);
+    const { at: drawn, share } = state.swing;
+    const passing = share < 1;
     // Long enough since the last change for what is not on show to be checked.
     const rested = performance.now() - setup.bite.changedAt > BITE_CHECK_WAIT_MS;
     // The whole lower arch as one body: crowns, gums, and all it carries.
     const jaw = model.getObjectByName(LOWER_JAW);
-    const motion = opening ?? AT_REST;
+    const motion = passing && state.axis ? biteOpening(state.axis, BITE_OPENING.degrees * drawn) : opening ?? AT_REST;
     for (const part of [jaw, lowerTissue, setup.lower]) {
       if (!part || part.matrix.equals(motion)) continue;
       part.matrix.copy(motion);
-      part.updateMatrixWorld(true); // at once: the elastics below read the crowns
+      part.updateMatrixWorld(true);
     }
     const world = (item: PlacedAppliance) =>
       opening && item.arch === "lower" ? opening.clone().multiply(item.model.matrix) : item.model.matrix;
+    const crownWorld = (item: PlacedAppliance) => {
+      const pose = state.poses.get(item.id)!;
+      return opening && item.arch === "lower" ? opening.clone().multiply(pose) : pose;
+    };
     for (const fdi of RAISER_TEETH) {
       const molar = setup.appliances.find((item) => item.id === fdi);
       setup.raisers[fdi].visible = Boolean(opening && molar?.tooth.visible);
+      // The pads stay on their teeth until the arch has closed.
+      if (passing && drawn > 0 && state.pads && "rests" in state.pads) setup.raisers[fdi].visible = Boolean(molar?.tooth.visible);
     }
     // An arch out of view is hidden as a whole. Its appliances still follow the
     // teeth, so that a choice there can be checked and nothing about it changes.
@@ -1967,6 +1998,21 @@ function ApplianceIllustration({
     // layer. It is drawn with its brackets, where both arches are in view;
     // where it cannot be drawn credibly the assignment stays and nothing is
     // drawn until it can be again.
+    // Both hooks turn by the same share, so the elastic between them does too.
+    // One without a shape in both bites is drawn once the arch has arrived.
+    const followPassage = (build: ElasticBuild, mesh: Mesh, current: boolean) => {
+      if (passing && !build.passage) mesh.visible = false;
+      if (!build.passage || !current) return;
+      const { from, to } = build.passage;
+      for (const name of ["position", "normal"] as const) {
+        const attribute = mesh.geometry.getAttribute(name) as BufferAttribute;
+        const values = attribute.array as Float32Array;
+        if (passing) for (let i = 0; i < values.length; i++) values[i] = between(from[name][i], to[name][i], share);
+        else values.set(to[name]);
+        attribute.needsUpdate = true;
+      }
+      if (!passing) build.passage = null;
+    };
     const elasticStates: Record<string, ElasticFinding> = {};
     let planned = false;
     for (const side of ELASTIC_SIDES) {
@@ -1999,7 +2045,7 @@ function ApplianceIllustration({
           if (item.id[1] === "1" || item.id === without) return [];
           const list = [
             { points: item.elasticSurface(item === canine || item === molar), matrix: world(item) },
-            { points: item.crownSurface(), matrix: item.tooth.matrixWorld },
+            { points: item.crownSurface(), matrix: crownWorld(item) },
           ];
           if (item.tie && ligatures[item.id]) {
             // Its surface, not its vertices: they stand far apart along a
@@ -2034,6 +2080,8 @@ function ApplianceIllustration({
           if (result.ok) Object.assign(build, { by: without, suspects: [] });
           return build.fit;
         }
+        const before = passing && build.fit === "fits" && result.ok && build.elastic === elastic && build === setup.elasticBuilds[side]
+          ? elasticShape(setup.elastics[side].geometry) : null;
         build.elastic = elastic;
         build.key = layout;
         build.poses = nearby.map((item) => world(item).clone());
@@ -2045,6 +2093,7 @@ function ApplianceIllustration({
           const mesh = setup.elastics[side];
           mesh.geometry.dispose();
           mesh.geometry = result.ok ? buildInterarchElasticGeometry(result.plan) : new BufferGeometry();
+          build.passage = before && { from: before, to: elasticShape(mesh.geometry) };
         }
         return build.fit;
       };
@@ -2058,6 +2107,7 @@ function ApplianceIllustration({
         // view, wait for the teeth to rest: at most one plan per frame.
         const state = plan(elastic, build, probe ? rested && !planned : setup.between.visible || rested);
         if (!probe) setup.elastics[side].visible = brackets && state === "fits";
+        if (!probe) followPassage(build, setup.elastics[side], state !== null);
         if (state === "blocked" && build.suspects.length && rested && !planned) plan(elastic, build, true, build.suspects.shift());
         if (!build.fit || build.elastic !== elastic) continue;
         elasticStates[name] = {
@@ -2099,9 +2149,9 @@ const FLIGHT_MS = 380;
 // open panel, `fitted` the free area that was worked out for.
 type Framing = { position: Vector3; target: Vector3; shift: [number, number]; fitted: string };
 export type CameraMoves = {
-  // To a tooth: from its facial side or, to see a movement along that
-  // direction, from beside it. Where the camera stood is kept.
-  focus: (fdi: string, from: "facial" | "beside") => void;
+  // To a tooth, or to two that overlap: from their facial side or, to see a
+  // movement along that direction, from beside it. Where the camera stood is kept.
+  focus: (fdis: readonly string[], from: "facial" | "beside") => void;
   back: () => void; // exactly there again
 };
 
@@ -2144,7 +2194,9 @@ function ViewerControls({
   const orbitRef = useRef<OrbitControls | null>(null);
   const transformRef = useRef<TransformControls | null>(null);
   const selectedRef = useRef<Object3D | null>(selected);
-  const placedRef = useRef<{ nonce: number; view: ViewName; bounds: object; position: Vector3 } | null>(null);
+  // The preset the camera stands at or is on its way to, and the canvas it was
+  // fitted to.
+  const placedRef = useRef<{ nonce: number; view: ViewName; bounds: object; position: Vector3; canvas: string } | null>(null);
   const editRef = useRef(onToothEdit);
   useEffect(() => { editRef.current = onToothEdit; }, [onToothEdit]);
   const dragRef = useRef(onDrag);
@@ -2153,7 +2205,7 @@ function ViewerControls({
   useEffect(() => { awayRef.current = onAway; }, [onAway]);
   const shiftRef = useRef<[number, number]>([0, 0]);
   const savedRef = useRef<Framing | null>(null);
-  const flightRef = useRef<{ from: Framing; to: Framing; started: number; done?: () => void } | null>(null);
+  const flightRef = useRef<{ from: Framing; to: Framing; started: number; ms: number; fitting?: boolean; done?: () => void } | null>(null);
 
   useEffect(() => {
     selectedRef.current = selected;
@@ -2217,14 +2269,14 @@ function ViewerControls({
     if (!bar) return;
     const read = () => {
       const origin = gl.domElement.getBoundingClientRect();
+      // Where it comes to rest, however far it has still to slide.
       const within = (element: Element): Area => {
         const box = element.getBoundingClientRect();
-        return {
-          left: box.left - origin.left, top: box.top - origin.top,
-          right: box.right - origin.left, bottom: box.bottom - origin.top,
-        };
+        const { m41: aside, m42: down } = new DOMMatrixReadOnly(getComputedStyle(element).transform);
+        const [left, top] = [box.left - aside - origin.left, box.top - down - origin.top];
+        return { left, top, right: left + box.width, bottom: top + box.height };
       };
-      const panel = bar.querySelector('[role="dialog"]');
+      const panel = bar.querySelector('[role="dialog"]:not([data-leaving])');
       const next = {
         canvas: { left: 0, right: origin.width, top: STAGE_TOP, bottom: origin.height },
         panel: panel ? within(panel) : null,
@@ -2236,7 +2288,7 @@ function ViewerControls({
     resized.observe(bar);
     resized.observe(gl.domElement);
     const panels = new MutationObserver(read); // a panel opening or closing
-    panels.observe(bar, { childList: true, subtree: true });
+    panels.observe(bar, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-leaving"] });
     return () => {
       resized.disconnect();
       panels.disconnect();
@@ -2261,12 +2313,21 @@ function ViewerControls({
     scene.add(transform.getHelper());
     transformRef.current = transform;
 
-    // The clinician's own hand on the camera always wins.
-    const onOrbitStart = () => { flightRef.current = null; };
+    // The clinician's own hand on the camera always wins. A fit that a mere
+    // press has stopped is finished once the hand lets go.
+    let stopped = false;
+    const onOrbitStart = () => {
+      stopped = Boolean(flightRef.current?.fitting && placedRef.current);
+      if (stopped) placedRef.current!.position.copy(camera.position);
+      flightRef.current = null;
+    };
+    const onOrbitEnd = () => { if (stopped) refitRef.current(); };
     orbit.addEventListener("start", onOrbitStart);
+    orbit.addEventListener("end", onOrbitEnd);
 
     let moved = false;
     const onMouseDown = () => {
+      onOrbitStart();
       orbit.enabled = false;
       moved = false;
       dragRef.current?.("start");
@@ -2320,6 +2381,7 @@ function ViewerControls({
       scene.remove(transform.getHelper());
       transform.dispose();
       orbit.removeEventListener("start", onOrbitStart);
+      orbit.removeEventListener("end", onOrbitEnd);
       orbit.dispose();
       flightRef.current = null;
       transformRef.current = null;
@@ -2345,6 +2407,19 @@ function ViewerControls({
     else camera.clearViewOffset();
   };
   const fitted = JSON.stringify([free, size.width, size.height]);
+  const fittedRef = useRef(fitted);
+  fittedRef.current = fitted;
+  const standing = (): Framing => ({
+    position: camera.position.clone(), target: orbitRef.current!.target.clone(), shift: [...shiftRef.current], fitted,
+  });
+  const fly = (to: Framing, ms: number, more: { fitting?: boolean; done?: () => void } = {}) => {
+    const orbit = orbitRef.current!;
+    // What is left of the last turn is spent now, so it cannot carry on later.
+    orbit.enableDamping = false;
+    orbit.update();
+    orbit.enableDamping = true;
+    flightRef.current = { from: standing(), to, started: performance.now() - (prefersStill() ? ms : 0), ms, ...more };
+  };
 
   useEffect(() => {
     const orbit = orbitRef.current;
@@ -2370,9 +2445,11 @@ function ViewerControls({
               : new Vector3(0, 0, 1);
     direction.normalize();
 
-    // The usual distance, or as far back and aside as the free area needs.
-    const place = () => {
+    // The usual distance, or as far back and aside as the free area needs. Beside
+    // an inspector that opens or closes the model moves along with it.
+    const place = (ease: boolean) => {
       let distance = bounds.radius * 2.55;
+      let shift: [number, number] | null = null;
       if (outline && free && camera instanceof PerspectiveCamera) {
         distance = bounds.radius * WORKSPACE_NEAREST;
         const back = direction;
@@ -2385,14 +2462,21 @@ function ViewerControls({
           preferred: distance, farthest: bounds.radius * 7, pad: bounds.toothRadius * ATTACHMENT_ROOM,
         });
         distance = placement.distance;
-        setShift(...placement.shift);
+        shift = placement.shift;
       }
-      orbit.target.copy(bounds.center);
-      camera.position.copy(bounds.center).addScaledVector(direction, distance);
-      camera.lookAt(bounds.center);
-      orbit.update();
-      placedRef.current = { nonce: viewNonce, view, bounds, position: camera.position.clone() };
+      const position = bounds.center.clone().addScaledVector(direction, distance);
+      if (ease && shift) fly({ position, target: bounds.center.clone(), shift, fitted }, INSPECTOR_MS, { fitting: true });
+      else {
+        flightRef.current = null;
+        if (shift) setShift(...shift);
+        orbit.target.copy(bounds.center);
+        camera.position.copy(position);
+        camera.lookAt(bounds.center);
+        orbit.update();
+      }
+      placedRef.current = { nonce: viewNonce, view, bounds, position, canvas };
     };
+    const canvas = free ? JSON.stringify([free.canvas, size.width, size.height]) : "";
 
     camera.up.set(
       0,
@@ -2406,8 +2490,8 @@ function ViewerControls({
     refitRef.current = () => {
       const placed = placedRef.current;
       const chosen = !placed || placed.nonce !== viewNonce || placed.view !== view || placed.bounds !== bounds;
-      const still = placed && camera.position.distanceTo(placed.position) < bounds.radius * 1e-3 &&
-        orbit.target.distanceTo(bounds.center) < bounds.radius * 1e-3;
+      const still = placed && (flightRef.current?.fitting || (camera.position.distanceTo(placed.position) < bounds.radius * 1e-3 &&
+        orbit.target.distanceTo(bounds.center) < bounds.radius * 1e-3));
       if (chosen) {
         // A preset is a new framing, not one to come back from.
         flightRef.current = null;
@@ -2415,7 +2499,7 @@ function ViewerControls({
         orbit.minDistance = bounds.toothRadius * 1.15;
         awayRef.current?.(false);
       }
-      if (chosen || (toolbar && still && !transformRef.current?.dragging)) place();
+      if (chosen || (toolbar && still && !transformRef.current?.dragging)) place(!chosen && canvas !== "" && placed!.canvas === canvas);
     };
     refitRef.current();
   }, [bounds, outline, free, size.width, size.height, camera, view, viewNonce, occlusalViews, toolbar]);
@@ -2423,36 +2507,24 @@ function ViewerControls({
   // V1-04: to a tooth and back.
   useEffect(() => {
     if (!moves || !toolbar) return;
-    const standing = (): Framing => ({
-      position: camera.position.clone(), target: orbitRef.current!.target.clone(), shift: [...shiftRef.current], fitted,
-    });
-    const fly = (to: Framing, done?: () => void) => {
-      const orbit = orbitRef.current!;
-      // What is left of the last turn is spent now, so it cannot carry on later.
-      orbit.enableDamping = false;
-      orbit.update();
-      orbit.enableDamping = true;
-      orbit.minDistance = Math.min(orbit.minDistance, to.position.distanceTo(to.target) * 0.5);
-      const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      flightRef.current = { from: standing(), to, started: performance.now() - (still ? FLIGHT_MS : 0), done };
-    };
     moves.current = {
-      focus: (fdi, from) => {
-        let tooth: Mesh | null = null;
+      focus: (fdis, from) => {
+        const ball = new Sphere().makeEmpty();
         model.traverse((object) => {
-          if (object instanceof Mesh && isTooth(object) && fdiForToothId(String(object.userData.structureId || object.name || "")) === fdi) tooth = object;
+          if (!(object instanceof Mesh) || !isTooth(object) || !fdis.includes(fdiForToothId(String(object.userData.structureId || object.name || "")) ?? "")) return;
+          object.updateWorldMatrix(true, false);
+          if (!object.geometry.boundingSphere) object.geometry.computeBoundingSphere();
+          ball.union(object.geometry.boundingSphere!.clone().applyMatrix4(object.matrixWorld));
         });
-        const frame = frames?.get(fdi);
-        if (!tooth || !frame || !free || !(camera instanceof PerspectiveCamera) || !orbitRef.current) return;
-        const crown = tooth as Mesh;
-        crown.updateWorldMatrix(true, false);
-        if (!crown.geometry.boundingSphere) crown.geometry.computeBoundingSphere();
-        const ball = crown.geometry.boundingSphere!.clone().applyMatrix4(crown.matrixWorld);
-        const biting = archForFdi(fdi) === "upper" ? -1 : 1;
-        const direction = new Vector3(...frame.facial).setY(0).normalize();
+        const turned = fdis.flatMap((fdi) => frames?.get(fdi) ?? []);
+        if (ball.isEmpty() || turned.length !== fdis.length || !free || !(camera instanceof PerspectiveCamera) || !orbitRef.current) return;
+        const direction = turned.reduce((sum, frame) => sum.add(new Vector3(...frame.facial).setY(0).normalize()), new Vector3()).normalize();
         if (from === "beside") {
-          direction.multiplyScalar(0.62).addScaledVector(new Vector3(...frame.mesiodistal).setY(0).normalize(), -0.78);
+          direction.multiplyScalar(0.62).addScaledVector(new Vector3(...turned[0].mesiodistal).setY(0).normalize(), -0.78);
         }
+        // A little from the biting side, or level between two arches.
+        const arches = new Set(fdis.map(archForFdi));
+        const biting = arches.size > 1 ? 0 : arches.has("upper") ? -1 : 1;
         direction.y = biting * (from === "beside" ? 0.3 : 0.12);
         direction.normalize();
         // The crown and the one on either side, in the middle of the free area.
@@ -2461,23 +2533,26 @@ function ViewerControls({
         const room = Math.min(area.right - area.left, area.bottom - area.top) / 2;
         const focal = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
         const target = ball.center.clone();
-        savedRef.current ??= standing();
+        // A fit under way counts as finished: that is where Back leads.
+        savedRef.current ??= flightRef.current?.fitting ? flightRef.current.to : standing();
         awayRef.current?.(true);
+        const position = target.clone().addScaledVector(direction, (focal * ball.radius * (fdis.length > 1 ? 1.5 : 2.3)) / room);
+        orbitRef.current.minDistance = Math.min(orbitRef.current.minDistance, position.distanceTo(target) * 0.5);
         fly({
-          target, position: target.clone().addScaledVector(direction, (focal * ball.radius * 2.3) / room),
+          target, position,
           shift: [(area.left + area.right - size.width) / 2, (area.top + area.bottom - size.height) / 2], fitted,
-        });
+        }, FLIGHT_MS);
       },
       back: () => {
         const saved = savedRef.current;
         if (!saved || !orbitRef.current) return;
-        fly(saved, () => {
+        fly(saved, FLIGHT_MS, { done: () => {
           savedRef.current = null;
           orbitRef.current!.minDistance = bounds.toothRadius * 1.15;
           awayRef.current?.(false);
           // A preset left in another free area is fitted to this one.
-          if (saved.fitted !== fitted) refitRef.current();
-        });
+          if (saved.fitted !== fittedRef.current) refitRef.current();
+        } });
       },
     };
     return () => { moves.current = null; };
@@ -2488,8 +2563,8 @@ function ViewerControls({
     const orbit = orbitRef.current;
     if (flight && orbit) {
       const { from, to } = flight;
-      const passed = Math.min(1, (performance.now() - flight.started) / FLIGHT_MS);
-      const share = passed * passed * (3 - 2 * passed);
+      const passed = Math.min(1, (performance.now() - flight.started) / flight.ms);
+      const share = eased(passed);
       if (passed === 1) {
         orbit.target.copy(to.target);
         camera.position.copy(to.position);
@@ -2520,7 +2595,7 @@ function ToothMarker({ tooth, arch, frame, direction, marker, onSeen }: {
   frame: LandmarkFrame | null;
   direction: AdjustDirection | null;
   marker: RefObject<SVGSVGElement | null>;
-  onSeen: (seen: SeenDirection | null) => void;
+  onSeen?: (seen: SeenDirection | null) => void;
 }) {
   const { camera, size } = useThree();
   const reported = useRef("");
@@ -2563,7 +2638,7 @@ function ToothMarker({ tooth, arch, frame, direction, marker, onSeen }: {
       const next = JSON.stringify(seen);
       if (next === reported.current) return;
       reported.current = next;
-      seenRef.current(seen);
+      seenRef.current?.(seen);
     };
     const shown = Boolean(tooth && reach && tooth.visible);
     tag?.toggleAttribute("hidden", !shown);
@@ -2900,7 +2975,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     // Upper/Lower inspection isolates one arch by explicit FDI membership. It
     // never changes the clinical absent-tooth list; appliances and wires follow
     // their tooth's visibility.
-    const isolatedArch: GingivaArch | null = !isolateArchViews ? null
+    const [bothArches, setBothArches] = useState(false); // a pair across the arches is being looked at
+    const isolatedArch: GingivaArch | null = !isolateArchViews || bothArches ? null
       : view === "Upper" ? "upper" : view === "Lower" ? "lower" : null;
     useEffect(() => {
       if (!model) return;
@@ -3063,6 +3139,17 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     }, []);
     const [tool, setTool] = useState<ViewerTool | "context" | null>("context");
     const openTool = tool !== "context" ? tool : selectedToothFdi ? "tooth" : wide ? "bite" : null;
+    // The inspector slides in when it opens and out when it closes; one page
+    // gives way to the next at once.
+    const [panel, setPanel] = useState<{ open: ViewerTool | null; leaving: ViewerTool | null; arriving: boolean }>({ open: openTool, leaving: null, arriving: false });
+    if (panel.open !== openTool) {
+      setPanel({ open: openTool, leaving: openTool || prefersStill() ? null : panel.open, arriving: !panel.open && !panel.leaving });
+    }
+    useEffect(() => {
+      if (!panel.leaving) return;
+      const timer = window.setTimeout(() => setPanel((now) => ({ ...now, leaving: null })), INSPECTOR_MS + 40);
+      return () => window.clearTimeout(timer);
+    }, [panel.leaving]);
     const refocus = useRef<ViewerTool | null>(null);
     const closeTool = tool === "context" ? (wide || !openTool ? null : () => setTool(null))
       : tool && (() => setTool(wide ? "context" : null));
@@ -3094,6 +3181,29 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [away, setAway] = useState(false);
     const moves = useRef<CameraMoves | null>(null);
     const markerRef = useRef<SVGSVGElement | null>(null);
+    const partnerRef = useRef<SVGSVGElement | null>(null);
+    // Two overlapping crowns seen together, from the findings; the same press, or
+    // Back, returns to where the camera was. The findings stay where they are.
+    const [pair, setPair] = useState<BiteContact | null>(null);
+    const lookAtPair = (next: BiteContact) => {
+      if (pair && samePair(pair, next)) {
+        if (away) moves.current?.back();
+        else setPair(null);
+        return;
+      }
+      setBothArches(archForFdi(next.fdi) !== archForFdi(next.against) || (bothArches && away));
+      inspectFrom(next.fdi);
+      setPair(next);
+      moves.current?.focus([next.fdi, next.against], "facial");
+    };
+    useEffect(() => {
+      if (pair && pair.fdi !== selectedToothFdi) setPair(null);
+    }, [pair, selectedToothFdi]);
+    const partner = useMemo(() => {
+      let found: Object3D | null = null;
+      if (pair) model?.traverse((object) => { if (isTooth(object) && fdiOf(object) === pair.against) found = object; });
+      return found;
+    }, [model, pair]);
     const offsetOf = (fdi: string) => photoFit?.offsets[fdi] ?? NO_OFFSET;
     const offsetsNow = useRef(photoFit?.offsets);
     offsetsNow.current = photoFit?.offsets;
@@ -3176,6 +3286,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const escape = useRef(() => undefined as void);
     escape.current = () => {
       if (preview) cancelPreview();
+      else if (pair && away) moves.current?.back();
       else if (closeTool) {
         refocus.current = openTool;
         closeTool();
@@ -3199,7 +3310,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       },
     } : {});
     const dock: ViewerDock = {
-      open: openTool, refocus,
+      open: openTool, leaving: panel.leaving, arriving: panel.arriving, refocus,
       toggle: (next) => {
         if (openTool !== next) setTool(next);
         else closeTool?.();
@@ -3308,6 +3419,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               <SceneModel
                 model={model}
                 selected={selected}
+                partner={partner}
                 onSelect={pick}
               />
               {tissue && (
@@ -3355,13 +3467,23 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     setHistory((now) => remember(now, fdi, before));
                   }
                 }}
-                frames={frameManifest} moves={moves} onAway={setAway}
+                frames={frameManifest} moves={moves}
+                onAway={(next) => {
+                  setAway(next);
+                  if (next) return;
+                  setPair(null);
+                  setBothArches(false);
+                }}
               />
               {naturalAppearance && <InspectionLighting />}
               {naturalAppearance && (
                 <ToothMarker tooth={selected} arch={selectedToothFdi ? archForFdi(selectedToothFdi) : "upper"}
                   frame={(selectedToothFdi && frameManifest?.get(selectedToothFdi)) || null}
                   direction={direction} marker={markerRef} onSeen={setSeen} />
+              )}
+              {pair && (
+                <ToothMarker tooth={partner} arch={archForFdi(pair.against)} frame={frameManifest?.get(pair.against) ?? null}
+                  direction={null} marker={partnerRef} />
               )}
               {!photoFit && <MovementAnimator selected={selected} animationNonce={animationNonce} />}
             </Canvas>
@@ -3383,12 +3505,20 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 ))}
               </svg>
             )}
+            {pair && (
+              <svg className="clinical-viewer__marker is-partner" ref={partnerRef} aria-hidden="true">
+                <g className="clinical-viewer__tag">
+                  <rect x={-15} y={-10} width={30} height={20} rx={4} />
+                  <text textAnchor="middle" y={4}>{pair.against}</text>
+                </g>
+              </svg>
+            )}
             {naturalAppearance && (selectedToothFdi || away) && (
               <div className="clinical-viewer__focusbar">
                 {selectedToothFdi && (
                   <>
-                    <strong>{selectedToothFdi}</strong>
-                    <span className="clinical-viewer__focus-name">{toothName(selectedToothFdi)}</span>
+                    <strong>{pair ? `${pair.fdi} / ${pair.against}` : selectedToothFdi}</strong>
+                    <span className="clinical-viewer__focus-name">{pair ? "Overlapping crowns" : toothName(selectedToothFdi)}</span>
                     {preview && openTool !== "tooth" && (
                       <>
                         <span className="clinical-viewer__focus-preview">Preview</span>
@@ -3396,9 +3526,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                         <button type="button" onClick={cancelPreview}>Cancel movement</button>
                       </>
                     )}
-                    <button type="button" aria-label={`Focus on tooth ${selectedToothFdi}`} onClick={() => moves.current?.focus(selectedToothFdi, "facial")}>
-                      <ViewerIcon name="focus" />Focus
-                    </button>
+                    {!pair && (
+                      <button type="button" aria-label={`Focus on tooth ${selectedToothFdi}`} onClick={() => moves.current?.focus([selectedToothFdi], "facial")}>
+                        <ViewerIcon name="focus" />Focus
+                      </button>
+                    )}
                   </>
                 )}
                 {away && (
@@ -3456,7 +3588,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     }}
                     choices={choices} axis={axis} onAxis={(next) => { setHandles(false); setAxis(next); }}
                     steps={steps} range={range} seen={direction && seen} onSteps={takeSteps} onKeep={keepPreview} onCancel={cancelPreview}
-                    onTurn={() => selectedToothFdi && moves.current?.focus(selectedToothFdi, axis === "facial" || axis === "turn" ? "beside" : "facial")}
+                    onTurn={() => selectedToothFdi && moves.current?.focus([selectedToothFdi], axis === "facial" || axis === "turn" ? "beside" : "facial")}
                     undo={undoTooth}
                     onReset={selectedToothFdi && !sameOffset(offsetOf(selectedToothFdi), NO_OFFSET) ? () => changeTooth(selectedToothFdi, NO_OFFSET) : null}
                     atBiteLock={biteOpen} onReturnBite={() => onBiteChange?.("original")}
@@ -3506,7 +3638,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     <>
                       <span className="clinical-viewer__group-title" aria-hidden="true">Review</span>
                       <BiteSettings value={bite} onChange={onBiteChange} report={biteReport} choices={heldChoices} hidden={hiddenNow}
-                        selectedFdi={selectedToothFdi} onSelectFdi={inspectFrom} shown={shown} inspector={inspector} />
+                        selectedFdi={selectedToothFdi} onSelectFdi={inspectFrom} moved={movedTeeth} pair={pair} onPair={lookAtPair}
+                        shown={shown} inspector={inspector} />
                     </>
                   )}
                 </div>

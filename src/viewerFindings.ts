@@ -46,6 +46,8 @@ export const borderline = <T extends { depth: number }>(contacts: readonly T[]) 
 export const withoutPhotoSupport = (contacts: readonly BiteContact[]) =>
   contacts.filter(({ fdi, against }) => fdi[1] === "7" || against[1] === "7");
 
+export const samePair = (a: BiteContact, b: BiteContact) => a.fdi === b.fdi && a.against === b.against;
+
 // The same findings read from one tooth, for the inspector of that tooth.
 export function toothFindings(fdi: string, report: ViewerFindings, bite: Bite): string[] {
   const found = bite === "raised" && "findings" in report.raised ? report.raised.findings : report.original;
