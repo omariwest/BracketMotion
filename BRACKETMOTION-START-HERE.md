@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 31 December 2026.** Ammar approved the V1-04 viewer and clinical workflow at [2769b6d](https://github.com/omariwest/BracketMotion/commit/2769b6dc7f1af4990697928ee6a10b9f1a8d0200). Next is [landing page, film and installation](BracketMotion-Current-State.md#landing-page-film-and-installation). Use the updated `claude/v1-04-clinical-workflow` as the base for `claude/v1-04-landing-film`. Read the five files on `main` and follow the ZIP rule below. Six V1 gates remain including V1-04. Integration and release require separate decisions.
+**Manager handoff · 31 December 2026.** Landing direction approved at [8a89911](https://github.com/omariwest/BracketMotion/commit/8a8991189a28da409277de4344efdb9becd9d2ff). Continue [final public interface corrections](BracketMotion-Current-State.md#final-public-interface-corrections) on the existing `claude/v1-04-landing-film` branch. Read the five files on `main` and follow the ZIP rule below. V1-04 stays open pending review of this pass. Integration and release require separate decisions.
 
 ## Your role
 
@@ -80,7 +80,7 @@ The founder uses existing subscriptions. Keep Kimi out of the workflow. No addit
 
 ### How to respond
 
-Answer the founder's question and include the next executable action in the same response when appropriate. Say which worker, same or new conversation, mode, reasoning level, read-only or edit scope and what to paste. If a prompt is already queued, avoid sending it twice. End work updates with the current gate, result, what remains and the count including any pending approval.
+Answer the founder's question and include the next executable action in the same response when appropriate. Say which worker, same or new conversation, mode, reasoning level, read-only or edit scope and what to paste. If a prompt is already queued, avoid sending it twice. End substantive task reviews with the full progress table and remaining gate count, including any pending approval. Omit repeat tables in follow-ups within the same task.
 
 Always specify the GitHub Desktop action, even when it is **do nothing**. Local workers commit on task branches and leave publishing to the agreed GitHub Desktop workflow. Check actual remote state before recommending Publish, Push, Pull or Merge. Vercel is for preview and hosting. Keep decisions and evidence in GitHub. Send a tested deep link to the model route, usually `/appliance-preview`, when requesting visual inspection.
 
