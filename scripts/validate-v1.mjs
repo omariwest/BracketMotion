@@ -11,6 +11,13 @@ const photoMatch = read("../src/photoMatch.ts");
 const photoWorkspace = read("../src/PhotoMatchWorkspace.tsx");
 const caseProgress = read("../src/caseProgress.ts");
 const genericViewer = read("../src/ClinicalViewer.tsx");
+const noSourceReview = photoWorkspace.split("if (!modelUrl) {")[1]?.split("const fitLabel =")[0] || "";
+if (!genericViewer.includes("modelUrl: string;") || !genericViewer.includes("fetch(modelUrl") ||
+    /MODEL_URL|modelUrl\s*(?:\|\||\?\?)|https?:\/\/[^"\s]+\.glb/i.test(genericViewer) ||
+    !noSourceReview.includes("Patient 3D unavailable") || !noSourceReview.includes("current.previewUrl") ||
+    /<ClinicalViewer|onApprovalChange|onPrepare|onStartReference|onFitChange/.test(noSourceReview)) {
+  throw new Error("3D requires an explicit source. Missing geometry permits photo review only.");
+}
 const archwire = read("../src/archwire.ts");
 const archwireSettings = read("../src/ArchwireSettings.tsx");
 const viewerPopover = read("../src/ViewerPopover.tsx");
@@ -832,7 +839,6 @@ if (/supabase|fetch\(|localStorage|sessionStorage|import /.test(caseProgress)) {
   throw new Error("V1-04 validation failed: case progress only puts the gates into words.");
 }
 requireText(photoWorkspace, "Photo-guided approximation · clinician review required", "visible clinical boundary");
-requireText(photoWorkspace, "Generic model · not this patient", "the generic model is never shown as the patient");
 const cephChanges = app.split('onCephTraceChange={(next) => {')[1]?.split('onOpenRecords={() =>', 1)[0] || "";
 const cephReapproval = cephChanges.split('onApproveCeph={(next) => {')[1] || "";
 const cephEdits = cephChanges.split('onApproveCeph={(next) => {')[0] || "";
@@ -907,12 +913,12 @@ for (const [source, token, label] of [
   [photoWorkspace, 'showArchwire={showArchwire}', 'wire illustration toggle'],
   [photoWorkspace, 'Approve 3D fit', 'explicit clinician acceptance'],
   [photoWorkspace, 'Mark tooth absent', 'clinician-only tooth absence'],
-  [photoWorkspace, 'Start manual fit', 'visible generic model before match'],
+  [photoWorkspace, 'Start manual fit', 'manual fit for a supplied model'],
   [photoMatch, 'fdiForToothId', 'FDI-based tooth identification'],
   [genericViewer, 'ApplianceIllustration', 'generic appliance visualization'],
   [genericViewer, 'aria-label="3D camera view"', 'real five-view camera controls'],
   [genericViewer, 'readOnly={locked}', 'read-only stage controls'],
-  [genericViewer, 'CC BY-SA 2.1 JP', 'reference license attribution'],
+  [genericViewer, 'github.com/SJTUzhou/', 'prepared model source attribution'],
   [css, '.photo-match__studio{', 'bounded desktop photo/model/tool grid'],
   [css, '@media(max-width:620px)', 'mobile non-overflow layout'],
   [clinicalAI, 'body?.mode === "photo_3d_match"', 'existing authenticated backend'],
@@ -978,7 +984,7 @@ for (const [source, token] of [
   [app, "Clinical Plan Approval"],
   [photoWorkspace, "Approve 3D fit"],
   [app, 'if (section === "Stages" && !setupApproved)'],
-  [photoWorkspace, 'Illustration only. No force or movement prediction.'],
+  [app, 'Illustration only. No force or movement prediction.'],
 ]) requireText(source, token, "end-to-end clinician approval gate");
 
 if (manifest.start_url !== "/app" || manifest.display !== "standalone") {
@@ -1014,8 +1020,8 @@ for (const iconPath of [
 ]) {
   requireText(index, `href="${iconPath}${approvedIconVersion}"`, "current favicon/manifest link");
 }
-if (serviceWorker.includes('bracketmotion-shell-v3') ||
-    !serviceWorker.includes('const CACHE_NAME = "bracketmotion-shell-v4";')) {
+if (serviceWorker.includes('bracketmotion-shell-v4') ||
+    !serviceWorker.includes('const CACHE_NAME = "bracketmotion-shell-v5";')) {
   throw new Error("V1 validation failed: stale icon service worker cache.");
 }
 for (const iconPath of [

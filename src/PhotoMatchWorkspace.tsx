@@ -69,9 +69,42 @@ export default function PhotoMatchWorkspace({
         : [...fit.absent, selectedFdi],
     });
   };
+  const [photoKey, setPhotoKey] = useState<string | null>(null);
+  // Observations and offsets alone cannot identify a mesh for this patient.
+  if (!modelUrl) {
+    const current = photos.find((photo) => photo.key === photoKey) ?? photos[0];
+    return (
+      <div className="photo-match">
+        <header className="photo-match__header">
+          <h1>{isStages ? "Mechanics" : "3D Setup"}</h1>
+          <div className="photo-match__header-actions">
+            <span className="photo-match__state" role="status">Patient 3D unavailable</span>
+            {(import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1") && (
+              <a className="app-quiet-button" href="/appliance-preview?case=1" target="_blank" rel="noopener noreferrer">Open prepared example</a>
+            )}
+          </div>
+        </header>
+        {error && <div className="case-photo-error" role="alert">{error}</div>}
+        {current ? (
+          <section className="case-photo-review" aria-label="Patient photographs">
+            <img src={current.previewUrl} alt={current.title} />
+            <div role="group" aria-label="Choose photograph">
+              {photos.map((photo) => (
+                <button type="button" key={photo.key} className="app-quiet-button"
+                  aria-pressed={photo.key === current.key} onClick={() => setPhotoKey(photo.key)}>
+                  {photo.title}
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : <p role="status">No intraoral photographs</p>}
+      </div>
+    );
+  }
+
   const fitLabel = fit?.approved ? "Clinician approved" :
     fit?.source === "five_intraoral_photos" ? "Photo draft · review required" :
-    fit ? "Manual draft on a generic model" : "Generic model · not this patient";
+    fit ? "Manual draft" : "Unmatched reference";
 
   return (
     <div className="photo-match">
@@ -242,7 +275,6 @@ export default function PhotoMatchWorkspace({
             </div>
           )}
           {isStages && (
-            <p className="photo-match__notice">Illustration only. No force or movement prediction.</p>
           )}
         </aside>
       </div>
