@@ -2269,12 +2269,16 @@ function ViewerControls({
     if (!bar) return;
     const read = () => {
       const origin = gl.domElement.getBoundingClientRect();
-      // Where it comes to rest, however far it has still to slide.
+      // Where it comes to rest, however far it has still to slide. To the half
+      // pixel: measured on the move it differs by a hair, and would be fitted again.
       const within = (element: Element): Area => {
         const box = element.getBoundingClientRect();
         const { m41: aside, m42: down } = new DOMMatrixReadOnly(getComputedStyle(element).transform);
-        const [left, top] = [box.left - aside - origin.left, box.top - down - origin.top];
-        return { left, top, right: left + box.width, bottom: top + box.height };
+        const [left, top, right, bottom] = [
+          box.left - aside - origin.left, box.top - down - origin.top,
+          box.right - aside - origin.left, box.bottom - down - origin.top,
+        ].map((edge) => Math.round(edge * 2) / 2);
+        return { left, top, right, bottom };
       };
       const panel = bar.querySelector('[role="dialog"]:not([data-leaving])');
       const next = {
@@ -3413,7 +3417,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
               onPointerMissed={() => pick(null)}
             >
               {/* White measured clearest around the natural materials (BFP-3). */}
-              <color attach="background" args={[naturalAppearance ? "#ffffff" : "#edf1f7"]} />
+              <color attach="background" args={["#ffffff"]} />
               {/* Reference and correction viewers keep the lights fixed in the world. */}
               {!naturalAppearance && <StudioLighting />}
               <SceneModel

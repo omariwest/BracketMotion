@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import ClinicalViewer from "./ClinicalViewer";
 import UiSelect from "./UiSelect";
 import {
@@ -9,7 +9,7 @@ type PhotoReference = { key: string; title: string; previewUrl: string };
 
 export default function PhotoMatchWorkspace({
   fit, photos, loading, error, mode,
-  onPrepare, onStartReference, onFitChange, onApprovalChange,
+  onPrepare, onStartReference, onFitChange, onApprovalChange, onContinue,
   modelUrl, researchReview = false,
 }: {
   fit: PhotoMatchState | null;
@@ -21,6 +21,7 @@ export default function PhotoMatchWorkspace({
   onStartReference: () => void;
   onFitChange: (next: PhotoMatchState) => void;
   onApprovalChange: (approved: boolean) => void;
+  onContinue?: () => void;
   modelUrl?: string;
   researchReview?: boolean;
 }) {
@@ -32,6 +33,7 @@ export default function PhotoMatchWorkspace({
   const [showBrackets, setShowBrackets] = useState(false);
   const [showArchwire, setShowArchwire] = useState(false);
   const isStages = mode === "stages";
+  const approvalRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     setShowBrackets(isStages);
     setShowArchwire(isStages);
@@ -69,33 +71,34 @@ export default function PhotoMatchWorkspace({
   };
   const fitLabel = fit?.approved ? "Clinician approved" :
     fit?.source === "five_intraoral_photos" ? "Photo draft · review required" :
-    fit ? "Manual reference draft" : "Unmatched reference";
+    fit ? "Manual draft on a generic model" : "Generic model · not this patient";
 
   return (
     <div className="photo-match">
       <header className="photo-match__header">
         <div>
-          <h2>{isStages ? "Mechanics" : "3D Setup"}</h2>
+          <h1>{isStages ? "Mechanics" : "3D Setup"}</h1>
+          <p>Photo-guided approximation · clinician review required</p>
         </div>
         <div className="photo-match__header-actions">
+          <span className={fit?.approved ? "photo-match__state is-approved" : "photo-match__state"}>
+            {fitLabel}
+          </span>
           {!isStages && !researchReview && (
-            <button type="button" className="app-primary-action" disabled={loading || photos.length !== 5}
+            <button type="button" className={fit ? "app-quiet-button" : "app-primary-action"} disabled={loading || photos.length !== 5}
               aria-busy={loading} onClick={fit ? () => setConfirmReplacement(true) : onPrepare}>
               {loading ? "Matching photographs…" :
                 fit ? "Regenerate" : "Prepare 3D match"}
             </button>
           )}
-          {fit && <span className={fit.approved ? "photo-match__state is-approved" : "photo-match__state"}>
-            {fitLabel}
-          </span>}
         </div>
       </header>
 
       {confirmReplacement && !isStages && fit && (
         <div className="photo-match__replace" role="group" aria-label="Confirm replacement of 3D fit">
           <div>
-            <strong>Replace your current 3D fit?</strong>
-            <p>This will replace tooth adjustments and withdraw the present approval.</p>
+            <strong>Replace this 3D fit?</strong>
+            <p>Your tooth adjustments are replaced and the approval is withdrawn.</p>
           </div>
           <button type="button" className="app-quiet-button"
             onClick={() => setConfirmReplacement(false)}>Cancel</button>
@@ -209,17 +212,33 @@ export default function PhotoMatchWorkspace({
             </>
           )}
           {!isStages && fit && !researchReview && (
-            <div className="photo-match__approval">
-              <label>
-                <input type="checkbox" checked={reviewConfirmed}
-                  onChange={(event) => setReviewConfirmed(event.target.checked)} />
-                <span>Reviewed against five photos</span>
-              </label>
-              <button type="button" className="app-primary-action"
-                disabled={!canApprove || !reviewConfirmed || fit.approved || loading}
-                onClick={() => { onApprovalChange(true); setReviewConfirmed(false); }}>
-                {fit.approved ? "Fit approved" : "Approve 3D fit"}
-              </button>
+            <div className="photo-match__approval" tabIndex={-1} ref={approvalRef}>
+              {fit.approved ? (
+                <>
+                  <p>Any later edit withdraws the approval.</p>
+                  <button type="button" className="app-primary-action" onClick={onContinue}>
+                    Continue to Mechanics
+                  </button>
+                </>
+              ) : (
+                <>
+                  {!canApprove && <p>Adjust a tooth or mark one absent before approval.</p>}
+                  <label>
+                    <input type="checkbox" checked={reviewConfirmed} disabled={!canApprove}
+                      onChange={(event) => setReviewConfirmed(event.target.checked)} />
+                    <span>Reviewed against five photos</span>
+                  </label>
+                  <button type="button" className="app-primary-action"
+                    disabled={!canApprove || !reviewConfirmed || loading}
+                    onClick={() => {
+                      approvalRef.current?.focus({ preventScroll: true });
+                      onApprovalChange(true);
+                      setReviewConfirmed(false);
+                    }}>
+                    Approve 3D fit
+                  </button>
+                </>
+              )}
             </div>
           )}
           {isStages && (
@@ -227,8 +246,6 @@ export default function PhotoMatchWorkspace({
           )}
         </aside>
       </div>
-
-
     </div>
   );
 }

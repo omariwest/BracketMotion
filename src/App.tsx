@@ -34,6 +34,8 @@ import type { PowerChainAssignments } from "./powerChains";
 import type { CoilSpringAssignments } from "./coilSprings";
 import type { InterarchElasticAssignments } from "./interarchElastics";
 import type { Bite } from "./biteRaisers";
+import { missingCaseDetails, stepChecks, stepState, type CaseFacts, type StepCheck } from "./caseProgress";
+import { prefersStill } from "./viewerMotion";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
@@ -482,23 +484,23 @@ function HomePage() {
 
 const clinicalFlow = [
   {
-    label: "Case", title: "Clinical Records", detail: "Clinical records",
+    label: "Case", title: "Clinical Records",
     icon: <path d="M9 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-3M9 2h6v4H9zM8 11h8M8 15h8" />,
   },
   {
-    label: "Findings", title: "Diagnosis", detail: "Clinical findings",
+    label: "Findings", title: "Diagnosis",
     icon: <><circle cx="10" cy="10" r="6.5" /><path d="m15 15 5 5M7 10l2 2 4-4" /></>,
   },
   {
-    label: "Plan", title: "Treatment Plans", detail: "Clinical strategy",
+    label: "Plan", title: "Treatment Plans",
     icon: <path d="m12 3 9 5-9 5-9-5 9-5ZM3 12l9 5 9-5M3 16l9 5 9-5" />,
   },
   {
-    label: "Setup", title: "3D Setup", detail: "Photo-guided dental model",
+    label: "Setup", title: "3D Setup",
     icon: <path d="m12 2 9 5v10l-9 5-9-5V7l9-5ZM3 7l9 5 9-5M12 12v10" />,
   },
   {
-    label: "Stages", title: "Mechanics", detail: "Approved setup and stages",
+    label: "Stages", title: "Mechanics",
     icon: <><path d="M3 7h18M3 17h18" /><circle cx="9" cy="7" r="2.5" /><circle cx="16" cy="17" r="2.5" /></>,
   },
 ] as const;
@@ -782,45 +784,76 @@ type StoredRecordsState = {
   diagnosis?: Partial<DiagnosisState>;
 };
 
-function ReadinessCard({
-  planningReady,
-  missingCount,
-  facialMissing,
-  radiographsMissing,
-  caseDetailsReady,
+// The step beside its page: what it still needs, and one next thing to do.
+function CaseInspector({
+  checks,
   scopeIssue,
+  canAdvance,
+  advanceLabel,
+  onAdvance,
+  onShow,
 }: {
-  planningReady: boolean;
-  missingCount: number;
-  facialMissing: number;
-  radiographsMissing: number;
-  caseDetailsReady: boolean;
+  checks: StepCheck[];
   scopeIssue: string;
+  canAdvance: boolean;
+  advanceLabel: string;
+  onAdvance: () => void;
+  onShow: (part: string) => void;
 }) {
-  if (scopeIssue) {
-    return (
-      <div className="readiness-card is-blocked" role="status">
-        <div>
-          <span>Records status</span>
-          <strong>Planning restricted</strong>
-        </div>
-        <p>{scopeIssue}. Treatment planning remains unavailable for this saved case.</p>
-      </div>
-    );
-  }
+  const [open, setOpen] = useState(false); // only where the list has no room of its own
+  const next = checks.find((check) => !check.done);
+  const count = `${checks.filter((check) => check.done).length} of ${checks.length} done`;
 
   return (
-    <div className={`readiness-card${planningReady ? " is-ready" : ""}`} role="status">
-      <div>
-        <span>Records status</span>
-        <strong>{planningReady ? "Ready for diagnosis" : "Draft case"}</strong>
+    <aside className="app-inspector" aria-label="This step">
+      <div className="app-inspector__header">
+        <h2>This step</h2>
+        <span>{count}</span>
+        <button type="button" aria-expanded={open} aria-controls="step-checks"
+          onClick={() => setOpen((current) => !current)}>
+          {scopeIssue ? "Planning restricted" : count}
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 12.5 5-5 5 5" /></svg>
+        </button>
       </div>
-      <p>
-        {planningReady
-          ? "Five intraoral views, three facial views and both radiographs are ready."
-          : `${5 - missingCount}/5 intraoral · ${3 - facialMissing}/3 facial · ${2 - radiographsMissing}/2 radiographs${caseDetailsReady ? "" : " · Complete patient label, age, stage and chief complaint."}` }
-      </p>
-    </div>
+      <div id="step-checks" className={`app-inspector__checks${open ? " is-open" : ""}`}>
+        {scopeIssue && (
+          <p className="app-inspector__blocked">
+            <strong>Planning restricted</strong>
+            {scopeIssue}. Treatment planning stays closed for this saved case.
+          </p>
+        )}
+        <ul>
+          {checks.map((check) => (
+            <li key={check.label}>
+              <button type="button"
+                className={check.done ? "is-done" : check === next ? "is-next" : ""}
+                onClick={() => { setOpen(false); onShow(check.part); }}>
+                <svg viewBox="0 0 20 20" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" />
+                  {check.done && <path d="m6.8 10.2 2.3 2.3 4.2-4.8" />}
+                </svg>
+                <span>
+                  <strong>{check.label}</strong>
+                  {check.note && <span>{check.note}</span>}
+                </span>
+                <span className="visually-hidden">{check.done ? "done" : "to do"}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="app-inspector__footer">
+        {canAdvance ? (
+          <button className="app-primary-action" type="button" onClick={onAdvance}>
+            {advanceLabel}
+          </button>
+        ) : next && !scopeIssue && (
+          <button className="app-next-action" type="button" onClick={() => onShow(next.part)}>
+            {next.action}
+          </button>
+        )}
+      </div>
+    </aside>
   );
 }
 
@@ -836,7 +869,7 @@ function CasePhotoSlot({
   const inputRef = useRef<HTMLInputElement>(null);
 
   return (
-    <div className="case-photo-slot">
+    <div className="case-photo-slot" data-needed={photo ? undefined : ""}>
       <input
         ref={inputRef}
         type="file"
@@ -858,23 +891,23 @@ function CasePhotoSlot({
         {photo ? (
           <img src={photo.previewUrl} alt={slot.title + " local preview"} />
         ) : (
-          <span>Add image</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" /></svg>
         )}
       </button>
       <div className="case-photo-slot__caption">
         <strong>{slot.title}</strong>
-        <span>{photo ? "In this tab" : "Not added"}</span>
+        {photo && (
+          <button
+            className="case-photo-slot__remove"
+            type="button"
+            onClick={() => onPhotoChange(slot.key, null)}
+            aria-label={"Remove " + slot.title}
+            title="Remove"
+          >
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5.5 5.5 9 9M14.5 5.5l-9 9" /></svg>
+          </button>
+        )}
       </div>
-      {photo && (
-        <button
-          className="case-photo-slot__remove"
-          type="button"
-          onClick={() => onPhotoChange(slot.key, null)}
-          aria-label={"Remove " + slot.title}
-        >
-          Remove
-        </button>
-      )}
     </div>
   );
 }
@@ -887,13 +920,6 @@ function CaseRecordsView({
   photos,
   onPhotoChange,
   photoError,
-  planningReady,
-  missingCount,
-  facialMissing,
-  radiographsMissing,
-  caseDetailsReady,
-  scopeIssue,
-  onOpenFindings,
 }: {
   caseLabel: string;
   onCaseLabel: (value: string) => void;
@@ -902,35 +928,15 @@ function CaseRecordsView({
   photos: Partial<Record<PhotoKey, CasePhoto>>;
   onPhotoChange: (key: PhotoKey, file: File | null) => void;
   photoError: string;
-  planningReady: boolean;
-  missingCount: number;
-  facialMissing: number;
-  radiographsMissing: number;
-  caseDetailsReady: boolean;
-  scopeIssue: string;
-  onOpenFindings: () => void;
 }) {
-  const intraoralCount = intraoralPhotoSlots.filter((slot) => Boolean(photos[slot.key])).length;
+  const missing = missingCaseDetails(caseLabel, caseDetails);
+  const needs = (name: string) => missing.some((item) => item.startsWith(name)) ? "" : undefined;
 
   return (
     <div className="case-workflow-page">
       <div className="case-workflow-page__header">
-        <div>
-          <h1>Clinical Records</h1>
-        </div>
-        <button className="app-primary-action case-page-primary" type="button" disabled={!planningReady} onClick={onOpenFindings}>
-          Continue to Diagnosis
-        </button>
+        <h1>Clinical Records</h1>
       </div>
-
-      <ReadinessCard
-        planningReady={planningReady}
-        missingCount={missingCount}
-        facialMissing={facialMissing}
-        radiographsMissing={radiographsMissing}
-        caseDetailsReady={caseDetailsReady}
-        scopeIssue={scopeIssue}
-      />
 
       <div className="case-content-grid case-content-grid--records">
       <section className="case-section" aria-labelledby="case-details-title">
@@ -938,11 +944,11 @@ function CaseRecordsView({
           <div><h2 id="case-details-title">Patient and clinical history</h2></div>
         </div>
         <div className="case-form-grid">
-          <label>
+          <label data-needed={needs("patient label")}>
             <span>Patient label / case ID</span>
             <input value={caseLabel} onChange={(event) => onCaseLabel(event.target.value)} placeholder="Patient name or case ID" type="text" />
           </label>
-          <div className="number-field">
+          <div className="number-field" data-needed={needs("age")}>
             <label htmlFor="case-record-age">Age at records</label>
             <NumberInput
               id="case-record-age"
@@ -961,7 +967,7 @@ function CaseRecordsView({
               ariaLabel="Sex (optional)"
             />
           </label>
-          <label>
+          <label data-needed={needs("patient stage")}>
             <span>Patient stage</span>
             <UiSelect
               value={caseDetails.patientStage}
@@ -979,7 +985,7 @@ function CaseRecordsView({
               ariaLabel="Growth status"
             />
           </label>
-          <label className="case-form-grid__wide">
+          <label className="case-form-grid__wide" data-needed={needs("chief complaint")}>
             <span>Chief complaint / treatment goal</span>
             <input
               value={caseDetails.chiefComplaint}
@@ -1016,7 +1022,6 @@ function CaseRecordsView({
       <section className="case-section" aria-labelledby="intraoral-photos-title">
         <div className="case-section__heading">
           <div><h2 id="intraoral-photos-title">Five intraoral photographs</h2></div>
-          <span className="case-photo-count">{intraoralCount} of 5 added</span>
         </div>
         <div className="case-photo-grid">
           {intraoralPhotoSlots.map((slot) => (
@@ -1028,8 +1033,8 @@ function CaseRecordsView({
             />
           ))}
         </div>
-        <p className="case-photo-note">JPG, PNG or WebP, up to 12 MB each. Clinical images remain in this tab and are sent for AI analysis only when you request a diagnosis or treatment draft.</p>
         {photoError && <p className="case-photo-error" role="alert">{photoError}</p>}
+        <p className="case-photo-note">JPG, PNG or WebP, up to 12 MB. Images stay in this tab, are not saved, and are sent for AI analysis only when you ask for it.</p>
       </section>
       <section className="case-section" aria-labelledby="facial-photos-title">
         <div className="case-section__heading">
@@ -1058,7 +1063,6 @@ function CaseRecordsView({
 
 
 function FindingsView({
-  scopeIssue,
   findings,
   onFindingChange,
   diagnosis,
@@ -1066,23 +1070,16 @@ function FindingsView({
   onApproveDiagnosis,
   onGenerateDiagnosis,
   onSignIn,
-  onOpenPlan,
-  canOpenTreatment,
   sessionActive,
   diagnosisLoading,
   diagnosisError,
   planningReady,
-  missingCount,
-  facialMissing,
-  radiographsMissing,
-  caseDetailsReady,
   cephPhoto,
   cephTrace,
   onCephTraceChange,
   onApproveCeph,
   onOpenRecords,
 }: {
-  scopeIssue: string;
   findings: FindingsState;
   onFindingChange: (field: keyof FindingsState, value: string) => void;
   diagnosis: DiagnosisState;
@@ -1090,16 +1087,10 @@ function FindingsView({
   onApproveDiagnosis: () => void;
   onGenerateDiagnosis: () => void;
   onSignIn: () => void;
-  onOpenPlan: () => void;
-  canOpenTreatment: boolean;
   sessionActive: boolean;
   diagnosisLoading: boolean;
   diagnosisError: string;
   planningReady: boolean;
-  missingCount: number;
-  facialMissing: number;
-  radiographsMissing: number;
-  caseDetailsReady: boolean;
   cephPhoto?: CasePhoto;
   cephTrace: CephTrace | null;
   onCephTraceChange: (next: CephTrace | null) => void;
@@ -1109,33 +1100,14 @@ function FindingsView({
   return (
     <div className="case-workflow-page">
       <div className="case-workflow-page__header">
-        <div>
-          <h1>Diagnosis</h1>
-        </div>
-        <button
-          className="app-primary-action case-page-primary"
-          type="button"
-          disabled={!canOpenTreatment}
-          onClick={onOpenPlan}
-        >
-          Continue to Treatment Plans
-        </button>
+        <h1>Diagnosis</h1>
       </div>
-
-      <ReadinessCard
-        planningReady={planningReady}
-        missingCount={missingCount}
-        facialMissing={facialMissing}
-        radiographsMissing={radiographsMissing}
-        caseDetailsReady={caseDetailsReady}
-        scopeIssue={scopeIssue}
-      />
 
       <section className="ai-review-card" aria-label="Diagnosis draft">
         <div className="ai-review-gate" aria-busy={diagnosisLoading}>
           <div>
             <strong>Diagnosis draft</strong>
-            <p>Draft an assessment from the five intraoral views and recorded clinical findings.</p>
+            <p>Sends the ten images for a draft you can edit. Findings you entered are kept.</p>
           </div>
           <button
             className="ai-review-button"
@@ -1164,7 +1136,7 @@ function FindingsView({
         </div>
 
         <div className="finding-grid">
-          <label className="finding-grid__wide">
+          <label className="finding-grid__wide" data-needed={diagnosis.summary.trim() ? undefined : ""}>
             <span>Diagnostic summary</span>
             <textarea
               className="plan-textarea"
@@ -1174,7 +1146,7 @@ function FindingsView({
               aria-label="Diagnostic summary"
             />
           </label>
-          <label className="finding-grid__wide">
+          <label className="finding-grid__wide" data-needed={diagnosis.interpretation.trim() ? undefined : ""}>
             <span>Clinical interpretation</span>
             <textarea
               className="plan-textarea"
@@ -1196,18 +1168,22 @@ function FindingsView({
           </label>
         </div>
 
-        <div className={`plan-approval-panel${diagnosis.approved ? " is-approved" : ""}`}>
+        <div id="diagnosis-approval" tabIndex={-1}
+          className={`plan-approval-panel${diagnosis.approved ? " is-approved" : ""}`}>
           <div>
             <strong>{diagnosis.approved ? "Diagnosis approved" : "Clinician confirmation"}</strong>
+            {diagnosis.approved && <p>Any later edit withdraws it.</p>}
           </div>
-          <button
-            className="app-primary-action plan-approve-button"
-            type="button"
-            disabled={diagnosis.approved || !planningReady || !diagnosis.summary.trim() || !diagnosis.interpretation.trim()}
-            onClick={onApproveDiagnosis}
-          >
-            {diagnosis.approved ? "Approved" : "Approve diagnosis"}
-          </button>
+          {!diagnosis.approved && (
+            <button
+              className="app-primary-action plan-approve-button"
+              type="button"
+              disabled={!planningReady || !diagnosis.summary.trim() || !diagnosis.interpretation.trim()}
+              onClick={(event) => { keepPlace(event); onApproveDiagnosis(); }}
+            >
+              Approve diagnosis
+            </button>
+          )}
         </div>
       </section>
       <section className="case-section" aria-labelledby="oral-title" aria-busy={diagnosisLoading}>
@@ -1387,6 +1363,10 @@ type TreatmentPlanState = {
   informationGaps: string;
 };
 
+// An approval takes its own button away, so the keyboard stays with the panel.
+const keepPlace = (event: React.MouseEvent<HTMLElement>) =>
+  event.currentTarget.closest<HTMLElement>("[tabindex]")?.focus({ preventScroll: true });
+
 type AiReviewMode = "diagnosis_draft" | "treatment_suggestions" | "stage_review";
 
 function TreatmentPlanView({
@@ -1433,10 +1413,7 @@ function TreatmentPlanView({
     return (
       <div className="case-workflow-page">
         <div className="case-workflow-page__header">
-          <div>
-            <span className="case-page-kicker">Treatment Plans</span>
-            <h1>Planning unavailable</h1>
-          </div>
+          <h1>Treatment Plans</h1>
         </div>
         <div className="plan-blocked-card" role="status">
           <strong>{scopeIssue ? "Planning restricted" : "Case not planning-ready"}</strong>
@@ -1453,29 +1430,20 @@ function TreatmentPlanView({
   return (
     <div className="case-workflow-page case-workflow-page--plan">
       <div className="case-workflow-page__header">
-        <div><h1>Treatment Plans</h1></div>
+        <h1>Treatment Plans</h1>
       </div>
 
       <section className="ai-review-card" aria-labelledby="ai-treatment-suggestions">
-        <div className="ai-review-card__header">
-          <div>
-            <span>Clinical planning</span>
-            <h2 id="ai-treatment-suggestions">Up to three editable treatment suggestions</h2>
-          </div>
-          <span className={"ai-review-status" + (planApproved ? " is-ready" : "")}>
-            {planApproved ? "Approved" : "Draft"}
-          </span>
-        </div>
         <div className="ai-review-gate" aria-busy={suggestionsLoading}>
           <div>
-            <strong>Treatment options</strong>
+            <h2 id="ai-treatment-suggestions">Treatment suggestions</h2>
             <p>{hasDraftOptions
-              ? "Review and edit the proposed approaches before selecting a plan."
-              : "Draft up to three approaches from the approved clinical findings."}</p>
+              ? "Edit any option, then select one."
+              : "Up to three editable options. Sends the approved findings, facial photographs and radiographs."}</p>
           </div>
           <button
             type="button"
-            className="ai-review-button"
+            className={"ai-review-button" + (hasDraftOptions ? " is-quiet" : "")}
             disabled={suggestionsLoading || confirmRegeneration}
             aria-busy={suggestionsLoading}
             onClick={!sessionActive ? onSignIn : hasDraftOptions ? () => setConfirmRegeneration(true) : onGenerate}
@@ -1486,8 +1454,8 @@ function TreatmentPlanView({
         {confirmRegeneration && (
           <div className="ai-review-gate" role="group" aria-label="Confirm treatment option regeneration">
             <div>
-              <strong>Replace existing treatment options?</strong>
-              <p>Regeneration replaces edited options and withdraws the current plan approval.</p>
+              <strong>Replace these options?</strong>
+              <p>Your edits are replaced and the plan approval is withdrawn.</p>
             </div>
             <button type="button" className="app-quiet-button" onClick={() => setConfirmRegeneration(false)}>
               Cancel
@@ -1504,7 +1472,7 @@ function TreatmentPlanView({
       <section className="case-section" aria-labelledby="problem-list-title" aria-busy={suggestionsLoading}>
         <div className="case-section__heading"><div><h2 id="problem-list-title">Problem list and treatment goals</h2></div></div>
         <div className="plan-objectives-grid">
-          <label>
+          <label data-needed={plan.problemList.trim() ? undefined : ""}>
             <span>Clinical problem list</span>
             <textarea
               className="plan-textarea"
@@ -1514,7 +1482,7 @@ function TreatmentPlanView({
               onChange={(event) => onPlanChange("problemList", event.target.value)}
             />
           </label>
-          <label>
+          <label data-needed={plan.goals.trim() ? undefined : ""}>
             <span>Treatment objectives</span>
             <textarea
               className="plan-textarea"
@@ -1528,11 +1496,8 @@ function TreatmentPlanView({
       </section>
 
       {!hasDraftOptions && !manualOptions && (
-        <div className="case-section plan-options-empty">
-          <div>
-            <strong>No options prepared</strong>
-            <p>Prepare AI suggestions above or enter an approach manually.</p>
-          </div>
+        <div id="treatment-options" className="case-section plan-options-empty">
+          <strong>No treatment options yet</strong>
           <button className="app-quiet-button" type="button" onClick={() => setManualOptions(true)}>
             Enter manually
           </button>
@@ -1540,7 +1505,7 @@ function TreatmentPlanView({
       )}
 
       {(hasDraftOptions || manualOptions) && (
-      <div className="plan-strategy-grid" aria-label="Treatment suggestion options">
+      <div id="treatment-options" className="plan-strategy-grid" role="group" aria-label="Treatment suggestion options">
         {plan.options.map((option, index) => {
           if (!manualOptions && !Object.values(option).some((value) => value.trim())) return null;
           const isSelected = plan.selectedOption === index;
@@ -1563,7 +1528,7 @@ function TreatmentPlanView({
                 </button>
               </div>
 
-              <label className="plan-option-field">
+              <label className="plan-option-field" data-needed={isSelected && !option.title.trim() ? "" : undefined}>
                 <span>Approach</span>
                 <input
                   type="text"
@@ -1573,7 +1538,7 @@ function TreatmentPlanView({
                   onChange={(event) => onOptionChange(index, "title", event.target.value)}
                 />
               </label>
-              <label className="plan-option-field">
+              <label className="plan-option-field" data-needed={isSelected && !option.aims.trim() ? "" : undefined}>
                 <span>Primary aims</span>
                 <textarea
                   className="plan-textarea"
@@ -1583,7 +1548,7 @@ function TreatmentPlanView({
                   onChange={(event) => onOptionChange(index, "aims", event.target.value)}
                 />
               </label>
-              <label className="plan-option-field">
+              <label className="plan-option-field" data-needed={isSelected && !option.mechanics.trim() ? "" : undefined}>
                 <span>Proposed mechanics</span>
                 <textarea
                   className="plan-textarea"
@@ -1593,7 +1558,7 @@ function TreatmentPlanView({
                   onChange={(event) => onOptionChange(index, "mechanics", event.target.value)}
                 />
               </label>
-              <label className="plan-option-field">
+              <label className="plan-option-field" data-needed={isSelected && !option.checks.trim() ? "" : undefined}>
                 <span>Considerations and checks</span>
                 <textarea
                   className="plan-textarea"
@@ -1630,29 +1595,31 @@ function TreatmentPlanView({
         </section>
       )}
 
-      <section className={"plan-approval-panel" + (planApproved ? " is-approved" : "")}>
+      <section id="plan-approval" tabIndex={-1} aria-label="Clinical Plan Approval"
+        className={"plan-approval-panel" + (planApproved ? " is-approved" : "")}>
         <div>
-          <span>Clinical Plan Approval</span>
           <strong>{planApproved
             ? "Plan " + String.fromCharCode(65 + (plan.selectedOption ?? 0)) + " approved"
             : plan.selectedOption === null
               ? "Select a treatment option"
               : "Review Plan " + String.fromCharCode(65 + plan.selectedOption) + " before approval"}
           </strong>
-          <p>
-            {planApproved
-              ? "The selected mechanics strategy is ready for the 3D workspace."
-              : "The clinician can edit all options. Only the selected completed plan can be approved."}
-          </p>
+          {(planApproved || !canApprove) && (
+            <p>{planApproved
+              ? "Any later edit withdraws it."
+              : "Needs the problem list, the objectives and all four fields of the selected option."}</p>
+          )}
         </div>
-        <button
-          className="app-primary-action plan-approve-button"
-          type="button"
-          disabled={planApproved || !canApprove}
-          onClick={onApprove}
-        >
-          {planApproved ? "Approved" : "Approve selected plan"}
-        </button>
+        {!planApproved && (
+          <button
+            className="app-primary-action plan-approve-button"
+            type="button"
+            disabled={!canApprove}
+            onClick={(event) => { keepPlace(event); onApprove(); }}
+          >
+            Approve selected plan
+          </button>
+        )}
       </section>
     </div>
   );
@@ -1661,10 +1628,12 @@ function TreatmentPlanView({
 function AuthDialog({
   open,
   session,
+  unsaved,
   onClose,
 }: {
   open: boolean;
   session: BracketMotionSession | null;
+  unsaved: boolean;
   onClose: () => void;
 }) {
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -1674,6 +1643,16 @@ function AuthDialog({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  const dialogRef = useRef<HTMLElement>(null);
+
+  // Into the dialog, and back to the control that opened it.
+  useEffect(() => {
+    if (!open) return;
+    const opener = document.activeElement;
+    dialogRef.current?.querySelector("button")?.focus();
+    return () => { if (opener instanceof HTMLElement) opener.focus({ preventScroll: true }); };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -1703,7 +1682,7 @@ function AuthDialog({
     };
     window.addEventListener("keydown", onDialogKeyDown);
     return () => window.removeEventListener("keydown", onDialogKeyDown);
-  }, [open, mode]);
+  }, [open]);
 
   if (!open) return null;
 
@@ -1753,16 +1732,21 @@ function AuthDialog({
         onClose();
       } else {
         setMessage("Account created. Check your email to confirm it, then sign in.");
+        setPassword("");
         setMode("login");
       }
     } catch (cause) {
       const raw = cause instanceof Error ? cause.message.toLowerCase() : "";
       setMessage(
-        raw.includes("invalid login credentials")
-          ? "These details do not match a DentAIstudy account."
-          : raw.includes("user already registered")
-            ? "An account already exists with this email. Sign in instead."
-            : "Authentication failed. Check your details and try again.",
+        !navigator.onLine
+          ? "You are offline. Reconnect to continue."
+          : raw.includes("invalid login credentials")
+            ? "These details do not match a DentAIstudy account."
+            : raw.includes("email not confirmed")
+              ? "Confirm your email first, using the link we sent you."
+              : raw.includes("user already registered")
+                ? "An account already exists with this email. Sign in instead."
+                : "Authentication failed. Check your details and try again.",
       );
     } finally {
       setLoading(false);
@@ -1780,6 +1764,7 @@ function AuthDialog({
       if (error) throw error;
     } catch {
       setMessage("Could not start Google sign-in. Please try again.");
+    } finally {
       setLoading(false);
     }
   };
@@ -1823,13 +1808,14 @@ function AuthDialog({
     <div className="auth-dialog-backdrop" role="presentation" onMouseDown={onClose}>
       <section
         className="auth-dialog"
+        ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="auth-dialog-title"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="auth-dialog__header">
-          <button type="button" autoFocus aria-label="Close account dialog" onClick={onClose}>
+          <button type="button" aria-label="Close account dialog" onClick={onClose}>
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M18 6 6 18" />
               <path d="m6 6 12 12" />
@@ -1839,9 +1825,7 @@ function AuthDialog({
           <h2 id="auth-dialog-title">
             {session ? "Your account" : mode === "login" ? "Log in to BracketMotion" : "Create your account"}
           </h2>
-          <p>
-            {session ? "Signed in to BracketMotion" : "Use your DentAIstudy sign-in during preview."}
-          </p>
+          {!session && <p>Use your DentAIstudy sign-in during preview.</p>}
         </div>
 
         {session ? (
@@ -1850,8 +1834,10 @@ function AuthDialog({
               <span>Signed in as</span>
               <strong>{session.user.email || "Account"}</strong>
             </div>
-            <p>Your BracketMotion cases remain private to your signed-in account.</p>
-            {message && <div className="auth-dialog__message is-error">{message}</div>}
+            <p>{unsaved
+              ? "Signing out closes the open case and removes what is not saved, including its images."
+              : "Your cases stay private to this account."}</p>
+            {message && <div className="auth-dialog__message is-error" role="alert">{message}</div>}
             <button
               className="app-primary-action"
               type="button"
@@ -1963,6 +1949,7 @@ function AuthDialog({
               <button type="button" onClick={() => {
                 setMode((current) => current === "login" ? "signup" : "login");
                 setMessage("");
+                setPassword("");
                 setShowPassword(false);
               }}>
                 {mode === "login" ? "Sign up" : "Log in"}
@@ -1977,7 +1964,7 @@ function AuthDialog({
 
 function SetupWorkspace({
   onSetupApprovalChange, clinicalSection, photoFit, photos, photoMatchLoading,
-  photoMatchError, onPreparePhotoMatch, onStartReference, onPhotoFitChange,
+  photoMatchError, onPreparePhotoMatch, onStartReference, onPhotoFitChange, onContinue,
 }: {
   onSetupApprovalChange: (approved: boolean) => void;
   clinicalSection: "Setup" | "Stages";
@@ -1988,6 +1975,7 @@ function SetupWorkspace({
   onPreparePhotoMatch: () => void;
   onStartReference: () => void;
   onPhotoFitChange: (next: PhotoMatchState) => void;
+  onContinue: () => void;
 }) {
   const references = intraoralPhotoSlots.flatMap((slot) => {
     const photo = photos[slot.key];
@@ -2005,6 +1993,7 @@ function SetupWorkspace({
             error={photoMatchError} mode={clinicalSection === "Stages" ? "stages" : "setup"}
             onPrepare={onPreparePhotoMatch} onStartReference={onStartReference}
             onFitChange={onPhotoFitChange} onApprovalChange={onSetupApprovalChange}
+            onContinue={onContinue}
           />
         </Suspense>
       </div>
@@ -2057,13 +2046,17 @@ function SettingsView({
     setFirstName(profile?.firstName ?? fallbackFirst ?? "");
     setLastName(profile?.lastName ?? fallbackLast.join(" "));
     setClinic(profile?.clinic ?? "");
+  }, [session?.user.id, profile?.firstName, profile?.lastName, profile?.clinic]);
+
+  // Another account starts clean; saving a profile keeps its own message.
+  useEffect(() => {
     setProfileMessage("");
     setPhotoMessage("");
     setPasswordMessage("");
     setCurrentPassword("");
     setNewPassword("");
     setConfirmPassword("");
-  }, [session?.user.id, profile?.firstName, profile?.lastName, profile?.clinic]);
+  }, [session?.user.id]);
 
   const displayName = [firstName, lastName].map((name) => name.trim()).filter(Boolean).join(" ") ||
     session?.user.email || "Clinician";
@@ -2177,15 +2170,16 @@ function SettingsView({
 
   return (
     <div className="settings-workspace">
-      <h1>Account Settings</h1>
-      {!session && (
+      <h1>Settings</h1>
+      {!session ? (
         <div className="settings-guest-state">
-          <span>Preview mode. Sign in to edit your profile and manage security.</span>
-          <button className="app-quiet-button" type="button" onClick={onSignIn}>Sign in</button>
+          <span>Sign in to edit your profile and password.</span>
+          <button className="app-primary-action" type="button" onClick={onSignIn}>Sign in</button>
         </div>
-      )}
+      ) : (
+      <>
       <form className="settings-card" onSubmit={saveProfile}>
-        <h2>1. Profile Information</h2>
+        <h2>Profile</h2>
         <div className="settings-profile-layout">
           <div className="settings-photo-panel">
             <div className="settings-avatar" aria-label="Clinician profile photo">
@@ -2199,7 +2193,7 @@ function SettingsView({
                 accept="image/png,image/jpeg,image/webp" aria-label="Choose clinician profile photo"
                 onChange={(event) => void onPhotoSelected(event)} />
               <button type="button" className="app-quiet-button"
-                onClick={() => avatarInputRef.current?.click()} disabled={!session || avatarBusy}>
+                onClick={() => avatarInputRef.current?.click()} disabled={avatarBusy}>
                 {avatarBusy ? "Updating…" : "Change photo"}
               </button>
               {avatarUrl && (
@@ -2210,63 +2204,62 @@ function SettingsView({
             {photoMessage && <p role="status" className="settings-feedback">{photoMessage}</p>}
           </div>
           <div className="settings-profile-fields">
-            <label><span>First Name</span>
+            <label><span>First name</span>
               <input type="text" value={firstName} autoComplete="given-name"
-                onChange={(event) => setFirstName(event.target.value)} maxLength={80} required disabled={!session} />
+                onChange={(event) => setFirstName(event.target.value)} maxLength={80} required />
             </label>
-            <label><span>Last Name</span>
+            <label><span>Last name</span>
               <input type="text" value={lastName} autoComplete="family-name"
-                onChange={(event) => setLastName(event.target.value)} maxLength={80} disabled={!session} />
+                onChange={(event) => setLastName(event.target.value)} maxLength={80} />
             </label>
-            <label><span>Email Address</span>
-              <input type="email" value={session?.user.email || ""} readOnly />
+            <label><span>Email</span>
+              <input type="email" value={session.user.email || ""} readOnly />
             </label>
-            <label><span>Clinic / Practice Name</span>
+            <label><span>Clinic or practice</span>
               <input type="text" value={clinic} maxLength={120}
-                onChange={(event) => setClinic(event.target.value)} disabled={!session} />
+                onChange={(event) => setClinic(event.target.value)} />
             </label>
           </div>
         </div>
         <div className="settings-form-footer">
           {profileMessage && <p role="status" className="settings-feedback">{profileMessage}</p>}
-          <button type="submit" className="app-primary-action" disabled={!session || profileBusy}>
-            {profileBusy ? "Saving…" : "Save Changes"}
+          <button type="submit" className="app-primary-action" disabled={profileBusy}>
+            {profileBusy ? "Saving…" : "Save changes"}
           </button>
         </div>
       </form>
       <form className="settings-card" onSubmit={(event) => void changePassword(event)}>
-        <h2>2. Security</h2>
-        <p className="settings-card-note">
-          BracketMotion currently shares your DentAIstudy sign-in. Changing this password affects both services.
-        </p>
+        <h2>Password</h2>
+        <p className="settings-card-note">Shared with DentAIstudy: a change here changes both.</p>
         <div className="settings-security-fields">
-          <label><span>Current Password</span>
+          <label><span>Current password</span>
             <input type="password" autoComplete="current-password" value={currentPassword}
-              onChange={(event) => setCurrentPassword(event.target.value)} required disabled={!session} />
+              onChange={(event) => setCurrentPassword(event.target.value)} required />
           </label>
-          <label><span>New Password</span>
+          <label><span>New password</span>
             <input type="password" autoComplete="new-password" value={newPassword}
-              onChange={(event) => setNewPassword(event.target.value)} minLength={8} required disabled={!session} />
+              onChange={(event) => setNewPassword(event.target.value)} minLength={8} required />
           </label>
-          <label><span>Confirm New Password</span>
+          <label><span>Confirm new password</span>
             <input type="password" autoComplete="new-password" value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)} minLength={8} required disabled={!session} />
+              onChange={(event) => setConfirmPassword(event.target.value)} minLength={8} required />
           </label>
         </div>
         <div className="settings-form-footer">
           {passwordMessage && <p role="status" className="settings-feedback">{passwordMessage}</p>}
-          <button className="app-quiet-button" type="submit" disabled={!session || passwordBusy}>
-            {passwordBusy ? "Updating…" : "Change Password"}
+          <button className="app-quiet-button" type="submit" disabled={passwordBusy}>
+            {passwordBusy ? "Updating…" : "Change password"}
           </button>
         </div>
       </form>
       <section className="settings-danger">
         <h2>Account deletion</h2>
         <p>
-          Account deletion is unavailable until BracketMotion has independent authentication.
-          Deleting this shared login would also affect your DentAIstudy account.
+          Not available yet. This sign-in is shared, so deleting it would also delete your DentAIstudy account.
         </p>
       </section>
+      </>
+      )}
     </div>
   );
 }
@@ -2316,6 +2309,11 @@ function ClinicalAppPage() {
   const [suggestionsError, setSuggestionsError] = useState("");
   const suggestionRequestRef = useRef(0);
   const skipNextAutosaveRef = useRef(false);
+  const savedContentRef = useRef("");
+  const pendingSaveRef = useRef<(() => Promise<void>) | null>(null);
+  const [gateNote, setGateNote] = useState("");
+  // Set while the clinician decides whether to leave work that is not saved.
+  const [leaving, setLeaving] = useState<{ run: () => void; saved: boolean } | null>(null);
   const previousUserIdRef = useRef<string | null>(null);
   const online = useOnlineStatus();
 
@@ -2332,10 +2330,8 @@ function ClinicalAppPage() {
   const missingCount = intraoralPhotoSlots.filter((slot) => !photos[slot.key]).length;
   const facialMissing = facialPhotoSlots.filter((slot) => !photos[slot.key]).length;
   const radiographsMissing = radiographSlots.filter((slot) => !photos[slot.key]).length;
-  const caseDetailsReady = /^\d{1,3}$/.test(caseDetails.age.trim()) &&
-    Number(caseDetails.age) >= 12 && Number(caseDetails.age) <= 110 &&
-    caseDetails.patientStage !== "Not specified" &&
-    Boolean(caseLabel.trim()) && Boolean(caseDetails.chiefComplaint.trim());
+  const missingDetails = missingCaseDetails(caseLabel, caseDetails);
+  const caseDetailsReady = missingDetails.length === 0;
   const planningReady = missingCount === 0 && facialMissing === 0 &&
     radiographsMissing === 0 && caseDetailsReady && !scopeIssue;
   const cephVerified = Boolean(
@@ -2343,6 +2339,34 @@ function ClinicalAppPage() {
     cephTrace.imageUrl === photos.ceph.previewUrl && cephAngles(cephTrace.points),
   );
   const canOpenTreatment = planningReady && diagnosis.approved && cephVerified;
+  const selectedOption = plan.selectedOption === null ? null : plan.options[plan.selectedOption];
+  const caseFacts: CaseFacts = {
+    recordsReady: planningReady,
+    treatmentOpen: canOpenTreatment,
+    planApproved,
+    setupApproved,
+    scopeIssue,
+    missingDetails,
+    intraoral: intraoralPhotoSlots.length - missingCount,
+    facial: facialPhotoSlots.length - facialMissing,
+    radiographs: radiographSlots.length - radiographsMissing,
+    diagnosisWritten: Boolean(diagnosis.summary.trim() && diagnosis.interpretation.trim()),
+    diagnosisApproved: diagnosis.approved,
+    cephTraced: Boolean(photos.ceph && cephTrace),
+    cephVerified,
+    objectivesWritten: Boolean(plan.problemList.trim() && plan.goals.trim()),
+    optionWritten: plan.options.some((option) => Object.values(option).some((value) => value.trim())),
+    optionSelected: Boolean(selectedOption),
+    optionComplete: Boolean(selectedOption && Object.values(selectedOption).every((value) => value.trim())),
+    fitStarted: Boolean(photoFit),
+  };
+  // Images are never saved, and a case without an account row lives in this tab.
+  const imageCount = Object.values(photos).filter(Boolean).length;
+  const localWork = !caseId && Boolean(
+    caseLabel.trim() || caseDetails !== emptyCaseDetails || findings !== emptyFindings ||
+    diagnosis !== emptyDiagnosis || plan !== emptyPlan,
+  );
+  const tabWork = imageCount > 0 || localWork;
   const userId = session?.user.id ?? null;
   const doctorProfile = session?.user.user_metadata?.bracketmotion_profile as
     | BracketMotionDoctorProfile | undefined;
@@ -2470,6 +2494,17 @@ function ClinicalAppPage() {
     setPhotoError("");
   }, [cancelSuggestions]);
 
+  useEffect(() => {
+    const warn = (event: BeforeUnloadEvent) => {
+      if (tabWork || pendingSaveRef.current) event.preventDefault();
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [tabWork]);
+
+  // A step that has opened needs no explanation any more.
+  useEffect(() => setGateNote(""), [planningReady, canOpenTreatment, planApproved, setupApproved]);
+
   const refreshCases = useCallback(async () => {
     const request = ++casesRequestRef.current;
     if (!userId) {
@@ -2535,6 +2570,8 @@ function ClinicalAppPage() {
       setSavedCases([]);
 
       if (previousUserId) {
+        pendingSaveRef.current = null;
+        setLeaving(null);
         setCaseId(null);
         setCaseLabel("");
         setCaseDetails(emptyCaseDetails);
@@ -2706,31 +2743,69 @@ function ClinicalAppPage() {
   const openSection = (section: ClinicalSection) => {
     setShowCaseHub(false);
     setShowSettings(false);
+    setLeaving(null);
+    const title = clinicalFlow.find((item) => item.label === section)?.title;
 
     if (section !== "Case" && !planningReady) {
+      setGateNote(scopeIssue
+        ? `${title} stays closed for this saved case: ${scopeIssue}.`
+        : `${title} opens when Clinical Records is complete.`);
       setActiveSection("Case");
       return;
     }
 
     if ((section === "Plan" || section === "Setup" || section === "Stages") && !canOpenTreatment) {
+      setGateNote(`${title} opens when the diagnosis and the cephalometric measurements are approved.`);
       setActiveSection("Findings");
       return;
     }
 
     if ((section === "Setup" || section === "Stages") && !planApproved) {
+      setGateNote(`${title} opens when a treatment plan is approved.`);
       setActiveSection("Plan");
       return;
     }
 
     if (section === "Stages" && !setupApproved) {
+      setGateNote(`${title} opens when the 3D setup is approved.`);
       setActiveSection("Setup");
       return;
     }
 
+    setGateNote("");
     setActiveSection(section);
   };
 
+  // To a part of the page, with the first control that still needs something.
+  const showPart = (part: string) => {
+    const target = document.getElementById(part);
+    if (!target) return;
+    const card = target.closest<HTMLElement>("section, .plan-approval-panel") ?? target;
+    const usable = "button:not(:disabled), input:not([type=file], :disabled), textarea";
+    const control = card.querySelector("[data-needed]")?.querySelector<HTMLElement>(usable) ??
+      card.querySelector<HTMLElement>(usable);
+    (control ?? card).scrollIntoView({
+      block: control ? "center" : "start", behavior: prefersStill() ? "auto" : "smooth",
+    });
+    control?.focus({ preventScroll: true });
+  };
+
+  // Leaving a case first saves the last edit, then asks if anything would go.
+  const leaveCase = async (run: () => void) => {
+    setLeaving(null);
+    if (pendingSaveRef.current) {
+      setCasesLoading(true);
+      await pendingSaveRef.current();
+      setCasesLoading(false);
+    }
+    const saved = !pendingSaveRef.current;
+    if (saved && !tabWork) run();
+    else setLeaving({ run, saved });
+  };
+
   const openLocalCase = () => {
+    pendingSaveRef.current = null;
+    setGateNote("");
     clearLocalPhotos();
     setCaseId(null);
     setCaseLabel("");
@@ -2762,6 +2837,8 @@ function ClinicalAppPage() {
         ? (row.plan as Partial<TreatmentPlanState>)
         : {};
     skipNextAutosaveRef.current = true;
+    pendingSaveRef.current = null;
+    setGateNote("");
     setCaseId(row.id);
     setCaseLabel(row.label || "Untitled Case");
     setCaseDetails({ ...emptyCaseDetails, ...(storedRecords.details || {}) });
@@ -2853,50 +2930,50 @@ function ClinicalAppPage() {
   };
 
   useEffect(() => {
-    if (!session || !caseId || !online) return;
+    if (!session || !caseId) return;
 
+    const content = {
+      label: caseLabel.trim() || "Untitled Case",
+      records: {
+        details: caseDetails,
+        findings,
+        diagnosis,
+      },
+      scope_issue: scopeIssue,
+      plan,
+      plan_approved: planApproved,
+      setup_approved: setupApproved,
+    };
+    const written = JSON.stringify([caseId, content]);
     if (skipNextAutosaveRef.current) {
       skipNextAutosaveRef.current = false;
+      savedContentRef.current = written;
+      return;
+    }
+    if (savedContentRef.current === written) {
+      pendingSaveRef.current = null;
+      setSaveState("saved");
       return;
     }
 
-    const timer = window.setTimeout(() => {
-      const dbLabel = caseLabel.trim() || "Untitled Case";
+    // Never rejects: what could not be saved stays pending. Asked for twice at
+    // once, by the timer and by leaving the case, it is still written once.
+    let writing: Promise<void> | null = null;
+    const save = () => {
+      if (writing) return writing;
       setSaveState("saving");
-
-      void saveBracketMotionCase(caseId, {
-        label: dbLabel,
-        records: {
-          details: caseDetails,
-          findings,
-          diagnosis,
-        },
-        scope_issue: scopeIssue,
-        plan,
-        plan_approved: planApproved,
-        setup_approved: setupApproved,
-      })
+      writing = saveBracketMotionCase(caseId, content)
         .then(() => {
+          savedContentRef.current = written;
+          if (pendingSaveRef.current === save) {
+            pendingSaveRef.current = null;
+            setSaveState("saved");
+          }
           const now = new Date().toISOString();
-          setSaveState("saved");
           setSavedCases((current) =>
             current
               .map((item) =>
-                item.id === caseId
-                  ? {
-                      ...item,
-                      label: dbLabel,
-                      plan_approved: planApproved,
-                      setup_approved: setupApproved,
-                      updated_at: now,
-                      scope_issue: scopeIssue,
-                      records: {
-                        details: caseDetails,
-                        findings,
-                        diagnosis,
-                      },
-                    }
-                  : item,
+                item.id === caseId ? { ...item, ...content, updated_at: now } : item,
               )
               .sort(
                 (a, b) =>
@@ -2905,9 +2982,21 @@ function ClinicalAppPage() {
               ),
           );
         })
-        .catch(() => setSaveState("error"));
-    }, 850);
+        .catch(() => {
+          if (pendingSaveRef.current === save) setSaveState("error");
+        })
+        .finally(() => {
+          writing = null;
+        });
+      return writing;
+    };
+    pendingSaveRef.current = save;
+    if (!online) return;
 
+    setSaveState("saving");
+    const timer = window.setTimeout(() => {
+      if (pendingSaveRef.current === save) void save();
+    }, 850);
     return () => window.clearTimeout(timer);
   }, [
     caseDetails,
@@ -3216,7 +3305,7 @@ function ClinicalAppPage() {
 
   const saveLabel =
     !session || !caseId
-      ? "Local preview"
+      ? "Not saved"
       : !online
         ? "Offline"
         : saveState === "saving"
@@ -3233,39 +3322,34 @@ function ClinicalAppPage() {
     activeSection === "Case" ||
     (activeSection === "Findings" ? canOpenTreatment : planApproved)
   );
-  const inspectorActionLabel = activeSection === "Case"
-    ? "Continue to Diagnosis"
-    : activeSection === "Findings" ? "Review clinical plan" : "Continue to 3D setup";
+  const inspectorActionLabel = `Continue to ${clinicalFlow.find((item) => item.label === inspectorNextSection)?.title}`;
 
   return (
-    <main className={`clinical-app${showCaseHub || showSettings ? " is-patients" : ""}`}>
+    <main className="clinical-app">
       <header className="app-topbar">
-        <div className="app-topbar__brand">
-          <button className="wordmark app-wordmark" type="button" onClick={() => openSection("Case")} aria-label="Open Clinical Records">
-            <span className="wordmark__text">bracket<strong>motion</strong></span>
-          </button>
-          {!showCaseHub && !showSettings && (
-            <>
-              <span className="app-topbar__divider" aria-hidden="true" />
-              <div className="app-case-title">
-                <strong>{caseLabel.trim() || "New case"}</strong>
-                <span>{caseDetails.patientStage === "Not specified" ? "Patient stage not set" : caseDetails.patientStage} · {planApproved ? "Plan approved" : diagnosis.approved ? "Diagnosis approved" : planningReady ? "Ready for diagnosis" : "Draft"}</span>
-              </div>
-            </>
-          )}
-        </div>
-        <div className="app-topbar__actions">
-          {!showCaseHub && !showSettings && (
+        <button className="wordmark app-wordmark" type="button" onClick={() => openSection("Case")} aria-label="Open Clinical Records">
+          <span className="wordmark__text">bracket<strong>motion</strong></span>
+        </button>
+        <div className="app-case-title">
+          <strong>{caseLabel.trim() || "New case"}</strong>
+          <div>
+            {caseDetails.patientStage !== "Not specified" && <span>{caseDetails.patientStage}</span>}
             <span
-              className={`app-save-state${saveState === "error" || !online ? " is-error" : ""}`}
+              className={`app-save-state${saveState === "error" || (caseId && !online) ? " is-error" : ""}`}
               role="status"
               aria-live="polite"
             >
               {saveLabel}
             </span>
-          )}
+            {!caseId && <span className="app-case-title__where">this tab only</span>}
+            {saveState === "error" && online && caseId && (
+              <button type="button" onClick={() => void pendingSaveRef.current?.()}>Try again</button>
+            )}
+          </div>
+        </div>
+        <div className="app-topbar__actions">
           <button
-            className={`app-quiet-button${showCaseHub ? " is-active" : ""}`}
+            className={`app-topbar__key${showCaseHub ? " is-active" : ""}`}
             type="button"
             aria-current={showCaseHub ? "page" : undefined}
             onClick={() => {
@@ -3274,10 +3358,13 @@ function ClinicalAppPage() {
               if (session) void refreshCases();
             }}
           >
-            Patients
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <circle cx="7.5" cy="7" r="3" /><path d="M2 16.5q0-4.5 5.5-4.5t5.5 4.5M12.5 4.2a3 3 0 0 1 0 5.6M14.8 12.4q3.2.8 3.2 4.1" />
+            </svg>
+            <span>Patients</span>
           </button>
           <button
-            className={`app-quiet-button${showSettings ? " is-active" : ""}`}
+            className={`app-topbar__key${showSettings ? " is-active" : ""}`}
             type="button"
             aria-current={showSettings ? "page" : undefined}
             onClick={() => {
@@ -3285,7 +3372,10 @@ function ClinicalAppPage() {
               setShowSettings(true);
             }}
           >
-            Settings
+            <svg viewBox="0 0 20 20" aria-hidden="true">
+              <path d="M3 5.5h8M15 5.5h2M3 14.5h2M9 14.5h8" /><circle cx="13" cy="5.5" r="2" /><circle cx="7" cy="14.5" r="2" />
+            </svg>
+            <span>Settings</span>
           </button>
           <button
             className="app-account-button"
@@ -3293,47 +3383,55 @@ function ClinicalAppPage() {
             aria-label={session ? `Account: ${accountName}` : "Sign in"}
             onClick={() => setAccountOpen(true)}
           >
-            <span className="app-account-avatar" aria-hidden="true">
-              {doctorAvatar && session
+            {session && <span className="app-account-avatar" aria-hidden="true">
+              {doctorAvatar
                 ? <img src={doctorAvatar} alt="" className="app-account-photo" />
                 : accountInitial}
-            </span>
+            </span>}
             <span className="app-account-name">{session ? accountName : "Sign in"}</span>
           </button>
         </div>
       </header>
 
-      {!online && (
-        <div className="app-offline-banner" role="status">
-          Offline — local work stays in this tab, but saved cases, uploads and AI
-          review need a connection.
-        </div>
-      )}
+      <div className="app-notice" role="status">
+        {!online
+          ? "Offline. Work stays in this tab; saved cases, uploads and AI drafts need a connection."
+          : !showCaseHub && !showSettings && gateNote}
+      </div>
 
-      {!showCaseHub && !showSettings && <nav className="app-flow-nav" aria-label="Case workflow">
-        {clinicalFlow.map((item) => (
-          <button
-            className={`app-flow-item${activeSection === item.label && !showCaseHub ? " is-active" : ""}`}
-            type="button"
-            key={item.label}
-            title={item.detail}
-            aria-current={activeSection === item.label && !showCaseHub ? "step" : undefined}
-            onClick={() => openSection(item.label)}
-          >
-            <svg className="app-flow-item__icon" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"
-              strokeLinejoin="round" aria-hidden="true">
-              {item.icon}
-            </svg>
-            <span className="app-flow-item__copy">
-              <strong>{item.title}</strong>
-            </span>
-          </button>
-        ))}
-      </nav>}
+      <nav className="app-flow-nav" aria-label="Case workflow">
+        {clinicalFlow.map((item) => {
+          const step = stepState(item.label, caseFacts);
+          const current = activeSection === item.label && !showCaseHub && !showSettings;
+          return (
+            <button
+              className={`app-flow-item is-${step.state}${current ? " is-active" : ""}`}
+              type="button"
+              key={item.label}
+              aria-current={current ? "step" : undefined}
+              onClick={() => openSection(item.label)}
+            >
+              <svg className="app-flow-item__icon" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"
+                strokeLinejoin="round" aria-hidden="true">
+                {item.icon}
+              </svg>
+              <span className="app-flow-item__copy">
+                <strong>{item.title}</strong>
+                <span>{step.note}</span>
+              </span>
+              {step.state === "done" && (
+                <svg className="app-flow-item__done" viewBox="0 0 20 20" aria-hidden="true">
+                  <path d="m5 10.5 3.4 3.4L15.2 6.6" />
+                </svg>
+              )}
+            </button>
+          );
+        })}
+      </nav>
 
       <div className={`clinical-app__body${has3dWorkspace ? " is-3d-workspace" : showCaseHub || showSettings ? " is-patients" : ""}`}>
-        <section className={`app-workspace${has3dWorkspace ? " is-3d-workspace" : ""}${activeSection === "Case" || activeSection === "Findings" || activeSection === "Plan" || showCaseHub || showSettings ? " is-clinical-form" : ""}`}>
+        <section className={`app-workspace${has3dWorkspace ? " is-3d-workspace" : ""}`}>
 
           {showSettings ? (
             <SettingsView
@@ -3345,197 +3443,193 @@ function ClinicalAppPage() {
           ) : showCaseHub ? (
             <div className="case-hub">
               <header className="patients-header">
-                <div>
-                  <h1>Patients</h1>
-                  <p>Saved cases in your authenticated account</p>
-                </div>
+                <h1>Patients</h1>
                 <button
                   className="app-primary-action case-page-primary"
                   type="button"
-                  onClick={() => void startNewCase()}
+                  onClick={() => session ? void leaveCase(() => void startNewCase()) : setAccountOpen(true)}
                   disabled={casesLoading || (Boolean(session) && !online)}
                 >
-                  + Add New Patient
+                  New patient
                 </button>
               </header>
 
-              <div className="patients-toolbar">
-                <label className="patients-search">
-                  <input
-                    type="search"
-                    aria-label="Search patients"
-                    placeholder="Search by patient, case ID, or status…"
-                    value={patientSearch}
-                    onChange={(event) => setPatientSearch(event.target.value)}
-                  />
-                </label>
-                <div className="patients-filter">
-                  <UiSelect
-                    value={patientStatusFilter}
-                    ariaLabel="Filter patient status"
-                    options={["All statuses", ...patientStatuses]}
-                    onChange={setPatientStatusFilter}
-                  />
+              {leaving && (
+                <div className="case-leave" role="group" aria-label="Confirm leaving this case">
+                  <div>
+                    <strong>Leave {caseLabel.trim() || "this case"}?</strong>
+                    <p>
+                      {!leaving.saved && "Its last changes could not be saved. "}
+                      {localWork && "This case is not saved. "}
+                      {imageCount > 0 && `${imageCount === 1 ? "1 image" : `${imageCount} images`} in this tab will be removed.`}
+                    </p>
+                  </div>
+                  <button type="button" className="app-quiet-button" autoFocus onClick={() => setLeaving(null)}>
+                    Stay
+                  </button>
+                  <button type="button" className="app-primary-action"
+                    onClick={() => { setLeaving(null); leaving.run(); }}>
+                    Leave without saving
+                  </button>
                 </div>
-                <div className="patients-filter">
-                  <UiSelect
-                    value={patientSort}
-                    ariaLabel="Sort patients"
-                    options={["Last active", "Recently updated", "Name A–Z"]}
-                    onChange={setPatientSort}
-                  />
+              )}
+              {caseError && (
+                <div className="case-hub__message is-error" role="alert">
+                  <span>{caseError}</span>
+                  {session && online && (
+                    <button type="button" className="app-quiet-button" onClick={() => void refreshCases()}>
+                      Reload patients
+                    </button>
+                  )}
                 </div>
-              </div>
+              )}
 
-              {caseError && <div className="case-hub__message is-error" role="alert">{caseError}</div>}
-              <div className="patients-layout">
-                <section className="patients-list" aria-label="Saved patient cases">
-                  {!authReady && (
-                    <div className="case-hub__message">Checking your account…</div>
-                  )}
-                  {authReady && !session && (
-                    <div className="patients-empty">
-                      <strong>Your patients stay private</strong>
-                      <p>Sign in to see the cases saved to your account.</p>
-                      <button type="button" className="app-primary-action" onClick={() => setAccountOpen(true)}>
-                        Sign in
+              {!authReady && (
+                <div className="case-hub__message">Checking your account…</div>
+              )}
+              {authReady && !session && (
+                <div className="patients-empty">
+                  <strong>Sign in to see your patients</strong>
+                  <p>Without an account you can still work through one case. It stays in this tab and is not saved.</p>
+                  <div>
+                    <button type="button" className="app-primary-action" onClick={() => setAccountOpen(true)}>
+                      Sign in
+                    </button>
+                    <button type="button" className="app-quiet-button" onClick={() => openSection("Case")}>
+                      {tabWork ? "Return to this case" : "Work without an account"}
+                    </button>
+                    {tabWork && (
+                      <button type="button" className="app-quiet-button" onClick={() => void leaveCase(openLocalCase)}>
+                        Start again
                       </button>
-                      <button type="button" className="app-quiet-button" onClick={openLocalCase}>
-                        Open local case
-                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
+              {session && casesLoading && savedCases.length === 0 && (
+                <div className="case-hub__message">Loading saved patients…</div>
+              )}
+              {session && !casesLoading && !caseError && savedCases.length === 0 && (
+                <div className="patients-empty">
+                  <strong>No saved patients yet</strong>
+                  <p>Add a new patient to start a case that is saved to your account.</p>
+                </div>
+              )}
+              {session && savedCases.length > 0 && (
+                <>
+                  <div className="patients-toolbar">
+                    <label className="patients-search">
+                      <input
+                        type="search"
+                        aria-label="Search patients"
+                        placeholder="Search patient or case ID"
+                        value={patientSearch}
+                        onChange={(event) => setPatientSearch(event.target.value)}
+                      />
+                    </label>
+                    <div className="patients-filter">
+                      <UiSelect
+                        value={patientSort}
+                        ariaLabel="Sort patients"
+                        options={["Last active", "Recently updated", "Name A–Z"]}
+                        onChange={setPatientSort}
+                      />
                     </div>
-                  )}
-                  {session && casesLoading && (
-                    <div className="case-hub__message">Loading saved patients…</div>
-                  )}
-                  {session && !casesLoading && !caseError && savedCases.length === 0 && (
-                    <div className="patients-empty">
-                      <strong>No saved patients yet</strong>
-                      <p>Create your first patient case to get started.</p>
-                      <button type="button" className="app-quiet-button" onClick={openLocalCase}>
-                        Open local case
-                      </button>
+                    <div className="patients-statuses" role="group" aria-label="Filter patient status">
+                      {["All statuses", ...patientStatuses].map((status) => {
+                        const count = status === "All statuses" ? patientCases.length
+                          : patientCases.filter((item) => item.status === status).length;
+                        if (!count && status !== patientStatusFilter) return null;
+                        return (
+                          <button type="button" key={status} aria-pressed={status === patientStatusFilter}
+                            onClick={() => setPatientStatusFilter(status)}>
+                            {status === "All statuses" ? "All" : status} <span>{count}</span>
+                          </button>
+                        );
+                      })}
                     </div>
-                  )}
-                  {session && !casesLoading && savedCases.length > 0 && (
-                    <>
-                      <div className="patients-table-wrap">
-                        <table className="patients-table">
-                          <thead>
-                            <tr>
-                              <th scope="col">Patient</th>
-                              <th scope="col">Case ID / Age</th>
-                              <th scope="col">Photos</th>
-                              <th scope="col">Last active</th>
-                              <th scope="col">Progress</th>
-                              <th scope="col">Actions</th>
+                  </div>
+                  <section className="patients-list" aria-label="Saved patient cases" aria-busy={casesLoading}>
+                    <table className="patients-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Patient</th>
+                          <th scope="col">Age</th>
+                          <th scope="col">Progress</th>
+                          <th scope="col">Last active</th>
+                          <th scope="col"><span className="visually-hidden">Open</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {visiblePatients.map((savedCase) => {
+                          const isOpen = caseId === savedCase.id;
+                          const facePhoto = isOpen ? photos.faceFront?.previewUrl : undefined;
+                          return (
+                            <tr className={isOpen ? "is-current" : ""} key={savedCase.id}>
+                              <th className="patients-cell-patient" scope="row">
+                                <div className="patients-identity">
+                                  <span className="patients-avatar">
+                                    {facePhoto
+                                      ? <img src={facePhoto} alt={savedCase.label + " frontal face preview (this tab only)"} />
+                                      : savedCase.label.trim().charAt(0).toUpperCase() || "P"}
+                                  </span>
+                                  <span>
+                                    <strong>{savedCase.label}</strong>
+                                    <small title={savedCase.id}>
+                                      {savedCase.id.slice(0, 8)}
+                                      {isOpen && ` · open${imageCount ? `, ${imageCount} ${imageCount === 1 ? "image" : "images"} in this tab` : ""}`}
+                                    </small>
+                                  </span>
+                                </div>
+                              </th>
+                              <td className="patients-cell-age">
+                                <span className="patients-cell-label">Age</span>
+                                {savedCase.age}
+                              </td>
+                              <td className="patients-cell-status">
+                                <span className={`patients-status${savedCase.status === "Planning blocked" ? " is-blocked" : savedCase.setup_approved ? " is-complete" : ""}`}>
+                                  {savedCase.status}
+                                </span>
+                              </td>
+                              <td className="patients-cell-date">
+                                {savedCase.lastActive
+                                  ? new Date(savedCase.lastActive).toLocaleDateString(undefined, {
+                                      year: "numeric", month: "short", day: "numeric",
+                                    })
+                                  : "—"}
+                              </td>
+                              <td className="patients-cell-action">
+                                <button
+                                  className="app-quiet-button"
+                                  type="button"
+                                  onClick={() => isOpen ? openSection(activeSection)
+                                    : void leaveCase(() => void openSavedCase(savedCase.id))}
+                                  disabled={!isOpen && (!online || casesLoading)}
+                                  aria-label={(isOpen ? "Return to case " : "Open case ") + savedCase.label}
+                                >
+                                  {isOpen ? "Return" : "Open"}
+                                </button>
+                              </td>
                             </tr>
-                          </thead>
-                          <tbody>
-                            {visiblePatients.map((savedCase) => {
-                              const localPhotos = caseId === savedCase.id
-                                ? intraoralPhotoSlots.flatMap((slot) =>
-                                  photos[slot.key] ? [{ key: slot.key, preview: photos[slot.key]!.previewUrl }] : [],
-                                ) : [];
-                              const facePhoto = caseId === savedCase.id ? photos.faceFront?.previewUrl : undefined;
-                              return (
-                                <tr className={caseId === savedCase.id ? "is-current" : ""} key={savedCase.id}>
-                                  <th className="patients-cell-patient" scope="row">
-                                    <div className="patients-identity">
-                                      <span className="patients-avatar">
-                                        {facePhoto
-                                          ? <img src={facePhoto} alt={savedCase.label + " frontal face preview (this tab only)"} />
-                                          : savedCase.label.trim().charAt(0).toUpperCase() || "P"}
-                                      </span>
-                                      <strong>{savedCase.label}</strong>
-                                    </div>
-                                  </th>
-                                  <td className="patients-cell-id">
-                                    <span className="patients-cell-label">Case ID / Age</span>
-                                    <span title={savedCase.id}>{savedCase.id.slice(0, 8)} · {savedCase.age}</span>
-                                  </td>
-                                  <td className="patients-cell-photos">
-                                    <span className="patients-cell-label">Photos</span>
-                                    {localPhotos.length > 0 ? (
-                                      <div className="patients-local-photos">
-                                        <div>
-                                          {localPhotos.map((photo) => (
-                                            <img key={photo.key} src={photo.preview} alt={photo.key + " preview in this tab"} />
-                                          ))}
-                                        </div>
-                                        <small>{localPhotos.length} in this tab only</small>
-                                      </div>
-                                    ) : <span className="patients-muted">Not saved</span>}
-                                  </td>
-                                  <td className="patients-cell-date">
-                                    <span className="patients-cell-label">Last active</span>
-                                    {savedCase.lastActive
-                                      ? new Date(savedCase.lastActive).toLocaleDateString(undefined, {
-                                          year: "numeric", month: "short", day: "numeric",
-                                        })
-                                      : "—"}
-                                  </td>
-                                  <td className="patients-cell-status">
-                                    <span className="patients-cell-label">Progress</span>
-                                    <span className={`patients-status${savedCase.status === "Planning blocked" ? " is-blocked" : savedCase.setup_approved ? " is-complete" : ""}`}>
-                                      {savedCase.status}
-                                    </span>
-                                  </td>
-                                  <td className="patients-cell-action">
-                                    <button
-                                      className="patients-open"
-                                      type="button"
-                                      onClick={() => void openSavedCase(savedCase.id)}
-                                      disabled={!online || casesLoading}
-                                      aria-label={"Open case " + savedCase.label}
-                                    >
-                                      Open Case <span aria-hidden="true">→</span>
-                                    </button>
-                                  </td>
-                                </tr>
-                              );
-                            })}
-                          </tbody>
-                        </table>
-                        {filteredPatients.length === 0 && (
-                          <div className="case-hub__message">No patients match your search or status filter.</div>
-                        )}
-                      </div>
+                          );
+                        })}
+                      </tbody>
+                    </table>
+                    {filteredPatients.length === 0 && (
+                      <div className="case-hub__message">No patients match.</div>
+                    )}
+                    {patientPageCount > 1 && (
                       <div className="patients-pagination">
-                        <span>
-                          {filteredPatients.length === 0 ? "Showing 0" :
-                            `Showing ${(visiblePatientPage - 1) * patientsPerPage + 1}–${Math.min(visiblePatientPage * patientsPerPage, filteredPatients.length)}`}
-                          {" of "}{filteredPatients.length} cases
-                        </span>
-                        <div>
-                          <button type="button" onClick={() => setPatientPage((page) => Math.max(1, page - 1))}
-                            disabled={visiblePatientPage === 1} aria-label="Previous patients page">‹</button>
-                          <span>Page {visiblePatientPage} of {patientPageCount}</span>
-                          <button type="button" onClick={() => setPatientPage((page) => Math.min(patientPageCount, page + 1))}
-                            disabled={visiblePatientPage === patientPageCount} aria-label="Next patients page">›</button>
-                        </div>
+                        <button type="button" onClick={() => setPatientPage((page) => Math.max(1, page - 1))}
+                          disabled={visiblePatientPage === 1} aria-label="Previous patients page">‹</button>
+                        <span>Page {visiblePatientPage} of {patientPageCount}</span>
+                        <button type="button" onClick={() => setPatientPage((page) => Math.min(patientPageCount, page + 1))}
+                          disabled={visiblePatientPage === patientPageCount} aria-label="Next patients page">›</button>
                       </div>
-                    </>
-                  )}
-                </section>
-                <aside className="patients-summary" aria-label="Patient case summary">
-                  <h2>Case Summary</h2>
-                  {session && !casesLoading && !caseError ? (
-                    <>
-                      <div className="patients-summary-total">
-                        <span>Total saved cases</span>
-                        <strong>{patientCases.length}</strong>
-                      </div>
-                      {patientStatuses.map((status) => (
-                        <div className="patients-summary-item" key={status}>
-                          <span>{status}</span>
-                          <strong>{patientCases.filter((item) => item.status === status).length}</strong>
-                        </div>
-                      ))}
-                    </>
-                  ) : <p className="patients-muted">Sign in to view your case totals.</p>}
-                </aside>
-              </div>
+                    )}
+                  </section>
+                </>
+              )}
             </div>
           ) : activeSection === "Case" ? (
             <CaseRecordsView
@@ -3546,17 +3640,9 @@ function ClinicalAppPage() {
               photos={photos}
               onPhotoChange={changePhoto}
               photoError={photoError}
-              planningReady={planningReady}
-              missingCount={missingCount}
-              facialMissing={facialMissing}
-              radiographsMissing={radiographsMissing}
-              caseDetailsReady={caseDetailsReady}
-              scopeIssue={scopeIssue}
-              onOpenFindings={() => openSection("Findings")}
             />
           ) : activeSection === "Findings" ? (
             <FindingsView
-              scopeIssue={scopeIssue}
               findings={findings}
               onFindingChange={updateFinding}
               cephPhoto={photos.ceph}
@@ -3582,16 +3668,10 @@ function ClinicalAppPage() {
               onApproveDiagnosis={() => setDiagnosis((current) => ({ ...current, approved: true }))}
               onGenerateDiagnosis={() => void runDiagnosisDraft()}
               onSignIn={() => setAccountOpen(true)}
-              onOpenPlan={() => openSection("Plan")}
-              canOpenTreatment={canOpenTreatment}
               sessionActive={Boolean(session)}
               diagnosisLoading={diagnosisLoading}
               diagnosisError={diagnosisError}
               planningReady={planningReady}
-              missingCount={missingCount}
-              facialMissing={facialMissing}
-              radiographsMissing={radiographsMissing}
-              caseDetailsReady={caseDetailsReady}
             />
           ) : activeSection === "Plan" ? (
             <TreatmentPlanView
@@ -3629,55 +3709,28 @@ function ClinicalAppPage() {
                 setSetupApproved(false);
               }}
               onPhotoFitChange={updatePhotoFit}
+              onContinue={() => openSection("Stages")}
             />
           )}
         </section>
 
         {!has3dWorkspace && !showCaseHub && !showSettings && (
-          <aside className="app-inspector" aria-label="Case inspector">
-            <div className="app-inspector__header">
-              <div>
-                <span>{showCaseHub ? "Cases" : activeSection} status</span>
-                <strong>{scopeIssue ? "Planning blocked" : !planningReady ? "Records incomplete" : planApproved ? "Plan approved" : diagnosis.approved ? "Diagnosis approved" : "Ready for diagnosis"}</strong>
-              </div>
-            </div>
-
-            <div className="app-inspector__section app-inspector__section--compact">
-              <div className="app-inspector__row">
-                <span>Diagnosis</span>
-                <strong>{diagnosis.approved ? "Approved" : "Not approved"}</strong>
-              </div>
-              <div className="app-inspector__row">
-                <span>Clinical plan</span>
-                <strong>{planApproved ? "Approved" : "Not approved"}</strong>
-              </div>
-              <div className="app-inspector__row">
-                <span>3D setup</span>
-                <strong>{setupApproved ? "Approved" : "Not approved"}</strong>
-              </div>
-              <div className="app-inspector__row">
-                <span>Storage</span>
-                <strong>{session && caseId ? saveLabel : "Local only"}</strong>
-              </div>
-            </div>
-
-            <div className="app-inspector__footer">
-              <button
-                className="app-primary-action"
-                type="button"
-                disabled={!inspectorCanAdvance}
-                onClick={() => openSection(inspectorNextSection)}
-              >
-                {inspectorActionLabel}
-              </button>
-            </div>
-          </aside>
+          <CaseInspector
+            key={activeSection}
+            checks={stepChecks(activeSection, caseFacts)}
+            scopeIssue={scopeIssue}
+            canAdvance={inspectorCanAdvance}
+            advanceLabel={inspectorActionLabel}
+            onAdvance={() => openSection(inspectorNextSection)}
+            onShow={showPart}
+          />
         )}
       </div>
 
       <AuthDialog
         open={accountOpen}
         session={session}
+        unsaved={tabWork}
         onClose={() => setAccountOpen(false)}
       />
     </main>

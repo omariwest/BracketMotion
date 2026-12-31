@@ -9,6 +9,7 @@ const dataLayer = read("../src/supabase.ts");
 const ceph = read("../src/CephAnalysis.tsx");
 const photoMatch = read("../src/photoMatch.ts");
 const photoWorkspace = read("../src/PhotoMatchWorkspace.tsx");
+const caseProgress = read("../src/caseProgress.ts");
 const genericViewer = read("../src/ClinicalViewer.tsx");
 const archwire = read("../src/archwire.ts");
 const archwireSettings = read("../src/ArchwireSettings.tsx");
@@ -396,7 +397,7 @@ for (const [failed, reason] of [
 // photo workspace keeps its background and framing.
 const viewerStatus = read("../src/viewerStatus.ts");
 for (const [source, required] of [
-  [genericViewer, 'args={[naturalAppearance ? "#ffffff" : "#edf1f7"]}'],
+  [genericViewer, '<color attach="background" args={["#ffffff"]} />'],
   [genericViewer, "toolbar={naturalAppearance ? toolbarRef : null}"],
   [genericViewer, "still && !transformRef.current?.dragging"],
   [genericViewer, "loadFrozenAppliances(attempt > 0)"],
@@ -653,7 +654,7 @@ for (const removed of [
   }
 }
 for (const selector of [
-  ".case-workflow-page__header {", ".readiness-card {", ".case-section {",
+  ".case-workflow-page__header {", ".case-section {",
   ".ai-review-card {", ".plan-blocked-card {", ".plan-strategy-grid {",
   ".plan-approval-panel {",
 ]) {
@@ -787,9 +788,14 @@ const photoFirstGate = [
   'const planningReady = missingCount === 0 && facialMissing === 0 &&',
   'radiographsMissing === 0 && caseDetailsReady && !scopeIssue;',
   'if (section !== "Case" && !planningReady)',
-  'facialMissing={facialMissing}',
-  'radiographsMissing={radiographsMissing}',
-  'caseDetailsReady={caseDetailsReady}',
+  'intraoral: intraoralPhotoSlots.length - missingCount,',
+  'facial: facialPhotoSlots.length - facialMissing,',
+  'radiographs: radiographSlots.length - radiographsMissing,',
+  'const caseDetailsReady = missingDetails.length === 0;',
+  'recordsReady: planningReady,',
+  'treatmentOpen: canOpenTreatment,',
+  'checks={stepChecks(activeSection, caseFacts)}',
+  'canAdvance={inspectorCanAdvance}',
   'cephTrace.modalityVerified === true &&',
   'const canOpenTreatment = planningReady && diagnosis.approved && cephVerified;',
   'activeSection === "Case" ? "Findings" : activeSection === "Findings" ? "Plan" : "Setup"',
@@ -799,8 +805,7 @@ const photoFirstGate = [
   'if (section === "Stages" && !setupApproved)',
   'photos: photoInputs,',
   'onApproveDiagnosis',
-  'canOpenTreatment={canOpenTreatment}',
-  'disabled={!canOpenTreatment}',
+  'onAdvance={() => openSection(inspectorNextSection)}',
   'if (!canOpenTreatment || !plan.problemList.trim() || !plan.goals.trim()) return;',
   'if (!canOpenTreatment) {',
   'planningReady={canOpenTreatment}',
@@ -808,6 +813,26 @@ const photoFirstGate = [
   'onOptionChange={updateTreatmentOption}',
 ];
 photoFirstGate.forEach((token) => requireText(app, token, "photo-first clinical gate"));
+
+// V1-04: work that is not saved is never dropped without asking, the last edit
+// is saved before another case opens, and a closed step says what opens it.
+[
+  'const tabWork = imageCount > 0 || localWork;',
+  'if (tabWork || pendingSaveRef.current) event.preventDefault();',
+  'if (saved && !tabWork) run();',
+  'leaveCase(() => void openSavedCase(savedCase.id))',
+  'leaveCase(() => void startNewCase())',
+  'leaveCase(openLocalCase)',
+  'opens when Clinical Records is complete.',
+  'opens when the diagnosis and the cephalometric measurements are approved.',
+  'opens when a treatment plan is approved.',
+  'opens when the 3D setup is approved.',
+].forEach((token) => requireText(app, token, "case safeguards"));
+if (/supabase|fetch\(|localStorage|sessionStorage|import /.test(caseProgress)) {
+  throw new Error("V1-04 validation failed: case progress only puts the gates into words.");
+}
+requireText(photoWorkspace, "Photo-guided approximation · clinician review required", "visible clinical boundary");
+requireText(photoWorkspace, "Generic model · not this patient", "the generic model is never shown as the patient");
 const cephChanges = app.split('onCephTraceChange={(next) => {')[1]?.split('onOpenRecords={() =>', 1)[0] || "";
 const cephReapproval = cephChanges.split('onApproveCeph={(next) => {')[1] || "";
 const cephEdits = cephChanges.split('onApproveCeph={(next) => {')[0] || "";

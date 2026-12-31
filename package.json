@@ -18,7 +18,8 @@
     "test:viewer": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-viewer.mjs",
     "test:bite-raisers": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-bite-raisers.mjs",
     "test:availability": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-availability.mjs",
-    "test:workspace": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-workspace.mjs"
+    "test:workspace": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-workspace.mjs",
+    "test:case-progress": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-case-progress.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",
