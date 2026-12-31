@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bracketmotion.com/sitemap.xml
