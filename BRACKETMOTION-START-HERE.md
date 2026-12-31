@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 31 December 2026.** Landing direction approved at [8a89911](https://github.com/omariwest/BracketMotion/commit/8a8991189a28da409277de4344efdb9becd9d2ff). Continue [final public interface corrections](BracketMotion-Current-State.md#final-public-interface-corrections) on the existing `claude/v1-04-landing-film` branch. Read the five files on `main` and follow the ZIP rule below. V1-04 stays open pending review of this pass. Integration and release require separate decisions.
+**Manager handoff · 1 January 2027, Manila.** V1-04 is founder approved and closed at [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md) on `claude/v1-04-landing-film`. Five gates remain. [V1-05](BracketMotion-Current-State.md#v1-05-in-view-assistant) is in design discussion with Ammar. No implementation assignment yet. Use the five documents on `main` for decisions and the reviewed branch for code. Account branding belongs to V1-08. No application merge, live configuration change or release was authorized by this approval.
 
 ## Your role
 
