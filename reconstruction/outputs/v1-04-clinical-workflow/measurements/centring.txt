@@ -1,0 +1,34 @@
+Middle of the visible model against the middle of the free canvas, inspector open. CSS pixels.
+
+Before (222b369)
+Case 1 1918x829: Front 155, Right 82, Left 186, Upper 147, Lower 158
+Case 1 1366x768: Front 5, Right 15, Left -16, Upper 15, Lower 8
+Case 0 1534x663@1.25: Front 130, Right 107, Left 137, Upper 141, Lower 120
+Case 0 2558x1105@0.75: Front 115, Right 75, Left 192, Upper 133, Lower 94
+
+After
+new case 0 1534x663@1.25 Front usable 196-1234 model 391-1039 | off centre 0 px
+new case 0 1534x663@1.25 Right usable 196-1234 model 363-1078 | off centre 6 px
+new case 0 1534x663@1.25 Left  usable 196-1234 model 380-1039 | off centre -6 px
+new case 0 1534x663@1.25 Upper usable 196-1234 model 399-1020 | off centre -6 px
+new case 0 1534x663@1.25 Lower usable 196-1234 model 412-1016 | off centre -1 px
+new case 0 2558x1105@0.75 Front usable 196-2258 model 661-1793 | off centre 0 px
+new case 0 2558x1105@0.75 Right usable 196-2258 model 613-1862 | off centre 11 px
+new case 0 2558x1105@0.75 Left  usable 196-2258 model 639-1796 | off centre -10 px
+new case 0 2558x1105@0.75 Upper usable 196-2258 model 648-1785 | off centre -11 px
+new case 0 2558x1105@0.75 Lower usable 196-2258 model 668-1781 | off centre -3 px
+new case 1 1918x829 Front usable 196-1618 model 484-1327 | off centre -2 px
+new case 1 1918x829 Right usable 196-1618 model 461-1363 | off centre 5 px
+new case 1 1918x829 Left  usable 196-1618 model 453-1349 | off centre -6 px
+new case 1 1918x829 Upper usable 196-1618 model 478-1329 | off centre -4 px
+new case 1 1918x829 Lower usable 196-1618 model 473-1342 | off centre 1 px
+new case 1 1366x768 Front usable 196-1066 model 242-1017 | off centre -2 px
+new case 1 1366x768 Right usable 196-1066 model 246-1025 | off centre 5 px
+new case 1 1366x768 Left  usable 196-1066 model 240-1010 | off centre -6 px
+new case 1 1366x768 Upper usable 196-1066 model 240-1016 | off centre -3 px
+new case 1 1366x768 Lower usable 196-1066 model 236-1028 | off centre 1 px
+new case 1 390x844 Front usable 0-390 model 22-366 | off centre -1 px
+new case 1 390x844 Right usable 0-390 model 26-370 | off centre 3 px
+new case 1 390x844 Left  usable 0-390 model 20-363 | off centre -4 px
+new case 1 390x844 Upper usable 0-390 model 18-367 | off centre -3 px
+new case 1 390x844 Lower usable 0-390 model 22-369 | off centre 1 px

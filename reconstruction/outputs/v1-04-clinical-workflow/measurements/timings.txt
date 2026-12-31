@@ -1,0 +1,23 @@
+Production builds, one browser at a time. Before is 222b369.
+
+case 0 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 27.4 fps (median 17, p95 100, max 250 ms; frames over 50 ms 22%, over 100 ms 6 of 122) | after 27.5 fps (median 17, p95 117, max 167 ms; frames over 50 ms 22%, over 100 ms 8 of 120)
+case 0 | 1280x800@1 | everything applied, continuous drag of 24 (Left view) | before 28.9 fps (median 17, p95 100, max 133 ms; frames over 50 ms 22%, over 100 ms 5 of 126) | after 30.4 fps (median 17, p95 100, max 150 ms; frames over 50 ms 21%, over 100 ms 3 of 134)
+case 0 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 29.8 fps (median 17, p95 117, max 150 ms; frames over 50 ms 22%, over 100 ms 9 of 130) | after 31.6 fps (median 17, p95 100, max 133 ms; frames over 50 ms 21%, over 100 ms 3 of 141)
+case 1 | 1280x800@1 | everything applied, continuous drag of 14 (Right view) | before 25.6 fps (median 17, p95 133, max 183 ms; frames over 50 ms 22%, over 100 ms 14 of 115) | after 26.3 fps (median 17, p95 117, max 267 ms; frames over 50 ms 23%, over 100 ms 12 of 115)
+case 1 | 1280x800@1 | everything applied, continuous drag of 24 (Left view) | before 28.4 fps (median 17, p95 100, max 150 ms; frames over 50 ms 22%, over 100 ms 7 of 124) | after 27.4 fps (median 17, p95 117, max 167 ms; frames over 50 ms 22%, over 100 ms 11 of 120)
+case 1 | 1280x800@1 | everything applied, continuous drag of 46 (Right view) | before 32.4 fps (median 17, p95 83, max 133 ms; frames over 50 ms 20%, over 100 ms 3 of 143) | after 32.5 fps (median 17, p95 83, max 117 ms; frames over 50 ms 21%, over 100 ms 2 of 142)
+
+before case 0 full  | longest frame on switching: first preview 100 ms, later previews median 83 ms (max 100), back to original median 117 ms (max 133)
+before case 0 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+before case 0 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+after  case 0 full  | longest frame on switching: first preview 150 ms, later previews median 117 ms (max 133), back to original median 150 ms (max 150)
+after  case 0 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+after  case 0 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+before case 1 full  | longest frame on switching: first preview 117 ms, later previews median 100 ms (max 133), back to original median 117 ms (max 150)
+before case 1 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+before case 1 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+after  case 1 full  | longest frame on switching: first preview 150 ms, later previews median 117 ms (max 133), back to original median 133 ms (max 150)
+after  case 1 full  | turning the model, original: 60.0 fps, p95 17 ms, longest 17 ms
+after  case 1 full  | turning the model, raised  : 60.0 fps, p95 17 ms, longest 17 ms
+
+Download, compressed: viewer 85.27 to 87.05 kB, public application 162.02 kB, styles 17.73 to 16.62 kB

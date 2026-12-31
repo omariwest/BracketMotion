@@ -1,0 +1,139 @@
+/app, final source, synthetic records and mocked services (app-check.mjs)
+
+ok   gates: a new case shows what each step waits for
+ok   gates: Diagnosis stays closed and says why
+ok   gates: Treatment Plans stays closed and says why
+ok   gates: 3D Setup stays closed and says why
+ok   gates: Mechanics stays closed and says why
+ok   gates: next: details
+ok   gates: goes to the first empty field
+ok   gates: next: photographs
+ok   gates: nine images are not enough
+ok   gates: nine images do not open Diagnosis
+ok   gates: goes to the empty slot
+ok   gates: ten images and details open it
+ok   gates: at Diagnosis
+ok   gates: Mechanics refused at the diagnosis
+ok   gates: a draft is a draft
+ok   gates: approval alone does not open the plan
+ok   gates: both open it
+ok   gates: 3D refused before the plan
+ok   gates: plan approved
+ok   gates: Mechanics refused before the setup
+ok   gates: the generic model is named as such
+ok   gates: the boundary is visible
+ok   gates: cannot approve unreviewed
+ok   gates: at Mechanics
+ok   gates: the five photographs are the ones that were added
+ok   gates: no request left the mocked account
+ok   gates: nothing wrong in the console
+ok   edits: a finding entered first is kept by the draft
+ok   edits: the keyboard stays with the approval
+ok   edits: the keyboard stays with the plan approval
+ok   edits: going back keeps the diagnosis
+ok   edits: and the plan
+ok   edits: an edited finding withdraws both approvals
+ok   edits: approved again
+ok   edits: no option stays selected
+ok   edits: an edited option withdraws the plan
+ok   edits: goes to the empty field
+ok   edits: a removed photograph closes everything after it
+ok   edits: no request left the mocked account
+ok   edits: nothing wrong in the console
+ok   leave: opened
+ok   leave: the last edit was saved before the next case opened
+ok   leave: nothing carried over
+ok   leave: the first case's text was never written to the second
+ok   leave: the open case shows its images
+ok   leave: asked before images go
+ok   leave: Stay has the keyboard
+ok   leave: staying keeps the question away
+ok   leave: images are still there
+ok   leave: left
+ok   leave: a new patient is saved to the account
+ok   leave: a guest can go back
+ok   leave: asked before a local case goes
+ok   leave: started again
+ok   leave: no request left the mocked account
+ok   leave: nothing wrong in the console
+ok   saving: says it is saving
+ok   saving: a failed save is shown
+ok   saving: and stops the switch
+ok   saving: Try again saves it
+ok   saving: saved once, not repeatedly
+ok   saving: offline is said
+ok   saving: cases cannot be opened offline
+ok   saving: saved after reconnecting
+ok   saving: no request left the mocked account
+ok   saving: nothing wrong in the console
+ok   unload: closing the tab with an untouched case
+ok   unload: closing the tab with an image
+ok   unload: closing the tab with a typed local case
+ok   unload: closing the tab with a saved case without images
+70 pass, 0 fail
+
+ok   account: a guest sees one thing to do
+ok   account: a wrong password is explained
+ok   account: an unverified account is told to confirm
+ok   account: and again when signing in too early
+ok   account: a reset link is confirmed
+ok   account: closing returns to Sign in
+ok   account: signed in
+ok   account: profile saved
+ok   account: a failed profile save is said
+ok   account: mismatched passwords are refused
+ok   account: password changed
+ok   account: photo updated
+ok   account: signing out warns about what is not saved
+ok   account: signed out with nothing left behind
+ok   account: no request left the mocked account
+ok   account: nothing wrong in the console
+ok   patients: the counts are the filter
+ok   patients: eight a page
+ok   patients: two on the second
+ok   patients: filtered
+ok   patients: searched
+ok   patients: nothing found is said
+ok   patients: a failed list keeps what was there and offers another try
+ok   patients: recovered
+ok   patients: a case that cannot open is said
+ok   patients: an empty account says what to do
+ok   patients: no request left the mocked account
+ok   patients: nothing wrong in the console
+ok   blocked: a restricted case never offers to continue
+ok   blocked: the reason is on the page
+ok   blocked: and when a step is refused
+ok   blocked: no request left the mocked account
+ok   blocked: nothing wrong in the console
+ok   recover: a wrong file is refused
+ok   recover: an unreadable image is refused
+     message after 610 ms
+ok   recover: a failed draft is said and can be tried again
+ok   recover: a panoramic image is not traced
+ok   recover: failed suggestions leave the manual way
+ok   recover: a failed match is said
+ok   recover: a manual fit is named, and waits for an adjustment
+ok   recover: the whole route works by hand, without AI
+ok   recover: nothing left this computer
+ok   recover: no request left the mocked account
+ok   recover: nothing wrong in the console
+ok   keys: the order is bar, steps, page
+ok   keys: the focus can be seen
+ok   keys: Enter opens Patients
+ok   keys: no request left the mocked account
+ok   keys: nothing wrong in the console
+ok   narrow: one line says how far it is
+ok   narrow: it opens upwards with the list
+ok   narrow: a tap goes there and closes it
+ok   narrow: no request left the mocked account
+ok   narrow: nothing wrong in the console
+54 pass, 0 fail
+
+
+Every screen at each window size (app-sizes.mjs)
+390x844: 51 pass, 0 fail
+768x1024: 51 pass, 0 fail
+1024x768: 51 pass, 0 fail
+1366x768: 51 pass, 0 fail
+1918x940: 51 pass, 0 fail
+844x390: 51 pass, 0 fail

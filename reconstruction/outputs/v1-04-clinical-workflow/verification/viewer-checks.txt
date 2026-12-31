@@ -1,0 +1,548 @@
+Transitions, pairs and centring (motion.mjs, centre.mjs), final source.
+The two runs with FAIL lines shared the computer with other browsers. Their repeats, alone, follow and pass.
+
+== motion.mjs 0 1366x768 shots/m inspector,bite reduced (exit 0, 44 s)
+-- inspector
+ok   less motion: the inspector and the model change at once  [0/1]
+ok   it is gone afterwards
+ok   closed: the model is centred  [-0.5]
+ok   open again: exactly the first framing
+ok   open: the model is centred  [-0.5]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+ok   a view the clinician has turned to is never taken back  [5.5e-6]
+     focus after Escape: body
+-- bite
+ok   less motion: the bite opens at once  [0.00 to 2.00 in 1 frames, largest step 2.00, at most 0.009 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 7 attachment conflicts 21 crown overlaps | Bite: raisers 0 attachment conflicts 10 crown overlaps]
+     elastic frames drawn while moving: 40 of 40 geometries 2
+ok   the camera stays  [5.2e-13]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   and the raised bite exactly as the first time  [Bite: raisers · 0 attachment conflicts]
+ok   no drift
+ok   the model as it was opened
+ok   nothing in the console
+all passed
+== motion.mjs 0 1024x768 shots/m inspector,bite,pairs touch (exit 0, 64 s)
+-- inspector
+ok   closing: the inspector slides one way  [684.00 to 1023.19 in 13 frames, largest step 39.39, at most 2.253 per ms]
+ok   closing: the model moves along with it  [153.40 to -21.50 in 15 frames, largest step 19.47, at most 1.164 per ms]
+ok   it is gone afterwards
+ok   closed: the model is centred  [0.0]
+ok   opening: it slides in one way  [1024.00 to 684.00 in 12 frames, largest step 79.51, at most 2.507 per ms]
+ok   open again: exactly the first framing
+ok   open: the model is centred  [0.0]
+ok   nine quick presses: the model never jumps  [153.40 to 109.61 in 33 frames, largest step 44.22, at most 1.261 per ms]
+ok   and rests exactly where one press leaves it  [largest panel step 99]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+-- bite
+ok   opening: the lower arch turns smoothly  [0.00 to 2.00 in 21 frames, largest step 0.28, at most 0.007 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 7 attachment conflicts 21 crown overlaps | Bite: raisers 0 attachment conflicts 10 crown overlaps]
+     elastic frames drawn while moving: 46 of 46 geometries 2
+ok   the camera stays  [0.0e+0]
+ok   closing: smoothly back  [2.00 to 0.00 in 23 frames, largest step 0.19, at most 0.007 per ms]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 0.00 in 66 frames, largest step 0.27, at most 0.009 per ms]
+ok   and the raised bite exactly as the first time  [0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [10 of 10]
+ok   13/14: seen close, the list stays  [13 / 14]
+ok   both crowns are named on the model  [13,14]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   22/23: seen close, the list stays  [22 / 23]
+ok   both crowns are named on the model  [22,23]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [11 of 11]
+ok   31/21: seen close, the list stays  [31 / 21]
+ok   both crowns are named on the model  [31,21]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+all passed
+== motion.mjs 1 1366x768 shots/m inspector,bite,pairs (exit 0, 71 s)
+-- inspector
+ok   closing: the inspector slides one way  [1066.00 to 1366.00 in 10 frames, largest step 61.45, at most 1.985 per ms]
+ok   closing: the model moves along with it  [156.14 to 6.14 in 12 frames, largest step 33.16, at most 0.936 per ms]
+ok   it is gone afterwards
+ok   closed: the model is centred  [-1.5]
+ok   opening: it slides in one way  [1366.00 to 1066.00 in 13 frames, largest step 52.62, at most 2.345 per ms]
+ok   open again: exactly the first framing
+ok   open: the model is centred  [-1.5]
+ok   nine quick presses: the model never jumps  [156.14 to 116.67 in 27 frames, largest step 64.74, at most 1.121 per ms]
+ok   and rests exactly where one press leaves it  [largest panel step 192]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+ok   a view the clinician has turned to is never taken back  [2.0e-5]
+     focus after Escape: body
+-- bite
+ok   opening: the lower arch turns smoothly  [0.00 to 2.00 in 18 frames, largest step 0.26, at most 0.007 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 0 attachment conflicts 29 crown overlaps | Bite: raisers 0 attachment conflicts 17 crown overlaps]
+     elastic frames drawn while moving: 35 of 35 geometries 2
+ok   the camera stays  [5.5e-13]
+ok   closing: smoothly back  [2.00 to 0.00 in 18 frames, largest step 0.43, at most 0.008 per ms]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 0.50 in 52 frames, largest step 0.38, at most 0.009 per ms]
+ok   and the raised bite exactly as the first time  [Bite: raisers · 0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [17 of 17]
+ok   15/16: seen close, the list stays  [15 / 16]
+ok   both crowns are named on the model  [15,16]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   33/34: seen close, the list stays  [33 / 34]
+ok   both crowns are named on the model  [33,34]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [12 of 12]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   33/22: seen close, the list stays  [33 / 22]
+ok   both crowns are named on the model  [33,22]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+all passed
+
+== centre.mjs new 0 1534x663@1.25,2558x1105@0.75 (exit 0, 55 s)
+new case 0 1534x663@1.25 Front usable 196-1234 model 391-1039 | off centre 0 px
+new case 0 1534x663@1.25 Right usable 196-1234 model 363-1078 | off centre 6 px
+new case 0 1534x663@1.25 Left  usable 196-1234 model 380-1039 | off centre -6 px
+new case 0 1534x663@1.25 Upper usable 196-1234 model 399-1020 | off centre -6 px
+new case 0 1534x663@1.25 Lower usable 196-1234 model 412-1016 | off centre -1 px
+new case 0 2558x1105@0.75 Front usable 196-2258 model 661-1793 | off centre 0 px
+new case 0 2558x1105@0.75 Right usable 196-2258 model 613-1862 | off centre 11 px
+new case 0 2558x1105@0.75 Left  usable 196-2258 model 639-1796 | off centre -10 px
+new case 0 2558x1105@0.75 Upper usable 196-2258 model 648-1785 | off centre -11 px
+new case 0 2558x1105@0.75 Lower usable 196-2258 model 668-1781 | off centre -3 px
+== motion.mjs 1 390x844 shots/m inspector,bite,pairs touch (exit 1, 72 s)
+-- inspector
+ok   closing: the inspector slides one way  [340.64 to 711.04 in 11 frames, largest step 75.41, at most 3.113 per ms]
+ok   it is gone afterwards
+ok   opening: it slides in one way  [712.00 to 340.64 in 10 frames, largest step 114.34, at most 2.233 per ms]
+ok   open again: exactly the first framing
+ok   and rests exactly where one press leaves it  [largest panel step 90]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+-- bite
+ok   opening: the lower arch turns smoothly  [0.00 to 2.00 in 20 frames, largest step 0.20, at most 0.015 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 0 attachment conflicts 29 crown overlaps | Bite: raisers 0 attachment conflicts 17 crown overlaps]
+     elastic frames drawn while moving: 52 of 52 geometries 2
+ok   the camera stays  [0.0e+0]
+ok   closing: smoothly back  [2.00 to 0.79 in 11 frames, largest step 0.16, at most 0.011 per ms]
+ok   the original bite exactly as it was
+FAIL no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 0.51 in 72 frames, largest step 0.22, at most 0.012 per ms]
+ok   and the raised bite exactly as the first time  [0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [17 of 17]
+ok   15/16: seen close, the list stays  [15 / 16]
+ok   both crowns are named on the model  [15,16]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   33/34: seen close, the list stays  [33 / 34]
+ok   both crowns are named on the model  [33,34]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 213/213]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [12 of 12]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 286/286]
+ok   33/22: seen close, the list stays  [33 / 22]
+ok   both crowns are named on the model  [33,22]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 286/286]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+1 FAILED
+== centre.mjs new 1 1918x829,1366x768,390x844 (exit 0, 78 s)
+new case 1 1918x829 Front usable 196-1618 model 484-1327 | off centre -2 px
+new case 1 1918x829 Right usable 196-1618 model 461-1363 | off centre 5 px
+new case 1 1918x829 Left  usable 196-1618 model 453-1349 | off centre -6 px
+new case 1 1918x829 Upper usable 196-1618 model 478-1329 | off centre -4 px
+new case 1 1918x829 Lower usable 196-1618 model 473-1342 | off centre 1 px
+new case 1 1366x768 Front usable 196-1066 model 242-1017 | off centre -2 px
+new case 1 1366x768 Right usable 196-1066 model 246-1025 | off centre 5 px
+new case 1 1366x768 Left  usable 196-1066 model 240-1010 | off centre -6 px
+new case 1 1366x768 Upper usable 196-1066 model 240-1016 | off centre -3 px
+new case 1 1366x768 Lower usable 196-1066 model 236-1028 | off centre 1 px
+new case 1 390x844 Front usable 0-390 model 22-366 | off centre -1 px
+new case 1 390x844 Right usable 0-390 model 26-370 | off centre 3 px
+new case 1 390x844 Left  usable 0-390 model 20-363 | off centre -4 px
+new case 1 390x844 Upper usable 0-390 model 18-367 | off centre -3 px
+new case 1 390x844 Lower usable 0-390 model 22-369 | off centre 1 px
+== motion.mjs 0 1918x829 shots/m inspector,bite,pairs (exit 1, 84 s)
+-- inspector
+FAIL closing: the inspector slides one way  [1618.00 to 1633.38 in 2 frames, largest step 11.69, at most 0.749 per ms]
+FAIL closing: the model moves along with it  [124.01 to 97.47 in 5 frames, largest step 11.70, at most 0.750 per ms]
+FAIL it is gone afterwards
+ok   closed: the model is centred  [0.0]
+ok   opening: it slides in one way  [1918.00 to 1618.00 in 8 frames, largest step 92.24, at most 1.902 per ms]
+ok   open again: exactly the first framing
+ok   open: the model is centred  [0.0]
+ok   nine quick presses: the model never jumps  [124.01 to 123.95 in 20 frames, largest step 58.60, at most 1.034 per ms]
+ok   and rests exactly where one press leaves it  [largest panel step 149]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+ok   a view the clinician has turned to is never taken back  [3.9e-6]
+     focus after Escape: body
+-- bite
+FAIL opening: the lower arch turns smoothly  [0.00 to 2.00 in 12 frames, largest step 0.61, at most 0.007 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 7 attachment conflicts 21 crown overlaps | Bite: raisers 0 attachment conflicts 10 crown overlaps]
+     elastic frames drawn while moving: 27 of 27 geometries 2
+ok   the camera stays  [5.1e-15]
+ok   closing: smoothly back  [2.00 to 0.00 in 14 frames, largest step 0.46, at most 0.016 per ms]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 1.74 in 34 frames, largest step 0.52, at most 0.010 per ms]
+ok   and the raised bite exactly as the first time  [Bite: raisers · 0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [10 of 10]
+ok   13/14: seen close, the list stays  [13 / 14]
+ok   both crowns are named on the model  [13,14]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   22/23: seen close, the list stays  [22 / 23]
+ok   both crowns are named on the model  [22,23]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [11 of 11]
+ok   31/21: seen close, the list stays  [31 / 21]
+ok   both crowns are named on the model  [31,21]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+4 FAILED
+
+
+== repeated alone
+== motion.mjs 1 390x844 shots/m inspector,bite,pairs touch (exit 0, 43 s)
+-- inspector
+ok   closing: the inspector slides one way  [340.64 to 712.00 in 15 frames, largest step 38.38, at most 2.429 per ms]
+ok   it is gone afterwards
+ok   opening: it slides in one way  [712.00 to 340.64 in 15 frames, largest step 38.85, at most 2.340 per ms]
+ok   open again: exactly the first framing
+ok   and rests exactly where one press leaves it  [largest panel step 85]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+-- bite
+ok   opening: the lower arch turns smoothly  [0.00 to 2.00 in 28 frames, largest step 0.11, at most 0.007 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 0 attachment conflicts 29 crown overlaps | Bite: raisers 0 attachment conflicts 17 crown overlaps]
+     elastic frames drawn while moving: 74 of 74 geometries 2
+ok   the camera stays  [0.0e+0]
+ok   closing: smoothly back  [2.00 to 0.00 in 29 frames, largest step 0.12, at most 0.007 per ms]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 0.63 in 103 frames, largest step 0.12, at most 0.008 per ms]
+ok   and the raised bite exactly as the first time  [0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [17 of 17]
+ok   15/16: seen close, the list stays  [15 / 16]
+ok   both crowns are named on the model  [15,16]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   33/34: seen close, the list stays  [33 / 34]
+ok   both crowns are named on the model  [33,34]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 213/213]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [12 of 12]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 286/286]
+ok   33/22: seen close, the list stays  [33 / 22]
+ok   both crowns are named on the model  [33,22]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 286/286]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+all passed
+== motion.mjs 0 1918x829 shots/m inspector,bite,pairs (exit 0, 57 s)
+-- inspector
+ok   closing: the inspector slides one way  [1618.00 to 1918.00 in 15 frames, largest step 30.82, at most 2.519 per ms]
+ok   closing: the model moves along with it  [124.01 to -25.99 in 17 frames, largest step 17.83, at most 0.986 per ms]
+ok   it is gone afterwards
+ok   closed: the model is centred  [0.0]
+ok   opening: it slides in one way  [1918.00 to 1618.00 in 15 frames, largest step 30.95, at most 1.951 per ms]
+ok   open again: exactly the first framing
+ok   open: the model is centred  [0.0]
+ok   nine quick presses: the model never jumps  [124.01 to 83.75 in 70 frames, largest step 21.81, at most 0.965 per ms]
+ok   and rests exactly where one press leaves it  [largest panel step 99]
+ok   no drift
+ok   a press on empty space mid-way: the framing is still finished
+ok   a view the clinician has turned to is never taken back  [7.3e-6]
+     focus after Escape: body
+-- bite
+ok   opening: the lower arch turns smoothly  [0.00 to 2.00 in 28 frames, largest step 0.11, at most 0.007 per ms]
+ok   to exactly the 2 degrees  [2.0000000]
+ok   crowns and all they carry share every frame
+ok   the upper arch never moves
+ok   only the counts of either bite are ever named  [Bite: original 7 attachment conflicts 21 crown overlaps | Bite: raisers 0 attachment conflicts 10 crown overlaps]
+     elastic frames drawn while moving: 74 of 74 geometries 2
+ok   the camera stays  [2.9e-14]
+ok   closing: smoothly back  [2.00 to 0.00 in 28 frames, largest step 0.11, at most 0.008 per ms]
+ok   the original bite exactly as it was
+ok   no pads left
+ok   eleven quick changes of mind: never a jump  [0.00 to 0.00 in 95 frames, largest step 0.11, at most 0.007 per ms]
+ok   and the raised bite exactly as the first time  [Bite: raisers · 0 attachment conflicts]
+ok   no drift
+-- pairs
+ok   ^Neighbouring crowns: every counted pair can be pressed  [10 of 10]
+ok   13/14: seen close, the list stays  [13 / 14]
+ok   both crowns are named on the model  [13,14]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   22/23: seen close, the list stays  [22 / 23]
+ok   both crowns are named on the model  [22,23]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   Escape goes back first, the findings stay open
+ok   ^Upper and lower crowns: every counted pair can be pressed  [11 of 11]
+ok   31/21: seen close, the list stays  [31 / 21]
+ok   both crowns are named on the model  [31,21]
+ok   the same press: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   37/27: seen close, the list stays  [37 / 27]
+ok   both crowns are named on the model  [37,27]
+ok   Back: exactly the view and the place in the list  [0.0e+0 true 0/0]
+ok   the upper arch alone again
+ok   Escape goes back first, the findings stay open
+ok   the model as it was opened
+ok   nothing in the console
+all passed
+
+
+Tooth directions, all 28 teeth in both cases (work.mjs steps) and release
+0 release exit 0 pass 9 fail 0
+0 steps 11,12,13,14 exit 0 pass 142 fail 0
+0 steps 22,23,24,25 exit 0 pass 142 fail 0
+0 steps 15,16,17,21 exit 0 pass 140 fail 0
+0 steps 26,27,31,32 exit 0 pass 142 fail 0
+0 steps 33,34,35,36 exit 0 pass 142 fail 0
+0 steps 44,45,46,47 exit 0 pass 121 fail 0
+0 steps 37,41,42,43 exit 0 pass 129 fail 0
+1 steps 11,12,13,14 exit 0 pass 142 fail 0
+1 steps 22,23,24,25 exit 0 pass 142 fail 0
+1 steps 15,16,17,21 exit 0 pass 142 fail 0
+1 steps 33,34,35,36 exit 0 pass 140 fail 0
+1 steps 26,27,31,32 exit 0 pass 140 fail 0
+1 steps 44,45,46,47 exit 0 pass 131 fail 0
+1 steps 37,41,42,43 exit 0 pass 138 fail 2
+Case 1, tooth 37: facial and lingual run 65° from the arch by this check. The unchanged baseline gives the same.
+
+Other interaction checks (work.mjs). 'steps' without teeth and 'findings' on Case 1 were called wrongly: steps are above, findings is a Case 0 check. The 'release' failure counted a sheet that was still closing; its repeat is above.
+== work.mjs 1 handles (exit 0, 33 s)
+PASS case 1 handles | selecting shows no 3D handle 
+PASS case 1 handles | Move under Advanced shows them 
+PASS case 1 handles | dragging one moves tooth 13 and not the camera 
+PASS case 1 handles | and it can be undone 
+PASS case 1 handles | Rotate turns it 
+PASS case 1 handles | Undo: one drag at a time 
+PASS case 1 handles | Undo: as delivered 
+PASS case 1 handles | choosing a named direction puts the handles away 
+PASS case 1 handles | so does selecting another tooth 
+PASS case 1 handles | no blank frame, lost context or WebGL error 453 frames
+PASS case 1 handles | console clean 
+11 passed, 0 failed
+== work.mjs 0 findings (exit 0, 44 s)
+PASS case 0 findings | the row counts conflicts and overlaps apart Bite: original 7 attachment conflicts 21 crown overlaps
+PASS case 0 findings | five kinds of finding, each under its own heading and count 
+PASS case 0 findings | 43�44: the obstruction is within one arch and opening does not change it 
+PASS case 0 findings | what the photographs cannot support is named 
+PASS case 0 findings | Inspect 44 selects it, turns to its side and leaves the finding open 
+PASS case 0 findings | and moves nothing 
+PASS case 0 findings | tooth 44's own page lists the obstruction and the crown overlap apart 
+PASS case 0 findings | 16�43 is refused with its reason, not applied 
+PASS case 0 findings | Inspect from there keeps the explanation open 
+PASS case 0 findings | raised: seven conflicts become none Bite: raisers 0 attachment conflicts 10 crown overlaps
+PASS case 0 findings | none is said of attachments only: neighbours and 43�44 are still listed 
+PASS case 0 findings | what the preview assumes stays in view 
+PASS case 0 findings | same camera in both bites 
+PASS case 0 findings | no movement is offered in the preview; the way back is 
+PASS case 0 findings | back in the original bite the directions return 
+PASS case 0 findings | the original bite returns exactly, with its seven conflicts 
+PASS case 0 findings | with 44 moved the findings are worked out again, and again after Cancel moved: Bite: original 7 attachment conflicts 20 crown overlaps
+PASS case 0 findings | no blank frame, lost context or WebGL error 717 frames
+PASS case 0 findings | console clean 
+19 passed, 0 failed
+== work.mjs 0 select (exit 0, 54 s)
+PASS case 0 select | a click selects tooth 13 and the inspector is about it 
+PASS case 0 select | nothing moved: no tooth, no camera 
+PASS case 0 select | its number stands beside the crown and no 3D handle appears 
+PASS case 0 select | one inspector 
+PASS case 0 select | a drag from tooth 21 turns the model, selects nothing and moves no tooth 
+PASS case 0 select | focus from a hand-turned, zoomed camera: nearer 91 to 39
+PASS case 0 select | the crown stands in the middle of the free canvas 0, 0 px
+PASS case 0 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 0 select | the way back is gone and the tooth is still selected 
+PASS case 0 select | focus from the Right preset: nearer 106 to 39
+PASS case 0 select | the crown stands in the middle of the free canvas 0, 0 px
+PASS case 0 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 0 select | the way back is gone and the tooth is still selected 
+PASS case 0 select | focus from the Upper preset: nearer 100 to 39
+PASS case 0 select | the crown stands in the middle of the free canvas 0, 0 px
+PASS case 0 select | back: position, direction, target and picture offset are the same numbers 
+PASS case 0 select | the way back is gone and the tooth is still selected 
+PASS case 0 select | turning the model during the flight takes over, and Back is still exact 
+PASS case 0 select | a preset is a new framing: nothing to go back to 
+PASS case 0 select | and it is the model's own 
+PASS case 0 select | a click beside the model deselects; the findings return 
+PASS case 0 select | every tooth is where it was 
+PASS case 0 select | no blank frame, lost context or WebGL error 1605 frames
+PASS case 0 select | console clean 
+24 passed, 0 failed
+== work.mjs 1 steps (exit 0, 15 s)
+FAIL case 1 steps | stopped Cannot read properties of undefined (reading 'map')
+PASS case 1 steps | no blank frame, lost context or WebGL error 88 frames
+PASS case 1 steps | console clean 
+2 passed, 1 failed
+== work.mjs 1 keys (exit 0, 24 s)
+PASS case 1 keys | the views come first 
+PASS case 1 keys | then the tooth row 
+PASS case 1 keys | Enter opens it without a click on the model 
+PASS case 1 keys | a tooth can be chosen from a list 
+PASS case 1 keys | tooth 13 by keyboard 
+PASS case 1 keys | to the directions 
+PASS case 1 keys | choosing one moves nothing 
+PASS case 1 keys | to the steps 
+PASS case 1 keys | Enter takes one step Preview � 1 step � distal
+PASS case 1 keys | to Keep 
+PASS case 1 keys | to Undo 
+PASS case 1 keys | and the tooth is back 
+PASS case 1 keys | the focus is visible solid 2px
+PASS case 1 keys | Archwire: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Ligatures: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Power chain: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Coil spring: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Elastics: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | Bite & findings: Enter opens it with the focus inside, Escape closes it and returns to its row 
+PASS case 1 keys | every control has a name 
+PASS case 1 keys | the selection is announced Tooth 13 selected, upper right canine
+PASS case 1 keys | Escape once more clears the selection 
+PASS case 1 keys | no blank frame, lost context or WebGL error 230 frames
+PASS case 1 keys | console clean 
+24 passed, 0 failed
+== work.mjs 0 history (exit 0, 59 s)
+PASS case 0 history | before a direction is chosen there is no step, nothing to undo and nothing to reset 
+PASS case 0 history | ready: nothing to keep or cancel yet 
+PASS case 0 history | three steps are a preview, not a kept change 
+PASS case 0 history | clicking another tooth during a preview changes nothing 
+PASS case 0 history | nor does a click beside the model 
+PASS case 0 history | nor turning the model 
+PASS case 0 history | nor a preset 
+PASS case 0 history | no second direction until the first is kept or cancelled 
+PASS case 0 history | Cancel: exactly where it was 
+PASS case 0 history | Keep: it stays, and can be undone 
+PASS case 0 history | it is listed under Moved teeth 
+PASS case 0 history | only tooth 13 has moved 
+PASS case 0 history | Undo takes back the turn only 
+PASS case 0 history | Undo again: the gingival steps 
+PASS case 0 history | Undo again: the tooth is as it was, and no more to undo 
+PASS case 0 history | Reset tooth: every tooth is as delivered 
+PASS case 0 history | a reset can itself be undone 
+PASS case 0 history | tooth 23 has nothing to undo 
+PASS case 0 history | Escape cancels a preview and keeps the tooth selected 
+PASS case 0 history | leaving the arch deselects the tooth and cancels its preview: nothing unfinished stays out of sight 
+PASS case 0 history | steps end at ten or the correction limit; the way back stays Preview � 10 steps � mesial
+PASS case 0 history | the slider's right end moves the tooth right on the screen distal, 2.1 px
+PASS case 0 history | opening the bite cancels an unfinished preview 
+PASS case 0 history | and nothing of it comes back 
+PASS case 0 history | no blank frame, lost context or WebGL error 1389 frames
+PASS case 0 history | console clean 
+26 passed, 0 failed
+== work.mjs 0 release (exit 0, 29 s)
+PASS case 0 release | a handle is found 
+PASS case 0 release | the drag moved 14 
+PASS case 0 release | and 14 is still the selected tooth 14
+PASS case 0 release | Undo takes the drag back 
+PASS case 0 release | the next click selects as usual 
+FAIL case 0 release | narrow: closing a sheet leaves the model 
+PASS case 0 release | wide again: the inspector is back 
+PASS case 0 release | no blank frame, lost context or WebGL error 346 frames
+PASS case 0 release | console clean 
+8 passed, 1 failed
+== work.mjs 1 interrupt (exit 0, 32 s)
+PASS case 1 interrupt | a count is withdrawn at once when a tooth moves before the check has finished Bite: original 0 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 0 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 0 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 0 attachment conflicts comparing crowns� -> Bite: original checking�
+PASS case 1 interrupt | no blank frame, lost context or WebGL error 513 frames
+PASS case 1 interrupt | console clean 
+3 passed, 0 failed
+== work.mjs 1 spring (exit 0, 76 s)
+PASS case 1 spring | hiding the coil spring changes only whether it is drawn BM_CoilSpring_upper: shown BM_CoilSpring_lower: shown
+PASS case 1 spring | coil spring hidden: same camera, same selection 
+PASS case 1 spring | coil spring hidden: every choice still reads as applied 
+PASS case 1 spring | coil spring shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the power chain changes only whether it is drawn BM_PowerChain_upper: shown BM_PowerChain_lower: shown
+PASS case 1 spring | power chain hidden: same camera, same selection 
+PASS case 1 spring | power chain hidden: every choice still reads as applied 
+PASS case 1 spring | power chain shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the ligatures changes only whether it is drawn 8 parts
+PASS case 1 spring | ligatures hidden: same camera, same selection 
+PASS case 1 spring | ligatures hidden: every choice still reads as applied 
+PASS case 1 spring | ligatures shown again: every mesh, material and pose is identical 
+PASS case 1 spring | hiding the elastics changes only whether it is drawn BM_InterarchElastic_right: shown BM_InterarchElastic_left: shown
+PASS case 1 spring | elastics hidden: same camera, same selection 
+PASS case 1 spring | elastics hidden: every choice still reads as applied 
+PASS case 1 spring | elastics shown again: every mesh, material and pose is identical 
+PASS case 1 spring | its own settings say it is hidden for comparison 
+PASS case 1 spring | the findings list it under Hidden now 
+PASS case 1 spring | and bring it back 
+PASS case 1 spring | changing the choice shows what remains of it 
+PASS case 1 spring | no blank frame, lost context or WebGL error 1855 frames
+PASS case 1 spring | console clean 
+22 passed, 0 failed
+== work.mjs 0 steps (exit 0, 14 s)
+FAIL case 0 steps | stopped Cannot read properties of undefined (reading 'map')
+PASS case 0 steps | no blank frame, lost context or WebGL error 106 frames
+PASS case 0 steps | console clean 
+2 passed, 1 failed
+== work.mjs 1 findings (exit 0, 28 s)
+FAIL case 1 findings | the row counts conflicts and overlaps apart Bite: original 0 attachment conflicts 29 crown overlaps
+FAIL case 1 findings | five kinds of finding, each under its own heading and count 
+FAIL case 1 findings | 43�44: the obstruction is within one arch and opening does not change it 
+FAIL case 1 findings | what the photographs cannot support is named 
+FAIL case 1 findings | stopped locator.click: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('[role="dialog"]').getByRole('button', { name: 'Inspect tooth 44' })[22m
+
+PASS case 1 findings | no blank frame, lost context or WebGL error 721 frames
+PASS case 1 findings | console clean 
+2 passed, 5 failed
+== work.mjs 0 interrupt (exit 0, 32 s)
+PASS case 0 interrupt | a count is withdrawn at once when a tooth moves before the check has finished Bite: original 7 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 7 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 7 attachment conflicts comparing crowns� -> Bite: original checking� | Bite: original 7 attachment conflicts comparing crowns� -> Bite: original checking�
+PASS case 0 interrupt | no blank frame, lost context or WebGL error 567 frames
+PASS case 0 interrupt | console clean 
+3 passed, 0 failed

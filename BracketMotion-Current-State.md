@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**31 December 2026, Manila · Ammar approved the [V1-04 prepared-case viewer](#v1-04-interface-and-workflow).** Next is the wider clinical workspace including the viewer refinements below. V1-04 remains open. Six V1 gates remain, V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
+**31 December 2026, Manila · Ammar approved the [V1-04 prepared-case viewer](#v1-04-interface-and-workflow).** The wider clinical workspace and the viewer refinements are [engineering complete](#clinical-workflow-result) on `claude/v1-04-clinical-workflow` and wait for founder and manager review. V1-04 remains open. Six V1 gates remain, V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -25,7 +25,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
-| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Viewer approved.** Apply the founder refinements and test the viewer with the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
+| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Viewer approved. Clinical workflow and founder refinements engineering complete, review pending.** Test the viewer with the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
@@ -45,7 +45,20 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 The viewer counts neighbouring overlaps above 0.10 model units. The V1-03 audit compared depths above 0.20. The same Case 1 crowns give 17 and 15 respectively, with 12/13 and 33/34 between the cutoffs. Preserve both definitions.
 
+### Clinical workflow result
+
+**Second assignment · engineering complete 31 December 2026, Manila · founder and manager review pending.** Local commits on `claude/v1-04-clinical-workflow` from `222b369`: viewer refinements `c15babc`, clinical workflow `fad1d5d`. Report and boards: `reconstruction/outputs/v1-04-clinical-workflow/README.md`. The assignment below is kept as the brief.
+
+- **Workflow.** The five steps stay in view with their state. "This step" lists what is done and missing, with one next action. A closed step says what it waits for. Patients, Settings and account use the same workspace. All input checks, the ten-image diagnosis, draft and approval boundaries and the manual route are preserved.
+- **Safeguards.** A pending edit is saved before a case is left. Unsaved photographs or work ask first. A failed save can be tried again. Authentication, storage format and permissions are unchanged.
+- **Viewer.** The model stands within 11 pixels of the middle of the free canvas in every view and size measured, from up to 192. The inspector (240 ms) and the 2° bite preview (460 ms) ease in and out with exact endpoints. Each overlap count opens in place to FDI pairs that can be inspected and returned from.
+- **Checks.** Node 177 of 177, Python 25 of 25, `/app` 430 of 430, transitions 186 of 186, inherited browser checks 1,551 of 1,551. 43 of the 75 inherited runs used `c15babc`. Three inherited spring checks were not reached in Case 0. The report explains both.
+- **For decision.** Case 1 tooth 37 offers a lingual – facial direction 65° from the arch by the new check, as the approved viewer already did. New cases start with "Improve my smile." as the chief complaint. 3D Setup needs five photographs but opens only after the ten-image diagnosis. The gate was kept.
+- **Carry forward.** Real devices, Safari, Firefox and clinician usability are untested. 3D Setup, Mechanics and Settings show 13 to 17 more words than before because step status is always visible. Switching the bite pauses 117 to 150 ms with everything applied, from 83 to 117. A case started without "New patient" is never saved, and the page says so.
+
 ### Next assignment within V1-04
+
+**Status: implemented, review pending.** See the result above.
 
 Create `claude/v1-04-clinical-workflow` from the clean updated `claude/v1-04-viewer-workspace` after verifying only manager documentation changed since `795eb6c`. Use the stable branch for decisions only. One implementation owner, internal milestones, one founder review. Keep the approved viewer. Apply the following changes within this assignment.
 

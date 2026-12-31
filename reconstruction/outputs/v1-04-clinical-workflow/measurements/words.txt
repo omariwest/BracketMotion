@@ -1,0 +1,24 @@
+Visible words, 1366x768, the same synthetic case.
+
+== words.mjs new 1366 768 (exit 0, 32 s)
+new 1366x768 records, empty     words on the page  168 | on the first screen  159
+new 1366x768 records, complete  words on the page  153 | on the first screen  144 | next action in view: yes
+new 1366x768 diagnosis, draft   words on the page  239 | on the first screen  161 | next action in view: yes
+new 1366x768 diagnosis, done    words on the page  343 | on the first screen  160 | next action in view: yes
+new 1366x768 plan, approved     words on the page  111 | on the first screen   96 | next action in view: yes
+new 1366x768 3D setup, draft    words on the page   96 | on the first screen   96 | next action in view: yes
+new 1366x768 3D setup, approved words on the page   95 | on the first screen   95 | next action in view: yes
+new 1366x768 mechanics          words on the page   91 | on the first screen   91
+new 1366x768 Patients           words on the page  166 | on the first screen  166
+new 1366x768 Settings           words on the page   90 | on the first screen   90
+== words.mjs old 1366 768 (exit 0, 33 s)
+old 1366x768 records, empty     words on the page  205 | on the first screen  172
+old 1366x768 records, complete  words on the page  200 | on the first screen  167 | next action in view: yes
+old 1366x768 diagnosis, draft   words on the page  245 | on the first screen  146 | next action in view: no
+old 1366x768 diagnosis, done    words on the page  346 | on the first screen  143 | next action in view: yes
+old 1366x768 plan, approved     words on the page  124 | on the first screen   94 | next action in view: yes
+old 1366x768 3D setup, draft    words on the page   82 | on the first screen   82 | next action in view: yes
+old 1366x768 3D setup, approved words on the page   79 | on the first screen   79 | next action in view: no
+old 1366x768 mechanics          words on the page   78 | on the first screen   78
+old 1366x768 Patients           words on the page  183 | on the first screen  183
+old 1366x768 Settings           words on the page   73 | on the first screen   52

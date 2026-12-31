@@ -1,0 +1,23 @@
+On the final source.
+
+ok   validate   BracketMotion V1 validation passed: 6/6 clinician-guidance guard families, 9 clinical record inputs, balanced workflow cards, complete ten-image Diagnosis gate, approved icon assets, approval gates, A 0.3 s
+ok   gingiva    7 tests, 0 failed 0.7 s
+ok   steel      18 tests, 0 failed 6.2 s
+ok   archwire   20 tests, 0 failed 7.7 s
+ok   o-ties     14 tests, 0 failed 9.0 s
+ok   viewer     8 tests, 0 failed 4.0 s
+ok   chains     24 tests, 0 failed 13.9 s
+ok   raisers    13 tests, 0 failed 8.1 s
+ok   workspace  15 tests, 0 failed 2.1 s
+ok   progress   6 tests, 0 failed 0.5 s
+ok   availability 13 tests, 0 failed 14.4 s
+ok   elastics   23 tests, 0 failed 31.5 s
+ok   coils      16 tests, 0 failed 36.7 s
+ok   python     Ran 25 tests in 29.962s
+ 
+ OK 35.1 s
+Node total 177, 59 s
+
+tsc -b: exit 0
+production build (vite build), public and research preview: pass. The CephViT download step of npm run build was not run.
+public build: /appliance-preview answers Page not found. Research preview build: opens the viewer.

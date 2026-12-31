@@ -1,0 +1,97 @@
+Inherited browser checks, the last run of each (75 runs)
+viewer commit: 43 runs, 919 checks
+final source: 32 runs, 632 checks
+not clean: none
+
+bite-basic-1            46 pass, 0 fail, exit 0, final source
+status-1                29 pass, 0 fail, exit 0, final source
+bite-edits-1            18 pass, 0 fail, exit 0, viewer commit
+bite-loaded-1           13 pass, 0 fail, exit 0, viewer commit
+verify-ligs-1           31 pass, 0 fail, exit 0, viewer commit
+verify-build-1          20 pass, 0 fail, exit 0, viewer commit
+verify-conflicts-1      45 pass, 0 fail, exit 0, viewer commit
+verify-elastics-1       33 pass, 0 fail, exit 0, viewer commit
+verify-wires-1          71 pass, 0 fail, exit 0, viewer commit
+verify-cases-1           9 pass, 0 fail, exit 0, viewer commit
+cross-a-1               13 pass, 0 fail, exit 0, viewer commit
+verify-layers-1         14 pass, 0 fail, exit 0, viewer commit
+verify-edits-1          71 pass, 0 fail, exit 0, viewer commit
+fresh-a-1               12 pass, 0 fail, exit 0, viewer commit
+fresh-b-1               11 pass, 0 fail, exit 0, viewer commit
+clearance-1              0 pass, 0 fail, exit 0, final source
+cross-b-1               15 pass, 0 fail, exit 0, viewer commit
+replan-1                 7 pass, 0 fail, exit 0, viewer commit
+fresh-c-1               10 pass, 0 fail, exit 0, viewer commit
+bite-basic-0            47 pass, 0 fail, exit 0, final source
+status-0                29 pass, 0 fail, exit 0, final source
+bite-loaded-0           14 pass, 0 fail, exit 0, viewer commit
+verify-build-0          20 pass, 0 fail, exit 0, viewer commit
+bite-edits-0            20 pass, 0 fail, exit 0, viewer commit
+verify-ligs-0           31 pass, 0 fail, exit 0, viewer commit
+verify-conflicts-0      45 pass, 0 fail, exit 0, viewer commit
+verify-elastics-0       33 pass, 0 fail, exit 0, viewer commit
+verify-wires-0          71 pass, 0 fail, exit 0, viewer commit
+verify-cases-0           9 pass, 0 fail, exit 0, viewer commit
+cross-a-0               13 pass, 0 fail, exit 0, viewer commit
+verify-layers-0         14 pass, 0 fail, exit 0, viewer commit
+verify-edits-0          55 pass, 0 fail, exit 0, viewer commit
+fresh-a-0               12 pass, 0 fail, exit 0, viewer commit
+fresh-b-0               11 pass, 0 fail, exit 0, viewer commit
+clearance-0              0 pass, 0 fail, exit 0, final source
+cross-b-0               12 pass, 0 fail, exit 0, viewer commit
+fresh-c-0               10 pass, 0 fail, exit 0, viewer commit
+replan-0                 7 pass, 0 fail, exit 0, viewer commit
+avail-touch-0           17 pass, 0 fail, exit 0, viewer commit
+avail-refuse-0          51 pass, 0 fail, exit 0, viewer commit
+avail-recover-0         12 pass, 0 fail, exit 0, viewer commit
+avail-compare-0         10 pass, 0 fail, exit 0, viewer commit
+avail-hidden-0          10 pass, 0 fail, exit 0, viewer commit
+avail-remove-0           8 pass, 0 fail, exit 0, viewer commit
+avail-steady-0          11 pass, 0 fail, exit 0, viewer commit
+avail-offered-0          5 pass, 0 fail, exit 0, viewer commit
+avail-slow-0             9 pass, 0 fail, exit 0, viewer commit
+avail-steady-1          11 pass, 0 fail, exit 0, viewer commit
+avail-offered-1          5 pass, 0 fail, exit 0, viewer commit
+sizes-1366              33 pass, 0 fail, exit 0, final source
+ui-1366                 23 pass, 0 fail, exit 0, final source
+sizes-1920              33 pass, 0 fail, exit 0, final source
+controls-1366           31 pass, 0 fail, exit 0, final source
+ui-1920                 23 pass, 0 fail, exit 0, final source
+controls-1920           31 pass, 0 fail, exit 0, final source
+ui-1024                 23 pass, 0 fail, exit 0, final source
+sizes-1024              33 pass, 0 fail, exit 0, final source
+controls-1024           31 pass, 0 fail, exit 0, final source
+sizes-768               33 pass, 0 fail, exit 0, final source
+ui-768                  23 pass, 0 fail, exit 0, final source
+controls-768            31 pass, 0 fail, exit 0, final source
+sizes-390               33 pass, 0 fail, exit 0, final source
+ui-390                  23 pass, 0 fail, exit 0, final source
+loading-model            5 pass, 0 fail, exit 0, final source
+loading-brackets         5 pass, 0 fail, exit 0, final source
+loading-manifest         5 pass, 0 fail, exit 0, final source
+loading-gums             6 pass, 0 fail, exit 0, final source
+loading-viewer           5 pass, 0 fail, exit 0, final source
+loading-stalled          3 pass, 0 fail, exit 0, final source
+loading-stalledBrackets   5 pass, 0 fail, exit 0, final source
+controls-390            31 pass, 0 fail, exit 0, final source
+loading-context          3 pass, 0 fail, exit 0, final source
+loading-slow             1 pass, 0 fail, exit 0, final source
+walk-1                   4 pass, 0 fail, exit 0, final source
+walk-0                   4 pass, 0 fail, exit 0, final source
+
+clearance-1 and clearance-0 print distances instead of passes. OVERLAP is against the elastic's own molar hook only, as recorded in BFP-2.
+
+case 1 · demanding · class2  (95.8s)
+   right 13-46: wire gap 0.2621 | own hook/body 13 gap 0.0125 | appliance gap 0.2834 | tie gap 0.0268 | chain gap 0.1366 | coil gap 0.0134 | own hook/body 46 OVERLAP 0.0420 (0.39L at 10.0,-11.1,-8.7) | self gap 0.0177
+   left 23-36: wire gap 0.0715 | own hook/body 23 gap 0.0127 | appliance gap 0.0130 | tie gap 0.0077 | chain gap 0.1350 | own hook/body 36 OVERLAP 0.0109 (0.10L at -6.5,-7.7,-6.5) | self gap 0.0830
+case 1 · demanding · class3  (82.4s)
+   right 43-16: wire gap 0.0320 | appliance gap 0.0138 | tie gap 0.0142 | own hook/body 16 OVERLAP 0.0160 (0.14L at -7.0,-7.4,-6.2) | own hook/body 43 gap 0.0134 | chain gap 0.1626 | coil gap 0.1344 | self gap 0.0939
+   left 33-26: wire gap 0.0144 | appliance gap 0.0112 | tie gap 0.0120 | own hook/body 26 OVERLAP 0.0165 (0.15L at 7.3,-7.4,-6.5) | own hook/body 33 gap 0.0130 | chain gap 0.1468 | self gap 0.0756
+
+case 0 · demanding · class2  (80.0s)
+   right 13-46: wire gap 0.3339 | own hook/body 13 gap 0.0126 | appliance gap 0.0136 | tie gap 0.0128 | chain gap 0.1327 | coil >0.06 | own hook/body 46 OVERLAP 0.0099 (0.09L at 6.8,-7.8,-6.5) | self gap 0.0592
+   left 23-36: wire gap 0.0395 | own hook/body 23 gap 0.0127 | appliance gap 0.0122 | tie gap 0.1216 | chain gap 0.1260 | own hook/body 36 OVERLAP 0.0122 (0.11L at -7.0,-7.7,-6.5) | self gap 0.0112
+case 0 · demanding · class3  (63.4s)
+   right 43-16: wire gap 0.3339 | appliance OVERLAP 0.0099 (0.09L at 6.8,-7.8,-6.5) | tie gap 0.0128 | chain gap 0.1327 | coil >0.06 | self gap 0.0592
+   left 33-26: crown >0.06 | wire gap 0.1802 | appliance gap 0.0254 | tie gap 0.0127 | own hook/body 26 OVERLAP 0.0114 (0.10L at 7.3,-7.8,-6.6) | own hook/body 33 gap 0.0131 | chain gap 0.1481 | self gap 0.0756
+
