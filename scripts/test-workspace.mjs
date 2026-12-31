@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { Euler, Matrix4, Quaternion, Vector3 } from "three";
 import {
-  ADJUST_AXES, ADJUST_STEP, ADJUST_STEPS, NO_OFFSET, adjustAxisLabel, adjustChoices, adjusted, isOffered,
+  ADJUST_AXES, CLEAR_WITHIN, ADJUST_STEP, ADJUST_STEPS, NO_OFFSET, adjustAxisLabel, adjustChoices, adjusted, isOffered,
   remember, sameOffset, stepRange, takeBack, toothName,
 } from "../src/toothAdjust.ts";
 import { CrownSolid, checkBite } from "../src/biteRaisers.ts";
@@ -93,6 +93,73 @@ test("mesial and distal: towards one neighbour's crown and away from the other's
         const distal = set.centre.get(fdi[0] + (n + 1)).clone().sub(at);
         const back = new Vector3(...steps(direction, 1).position);
         assert.ok(back.angleTo(distal) < 50 * DEGREE, `case ${set.c} tooth ${fdi}: one distal step goes to its distal neighbour`);
+      }
+    }
+  }
+});
+
+// Which way is out of the arch at a tooth, from the neighbouring crowns alone.
+// The radius from the middle of the arch is no judge of it: beside a second
+// molar that radius runs back along the arch.
+const ACROSS = { 1: "2", 2: "1", 3: "4", 4: "3" };
+const middleOf = ({ positions }) => {
+  const sum = new Vector3();
+  for (let i = 0; i < positions.length; i += 3) sum.add(new Vector3().fromArray(positions, i));
+  return sum.divideScalar(positions.length / 3);
+};
+function localOutward(set) {
+  const at = new Map([...set.crown].map(([fdi, mesh]) => [fdi, middleOf(mesh)]));
+  return (fdi) => {
+    const n = Number(fdi[1]);
+    const from = at.get(n === 1 ? ACROSS[fdi[0]] + "1" : fdi[0] + (n - 1));
+    const along = at.get(n < 7 ? fdi[0] + (n + 1) : fdi).clone().sub(from);
+    const out = new Vector3(along.z, 0, -along.x).normalize();
+    // Away from the same tooth of the other side; forwards for the incisors.
+    const away = n <= 2 ? new Vector3(0, 0, 1) : at.get(fdi).clone().sub(at.get(ACROSS[fdi[0]] + n));
+    return out.dot(away) < 0 ? out.negate() : out;
+  };
+}
+const facialSteps = (set, fdi) => {
+  const direction = choice(set, fdi, "facial");
+  return isOffered(direction) ? [1, -1].map((end) => new Vector3(...steps(direction, end * 2).position).multiplyScalar(end)) : [];
+};
+
+test("both ends of every offered facial direction agree with the neighbouring crowns", () => {
+  const withheld = [];
+  for (const set of cases) {
+    const outward = localOutward(set);
+    for (const fdi of set.frames.keys()) {
+      const moves = facialSteps(set, fdi);
+      if (!moves.length) withheld.push(`${set.c}/${fdi}`);
+      for (const move of moves) {
+        const angle = move.angleTo(outward(fdi));
+        assert.ok(angle <= CLEAR_WITHIN, `case ${set.c} tooth ${fdi}: ${(angle / DEGREE).toFixed(1)}°`);
+      }
+    }
+  }
+  assert.deepEqual(withheld, ["0/37", "0/47"], "and no other tooth goes without it");
+  assert.equal(CLEAR_WITHIN, 35 * DEGREE);
+});
+
+test("the last tooth of an arch: the other side mirrored gives the same answer for Case 1 tooth 37", () => {
+  const set = cases[1];
+  const outward = localOutward(set);
+  // The arch is close enough to symmetrical about x for a mirrored neighbour to be a second opinion.
+  const mirrored = outward("47").multiply(new Vector3(-1, 1, 1));
+  for (const move of facialSteps(set, "37")) {
+    assert.ok(move.angleTo(outward("37")) <= CLEAR_WITHIN);
+    assert.ok(move.angleTo(mirrored) <= CLEAR_WITHIN, `${move.angleTo(mirrored) / DEGREE}`);
+  }
+});
+
+test("a reversed or a sideways facial axis fails, on every tooth", () => {
+  for (const set of cases) {
+    const outward = localOutward(set);
+    for (const [fdi, frame] of set.frames) {
+      for (const facial of [frame.facial.map((value) => -value), frame.mesiodistal, frame.mesiodistal.map((value) => -value)]) {
+        assert.ok(new Vector3(...facial).angleTo(outward(fdi)) > CLEAR_WITHIN, `case ${set.c} tooth ${fdi} is caught by the crowns`);
+        const wrong = new Map(set.frames).set(fdi, { ...frame, facial });
+        assert.ok(!isOffered(choice({ frames: wrong }, fdi, "facial")), `case ${set.c} tooth ${fdi} is not offered it`);
       }
     }
   }

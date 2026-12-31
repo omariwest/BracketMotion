@@ -528,7 +528,8 @@ test("control: one unified Ligatures panel with steel, eight O-tie colours, scop
   assert.match(control, /setLigatures\(value, teeth, \{ type: "o-tie", colour \}\)/);
   assert.match(control, /setLigatures\(value, teeth, null\)/);
   assert.match(control, /has a molar tube: no ligature\./);
-  assert.match(control, /Illustrative ligatures · no force implied/);
+  assert.match(fs.readFileSync(new URL("../src/App.tsx", import.meta.url), "utf8"),
+    /Ligatures, chains, springs and elastics imply no force, activation, wear or outcome\./);
   assert.ok(!fs.existsSync(new URL("../src/OTieSettings.tsx", import.meta.url)), "no parallel O-tie control remains");
   const css = fs.readFileSync(new URL("../src/styles.css", import.meta.url), "utf8");
   assert.ok(css.includes(".clinical-viewer__ties-swatch.is-steel"));

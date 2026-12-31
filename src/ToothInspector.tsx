@@ -125,7 +125,6 @@ export default function ToothInspector({
                     };
                   })}
                   onChange={(next) => onAxis(next as AdjustAxis)} />
-                {!axis && <p className="clinical-viewer__wire-note">Choose a direction. The tooth moves only with the steps that follow.</p>}
                 {chosen && !offered && <p className="clinical-viewer__away" role="status">{"withheld" in chosen && chosen.withheld}</p>}
                 {offered && (
                   <>
@@ -146,7 +145,7 @@ export default function ToothInspector({
                       </button>
                     )}
                     <p className="clinical-viewer__wire-note">
-                      {offered.about ? "A step turns the crown 2° in the model" : "A step is 2% of this crown's width in the model, not a measured distance"}. No root, force or outcome is implied.
+                      {offered.about ? "One step: 2°" : "One step: 2% of the crown width"}
                     </p>
                   </>
                 )}
@@ -160,7 +159,6 @@ export default function ToothInspector({
               </div>
               <details className="clinical-viewer__section clinical-viewer__advanced">
                 <summary>Advanced · 3D handles</summary>
-                <p className="clinical-viewer__wire-note">Free movement in any direction, or turning about the middle of the crown. Drag the coloured handles on the tooth.</p>
                 <div className="clinical-viewer__decide">
                   {([["translate", "Move"], ["rotate", "Rotate"], [null, "Hide handles"]] as const).map(([mode, text]) => (
                     <button type="button" key={text} className={mode && mode === handles ? "is-active" : ""}

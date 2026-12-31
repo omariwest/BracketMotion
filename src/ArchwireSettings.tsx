@@ -80,7 +80,6 @@ export default function ArchwireSettings({ value, onChange, shown, crossings = [
             </section>
           ))}
           {awayText && <p className="clinical-viewer__away" role="status">{awayText}.</p>}
-          <p className="clinical-viewer__wire-note">Nominal inches · illustrative scale</p>
         </div>
       )}
     </span>

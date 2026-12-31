@@ -76,11 +76,12 @@ export function stepState(step: CaseStep, facts: CaseFacts): StepState {
   if (step === "Setup") {
     if (!facts.treatmentOpen || !facts.planApproved) return waiting("After treatment plan");
     if (facts.setupApproved) return approved;
-    return open(facts.fitStarted ? "Draft" : "Not started");
+    return open(facts.fitStarted ? "Draft" : "Photo review");
   }
+  // Nothing the clinician does here supplies a model of the patient.
   return facts.treatmentOpen && facts.planApproved && facts.setupApproved
     ? open("Illustration only")
-    : waiting("After 3D setup");
+    : waiting("Needs patient 3D");
 }
 
 export type StepCheck = {

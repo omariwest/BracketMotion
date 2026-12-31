@@ -33,6 +33,11 @@ test("each step waits for exactly the approval before it", () => {
   assert.deepEqual(states(DIAGNOSED), ["done", "done", "open", "waiting", "waiting"]);
   assert.deepEqual(states(PLANNED), ["done", "done", "done", "open", "waiting"]);
   assert.deepEqual(states(SET_UP), ["done", "done", "done", "done", "open"]);
+  // Without geometry of the patient nothing promises a fit or the step after it.
+  assert.deepEqual(stepState("Setup", PLANNED), { state: "open", note: "Photo review" });
+  for (const facts of [BLANK, RECORDS, DIAGNOSED, PLANNED]) {
+    assert.deepEqual(stepState("Stages", facts), { state: "waiting", note: "Needs patient 3D" });
+  }
   // Mechanics is never called finished: it is an illustration.
   assert.equal(stepState("Stages", SET_UP).note, "Illustration only");
   // An approval that outlived its records or its diagnosis opens nothing.

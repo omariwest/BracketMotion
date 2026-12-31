@@ -523,10 +523,14 @@ a {
 
 .app-case-title > div {
   display: flex;
-  overflow: hidden;
   color: #5b6472;
   font-size: 0.6875rem;
   white-space: nowrap;
+}
+
+.app-case-title > div > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .app-case-title > div > span + span::before {
@@ -534,9 +538,9 @@ a {
   content: "·";
 }
 
-.app-save-state {
-  overflow: hidden;
-  text-overflow: ellipsis;
+.app-case-title > div > .app-save-state,
+.app-case-title > div > button {
+  flex: none;
 }
 
 .app-save-state.is-error {
@@ -545,8 +549,8 @@ a {
 }
 
 .app-case-title button {
-  margin-left: 8px;
-  padding: 0;
+  margin: -7px 0 -7px 2px;
+  padding: 7px 6px;
   border: 0;
   color: #5638b3;
   background: none;
@@ -658,6 +662,12 @@ a {
   cursor: pointer;
   font-size: 0.75rem;
   font-weight: 650;
+}
+
+a.app-quiet-button {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
 }
 
 .app-quiet-button:hover:not(:disabled) {
@@ -1530,14 +1540,6 @@ a {
   line-height: 1.5;
 }
 
-.ceph-tracing__quality small {
-  display: block;
-  margin-top: 8px;
-  color: #5b6472;
-  font-size: 0.6875rem;
-  line-height: 1.45;
-}
-
 .ceph-tracing__quality-flags {
   display: grid;
   gap: 8px;
@@ -2301,6 +2303,11 @@ a {
   color: #5b6472;
   font-size: 0.75rem;
   line-height: 1.5;
+}
+
+.settings-workspace > .settings-card-note {
+  width: min(1180px, 100%);
+  margin: 14px auto 0;
 }
 
 .settings-form-footer .settings-feedback {
@@ -3353,6 +3360,14 @@ a {
 .clinical-viewer__bite-crossing .clinical-viewer__inspect {
   flex: 0 0 auto;
 }
+/* Keeps its place, unread, while the lower arch is on its way. */
+.clinical-viewer__bite-findings {
+  display: grid;
+  gap: inherit;
+}
+.clinical-viewer__bite-findings[aria-busy="true"] {
+  visibility: hidden;
+}
 /* The counts stand together, one line each; their details open below them. */
 .clinical-viewer__bite-counts {
   border-bottom: 1px solid #eceff4;
@@ -3404,18 +3419,6 @@ a {
 .clinical-viewer__toolbar .clinical-viewer__bite-pairs button {
   padding-inline: 2px;
   font-variant-numeric: tabular-nums;
-}
-.clinical-viewer__bite-limit {
-  margin: 0;
-  color: #4f5866;
-  font-size: 0.72rem;
-  line-height: 1.4;
-}
-.clinical-viewer__bite-about p {
-  margin: 6px 0 0;
-  color: #5b6472;
-  font-size: 0.72rem;
-  line-height: 1.4;
 }
 .clinical-viewer__bite-finding strong {
   color: #2f3742;
@@ -4290,7 +4293,6 @@ a {
 .photo-match__photo-list figure{margin:0;min-width:0;overflow:hidden;border:1px solid #e3e6ec;border-radius:7px}
 .photo-match__photo-list img{display:block;width:100%;height:clamp(62px,9dvh,87px);object-fit:contain;background:#f7f8fa}
 .photo-match__photo-list figcaption{padding:4px 7px;color:#3b4452;font-size:.6875rem;font-weight:600}
-.photo-match__rail-hint{color:#5b6472;font-size:.75rem;line-height:1.45}
 .photo-match__scene{display:flex;flex-direction:column}
 .photo-match__model{position:relative;min-width:0;min-height:0;flex:1 1 auto;overflow:hidden}
 .photo-match__model .clinical-viewer__credit{max-width:calc(100% - 20px);white-space:normal}

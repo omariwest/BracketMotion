@@ -114,7 +114,6 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
               </div>
             );
           })}
-          <p className="clinical-viewer__wire-note">Illustrative elastics, chosen by the clinician · no force, wear or outcome implied</p>
         </div>
       )}
     </span>

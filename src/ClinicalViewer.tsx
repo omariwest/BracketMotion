@@ -891,6 +891,7 @@ type BiteState = {
   axis: BiteHinge | null; // from the original crowns
   hinge: Matrix4 | null; // the illustrative opening about it
   swing: Swing | null; // how much of it is drawn; null before the first frame
+  resting: Bite | null; // the bite drawn once it has arrived, as last reported
   poses: Map<string, Matrix4>;
   revision: number; // a new number whenever a pose or a wire size changes
   wires: string;
@@ -1115,7 +1116,7 @@ const AT_REST = new Matrix4();
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, spans, onSpans,
   elastics, elasticProbe, onElasticFit,
-  bite, onBite, lowerTissue, hidden,
+  bite, onBite, onBiteRest, lowerTissue, hidden,
   researchModel, frameManifest, onDiagnostic, attempt, onAssets,
 }: {
   model: Group;
@@ -1133,6 +1134,7 @@ function ApplianceIllustration({
   onElasticFit?: (report: ElasticFitReport) => void;
   bite: Bite | null; // null: no bite control, nothing is checked
   onBite?: (report: ViewerFindings | null) => void; // null while the bite is checked again
+  onBiteRest?: (bite: Bite | null) => void; // the bite on the screen, null on the way to it
   hidden: readonly HideableAppliance[]; // taken off the model for a comparison: still built, checked and avoided
   lowerTissue: Mesh | null;
   researchModel: boolean;
@@ -1505,7 +1507,7 @@ function ApplianceIllustration({
       elasticBuilds: { right: emptyElasticBuild(), left: emptyElasticBuild() },
       elasticProbes: new Map(),
       upper, between, lower, raisers, raiserMaterial,
-      bite: { axis: null, hinge: null, swing: null, poses: new Map(), revision: 0, wires: "", changedAt: 0, pads: null, job: null, done: false },
+      bite: { axis: null, hinge: null, swing: null, resting: null, poses: new Map(), revision: 0, wires: "", changedAt: 0, pads: null, job: null, done: false },
       diagnosticError,
     };
   }, [model, library, researchModel, frameManifest]);
@@ -1692,6 +1694,11 @@ function ApplianceIllustration({
     state.swing = state.swing ? swingOn(state.swing, target, performance.now(), prefersStill()) : swingAt(target);
     const { at: drawn, share } = state.swing;
     const passing = share < 1;
+    const resting: Bite | null = passing ? null : opening ? "raised" : "original";
+    if (state.resting !== resting) {
+      state.resting = resting;
+      onBiteRest?.(resting);
+    }
     // Long enough since the last change for what is not on show to be checked.
     const rested = performance.now() - setup.bite.changedAt > BITE_CHECK_WAIT_MS;
     // The whole lower arch as one body: crowns, gums, and all it carries.
@@ -3110,6 +3117,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     // the original bite only: in the preview the pads and the opening belong to
     // the teeth as they stand.
     const [biteReport, setBiteReport] = useState<ViewerFindings | null>(null);
+    // The bite the model has come to rest in; null while the lower arch moves.
+    const [restingBite, setRestingBite] = useState<Bite | null>("original");
     const biteOpen = Boolean(onBiteChange) && bite === "raised";
     const locked = readOnly || biteOpen;
     // V1-02: how a finding is looked at from any of the controls: its tooth is
@@ -3125,6 +3134,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       bite: biteOpen && !(biteReport && "reason" in biteReport.raised) ? "raised" : "original",
       onBiteChange,
     };
+    const biteMoving = restingBite !== inspector.bite;
 
     // V1-04: the one inspector. "context" shows what the selection calls for: the
     // selected tooth or, where there is room, the findings.
@@ -3442,7 +3452,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 ligatures={shownLigatures} chains={chainLayout.arches}
                 springs={springLayout} spans={askedSpans} onSpans={setSpanFit}
                 elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
-                bite={onBiteChange ? bite : null} onBite={setBiteReport} lowerTissue={tissue?.arches.lower ?? null} hidden={hidden}
+                bite={onBiteChange ? bite : null} onBite={setBiteReport} onBiteRest={setRestingBite} lowerTissue={tissue?.arches.lower ?? null} hidden={hidden}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -3600,7 +3610,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                       setHandles(Boolean(next));
                       if (next) setMode(next);
                     }}
-                    findings={selectedToothFdi && biteReport?.neighbours ? toothFindings(selectedToothFdi, biteReport, inspector.bite) : null} />
+                    findings={selectedToothFdi && !biteMoving && biteReport?.neighbours ? toothFindings(selectedToothFdi, biteReport, inspector.bite) : null} />
                   <span className="clinical-viewer__group-title" aria-hidden="true">On the model</span>
                   {([
                     ["gingiva", "Gums", "gums", showGingiva && Boolean(tissue)],
@@ -3640,7 +3650,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                     <>
                       <span className="clinical-viewer__group-title" aria-hidden="true">Review</span>
                       <BiteSettings value={bite} onChange={onBiteChange} report={biteReport} choices={heldChoices} hidden={hiddenNow}
-                        selectedFdi={selectedToothFdi} onSelectFdi={inspectFrom} moved={movedTeeth} pair={pair} onPair={lookAtPair}
+                        selectedFdi={selectedToothFdi} onSelectFdi={inspectFrom} moving={biteMoving} moved={movedTeeth} pair={pair} onPair={lookAtPair}
                         shown={shown} inspector={inspector} />
                     </>
                   )}

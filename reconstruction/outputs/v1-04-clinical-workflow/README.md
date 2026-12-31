@@ -1,142 +1,120 @@
-# V1-04: Clinical workflow
+# V1-04: Clinical workflow corrections
 
-Status: **engineering complete · founder and manager review pending.** Second assignment within V1-04. Branch `claude/v1-04-clinical-workflow`, from `222b369`. Viewer refinements `c15babc`, clinical workflow `fad1d5d`.
-
-Illustration only · photo-guided approximation · uncalibrated model units · clinician review required. All records, accounts and AI answers in this report are synthetic or mocked.
+Status: **engineering complete · founder and manager review pending.** Branch `claude/v1-04-clinical-workflow`, from `fefa04f`. All records, accounts and AI answers used here are synthetic or mocked. The previous report is kept as [history](README-v1-04b-historical.md), with its `v1-04b` boards.
 
 ## Answer
 
-1. **Every step shows what is done, what is missing and one next action.** The five steps stay in view with their state. A short "This step" list replaces the status cards.
-2. **The model stands in the middle of the free canvas.** At the size of the founder's capture it was 155 pixels off. It is now within 2.
-3. **The inspector and the 2° bite preview move smoothly and can be reversed at any moment.** Both end exactly where they did before.
-4. **Bite & findings is a list of counts.** Each opens in place to its tooth pairs, and any pair can be seen close and returned from.
-5. **No input check or approval was weakened.** Diagnosis still needs all ten images, a draft is never an approval, and the whole route can still be completed by hand without AI.
-6. **No crown, appliance, clinical rule, bite calculation, availability limit, account service or stored data format changed.**
+1. **A save can no longer say "Saved" while storage holds something else.** The manager's race is reproduced on `fefa04f` and gone here.
+2. **"Improve my smile." is still there and editable on new cases.** Until the clinician approves the diagnosis, the AI is told it is a suggested draft, not the patient's own words.
+3. **Without patient 3D, 3D Setup is a review of the five photographs.** Nothing promises a fit, an approval or Mechanics. The prepared examples stay out of the public build.
+4. **Routine notes are off the working screens** and on the Clinical disclaimer and Privacy pages, one step from Settings.
+5. **While the bite moves, no count is shown.** The button says "opening…" or "closing…" until the arch arrives.
+6. **Tooth 37 is not a frame defect.** Its facial direction is 30.8° from its neighbour, inside the 35° limit. The 65° came from a reference that does not suit second molars.
 
-## Review the boards
+No appliance, crown, clinical frame, bite calculation, availability limit or backend function changed.
 
-1. `v1-04b-board1-workflow.jpg`: **start here.** The five steps before and after.
-2. `v1-04b-board2-patients-and-account.jpg`: Patients, Settings and sign in.
-3. `v1-04b-board3-screen-sizes.jpg`: wide desktop, tablet and phone.
-4. `v1-04b-board4-centring.jpg`: the measured centre, inspector open and closed.
-5. `v1-04b-board5-findings.jpg`: the shorter findings and one pair seen close.
-6. `v1-04b-board6-motion.jpg`, with the recording `v1-04b-motion.webm` (19 s).
+## Boards
 
-**For founder approval:** the step list at the left, "This step" at the right, the Patients page without its summary column, and the shorter findings.
+1. `v1-04c-board1-saving.jpg`: **start here.** Every save state, on desktop and phone.
+2. `v1-04c-board2-interface.jpg`: diagnosis, plan and 3D Setup before and after.
+3. `v1-04c-board3-bite.jpg`: the bite at rest, on its way and raised.
+4. `v1-04c-board4-tooth-37.jpg`: the direction drawn on the model.
+5. `v1-04c-board5-screen-sizes.jpg`: tablet and phone.
 
-## Clinical workflow
+**For founder approval:** the shorter screens, the wording moved to the Clinical disclaimer and Privacy pages, and the "opening…" state.
 
-| Before | After |
+## 1. Saving
+
+Each write was held back on purpose, and the value in the mocked database was compared with the screen.
+
+| Situation | `fefa04f` | Now |
+| --- | --- | --- |
+| A saved, B being written, back to A | Says Saved, storage holds **B** | Storage holds A |
+| A, then B (slow), then C | B can land last | One write at a time, C is last |
+| A failed save, then back to the old value | Not written again | Written again |
+| Sign out just after typing | Last edit lost | Saved first. If that fails, the clinician is asked |
+| Another account signs in on the same tab | First account's case stays open and is **sent as the second account** | Case closed, nothing sent |
+| Typing while another case is loading | Edit can be lost | Saved before the case changes |
+
+- The states are Unsaved changes, Saving…, Saved, Save failed with Try again, Offline, and Offline · not saved.
+- A write is now limited to the signed-in account's own case. If no case was stored, it counts as failed.
+- **Remaining limit.** A write that gets no answer within 30 seconds counts as failed. The server could still store it later, after a newer one. Closing that gap needs a version check in the backend, which was out of scope.
+
+## 2. Draft record
+
+- A stored case without a chief complaint now shows an empty field. Before, it was shown the suggestion, which could then be saved as if it had been entered.
+- Stored values are never rewritten, and an edited entry is sent exactly as written.
+- There is no case export, and no summary quotes the chief complaint.
+
+## 3. No patient 3D
+
+- The photo review, going back to the records and forward again, and replacing a photograph all work. Mechanics stays closed and says why.
+- A case never requests a prepared example file. The public build has no link to the examples, and their address opens no viewer. The model files themselves are still part of the public download folder, as before.
+- The Patients list no longer says "3D setup approved". It says "Plan approved".
+
+## 4. Interface
+
+- **Kept beside the action:** what is sent for AI review, that images are not saved, missing requirements, errors with recovery, "Patient 3D unavailable", "The bite as reconstructed, unverified", "Check the bite against the records" and the model credit.
+- **Moved to the Clinical disclaimer:** no force, wear or outcome implied, nominal sizes, what a step means, how the bite preview turns, and findings of the model rather than the patient.
+- **Also corrected:** the retry button was 14 pixels high, and "Save failed" was cut off on a phone.
+
+## 5. Tooth directions
+
+Case 1, tooth 37, lingual – facial, compared with estimates that never read the clinical frames:
+
+| Reference | Difference |
 | --- | --- |
-| Status in up to three places: a banner, a card at the right and the header | One list for the step, one state for each step |
-| Two "Continue" buttons on a page, often greyed out without a reason | One next action. If something is missing, it goes to that field |
-| Pressing a closed step opened an earlier one without a reason | It says what the step is waiting for |
-| "Local preview", "Local only" | "Not saved · this tab only", "Saving…", "Saved", "Save failed" with "Try again" |
-| Opening another case dropped photographs without asking | Asks first. A pending edit is saved before the case is left |
-| A signed-out clinician saw a disabled settings form | One line and "Sign in" |
+| Neighbour 36 | **30.8°** |
+| Bend of the arch carried on to 37 | 32.6° |
+| Tooth 47, mirrored | 32.2° |
+| Shape of the crown itself | 32.1° |
+| Line from the middle of the arch (the old check) | 65.5° |
+| Reversed direction | 149.2° |
 
-- **Approvals.** Once approved, the button is replaced by "Any later edit withdraws it."
-- **3D Setup and Mechanics** always state the boundary and whether the model is generic, a draft or approved. Mechanics is marked "Illustration only".
-- **Narrow screens** have the steps above and the next action in one line below. On a phone held sideways the whole model now fits.
+- **Why the old check misled.** At the end of the arch, a line from its middle points backwards rather than towards the cheek. Tooth 17 in Case 0 is within 2.5° of its neighbours and still 54° from that line.
+- **Most of the 30.8° is lean.** The direction tilts 29.6° out of the horizontal.
+- **All teeth.** 54 of 56 facial directions are offered. The largest difference from the neighbours is 34.3°, tooth 47 in Case 1. Every reversed direction is at least 145.7° off and fails.
+- **Reported separately, not changed.** Tooth 47 in Case 1 is close to the limit, and two of its four estimates are over it (36.1° and 40.4°). It stays offered because the limit is set against the neighbouring crown. In Case 0, teeth 37 (36.6°) and 47 (42.5°) stay withheld because their frames lean steeply.
 
-**Reading load at 1366 × 768**
+**The three missing spring checks** in Case 0 now run and pass. The spring at 13–14 is blocked by 14 single steps of tooth 14, and the position is identical on each run.
 
-| Visible words on the page | Before | After |
-| --- | --- | --- |
-| Records, complete | 200 | **153** |
-| Diagnosis, draft | 245 | 239 |
-| Treatment plan, approved | 124 | 111 |
-| 3D Setup, draft | 82 | 96 |
-| Mechanics | 78 | 91 |
-| Patients | 183 | 166 |
-| Settings | 73 | 90 |
+## 6. Checks
 
-Records became clearly shorter. **3D Setup, Mechanics and Settings carry 13 to 17 more words,** because the state of all five steps is now always shown. Before, the next action was out of view on the diagnosis draft and after the 3D approval. It is now always in view.
-
-## Viewer refinements
-
-**Centring.** Distance between the middle of the visible model and the middle of the free canvas, inspector open:
-
-| Window | Before, five views | After |
-| --- | --- | --- |
-| Case 1, 1918 × 829 | 82 to 186 px | **1 to 6 px** |
-| Case 0, 1534 × 663 at 125% | 107 to 141 px | **0 to 6 px** |
-| Case 0, 2558 × 1105 at 75% | 75 to 192 px | **0 to 11 px** |
-| Case 1, 1366 × 768 | 5 to 16 px | **1 to 6 px** |
-
-Margin, scale and the five views are kept. A view the clinician has turned to is never taken back, and Focus and Back stay exact.
-
-**Transitions.** The inspector takes 240 ms and the bite 460 ms, in steps of one screen frame. Movement starts 40 to 90 ms after the press. Quick repeated presses never jump and leave no drift. With reduced motion both change at once.
-
-**Counts while the bite moves** belong to the bite that was chosen, not to a position on the way. For up to half a second the raised counts therefore stand beside a bite that is still opening.
-
-**Findings.** The obstruction at 44 comes first with Inspect. Conflicts, neighbouring overlaps, opposing overlaps and uncertain findings follow as counts. A pair is called "as supplied" only while its teeth are unmoved. Case 0 still goes from seven attachment conflicts to none in the preview, and 16–43 stays blocked with its reason.
-
-## Faults found and corrected
-
-Already there before this assignment:
-
-- "Check your email to confirm it" disappeared after sign-up before it could be read. So did "Profile saved."
-- A failed save was not tried again until the next edit.
-- Opening another case within a second of typing could lose the last edit.
-
-Introduced here and corrected during the final checks:
-
-- An edit could be saved twice when a case was left at the wrong moment.
-- After a sheet opened on a narrow screen, the first bite change shifted the picture by 0.0004 pixels. It now stays exactly still.
-- On wide desktops the diagnosis left a third of the page empty.
-
-## Trade-offs and limits
-
-- **Not tested on real phones or tablets, Safari or Firefox,** and no clinician has tried the workflow. Small windows were tested in Chrome with touch emulation.
-- **Switching the bite has a slightly longer pause,** typically 117 to 150 ms with everything applied, from 83 to 117 ms.
-- **Case 1, tooth 37:** the palatal/lingual – facial direction runs 65° from the arch in this check. The previous version does the same. The earlier evidence tested only some teeth. It needs a decision on whether to withhold that direction, as for the other second molars.
-- **A case started without "New patient" is never saved,** even after signing in. The page now says so. This is the existing storage behaviour.
-- **Photographs are never saved, and a reopened case needs its approvals again.** Existing behaviour, kept.
-- Changing only the patient's label does not withdraw an approval. Existing behaviour, kept.
-- New cases still start with "Improve my smile." as the chief complaint. A default can pass for something the patient said. Recommended: start empty.
-- In Mechanics, brackets on the generic model can lie over the gums. Fitting to the patient belongs to V1-07.
-
-**Conflict with the future workflow.** 3D Setup needs only the five intraoral photographs, but it opens after the diagnosis, which needs all ten images. The gate was kept.
-
-## Speed
-
-Production builds, `222b369` → this branch, one browser at a time.
-
-| Fully loaded drag, frames per second | 14 | 24 | 46 |
-| --- | --- | --- | --- |
-| Case 0 | 27 → 28 | 29 → 30 | 30 → 32 |
-| Case 1 | 26 → 26 | 28 → 27 | 32 → 33 |
-
-Turning the model runs at 60 frames per second in both. The viewer download is 87.1 kB compressed, from 85.3, and the styles 16.6, from 17.7.
-
-## Checks
+On the final source.
 
 | Check | Result |
 | --- | --- |
-| `validate:v1`, `tsc -b`, production builds | Pass. The model download step of `npm run build` was not run |
-| Node suites | **177 of 177**: the earlier 169, plus 8 new |
+| `validate:v1`, `tsc -b`, production build | Pass |
+| Node suites | **196 of 196**, 19 of them new, none skipped |
 | Python contracts | **25 of 25** |
-| `/app`: gates, corrections, leaving, saving, account, recovery, keyboard | **124 of 124**, final source |
-| `/app`: every screen at six window sizes | **306 of 306**, final source |
-| Transitions and pair inspection, both cases, mouse, touch, reduced motion | **186 of 186**, final source |
-| Tooth directions, all 28 teeth in both cases | 1,933 of 1,935. The two are tooth 37 above |
-| Other viewer interaction | 141 of 141, final source |
-| Inherited browser checks, both cases | **1,551 of 1,551** in 75 runs |
-| `/appliance-preview` | Closed in the public build, opens in the research preview build |
+| Delayed writes | **52 of 52**. The same script gives 10 failures on `fefa04f` |
+| `/app`: gates, leaving, account, recovery, keyboard, draft record, photo review, wording | **162 of 162** |
+| `/app`: every screen at seven sizes, 360 to 1920 pixels wide | **441 of 441** |
+| Public build | **14 of 14** |
+| Bite animation: both directions, rapid input, reduced motion | **88 of 88** |
+| Transitions and pair inspection: both cases, mouse, touch, reduced motion | **256 of 256** |
+| Every offered direction, all 28 teeth in both cases | **2,043 of 2,043** |
+| Blocked spring, Case 0 | **7 of 7** |
+| Other viewer interaction | **248 of 248** |
+| Failed loads, Case 0 | **26 of 26**. Case 1 is part of the next row |
+| Inherited viewer checks, both cases | **1,552 of 1,552** in 75 runs |
 
-**Which source.** Of the 75 inherited runs, 32 used the final source: every layout, loading and window-size check among them. The other 43 used the viewer commit `c15babc`. After it, the viewer changed only in its background colour on `/app` and in rounding the measured panel edges.
+**Not clean the first time.** Each cause is listed in `corrections/verification/summary.txt`.
 
-**Three inherited checks were not reached in Case 0.** They follow a coil spring that no longer fits. The automated drag took another handle than before, and tooth 14 reached its limit with the spring still fitting. The limit is identical in the previous version, 3.6384 units. The same checks pass in Case 1.
+- Three viewer runs looked for wording or timing that this assignment replaced. The checks now assert the new behaviour.
+- One wording check read the page before a section had loaded. It now waits.
+- Four timing runs failed beside other browsers on a busy computer. They passed on repeat without any change.
+- One run was started by mistake: Case 0's obstruction checks on Case 1, where they cannot pass. It is not counted.
 
-**Repeats.**
+## Not tested
 
-- Two checks of `/app` failed under load. One led to the double save above. The other did not wait long enough for a message.
-- Two transition runs failed beside other browsers and pass alone.
-- Older checks counted a panel that was still sliding out as open. They now ignore it. It can be neither reached nor read while it leaves.
+Real phones and tablets, Safari, Firefox, the real Supabase service and use by a clinician. Small windows were tested in Chrome with touch emulation.
 
-**Changed expectations.** The validator looked for the removed status card and duplicate buttons. It now looks for the step list, the case safeguards, the visible boundary and the generic-model label.
+## Carried forward
+
+- Photographs are never saved, and a reopened case needs its approvals again. Existing behaviour.
+- The home page still says "patient's own dentition". It was left alone because landing-page work was excluded.
 
 ## Reproduce
 
-Scripts are in `checks/`, results in `measurements/` and `verification/`. They need two dev servers, `222b369` and this branch, and the harness in the check folders of V1-04 (viewer workspace), V1-02, V1-01, BFP-3 and D6K. Files of the same name here replace the older ones.
+Scripts, measurements and logs are in `corrections/`. They need a dev server of `fefa04f` and one of this branch, and the harness named in the [previous report](README-v1-04b-historical.md#reproduce). Files of the same name in `corrections/checks/` replace the older ones.

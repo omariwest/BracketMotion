@@ -1,0 +1,71 @@
+fefa04f
+ok   fail-revert: a failure is shown
+FAIL A-B-C: one write at a time  -> {"got":2,"want":1}
+FAIL A-B-A: never Saved while B is on its way  -> "Saved"
+ok   A-B-C: storage and screen end at C
+ok   A-B-C: no request left the mock
+FAIL A-B-C-late-B: an old write cannot land last  -> {"got":["Synthetic value B","Saved"],"want":["Synthetic value C","Saved"]}
+ok   A-B-C-late-B: no request left the mock
+FAIL A-B-A: storage and screen end at A  -> {"got":["Synthetic value B","Saved"],"want":["Synthetic value A","Saved"]}
+FAIL A-B-A: writes  -> {"got":1,"want":2}
+ok   A-B-A: no request left the mock
+FAIL fail-revert: ran to the end  -> "write 2 never started"
+FAIL account-switch: the first account's case is closed  -> {"got":["Demo patient A","Synthetic value C"],"want":["","Not provided"]}
+FAIL account-switch: nothing of it is sent as the second account  -> {"got":1,"want":0}
+ok   account-switch: no request left the mock
+FAIL open-cancel: ran to the end  -> "write 1 never started"
+FAIL sign-out: ran to the end  -> "write 1 never started"
+
+This branch
+ok   A-B-A: never Saved while B is on its way
+ok   A-B-C: one write at a time
+ok   A-B-A: storage and screen end at A
+ok   A-B-A: writes
+ok   A-B-A: no request left the mock
+ok   A-B-C: storage and screen end at C
+ok   A-B-C: no request left the mock
+ok   A-B-C-late-B: an old write cannot land last
+ok   A-B-C-late-B: no request left the mock
+ok   coalesce: four edits, one more write
+ok   coalesce: no request left the mock
+ok   revert-early: an edit is not yet saved
+ok   fail-revert: a failure is shown
+ok   revert-early: nothing to write
+ok   revert-early: no request left the mock
+ok   fail-revert: A is written again: the failed write may have landed
+ok   fail-revert: no request left the mock
+ok   retry: it does not repeat by itself
+ok   retry: while retrying
+ok   retry: retried
+ok   retry: no request left the mock
+ok   old-fails: the failure of an old value does not lose the new one
+ok   old-fails: no request left the mock
+ok   leave: waits for the write
+ok   leave: the first case is stored, the second is untouched
+ok   leave: no request left the mock
+ok   leave-inflight-revert: A is stored before the next case opens
+ok   leave-inflight-revert: no request left the mock
+ok   leave-cancel: going back to the case cancels the switch and keeps the edit
+ok   leave-cancel: no request left the mock
+ok   leave-failed: asked
+ok   open-cancel: a case that answers late does not replace the one being edited
+ok   open-cancel: no request left the mock
+ok   leave-failed: left as asked, nothing written afterwards
+ok   leave-failed: no request left the mock
+ok   sign-out: still signed in while the last edit is written
+ok   sign-out: stored, then signed out
+ok   sign-out: no request left the mock
+ok   sign-out-failed: says so and stays
+ok   sign-out-failed: nothing is written after it
+ok   sign-out-failed: no request left the mock
+ok   account-switch: the first account's case is closed
+ok   account-switch: nothing of it is sent as the second account
+ok   account-switch: no request left the mock
+ok   offline: offline is not Saved, and nothing is sent
+ok   offline-in-flight: a write cut off by the network
+ok   offline-in-flight: is sent again
+ok   offline-in-flight: no request left the mock
+ok   offline: the latest is stored after reconnecting
+ok   offline: no request left the mock
+ok   gone: a row that no longer exists is not Saved
+ok   gone: no request left the mock

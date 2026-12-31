@@ -189,7 +189,6 @@ export default function LigatureSettings({ value, onChange, bracketed, selectedF
               {awayHere.length < summary.tied ? `${awayHere.length} of them` : "Ligatures"} kept, out of view: {reasonFor(awayHere)}.
             </p>
           )}
-          <p className="clinical-viewer__wire-note">Illustrative ligatures · no force implied</p>
         </div>
       )}
     </span>

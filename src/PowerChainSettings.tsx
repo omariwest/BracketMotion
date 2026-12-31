@@ -238,7 +238,6 @@ export default function PowerChainSettings({
               Remove<span className="clinical-viewer__sr-only"> the {archName} chain</span>
             </button>
           </div>
-          <p className="clinical-viewer__wire-note">Illustrative short-link chain · no force or activation implied</p>
         </div>
       )}
     </span>

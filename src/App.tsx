@@ -1,5 +1,6 @@
 import {
   createContext,
+  Fragment,
   lazy,
   Suspense,
   useCallback,
@@ -8,6 +9,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 import { emptyPhotoMatch, normalizePhotoMatch, permanentFdi, type PhotoMatchState } from "./photoMatch";
 import UiSelect from "./UiSelect";
@@ -35,6 +37,7 @@ import type { CoilSpringAssignments } from "./coilSprings";
 import type { InterarchElasticAssignments } from "./interarchElastics";
 import type { Bite } from "./biteRaisers";
 import { missingCaseDetails, stepChecks, stepState, type CaseFacts, type StepCheck } from "./caseProgress";
+import { createCaseSaver } from "./caseSaving";
 import { prefersStill } from "./viewerMotion";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
@@ -1034,7 +1037,7 @@ function CaseRecordsView({
           ))}
         </div>
         {photoError && <p className="case-photo-error" role="alert">{photoError}</p>}
-        <p className="case-photo-note">JPG, PNG or WebP, up to 12 MB. Images stay in this tab, are not saved, and are sent for AI analysis only when you ask for it.</p>
+        <p className="case-photo-note">JPG, PNG or WebP, up to 12 MB. Images stay in this tab and are not saved.</p>
       </section>
       <section className="case-section" aria-labelledby="facial-photos-title">
         <div className="case-section__heading">
@@ -1107,7 +1110,7 @@ function FindingsView({
         <div className="ai-review-gate" aria-busy={diagnosisLoading}>
           <div>
             <strong>Diagnosis draft</strong>
-            <p>Sends the ten images for a draft you can edit. Findings you entered are kept.</p>
+            <p>Sends the case record and ten images for AI review.</p>
           </div>
           <button
             className="ai-review-button"
@@ -1172,7 +1175,6 @@ function FindingsView({
           className={`plan-approval-panel${diagnosis.approved ? " is-approved" : ""}`}>
           <div>
             <strong>{diagnosis.approved ? "Diagnosis approved" : "Clinician confirmation"}</strong>
-            {diagnosis.approved && <p>Any later edit withdraws it.</p>}
           </div>
           {!diagnosis.approved && (
             <button
@@ -1437,9 +1439,7 @@ function TreatmentPlanView({
         <div className="ai-review-gate" aria-busy={suggestionsLoading}>
           <div>
             <h2 id="ai-treatment-suggestions">Treatment suggestions</h2>
-            <p>{hasDraftOptions
-              ? "Edit any option, then select one."
-              : "Up to three editable options. Sends the approved findings, facial photographs and radiographs."}</p>
+            <p>Sends the case record, facial photographs and radiographs for AI review.</p>
           </div>
           <button
             type="button"
@@ -1604,11 +1604,6 @@ function TreatmentPlanView({
               ? "Select a treatment option"
               : "Review Plan " + String.fromCharCode(65 + plan.selectedOption) + " before approval"}
           </strong>
-          {(planApproved || !canApprove) && (
-            <p>{planApproved
-              ? "Any later edit withdraws it."
-              : "Needs the problem list, the objectives and all four fields of the selected option."}</p>
-          )}
         </div>
         {!planApproved && (
           <button
@@ -1629,11 +1624,13 @@ function AuthDialog({
   open,
   session,
   unsaved,
+  onSave,
   onClose,
 }: {
   open: boolean;
   session: BracketMotionSession | null;
   unsaved: boolean;
+  onSave: () => Promise<boolean>;
   onClose: () => void;
 }) {
   const [mode, setMode] = useState<"login" | "signup">("login");
@@ -1643,6 +1640,9 @@ function AuthDialog({
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
+  const [saveFailed, setSaveFailed] = useState(false);
+  const signOutRequestRef = useRef(0);
 
   const dialogRef = useRef<HTMLElement>(null);
 
@@ -1655,7 +1655,9 @@ function AuthDialog({
   }, [open]);
 
   useEffect(() => {
+    signOutRequestRef.current += 1;
     if (!open) return;
+    setSaveFailed(false);
     setMessage("");
     setPassword("");
     setShowPassword(false);
@@ -1789,11 +1791,19 @@ function AuthDialog({
     }
   };
 
+  // The last edit is saved first. Closing the dialog meanwhile keeps the session.
   const signOut = async () => {
+    const request = signOutRequestRef.current;
     setLoading(true);
     setMessage("");
 
     try {
+      if (!saveFailed && !(await onSave())) {
+        setSaveFailed(true);
+        setMessage("The last changes could not be saved.");
+        return;
+      }
+      if (request !== signOutRequestRef.current) return;
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
       onClose();
@@ -1834,9 +1844,7 @@ function AuthDialog({
               <span>Signed in as</span>
               <strong>{session.user.email || "Account"}</strong>
             </div>
-            <p>{unsaved
-              ? "Signing out closes the open case and removes what is not saved, including its images."
-              : "Your cases stay private to this account."}</p>
+            {unsaved && <p>Signing out closes the open case and removes what is not saved, including its images.</p>}
             {message && <div className="auth-dialog__message is-error" role="alert">{message}</div>}
             <button
               className="app-primary-action"
@@ -1844,7 +1852,7 @@ function AuthDialog({
               disabled={loading}
               onClick={signOut}
             >
-              {loading ? "Signing out…" : "Sign out"}
+              {loading ? "Signing out…" : saveFailed ? "Sign out without saving" : "Sign out"}
             </button>
           </div>
         ) : (
@@ -1986,7 +1994,7 @@ function SetupWorkspace({
       <div className="setup-workspace__surface is-visible">
         <Suspense fallback={<div className="clinical-viewer__message" role="status">
           <span className="clinical-loader" aria-hidden="true" />
-          <strong>Preparing 3D workspace</strong>
+          <strong>Opening photographs</strong>
         </div>}>
           <PhotoMatchWorkspace
             fit={photoFit} photos={references} loading={photoMatchLoading}
@@ -2260,6 +2268,11 @@ function SettingsView({
       </section>
       </>
       )}
+      <p className="settings-card-note">
+        {[["/privacy", "Privacy"], ["/terms", "Terms"], ["/clinical-disclaimer", "Clinical disclaimer"]].map(([href, text], index) => (
+          <Fragment key={href}>{index > 0 && " · "}<a href={href} target="_blank" rel="noreferrer">{text}</a></Fragment>
+        ))}
+      </p>
     </div>
   );
 }
@@ -2303,17 +2316,26 @@ function ClinicalAppPage() {
   const [photoMatchLoading, setPhotoMatchLoading] = useState(false);
   const [photoMatchError, setPhotoMatchError] = useState("");
   const photoMatchRequestRef = useRef(0);
-  const [saveState, setSaveState] =
-    useState<"local" | "saving" | "saved" | "error">("local");
+  const [saver] = useState(() => createCaseSaver({
+    write: saveBracketMotionCase,
+    onSaved: (_owner, id, content) => {
+      const updated_at = new Date().toISOString();
+      setSavedCases((current) => current
+        .map((item) => item.id === id ? { ...item, ...content, updated_at } : item)
+        .sort((a, b) => Date.parse(b.updated_at) - Date.parse(a.updated_at)));
+    },
+  }));
+  const saveState = useSyncExternalStore(saver.subscribe, saver.status);
+  // The case just opened: what it shows first is what is stored.
+  const loadedCaseRef = useRef<string | null>(null);
+  // Counts changes of case. Going back to the open case cancels one under way.
+  const switchRequestRef = useRef(0);
   const [suggestionsLoading, setSuggestionsLoading] = useState(false);
   const [suggestionsError, setSuggestionsError] = useState("");
   const suggestionRequestRef = useRef(0);
-  const skipNextAutosaveRef = useRef(false);
-  const savedContentRef = useRef("");
-  const pendingSaveRef = useRef<(() => Promise<void>) | null>(null);
   const [gateNote, setGateNote] = useState("");
   // Set while the clinician decides whether to leave work that is not saved.
-  const [leaving, setLeaving] = useState<{ run: () => void; saved: boolean } | null>(null);
+  const [leaving, setLeaving] = useState<{ run: () => void } | null>(null);
   const previousUserIdRef = useRef<string | null>(null);
   const online = useOnlineStatus();
 
@@ -2407,13 +2429,11 @@ function ClinicalAppPage() {
       stored.diagnosis?.interpretation?.trim();
     const status = savedCase.scope_issue
       ? "Planning blocked"
-      : savedCase.setup_approved
-        ? "3D setup approved"
-        : savedCase.plan_approved
-          ? "Plan approved"
-          : diagnosisText
-            ? "Diagnosis drafted"
-            : "Case presentation";
+      : savedCase.plan_approved
+        ? "Plan approved"
+        : diagnosisText
+          ? "Diagnosis drafted"
+          : "Case presentation";
     const savedAge = stored.details?.age;
     const age = typeof savedAge === "string" && /^\d{1,3}$/.test(savedAge.trim())
       ? savedAge.trim() : "—";
@@ -2430,7 +2450,6 @@ function ClinicalAppPage() {
     "Case presentation",
     "Diagnosis drafted",
     "Plan approved",
-    "3D setup approved",
     "Planning blocked",
   ];
   const filteredPatients = useMemo(() => {
@@ -2496,11 +2515,11 @@ function ClinicalAppPage() {
 
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
-      if (tabWork || pendingSaveRef.current) event.preventDefault();
+      if (tabWork || saver.status() !== "saved") event.preventDefault();
     };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
-  }, [tabWork]);
+  }, [saver, tabWork]);
 
   // A step that has opened needs no explanation any more.
   useEffect(() => setGateNote(""), [planningReady, canOpenTreatment, planApproved, setupApproved]);
@@ -2566,38 +2585,34 @@ function ClinicalAppPage() {
       setPatientPage(1);
     }
 
-    if (!userId) {
-      setSavedCases([]);
-
-      if (previousUserId) {
-        pendingSaveRef.current = null;
-        setLeaving(null);
-        setCaseId(null);
-        setCaseLabel("");
-        setCaseDetails(emptyCaseDetails);
-        setFindings(emptyFindings);
-        setDiagnosis(emptyDiagnosis);
-        diagnosisRequestRef.current += 1;
-        setDiagnosisLoading(false);
-        setDiagnosisError("");
-        setScopeIssue("");
-        setPlan(emptyPlan);
-        setPlanApproved(false);
-        setSetupApproved(false);
-        cancelSuggestions();
-        setSuggestionsError("");
-        clearLocalPhotos();
-        setSaveState("local");
-        setShowCaseHub(false);
-        setShowSettings(false);
-        setActiveSection("Case");
-      }
-
-      return;
+    // The case of one account never stays open for the next.
+    if (previousUserId && previousUserId !== userId) {
+      saver.close();
+      loadedCaseRef.current = null;
+      switchRequestRef.current += 1;
+      setLeaving(null);
+      setCaseId(null);
+      setCaseLabel("");
+      setCaseDetails(emptyCaseDetails);
+      setFindings(emptyFindings);
+      setDiagnosis(emptyDiagnosis);
+      diagnosisRequestRef.current += 1;
+      setDiagnosisLoading(false);
+      setDiagnosisError("");
+      setScopeIssue("");
+      setPlan(emptyPlan);
+      setPlanApproved(false);
+      setSetupApproved(false);
+      cancelSuggestions();
+      setSuggestionsError("");
+      clearLocalPhotos();
+      setShowCaseHub(false);
+      setShowSettings(false);
+      setActiveSection("Case");
     }
 
-    void refreshCases();
-  }, [clearLocalPhotos, refreshCases, userId]);
+    if (userId) void refreshCases();
+  }, [cancelSuggestions, clearLocalPhotos, refreshCases, saver, userId]);
 
   useEffect(() => {
     return () => {
@@ -2744,30 +2759,34 @@ function ClinicalAppPage() {
     setShowCaseHub(false);
     setShowSettings(false);
     setLeaving(null);
+    switchRequestRef.current += 1;
     const title = clinicalFlow.find((item) => item.label === section)?.title;
+    // Mechanics waits for a model of this patient, whatever else is complete.
+    const closed = (until: string) => setGateNote(section === "Stages"
+      ? `${title} needs patient 3D, which is unavailable.`
+      : `${title} opens when ${until}.`);
 
     if (section !== "Case" && !planningReady) {
-      setGateNote(scopeIssue
-        ? `${title} stays closed for this saved case: ${scopeIssue}.`
-        : `${title} opens when Clinical Records is complete.`);
+      if (scopeIssue) setGateNote(`${title} stays closed for this saved case: ${scopeIssue}.`);
+      else closed("Clinical Records is complete");
       setActiveSection("Case");
       return;
     }
 
     if ((section === "Plan" || section === "Setup" || section === "Stages") && !canOpenTreatment) {
-      setGateNote(`${title} opens when the diagnosis and the cephalometric measurements are approved.`);
+      closed("the diagnosis and the cephalometric measurements are approved");
       setActiveSection("Findings");
       return;
     }
 
     if ((section === "Setup" || section === "Stages") && !planApproved) {
-      setGateNote(`${title} opens when a treatment plan is approved.`);
+      closed("a treatment plan is approved");
       setActiveSection("Plan");
       return;
     }
 
     if (section === "Stages" && !setupApproved) {
-      setGateNote(`${title} opens when the 3D setup is approved.`);
+      closed("the 3D setup is approved");
       setActiveSection("Setup");
       return;
     }
@@ -2792,19 +2811,18 @@ function ClinicalAppPage() {
 
   // Leaving a case first saves the last edit, then asks if anything would go.
   const leaveCase = async (run: () => void) => {
+    const request = ++switchRequestRef.current;
     setLeaving(null);
-    if (pendingSaveRef.current) {
-      setCasesLoading(true);
-      await pendingSaveRef.current();
-      setCasesLoading(false);
-    }
-    const saved = !pendingSaveRef.current;
+    setCasesLoading(true);
+    const saved = await saver.flush();
+    setCasesLoading(false);
+    if (request !== switchRequestRef.current) return;
     if (saved && !tabWork) run();
-    else setLeaving({ run, saved });
+    else setLeaving({ run });
   };
 
   const openLocalCase = () => {
-    pendingSaveRef.current = null;
+    saver.close();
     setGateNote("");
     clearLocalPhotos();
     setCaseId(null);
@@ -2820,7 +2838,6 @@ function ClinicalAppPage() {
     setPlan(emptyPlan);
     cancelSuggestions();
     setSuggestionsError("");
-    setSaveState("local");
     setShowCaseHub(false);
     setShowSettings(false);
     setActiveSection("Case");
@@ -2836,12 +2853,17 @@ function ClinicalAppPage() {
       row.plan && typeof row.plan === "object"
         ? (row.plan as Partial<TreatmentPlanState>)
         : {};
-    skipNextAutosaveRef.current = true;
-    pendingSaveRef.current = null;
+    saver.close();
+    loadedCaseRef.current = row.id;
     setGateNote("");
     setCaseId(row.id);
     setCaseLabel(row.label || "Untitled Case");
-    setCaseDetails({ ...emptyCaseDetails, ...(storedRecords.details || {}) });
+    // The suggested chief complaint is for new cases: a stored record without one shows none.
+    setCaseDetails({
+      ...emptyCaseDetails,
+      ...(storedRecords.details && { chiefComplaint: "" }),
+      ...storedRecords.details,
+    });
     setFindings({ ...emptyFindings, ...(storedRecords.findings || {}) });
     setDiagnosis({ ...emptyDiagnosis, ...(storedRecords.diagnosis || {}), approved: false });
     setDiagnosisLoading(false);
@@ -2870,11 +2892,10 @@ function ClinicalAppPage() {
     setSetupApproved(false);
     cancelSuggestions();
     setSuggestionsError("");
-    setSaveState("saved");
     setShowCaseHub(false);
     setShowSettings(false);
     setActiveSection("Case");
-  }, [clearLocalPhotos]);
+  }, [cancelSuggestions, clearLocalPhotos, saver]);
 
   const openSavedCase = async (savedCaseId: string) => {
     if (!online) {
@@ -2883,12 +2904,14 @@ function ClinicalAppPage() {
       return;
     }
 
+    const request = ++switchRequestRef.current;
     setCasesLoading(true);
     setCaseError("");
 
     try {
+      await saver.settled(savedCaseId);
       const row = await loadBracketMotionCase(savedCaseId);
-      if (row.user_id !== userId || previousUserIdRef.current !== userId) return;
+      if (request !== switchRequestRef.current || row.user_id !== userId) return;
       applySavedCase(row);
       setSavedCases((current) => current.map((item) =>
         item.id === savedCaseId
@@ -2896,7 +2919,7 @@ function ClinicalAppPage() {
           : item,
       ));
     } catch {
-      setCaseError("This case could not be opened.");
+      if (request === switchRequestRef.current) setCaseError("This case could not be opened.");
     } finally {
       setCasesLoading(false);
     }
@@ -2914,14 +2937,16 @@ function ClinicalAppPage() {
       return;
     }
 
+    const request = ++switchRequestRef.current;
     setCasesLoading(true);
     setCaseError("");
 
     try {
       const row = await createBracketMotionCase(session.user.id, "Untitled Case");
-      applySavedCase(row);
+      if (request === switchRequestRef.current) applySavedCase(row);
       await refreshCases();
     } catch {
+      if (request !== switchRequestRef.current) return;
       setCaseError("A new case could not be created.");
       setShowCaseHub(true);
     } finally {
@@ -2929,87 +2954,27 @@ function ClinicalAppPage() {
     }
   };
 
-  useEffect(() => {
-    if (!session || !caseId) return;
+  useEffect(() => saver.setOnline(online), [online, saver]);
 
+  useEffect(() => {
+    if (!userId || !caseId) return;
     const content = {
       label: caseLabel.trim() || "Untitled Case",
-      records: {
-        details: caseDetails,
-        findings,
-        diagnosis,
-      },
+      records: { details: caseDetails, findings, diagnosis },
       scope_issue: scopeIssue,
       plan,
       plan_approved: planApproved,
       setup_approved: setupApproved,
     };
-    const written = JSON.stringify([caseId, content]);
-    if (skipNextAutosaveRef.current) {
-      skipNextAutosaveRef.current = false;
-      savedContentRef.current = written;
-      return;
+    if (loadedCaseRef.current === caseId) {
+      loadedCaseRef.current = null;
+      saver.adopt(userId, caseId, content);
+    } else {
+      saver.edit(userId, caseId, content);
     }
-    if (savedContentRef.current === written) {
-      pendingSaveRef.current = null;
-      setSaveState("saved");
-      return;
-    }
-
-    // Never rejects: what could not be saved stays pending. Asked for twice at
-    // once, by the timer and by leaving the case, it is still written once.
-    let writing: Promise<void> | null = null;
-    const save = () => {
-      if (writing) return writing;
-      setSaveState("saving");
-      writing = saveBracketMotionCase(caseId, content)
-        .then(() => {
-          savedContentRef.current = written;
-          if (pendingSaveRef.current === save) {
-            pendingSaveRef.current = null;
-            setSaveState("saved");
-          }
-          const now = new Date().toISOString();
-          setSavedCases((current) =>
-            current
-              .map((item) =>
-                item.id === caseId ? { ...item, ...content, updated_at: now } : item,
-              )
-              .sort(
-                (a, b) =>
-                  new Date(b.updated_at).getTime() -
-                  new Date(a.updated_at).getTime(),
-              ),
-          );
-        })
-        .catch(() => {
-          if (pendingSaveRef.current === save) setSaveState("error");
-        })
-        .finally(() => {
-          writing = null;
-        });
-      return writing;
-    };
-    pendingSaveRef.current = save;
-    if (!online) return;
-
-    setSaveState("saving");
-    const timer = window.setTimeout(() => {
-      if (pendingSaveRef.current === save) void save();
-    }, 850);
-    return () => window.clearTimeout(timer);
   }, [
-    caseDetails,
-    caseId,
-    caseLabel,
-    diagnosis,
-    findings,
-    plan,
-    planApproved,
-    scopeIssue,
-    online,
-    session,
-    setupApproved,
+    caseDetails, caseId, caseLabel, diagnosis, findings, plan, planApproved,
+    saver, scopeIssue, setupApproved, userId,
   ]);
 
   const preparePhotoMatch = async () => {
@@ -3067,7 +3032,11 @@ function ClinicalAppPage() {
         sex: caseDetails.sex,
         patient_stage: caseDetails.patientStage,
         growth_status: caseDetails.growthStatus,
-        chief_complaint: caseDetails.chiefComplaint,
+        // Until a clinician approves the diagnosis, the untouched suggestion is
+        // never passed on as something the patient said.
+        chief_complaint: caseDetails.chiefComplaint === emptyCaseDetails.chiefComplaint && !diagnosis.approved
+          ? `${caseDetails.chiefComplaint} (suggested draft entry, not confirmed as the patient's own words)`
+          : caseDetails.chiefComplaint,
         medical_history: caseDetails.medicalHistory,
         dental_history: caseDetails.dentalHistory,
         clinical_notes: caseDetails.notes,
@@ -3307,12 +3276,8 @@ function ClinicalAppPage() {
     !session || !caseId
       ? "Not saved"
       : !online
-        ? "Offline"
-        : saveState === "saving"
-          ? "Saving…"
-          : saveState === "error"
-            ? "Save failed"
-            : "Saved";
+        ? saveState === "saved" ? "Offline" : "Offline · not saved"
+        : { pending: "Unsaved changes", saving: "Saving…", failed: "Save failed", saved: "Saved" }[saveState];
 
   const has3dWorkspace =
     !showCaseHub && !showSettings && (activeSection === "Setup" || activeSection === "Stages");
@@ -3335,15 +3300,15 @@ function ClinicalAppPage() {
           <div>
             {caseDetails.patientStage !== "Not specified" && <span>{caseDetails.patientStage}</span>}
             <span
-              className={`app-save-state${saveState === "error" || (caseId && !online) ? " is-error" : ""}`}
+              className={`app-save-state${saveState === "failed" || (caseId && !online) ? " is-error" : ""}`}
               role="status"
               aria-live="polite"
             >
               {saveLabel}
             </span>
             {!caseId && <span className="app-case-title__where">this tab only</span>}
-            {saveState === "error" && online && caseId && (
-              <button type="button" onClick={() => void pendingSaveRef.current?.()}>Try again</button>
+            {saveState === "failed" && online && caseId && (
+              <button type="button" onClick={() => void saver.flush()}>Try again</button>
             )}
           </div>
         </div>
@@ -3459,7 +3424,7 @@ function ClinicalAppPage() {
                   <div>
                     <strong>Leave {caseLabel.trim() || "this case"}?</strong>
                     <p>
-                      {!leaving.saved && "Its last changes could not be saved. "}
+                      {saveState !== "saved" && "Its last changes could not be saved. "}
                       {localWork && "This case is not saved. "}
                       {imageCount > 0 && `${imageCount === 1 ? "1 image" : `${imageCount} images`} in this tab will be removed.`}
                     </p>
@@ -3469,7 +3434,7 @@ function ClinicalAppPage() {
                   </button>
                   <button type="button" className="app-primary-action"
                     onClick={() => { setLeaving(null); leaving.run(); }}>
-                    Leave without saving
+                    {saveState === "saved" && !tabWork ? "Leave" : "Leave without saving"}
                   </button>
                 </div>
               )}
@@ -3490,7 +3455,7 @@ function ClinicalAppPage() {
               {authReady && !session && (
                 <div className="patients-empty">
                   <strong>Sign in to see your patients</strong>
-                  <p>Without an account you can still work through one case. It stays in this tab and is not saved.</p>
+                  <p>Without an account, one case stays in this tab and is not saved.</p>
                   <div>
                     <button type="button" className="app-primary-action" onClick={() => setAccountOpen(true)}>
                       Sign in
@@ -3512,7 +3477,6 @@ function ClinicalAppPage() {
               {session && !casesLoading && !caseError && savedCases.length === 0 && (
                 <div className="patients-empty">
                   <strong>No saved patients yet</strong>
-                  <p>Add a new patient to start a case that is saved to your account.</p>
                 </div>
               )}
               {session && savedCases.length > 0 && (
@@ -3587,7 +3551,7 @@ function ClinicalAppPage() {
                                 {savedCase.age}
                               </td>
                               <td className="patients-cell-status">
-                                <span className={`patients-status${savedCase.status === "Planning blocked" ? " is-blocked" : savedCase.setup_approved ? " is-complete" : ""}`}>
+                                <span className={`patients-status${savedCase.status === "Planning blocked" ? " is-blocked" : savedCase.plan_approved ? " is-complete" : ""}`}>
                                   {savedCase.status}
                                 </span>
                               </td>
@@ -3731,6 +3695,7 @@ function ClinicalAppPage() {
         open={accountOpen}
         session={session}
         unsaved={tabWork}
+        onSave={saver.flush}
         onClose={() => setAccountOpen(false)}
       />
     </main>
@@ -3740,10 +3705,12 @@ function ClinicalAppPage() {
 function LegalLayout({
   title,
   intro,
+  updated,
   children,
 }: {
   title: string;
   intro: string;
+  updated: string;
   children: React.ReactNode;
 }) {
   return (
@@ -3753,7 +3720,7 @@ function LegalLayout({
           <div className="legal-header">
             <p className="section-kicker">Legal</p>
             <h1>{title}</h1>
-            <p className="legal-updated">Last updated: 26 November 2026</p>
+            <p className="legal-updated">Last updated: {updated}</p>
           </div>
 
           <article className="legal-article">
@@ -3771,6 +3738,7 @@ function PrivacyPage() {
   return (
     <LegalLayout
       title="Privacy Policy"
+      updated="31 December 2026"
       intro="This Privacy Policy explains how BracketMotion collects, uses, stores and shares information when clinicians use our website and orthodontic planning software."
     >
       <h2>1. Information we collect</h2>
@@ -3778,7 +3746,7 @@ function PrivacyPage() {
       <ul>
         <li><strong>Account data:</strong> name, email address, login credentials and account preferences.</li>
         <li><strong>Clinical case data:</strong> patient labels, age, orthodontic records, measurements, images, treatment notes and related case information you choose to provide.</li>
-        <li><strong>AI inputs and outputs:</strong> case information and clinical images submitted when you explicitly request an AI diagnosis or treatment draft, as well as the responses returned to the application. On explicit diagnosis and treatment draft requests, the selected clinical images (five intraoral views, three facial views and two radiographs) are transmitted to the Google Gemini API; they are not saved as part of your BracketMotion case.</li>
+        <li><strong>AI inputs and outputs:</strong> case information and clinical images submitted when you explicitly request an AI diagnosis or treatment draft, as well as the responses returned to the application. On explicit diagnosis and treatment draft requests, the selected clinical images (five intraoral views, three facial views and two radiographs) are transmitted to the Google Gemini API; they are not saved as part of your BracketMotion case. Cephalometric tracing sends a resized radiograph for image and landmark checks; the landmarks themselves are detected on your device.</li>
         <li><strong>Technical data:</strong> browser, device, IP address, error logs and basic service-usage information needed to operate and secure the platform.</li>
       </ul>
 
@@ -3841,6 +3809,7 @@ function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Use"
+      updated="26 November 2026"
       intro="These Terms govern access to and use of BracketMotion. By creating an account, installing the PWA or using the service, you agree to these Terms."
     >
       <h2>1. What BracketMotion is</h2>
@@ -3927,6 +3896,7 @@ function ClinicalDisclaimerPage() {
   return (
     <LegalLayout
       title="Clinical Disclaimer"
+      updated="31 December 2026"
       intro="BracketMotion is designed to support orthodontic professionals. It is not an autonomous clinician, and its outputs must always be reviewed in the context of the actual patient."
     >
       <h2>1. Clinical decision support, not replacement</h2>
@@ -3941,7 +3911,7 @@ function ClinicalDisclaimerPage() {
 
       <h2>3. AI limitations</h2>
       <p>
-        AI-assisted outputs can contain errors, omissions or unsuitable suggestions. BracketMotion restricts AI to a clinician-reviewed decision-support role, but no control system eliminates every error. Do not approve a treatment strategy solely because the software generated it. Automatic cephalometric points and calculated angles depend on image quality and detected landmarks. The treating clinician must correct the positions and review the measurements before accepting them; the research model is not independently cleared as an autonomous diagnostic device.
+        AI-assisted outputs can contain errors, omissions or unsuitable suggestions. BracketMotion restricts AI to a clinician-reviewed decision-support role, but no control system eliminates every error. Do not approve a treatment strategy solely because the software generated it. Automatic cephalometric points and calculated angles depend on image quality and detected landmarks. The treating clinician must correct the positions and review the measurements before accepting them; the research model is not independently cleared as an autonomous diagnostic device. AI checks of radiographs and landmarks are suggestions and never change a position or a measurement.
       </p>
 
       <h2>4. Clinical records remain essential</h2>
@@ -3950,9 +3920,14 @@ function ClinicalDisclaimerPage() {
       </p>
 
       <p>
-        Suggested record entries, including the chief complaint, are editable drafts. Confirm the patient’s own account before approving the record. Prepared examples are separate from patient records.
+        Suggested record entries, including the chief complaint, are editable drafts. Confirm the patient’s own account before approving the record. An approval covers the record as it stands, and any later edit withdraws it. Prepared examples are separate from patient records.
       </p>
-      <p>Appliances and stages are visual examples. Illustration only. No force or movement prediction.</p>
+      <p>
+        Appliances and stages are visual examples. Illustration only. No force or movement prediction. Wire sizes are nominal inches at an illustrative scale. Tooth steps are proportions of the model, not measured distances, and imply no root movement. Ligatures, chains, springs and elastics imply no force, activation, wear or outcome.
+      </p>
+      <p>
+        Contacts and overlaps are findings of the model, not of the patient, and follow the teeth, wires and bite as they stand. The bite-raiser preview turns the lower arch as one body about an average jaw axis, by the same amount in every case. It is not a prescribed height, and what is clear depends on that axis.
+      </p>
 
       <h2>5. Sources and references</h2>
       <p>

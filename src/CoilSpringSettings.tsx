@@ -196,7 +196,6 @@ export default function CoilSpringSettings({ value, onChange, bracketed, selecte
               Remove<span className="clinical-viewer__sr-only"> the {archName} spring</span>
             </button>
           </div>
-          <p className="clinical-viewer__wire-note">Illustrative open-coil spring · no force or activation implied</p>
         </div>
       )}
     </span>

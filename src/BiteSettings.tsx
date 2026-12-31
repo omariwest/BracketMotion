@@ -54,7 +54,7 @@ function Findings({ title, count, tone, expanded, onToggle, always, children }: 
 // about one says nothing about another and opening the bite bears on each
 // differently. The clinician alone changes the bite.
 export default function BiteSettings({
-  value, onChange, report, choices, selectedFdi, onSelectFdi, moved, pair, onPair, shown, hidden, inspector,
+  value, onChange, report, choices, selectedFdi, onSelectFdi, moving, moved, pair, onPair, shown, hidden, inspector,
 }: {
   value: Bite;
   onChange: (next: Bite) => void;
@@ -62,6 +62,7 @@ export default function BiteSettings({
   choices: readonly ChoiceFinding[]; // applied, but not drawn or worth a look
   selectedFdi: string | null;
   onSelectFdi: (fdi: string) => void;
+  moving: boolean; // the lower arch is still on its way to the bite chosen
   moved: readonly string[]; // teeth that no longer stand as the case supplied them
   pair: BiteContact | null; // the overlapping crowns being looked at
   onPair: (pair: BiteContact) => void; // looks at them or, at the same ones again, goes back
@@ -85,7 +86,8 @@ export default function BiteSettings({
   const crowns = found ? overlapping(found.crowns) : [];
   const wires = found ? overlapping(found.wires) : [];
   const rests = report && "rests" in report.raised ? report.raised.rests : null;
-  const status = drawn === "original" ? "The bite as reconstructed, unverified"
+  const status = moving ? `Lower arch ${drawn === "raised" ? "opening" : "closing"}…`
+    : drawn === "original" ? "The bite as reconstructed, unverified"
     : `Lower arch opened, blue composite on ${rests ? Object.entries(rests).map(([fdi, on]) => `${fdi} (meets ${on.join(", ")})`).join(" and ") : "36 and 46"}`;
   const refusal = blocked && value === "raised" ? `Preview cannot be shown: ${blocked}` : null;
   const cleared = drawn === "raised" && report
@@ -135,9 +137,9 @@ export default function BiteSettings({
           <span>
             <span>{LABEL[value]}</span>
             {" "}{refusal ? <span className="clinical-viewer__trigger-note">not shown</span>
-              : !found ? <span>checking…</span>
+              : !found || moving ? <span>{moving ? (drawn === "raised" ? "opening…" : "closing…") : "checking…"}</span>
                 : <span className={touching.length ? "clinical-viewer__trigger-note" : ""}>{conflictCount(touching.length)}</span>}
-            {found && <>{" "}<span className="clinical-viewer__overlap-note">{neighbours ? overlapCount(neighbours.length + crowns.length) : "comparing crowns…"}</span></>}
+            {found && !moving && <>{" "}<span className="clinical-viewer__overlap-note">{neighbours ? overlapCount(neighbours.length + crowns.length) : "comparing crowns…"}</span></>}
           </span>
         </span>
       </button>
@@ -158,7 +160,8 @@ export default function BiteSettings({
             <p className="clinical-viewer__away">The raisers are out of view: only the upper arch is in view</p>
           )}
           {!found || !report ? <p className="clinical-viewer__wire-note" role="status">Checking contacts…</p> : (
-            <>
+            // What was found belongs to the bite chosen, so it waits for the arch to arrive.
+            <div className="clinical-viewer__bite-findings" aria-busy={moving}>
               {(found.sameArch.length > 0 || stopped.length > 0) && (
                 <Findings title="In the way of an appliance" count={found.sameArch.length + stopped.length} tone="conflict">
                   {found.sameArch.length > 0 && (
@@ -188,7 +191,7 @@ export default function BiteSettings({
                         </button>
                       ))}
                     </div>
-                  ) : <p>None found between brackets or tubes and opposing teeth. This says nothing about the crowns below.</p>}
+                  ) : <p>None found between brackets or tubes and opposing teeth.</p>}
                   {cleared.length > 0 && <p>Clear in this preview: {listed(cleared.map(({ fdi }) => fdi))}</p>}
                   {wires.length > 0 && <p>Wire: {listed(wires.map(({ span, against }) => `${span} in ${against}`))}</p>}
                 </Findings>
@@ -224,7 +227,7 @@ export default function BiteSettings({
                   </Findings>
                 )}
               </div>
-            </>
+            </div>
           )}
           {(hidden.length > 0 || shown.isolated) && (
             <Findings title="Hidden now">
@@ -238,15 +241,6 @@ export default function BiteSettings({
               )}
             </Findings>
           )}
-          <p className="clinical-viewer__bite-limit">
-            {drawn === "raised" ? "Illustration chosen by the clinician. It is not a prescribed height, and what is clear depends on the assumed jaw axis."
-              : "Findings of the model, not of the patient."}
-          </p>
-          <details className="clinical-viewer__advanced clinical-viewer__bite-about">
-            <summary>About these findings</summary>
-            <p>They follow the teeth, wires and bite as they stand now. Hiding something changes none of them.</p>
-            <p>The preview turns the lower arch as one body about an average jaw axis, by the same amount in every case.</p>
-          </details>
         </div>
       )}
     </span>

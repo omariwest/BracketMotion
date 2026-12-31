@@ -404,8 +404,8 @@ export default function CephAnalysis({
                 )}
               </div>
               <p className="ceph-tracing__caption">{current
-                ? "Click a point, then use the keyboard arrow keys for fine adjustment (Shift + arrow for larger steps), or drag it."
-                : "A resized image is checked by AI only when you request tracing; landmark detection then runs on this device."}</p>
+                ? "Drag a point, or use the keyboard arrow keys for fine adjustment (Shift for larger steps)."
+                : "Tracing sends a resized image for AI review."}</p>
             </>
           )}
         </div>
@@ -442,7 +442,7 @@ export default function CephAnalysis({
               aria-busy={busy}
             >
               <h3>Measurements</h3>
-              <p>{busy ? "Preparing landmark measurements…" : "Detect and review landmarks to view measurements."}</p>
+              <p>{busy ? "Preparing landmark measurements…" : "Not traced yet"}</p>
             </section>
           )}
 
@@ -479,7 +479,6 @@ export default function CephAnalysis({
                   ))}
                 </ul>
               )}
-              <small>Image-based suggestions only. Positions and measurements are not changed by AI.</small>
             </section>
           )}
 

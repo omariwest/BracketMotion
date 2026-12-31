@@ -1,0 +1,6 @@
+// Every Node suite, four at a time.
+import { spawn } from "node:child_process"; import fs from "node:fs";
+const R="D:/Business/BracketMotion/BracketMotion-live/BracketMotion/", S=Object.entries(JSON.parse(fs.readFileSync(R+"package.json")).scripts).filter(([k])=>k.startsWith("test:"));
+let i=0, sum=[0,0,0]; const rows=[];
+await Promise.all([0,1,2,3].map(async()=>{while(i<S.length){const [k,c]=S[i++];const o=await new Promise(r=>{let b="";const p=spawn(process.execPath,["--test-reporter=tap",...c.split(" ").slice(1)],{cwd:R});p.stdout.on("data",d=>b+=d);p.stderr.on("data",d=>b+=d);p.on("close",x=>r([x,b]));});const n=(w)=>+(o[1].match(new RegExp("^# "+w+" (\\d+)","m"))?.[1]??-1);rows.push(`${k} ${n("pass")}/${n("tests")} skipped ${n("skipped")} exit ${o[0]}`);sum[0]+=n("pass");sum[1]+=n("tests");sum[2]+=n("skipped");if(o[0])console.log(o[1].split("\n").filter(l=>/^\s*not ok|error:|expected|actual/.test(l)).slice(0,20).join("\n"));}}));
+console.log(rows.sort().join("\n")); console.log(`TOTAL ${sum[0]}/${sum[1]} skipped ${sum[2]}`);

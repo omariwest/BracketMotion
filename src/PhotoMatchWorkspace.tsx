@@ -157,9 +157,6 @@ export default function PhotoMatchWorkspace({
               </figure>
             ))}
           </div>
-          {photos.length !== 5 && (
-            <p className="photo-match__rail-hint">Add all five views in Clinical Records to begin matching.</p>
-          )}
         </aside>
 
         <section className="photo-match__scene" aria-label="Interactive three-dimensional dental model">
@@ -248,7 +245,6 @@ export default function PhotoMatchWorkspace({
             <div className="photo-match__approval" tabIndex={-1} ref={approvalRef}>
               {fit.approved ? (
                 <>
-                  <p>Any later edit withdraws the approval.</p>
                   <button type="button" className="app-primary-action" onClick={onContinue}>
                     Continue to Mechanics
                   </button>

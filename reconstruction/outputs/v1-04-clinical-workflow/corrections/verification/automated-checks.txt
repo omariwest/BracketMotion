@@ -1,0 +1,23 @@
+npm run validate:v1: pass
+tsc -b: tsc exit 0
+production build: build exit 0 (the stored cephalometric model was verified, nothing was downloaded)
+
+test:archwire 20/20 skipped 0 exit 0
+test:availability 13/13 skipped 0 exit 0
+test:bite-raisers 13/13 skipped 0 exit 0
+test:case-progress 6/6 skipped 0 exit 0
+test:case-saving 16/16 skipped 0 exit 0
+test:coil-springs 16/16 skipped 0 exit 0
+test:gingiva 7/7 skipped 0 exit 0
+test:interarch-elastics 23/23 skipped 0 exit 0
+test:o-ties 14/14 skipped 0 exit 0
+test:power-chains 24/24 skipped 0 exit 0
+test:steel-ligatures 18/18 skipped 0 exit 0
+test:viewer 8/8 skipped 0 exit 0
+test:workspace 18/18 skipped 0 exit 0
+TOTAL 196/196 skipped 0
+
+Python
+Ran 25 tests in 33.489s
+
+OK

@@ -91,7 +91,12 @@ export async function createBracketMotionCase(userId: string, label = "Untitled 
   return data as BracketMotionCaseRow;
 }
 
+// A save that hangs is a failed save, and so is one that reached no row of this
+// account: the clinician is told instead of being shown "Saved".
+const SAVE_TIMEOUT_MS = 30_000;
+
 export async function saveBracketMotionCase(
+  userId: string,
   caseId: string,
   patch: {
     label: string;
@@ -106,15 +111,19 @@ export async function saveBracketMotionCase(
     stage_state?: unknown;
   },
 ) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("bracketmotion_cases")
     .update({
       ...patch,
       updated_at: new Date().toISOString(),
     })
-    .eq("id", caseId);
+    .eq("id", caseId)
+    .eq("user_id", userId)
+    .select("id")
+    .abortSignal(AbortSignal.timeout(SAVE_TIMEOUT_MS));
 
   if (error) throw error;
+  if (!data?.length) throw new Error("CASE_NOT_FOUND");
 }
 
 const CLINICIAN_AVATAR_BUCKET = "bracketmotion-profiles";

@@ -695,10 +695,11 @@ test("viewer: one never-picked mesh per arch, rebuilt only on real change, dispo
 
 test("control: arch, ends, colour, apply/update, remove, honest note", () => {
   const control = read("../src/PowerChainSettings.tsx");
-  for (const text of ["Power chain arch", "tooth of the ${archName} chain", "\"First\" : \"Last\"", "Colour of the", "Apply", "Update", "Remove",
-    "Illustrative short-link chain · no force or activation implied"]) {
+  for (const text of ["Power chain arch", "tooth of the ${archName} chain", "\"First\" : \"Last\"", "Colour of the", "Apply", "Update", "Remove"]) {
     assert.ok(control.includes(text), text);
   }
+  // Said once for every appliance, on the Clinical Disclaimer page.
+  assert.match(read("../src/App.tsx"), /Ligatures, chains, springs and elastics imply no force, activation, wear or outcome\./);
   assert.match(control, /useViewerPopover\(/);
   assert.match(control, /role="status"/);
   for (const colour of O_TIE_COLOUR_ORDER) assert.ok(O_TIE_COLOURS[colour].label);

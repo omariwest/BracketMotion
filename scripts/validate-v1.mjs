@@ -4,6 +4,9 @@ const read = (path) => fs.readFileSync(new URL(path, import.meta.url), "utf8")
   .replace(/\r\n/g, "\n")
   .replace(/\r/g, "\n");
 const app = read("../src/App.tsx");
+// What the panels used to repeat is said once, on the Clinical Disclaimer page.
+const disclaimer = app.split("function ClinicalDisclaimerPage()")[1]?.split("function NotFoundPage()")[0] || "";
+const caseSaving = read("../src/caseSaving.ts");
 const css = read("../src/styles.css");
 const dataLayer = read("../src/supabase.ts");
 const ceph = read("../src/CephAnalysis.tsx");
@@ -159,7 +162,7 @@ for (const [source, required] of [
   [archwireSettings, 'useViewerPopover, type Inspector } from "./ViewerPopover";'],
   [archwireSettings, "<Choice"],
   [archwireSettings, 'aria-haspopup="dialog"'],
-  [archwireSettings, "Nominal inches · illustrative scale"],
+  [disclaimer, "Wire sizes are nominal inches at an illustrative scale."],
   [app, "onArchwireChange={setArchwires}"],
   [app, 'import type { ArchwireSelection } from "./archwire";'],
 ]) {
@@ -257,7 +260,7 @@ for (const [source, required] of [
   [ligatureSettings, "has a molar tube: no ligature."],
   [ligatureSettings, "setLigatures(value, teeth, STEEL_LIGATURE)"],
   [ligatureSettings, "setLigatures(value, teeth, null)"],
-  [ligatureSettings, "Illustrative ligatures · no force implied"],
+  [disclaimer, "Ligatures, chains, springs and elastics imply no force, activation, wear or outcome."],
 ]) {
   if (!source.includes(required)) throw new Error("D6G validation failed: missing steel ligature contract " + required);
 }
@@ -295,7 +298,7 @@ for (const [source, required] of [
   [app, 'import type { PowerChainAssignments } from "./powerChains";'],
   [app, "useState<PowerChainAssignments>({})"],
   [powerChainSettings, 'role="dialog" aria-label="Power chain settings"'],
-  [powerChainSettings, "Illustrative short-link chain · no force or activation implied"],
+  [disclaimer, "Ligatures, chains, springs and elastics imply no force, activation, wear or outcome."],
   [ligatureSettings, "under the power chain"],
 ]) {
   if (!source.includes(required)) throw new Error("D6H validation failed: missing power chain contract " + required);
@@ -337,7 +340,7 @@ for (const [source, required] of [
   [app, 'import type { CoilSpringAssignments } from "./coilSprings";'],
   [app, "useState<CoilSpringAssignments>({})"],
   [coilSpringSettings, 'role="dialog" aria-label="Coil spring settings"'],
-  [coilSpringSettings, "Illustrative open-coil spring · no force or activation implied"],
+  [disclaimer, "Ligatures, chains, springs and elastics imply no force, activation, wear or outcome."],
   [powerChainSettings, "chainSpringConflict("],
 ]) {
   if (!source.includes(required)) throw new Error("D6I validation failed: missing open-coil spring contract " + required);
@@ -378,7 +381,7 @@ for (const [source, required] of [
   [app, 'import type { InterarchElasticAssignments } from "./interarchElastics";'],
   [app, "useState<InterarchElasticAssignments>({})"],
   [elasticSettings, 'role="dialog" aria-label="Interarch elastic settings"'],
-  [elasticSettings, "Illustrative elastics, chosen by the clinician · no force, wear or outcome implied"],
+  [disclaimer, "Ligatures, chains, springs and elastics imply no force, activation, wear or outcome."],
 ]) {
   if (!source.includes(required)) throw new Error("D6J validation failed: missing interarch elastic contract " + required);
 }
@@ -446,8 +449,9 @@ for (const [source, required] of [
   [biteSettings, 'role="dialog" aria-label="Bite settings"'],
   [biteSettings, "Within one arch · opening does not change this"],
   [biteSettings, "Check the bite against the records."],
-  [biteSettings, "Illustration chosen by the clinician."],
-  [biteSettings, "not a prescribed height"],
+  [biteSettings, "Bite-raiser preview"],
+  [disclaimer, "It is not a prescribed height, and what is clear depends on that axis."],
+  [disclaimer, "Contacts and overlaps are findings of the model, not of the patient"],
 ]) {
   if (!source.includes(required)) throw new Error("V1-01 validation failed: missing bite-raiser contract " + required);
 }
@@ -511,13 +515,18 @@ for (const [source, required] of [
   [biteSettings, "A tooth you moved is part of it."],
   [genericViewer, "if (state.done || state.job) biteReport.current?.(null);"],
   [toothAdjust, "export const CLEAR_WITHIN = (35 * Math.PI) / 180;"],
-  [toothInspector, "not a measured distance"],
-  [toothInspector, "No root, force or outcome is implied."],
+  [toothInspector, "One step: 2% of the crown width"],
+  [disclaimer, "Tooth steps are proportions of the model, not measured distances, and imply no root movement."],
+  // Counts belong to the bite chosen and wait for the lower arch to arrive.
+  [genericViewer, "const biteMoving = restingBite !== inspector.bite;"],
+  [biteSettings, "aria-busy={moving}"],
+  [css, `.clinical-viewer__bite-findings[aria-busy="true"] {\n  visibility: hidden;`],
+  [genericViewer, "Photo-guided approximation · clinician review required"],
   [toothInspector, "Advanced · 3D handles"],
   [biteSettings, "Attachment conflicts"],
   [biteSettings, "Neighbouring crowns overlapping"],
   [biteSettings, "Upper and lower crowns overlapping"],
-  [biteSettings, "says nothing about the crowns below"],
+  [biteSettings, "None found between brackets or tubes and opposing teeth."],
 ]) {
   if (!source.includes(required)) throw new Error("V1-04 validation failed: missing workspace contract " + required);
 }
@@ -825,18 +834,42 @@ photoFirstGate.forEach((token) => requireText(app, token, "photo-first clinical 
 // is saved before another case opens, and a closed step says what opens it.
 [
   'const tabWork = imageCount > 0 || localWork;',
-  'if (tabWork || pendingSaveRef.current) event.preventDefault();',
+  'if (tabWork || saver.status() !== "saved") event.preventDefault();',
   'if (saved && !tabWork) run();',
   'leaveCase(() => void openSavedCase(savedCase.id))',
   'leaveCase(() => void startNewCase())',
   'leaveCase(openLocalCase)',
-  'opens when Clinical Records is complete.',
-  'opens when the diagnosis and the cephalometric measurements are approved.',
-  'opens when a treatment plan is approved.',
-  'opens when the 3D setup is approved.',
+  'const saved = await saver.flush();',
+  'if (request !== switchRequestRef.current) return;',
+  'if (previousUserId && previousUserId !== userId) {',
+  'if (!saveFailed && !(await onSave())) {',
+  '`${title} needs patient 3D, which is unavailable.`',
+  '`${title} opens when ${until}.`',
+  'closed("Clinical Records is complete");',
+  'closed("the diagnosis and the cephalometric measurements are approved");',
+  'closed("a treatment plan is approved");',
+  'closed("the 3D setup is approved");',
 ].forEach((token) => requireText(app, token, "case safeguards"));
 if (/supabase|fetch\(|localStorage|sessionStorage|import /.test(caseProgress)) {
   throw new Error("V1-04 validation failed: case progress only puts the gates into words.");
+}
+// One module writes a case, one write at a time, for the account that owns it.
+[
+  'if (item.writing) return item.writing;',
+  'item.confirmed = null;',
+  'if (!open || open.owner !== owner || open.id !== id) return;',
+].forEach((token) => requireText(caseSaving, token, "serialized case saving"));
+[".eq(\"user_id\", userId)", 'throw new Error("CASE_NOT_FOUND")', "AbortSignal.timeout(SAVE_TIMEOUT_MS)"]
+  .forEach((token) => requireText(dataLayer, token, "case saves of one account"));
+if ((app.match(/saveBracketMotionCase/g) || []).length !== 2 || /supabase|fetch\(|localStorage|sessionStorage|import /.test(caseSaving)) {
+  throw new Error("V1-04 validation failed: cases are saved through the save queue only.");
+}
+// A suggestion is not the patient's own account, and geometry that is not there
+// is never called an approved setup.
+requireText(app, "not confirmed as the patient's own words", "suggested chief complaint");
+requireText(disclaimer, "Suggested record entries, including the chief complaint, are editable drafts.", "suggested entries");
+if (app.includes('"3D setup approved"')) {
+  throw new Error("V1-04 validation failed: no saved case is shown as set up in 3D without patient geometry.");
 }
 requireText(photoWorkspace, "Photo-guided approximation · clinician review required", "visible clinical boundary");
 const cephChanges = app.split('onCephTraceChange={(next) => {')[1]?.split('onOpenRecords={() =>', 1)[0] || "";
@@ -984,7 +1017,7 @@ for (const [source, token] of [
   [app, "Clinical Plan Approval"],
   [photoWorkspace, "Approve 3D fit"],
   [app, 'if (section === "Stages" && !setupApproved)'],
-  [app, 'Illustration only. No force or movement prediction.'],
+  [disclaimer, 'Illustration only. No force or movement prediction.'],
 ]) requireText(source, token, "end-to-end clinician approval gate");
 
 if (manifest.start_url !== "/app" || manifest.display !== "standalone") {

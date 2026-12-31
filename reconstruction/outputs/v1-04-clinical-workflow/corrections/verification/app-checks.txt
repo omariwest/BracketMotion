@@ -1,0 +1,258 @@
+== gates, edits, patients
+ok   gates: a new case shows what each step waits for
+ok   gates: Diagnosis stays closed and says why
+ok   gates: Treatment Plans stays closed and says why
+ok   gates: 3D Setup stays closed and says why
+ok   gates: Mechanics stays closed and says why
+ok   gates: next: details
+ok   gates: goes to the first empty field
+ok   gates: next: photographs
+ok   gates: nine images are not enough
+ok   gates: nine images do not open Diagnosis
+ok   gates: goes to the empty slot
+ok   gates: ten images and details open it
+ok   gates: at Diagnosis
+ok   gates: Mechanics refused at the diagnosis, for the reason that lasts
+ok   gates: the plan refused at the diagnosis
+ok   gates: a draft is a draft
+ok   gates: approval alone does not open the plan
+ok   gates: both open it
+ok   gates: 3D refused before the plan
+ok   gates: plan approved
+ok   gates: 3D Setup is a photo review
+ok   gates: Mechanics stays closed without geometry
+ok   gates: no model, no fit, no approval, no way on
+ok   gates: the five photographs are the ones that were added
+ok   gates: no request left the mocked account
+ok   gates: nothing wrong in the console
+ok   edits: a finding entered first is kept by the draft
+ok   edits: the keyboard stays with the approval
+ok   edits: the keyboard stays with the plan approval
+ok   edits: going back keeps the diagnosis
+ok   edits: and the plan
+ok   edits: an edited finding withdraws both approvals
+ok   edits: approved again
+ok   edits: no option stays selected
+ok   edits: an edited option withdraws the plan
+ok   edits: goes to the empty field
+ok   edits: a removed photograph closes everything after it
+ok   edits: no request left the mocked account
+ok   edits: nothing wrong in the console
+ok   patients: the counts are the filter
+ok   patients: eight a page
+ok   patients: two on the second
+ok   patients: filtered; an old setup approval reads as the plan it followed
+ok   patients: searched
+ok   patients: nothing found is said
+ok   patients: a failed list keeps what was there and offers another try
+ok   patients: recovered
+ok   patients: a case that cannot open is said
+ok   patients: an empty account says what to do
+ok   patients: no request left the mocked account
+ok   patients: nothing wrong in the console
+51 pass, 0 fail
+
+== leaving, saving, closing, account
+ok   leave: opened
+ok   leave: the last edit was saved before the next case opened
+ok   leave: nothing carried over
+ok   leave: the first case's text was never written to the second
+ok   leave: the open case shows its images
+ok   leave: asked before images go
+ok   leave: Stay has the keyboard
+ok   leave: staying keeps the question away
+ok   leave: images are still there
+ok   leave: left
+ok   leave: a new patient is saved to the account
+ok   leave: a guest can go back
+ok   leave: asked before a local case goes
+ok   leave: started again
+ok   leave: no request left the mocked account
+ok   leave: nothing wrong in the console
+ok   saving: an edit is not called saved, or saving, yet
+ok   saving: a failed save is shown
+ok   saving: and stops the switch
+ok   saving: Try again saves it
+ok   saving: saved once, not repeatedly
+ok   saving: offline is said
+ok   saving: cases cannot be opened offline
+ok   saving: saved after reconnecting
+ok   saving: no request left the mocked account
+ok   saving: nothing wrong in the console
+ok   unload: closing the tab with an untouched case
+ok   unload: closing the tab with an image
+ok   unload: closing the tab with a typed local case
+ok   unload: closing the tab with a saved case without images
+ok   account: a guest sees one thing to do
+ok   account: a wrong password is explained
+ok   account: an unverified account is told to confirm
+ok   account: and again when signing in too early
+ok   account: a reset link is confirmed
+ok   account: closing returns to Sign in
+ok   account: signed in
+ok   account: profile saved
+ok   account: a failed profile save is said
+ok   account: mismatched passwords are refused
+ok   account: password changed
+ok   account: photo updated
+ok   account: signing out warns about what is not saved
+ok   account: signed out with nothing left behind
+ok   account: no request left the mocked account
+ok   account: nothing wrong in the console
+46 pass, 0 fail
+
+== blocked, recovery, keyboard, narrow
+ok   blocked: a restricted case never offers to continue
+ok   blocked: the reason is on the page
+ok   blocked: and when a step is refused
+ok   blocked: no request left the mocked account
+ok   blocked: nothing wrong in the console
+ok   recover: a wrong file is refused
+ok   recover: an unreadable image is refused
+     message after 660 ms
+ok   recover: a failed draft is said and can be tried again
+ok   recover: a panoramic image is not traced
+ok   recover: failed suggestions leave the manual way
+ok   recover: the plan is written, selected and approved by hand, without AI
+ok   recover: and leads to the photo review
+ok   recover: nothing left this computer
+ok   recover: no request left the mocked account
+ok   recover: nothing wrong in the console
+ok   keys: the order is bar, steps, page
+ok   keys: the focus can be seen
+ok   keys: Enter opens Patients
+ok   keys: no request left the mocked account
+ok   keys: nothing wrong in the console
+ok   narrow: one line says how far it is
+ok   narrow: it opens upwards with the list
+ok   narrow: a tap goes there and closes it
+ok   narrow: no request left the mocked account
+ok   narrow: nothing wrong in the console
+25 pass, 0 fail
+
+== draft record, photo review
+ok   draft: a stored complaint is kept
+ok   draft: a stored record without one is not given the suggestion
+ok   draft: and the step says it is missing
+ok   draft: one that was cleared stays cleared
+ok   draft: a stored suggestion is kept as it is
+ok   draft: opening rewrites no record
+ok   draft: a new patient starts with the editable suggestion
+ok   draft: no extra control beside it
+ok   photos: opens on the first photograph
+ok   photos: five different photographs
+ok   photos: the example opens apart from the patient
+ok   draft: untouched, the diagnosis request calls it an unconfirmed draft
+ok   photos: labelled as a prepared case, with nothing of the patient
+ok   photos: the case is still open behind it
+ok   draft: after the clinician's approval it is the reviewed record
+ok   photos: back in the records everything is there
+ok   photos: and forward again
+ok   draft: an edit is sent as written
+ok   photos: a replaced photograph withdraws the approvals behind it
+ok   photos: no request left the mocked account
+ok   photos: console clean
+ok   draft: and saved as written, with nothing added
+ok   draft: no request left the mocked account
+ok   draft: console clean
+24 pass, 0 fail
+
+== wording
+ok   words: no routine helper or stale promise is left
+ok   words: consent beside each request that sends records
+ok   words: what is not saved is said
+ok   words: the information pages are one step from Settings, in their own tab
+ok   words: the disclaimer says: any later edit withdraws it
+ok   words: the disclaimer says: No force or movement prediction
+ok   words: the disclaimer says: nominal inches
+ok   words: the disclaimer says: not measured distances
+ok   words: the disclaimer says: imply no force, activation, wear or outcome
+ok   words: the disclaimer says: not a prescribed height
+ok   words: the disclaimer says: findings of the model, not of the patient
+ok   words: the disclaimer says: never change a position or a measurement
+ok   words: the disclaimer says: chief complaint, are editable drafts
+ok   words: the privacy page says what tracing sends
+ok   words: no request left the mocked account
+ok   words: console clean
+16 pass, 0 fail
+
+== delayed writes
+ok   A-B-C-late-B: an old write cannot land last
+ok   A-B-C-late-B: no request left the mock
+ok   coalesce: four edits, one more write
+ok   coalesce: no request left the mock
+ok   A-B-A: never Saved while B is on its way
+ok   A-B-A: storage and screen end at A
+ok   A-B-A: writes
+ok   A-B-A: no request left the mock
+ok   A-B-C: one write at a time
+ok   A-B-C: storage and screen end at C
+ok   A-B-C: no request left the mock
+ok   revert-early: an edit is not yet saved
+ok   revert-early: nothing to write
+ok   revert-early: no request left the mock
+ok   fail-revert: a failure is shown
+ok   fail-revert: A is written again: the failed write may have landed
+ok   fail-revert: no request left the mock
+ok   retry: it does not repeat by itself
+ok   retry: while retrying
+ok   retry: retried
+ok   retry: no request left the mock
+ok   old-fails: the failure of an old value does not lose the new one
+ok   old-fails: no request left the mock
+ok   leave: waits for the write
+ok   leave: the first case is stored, the second is untouched
+ok   leave: no request left the mock
+ok   leave-inflight-revert: A is stored before the next case opens
+ok   leave-inflight-revert: no request left the mock
+ok   leave-cancel: going back to the case cancels the switch and keeps the edit
+ok   leave-cancel: no request left the mock
+ok   open-cancel: a case that answers late does not replace the one being edited
+ok   open-cancel: no request left the mock
+ok   leave-failed: asked
+ok   leave-failed: left as asked, nothing written afterwards
+ok   leave-failed: no request left the mock
+ok   sign-out: still signed in while the last edit is written
+ok   sign-out: stored, then signed out
+ok   sign-out: no request left the mock
+ok   sign-out-failed: says so and stays
+ok   sign-out-failed: nothing is written after it
+ok   sign-out-failed: no request left the mock
+ok   account-switch: the first account's case is closed
+ok   account-switch: nothing of it is sent as the second account
+ok   account-switch: no request left the mock
+ok   offline-in-flight: a write cut off by the network
+ok   offline-in-flight: is sent again
+ok   offline-in-flight: no request left the mock
+ok   offline: offline is not Saved, and nothing is sent
+ok   offline: the latest is stored after reconnecting
+ok   offline: no request left the mock
+ok   gone: a row that no longer exists is not Saved
+ok   gone: no request left the mock
+new: 52 pass, 0 fail
+
+== public build
+ok   3D Setup is a photo review
+ok   no example link in the public build
+ok   no model is drawn
+ok   Mechanics stays closed
+ok   back in the records with ten images
+ok   saved
+ok   a case never asks for an example file
+ok   /appliance-preview opens no viewer and loads no model
+ok   /appliance-preview?case=0 opens no viewer and loads no model
+ok   /research-correction opens no viewer and loads no model
+ok   /research-landmark-picker opens no viewer and loads no model
+ok   /clinical-disclaimer opens
+ok   /privacy opens
+ok   /terms opens
+14 pass, 0 fail
+
+== every screen at seven sizes
+63 pass, 0 fail  1024x768
+63 pass, 0 fail  1366x768
+63 pass, 0 fail  1920x1080
+63 pass, 0 fail  360x740@2
+63 pass, 0 fail  390x844@3
+63 pass, 0 fail  768x1024
+63 pass, 0 fail  844x390@2
