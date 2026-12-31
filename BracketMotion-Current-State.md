@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**31 December 2026, Manila.** Ammar approved the viewer, clinical workflow and landing direction. Continue [final public interface corrections](#final-public-interface-corrections) on `claude/v1-04-landing-film`. Six gates remain from V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 remain closed. Integration and release remain separate decisions.
+**1 January 2027, Manila.** Ammar approved [V1-04](#final-public-interface-corrections-result). The appliance phase, Bug Fix Plan and V1-01 through V1-04 are closed. Five gates remain. [V1-05](#v1-05-in-view-assistant) is in design discussion before handing anything to Opus. Continue from `claude/v1-04-landing-film` at [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md) plus manager documentation only. Keep integration and release separate.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -25,18 +25,34 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
-| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | [Final public interface corrections](#final-public-interface-corrections) pending. |
-| V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
+| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Founder approved** on [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md). |
+| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Design discussion.** Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
 | V1-08 | Integration, regression and clinician alpha | Verify the reviewed work together, including the complete free workflow, case isolation and clinician feedback. Resolve blockers and record the supported scope. |
 | V1-09 | Small beta and release decision | Assess actual clinician use, limitations and remaining risks. A separate release decision follows the evidence. |
 
+## V1-05 in-view assistant
+
+**Proposal for founder discussion · 1 January 2027.** Test whether a small, dismissible control beside the model saves an orthodontist work. Use the prepared viewer and existing manual actions. The fit report owns the facts. Avoid a second state store or a separate chat workspace.
+
+- On a prepared scene with the upper chain visible, try “Focus 13 and hide the upper chain for a moment.” Frame FDI 13, keep the chain configuration and preview visibility only. Make it clear what is temporary. Restore the camera, selection and visibility on cancel. Ask when the request is ambiguous. Discard stale actions on a case or selection change.
+- On Case 0, ask “Why is 16–43 blocked?” Show where tooth 44 obstructs the path. Explain from the current check, including what remains blocked with the bite raised. Compare Case 1 and a missing report so the answer cannot be hardcoded. Never draw a blocked route or infer a treatment prescription.
+- Measure completion, actions, time and errors against manual controls. Test exact restoration. Keep the manual path and stop if the proposed shortcut adds no value. No clinical writes, automatic appliance choice or predicted tooth movement.
+- First prove the interactions locally with a small set of supported requests and shortcuts. Label this as a prototype. No model calls, patient data, new backend or paid dependency. Evaluate language understanding separately if it adds value. This proposal is awaiting discussion, not an instruction to start.
+
+### Follow-up from the V1-04 approval
+
+- **Before clinical use of any AI feature.** The existing server function uses Google's Gemini Developer API. The [terms under Use Restrictions](https://ai.google.dev/gemini-api/terms) prohibit use in clinical practice or for medical advice. Billing alone cannot resolve this. Keep the experiment local. Review existing draft features too and keep unsupported paths out of clinical use. Establish permitted use and data handling before sending any real records.
+- **V1-08, before external alpha.** Keep the existing shared authentication and accounts as the older site moves towards a blog. Use BracketMotion branding throughout sign-in, confirmation, recovery, password changes, errors, sender identity, enabled email templates and Google branding where available. Keep the free callback domain. Build and test a BracketMotion recovery destination before switching any live links. Verify both entry points, redirects, expired links, existing sign-ins and case isolation. Plan rollback. No account deletion, migration or paid upgrade. Describe shared credential effects accurately without legacy branding or a separate agreement. Align deletion wording with available controls and serve fonts locally.
+- **Exposure and release.** Keep Case 0 footage private. Address unresolved SJTU rights and exposure in public source, history and earlier deployments before further distribution. Check the supplied X destination by hand before promotion.
+- **V1-08 regression.** Fix the Case 0 comparison wait in the test and run the complete viewer suite. Recheck slower phone loading across repeated runs and cover real devices, other target browsers and screen readers.
+
 ## V1-04 interface and workflow
 
 ### Final public interface corrections
 
-**Active assignment · 31 December 2026.** Ammar approved the landing page direction, appliance footage and install-first experience, plus the manager’s corrections. Finish the footer, legal pages and corrections together in V1-04. One local implementation owner, one review. Read the five project documents in order. Stay on the updated `claude/v1-04-landing-film` in the same working copy. Verify the handoff tip supplied by the manager, a clean tree and only manager documentation changed since [8a89911](https://github.com/omariwest/BracketMotion/commit/8a8991189a28da409277de4344efdb9becd9d2ff). Preserve local files, approved artwork and the private review cut. Do not recreate the branch, redo the first assignment below or start V1-05.
+**Historical assignment.** Completed and [approved](#final-public-interface-corrections-result).
 
 1. **Give the footer a recognizable finish.** Replace the thin text strip in the shared Footer. Keep the closing purple chain arch as the visual lead-in and let it appear once. Follow with a spacious white footer, prominent existing black bracketmotion wordmark, a compact row of four recognizable monochrome social icons, a short support and legal navigation group and a quiet baseline with copyright and the existing clinician-review boundary. Use the site’s alignment, typography, subtle separators, restrained purple interaction states and clear keyboard focus. Balance the two sides on wide screens and stack naturally on narrow screens. Avoid a second promotional section, duplicate install CTA, invented navigation, extra helper paragraphs, generic card grids or recreating LightForce artwork. Keep browser entry and account result actions prominent where the footer is shared.
 2. **Use Ammar’s social destinations.** LinkedIn [company page](https://www.linkedin.com/company/bracketmotion/home/?viewAsMember=true), [X](https://x.com/BracketMotion), [Facebook](https://www.facebook.com/share/1Foc7HDJ7d/) and [Instagram](https://www.instagram.com/bracket_motion/). The Instagram tracking query is unnecessary. Prefer the clean public LinkedIn company URL and a stable Facebook page URL only when verified to resolve to the same BracketMotion identity. If unconfirmed, retain the supplied destinations and report any redirect, login wall or unresolved identity honestly. No guessing handles. Use small local vector marks, accessible names, comfortable touch targets, safe external links and no tracking embeds. Verify public navigation without logging in, posting or starting advertising. Retain support@bracketmotion.com and working Privacy, Terms and Clinical Disclaimer links.
@@ -47,9 +63,24 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 7. **Public distribution.** Exclude the prepared research cases and associated research data from the ordinary public build at packaging time. Hiding a route is insufficient. Inspect build output and verify direct case URLs cannot return model bytes on that build, including through a catch-all returning HTML. Keep approved source files intact and both prepared cases working in development and the explicitly gated research build. Do not delete research history, publish Case 0 footage or claim that this withdraws files already in the public repository or earlier deployments. Record remaining exposure and unresolved rights separately for the manager. Preserve all other assets, clinical code, geometry, saving and backend settings.
 8. **Delivery.** Run validation, TypeScript, public and gated builds and affected tests against the final source. Preserve the purpose of existing assertions when copy or film timing changes. Show desktop, tablet and phone footer and legal page views, film cut, social destinations, install checks and build exclusion evidence. Test 360 and 390 widths, short landscape, tablet, 1366, 1920, keyboard and 200% zoom. Recheck final copy against the loop. Use synthetic records only. Document actual failure, retry, skipped and emulated checks. Keep earlier evidence historical and put the concise new report and boards under `reconstruction/outputs/v1-04-landing-film/corrections/`. Commit locally, return code SHA, final tip and evidence paths. Stop only your temporary processes. No push, merge, production deployment, changes to external accounts or advertising.
 
+### Final public interface corrections result
+
+**Approved and closed · 1 January 2027, Manila.** Ammar approved the viewer, workflow, landing page, installation, films and final corrections. [Code 9ea4080](https://github.com/omariwest/BracketMotion/commit/9ea4080dc01befe96fb414794c661f7d6a0c5f78) and [report and boards at 45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md) are published on `claude/v1-04-landing-film`. The engineering report predates approval. No application merge or release.
+
+**Verification.** The manager reran 18 entry tests, checked simulated prompt handling and the packaging rule in isolation, and compared all 516 frames after the cut with the approved footage. Engineering reported 214 Node and 25 Python passes and sampled 8 of 56 viewer checks. One Case 0 comparison needed a wait. Single slow-connection timings rose from 1.6 to 1.7 seconds on desktop and 3.4 to 3.7 at phone width. [Follow-ups](#follow-up-from-the-v1-04-approval) stay in existing gates.
+
+- **Footer and legal pages.** The four social accounts sit on a steel wire under a large black wordmark. The three legal pages share the site's header, footer and palette, with a readable column and a way home. Obsolete feature statements were corrected.
+- **Film.** 24.5 seconds with a 3-second opening. Everything after the cut matches the approved film. Loops, their still pictures and the Case 0 review film are unchanged.
+- **Installation.** Phones and unsupported browsers get guidance and never a prompt, even when the browser offers one. The installed window's title bar measures white.
+- **Public build.** The nine prepared-case and research files are left out when it is packaged. Both cases still work in development and the gated build.
+- **Check by hand.** X refused the automated browser, so `x.com/BracketMotion` is not confirmed as ours. LinkedIn, Facebook and Instagram are.
+- **Account and privacy follow-up.** See the [assigned follow-ups](#follow-up-from-the-v1-04-approval).
+- **Remaining exposure.** The prepared cases are still in the public repository, its history and earlier deployments. Rights to the SJTU-derived cases are unresolved.
+- **Untested.** Edge, Safari, Firefox, macOS, real phones and tablets, and a screen reader.
+
 ### Landing page, film and installation
 
-**Historical assignment.** See the [first result](#landing-page-film-and-installation-result) and follow only the [active corrections](#final-public-interface-corrections).
+**Historical assignment.** See the [first result](#landing-page-film-and-installation-result) and see the [approved corrections](#final-public-interface-corrections-result).
 
 **Base.** Read the five handoff files on updated `main` for decisions. Use the clean, updated `claude/v1-04-clinical-workflow` for code. Confirm its tip is the manager handoff specified in the prompt and only documentation has changed since [2769b6d](https://github.com/omariwest/BracketMotion/commit/2769b6dc7f1af4990697928ee6a10b9f1a8d0200). Create and switch to `claude/v1-04-landing-film` there. Preserve local work. No branch from main, merge, push, deployment or changes to shared services.
 
@@ -136,7 +167,7 @@ Create `claude/v1-04-clinical-workflow` from the clean updated `claude/v1-04-vie
 
 **Evidence and boundaries.** Compare before and after with synthetic records. Exercise the real controls on laptop, wide desktop, tablet and phone sizes, both cases, keyboard, touch emulation and reduced motion. Include repeat toggles, original and raised contact counts, pair selection, camera and edit restoration, measured centring, a short motion capture and performance comparison. Use a still sequence with timing measurements if capture is unavailable. Run the mandated checks, build and relevant regressions. Preserve historical test coverage. Report skips and remaining real-device coverage honestly. Save concise boards, measurements and results under `reconstruction/outputs/v1-04-clinical-workflow/`. Keep `/appliance-preview` gated. Preserve assets, reconstruction, clinical rules, bite calculations, availability and manual controls. Leave AI, cephalometry, patient fitting and loops in their existing places.
 
-**Next within V1-04.** Follow the [active corrections](#final-public-interface-corrections) and [Decision 30](BracketMotion-Decision-History.md#30-31-december-2026--install-before-interactive-use).
+**Completed.** See the [approved corrections](#final-public-interface-corrections-result).
 
 See [the interaction study](https://github.com/omariwest/BracketMotion/blob/main/The-Canva-Effect.md) and [scope notes](#scope-notes-for-the-execution-sequence).
 
@@ -290,9 +321,9 @@ Ammar approved the direction on 29 December. Use the following details when the 
 
 **V1-04 · Interface and workflow.** Opus is the preferred engineer for a simpler site-wide interface, including intake, records, diagnosis and treatment drafts, the viewer and shared navigation. Use white surfaces across the site. Keep this redesign separate from BFP-3. Prototype simpler tooth edits and camera focus first with a prepared case. Compare success and wrong-direction errors against the existing handles. Keep advanced controls available. Next test photo review, a useful free workflow and manual versus assisted actions with clinicians. Continue to require evidence for fit on unseen cases before making patient-matching claims. No automatic treatment choice or outcome prediction. Run these experiments separately from repairs.
 
-**V1-05 · Assistant experiment.** Test a request to focus 13 and preview the upper chain hidden, and an explanation of the blocked 16–43 elastic grounded in the fit report. Distinguish temporary visibility from removal. Later, evaluate clinician-reviewed options linked to illustrative previews for midline and space closure. Try a dismissible bubble near the selected teeth with Preview, Approve and Decline. Approval changes only the illustration and supports Undo. Start with the existing Gemini integration. Keep naming open. No automatic treatment actions. See [assistant boundaries](BracketMotion-Product-Identity.md#assistant-inside-the-model).
+**V1-05 · Assistant experiment.** See the [current proposal](#v1-05-in-view-assistant) and [assistant boundaries](BracketMotion-Product-Identity.md#assistant-inside-the-model).
 
-**Backend direction for later work.** Retain the shared DentAIstudy Supabase project and authentication for beta. Both products are active. Reuse the BracketMotion function and evaluate shared code before adding services. Plan any Google sign-in and email branding changes separately with checks for both sites. No live backend work in BFP.
+**Account continuity.** See the [V1-08 account work](#follow-up-from-the-v1-04-approval). Preserve authentication and product data separation.
 
 ## V2 backlog
 

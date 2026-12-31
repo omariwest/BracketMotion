@@ -349,3 +349,9 @@ The next assignment is [landing page, film and installation](BracketMotion-Curre
 ## 34. 31 December 2026 — Landing direction accepted and final refinements combined
 
 Ammar approved the white visual direction, eight-second appliance loops, public film treatment and install-first experience. He authorized the manager’s corrections, a branded footer with his four social accounts and a consistent reading experience on Privacy, Terms and Clinical Disclaimer. Complete [one correction pass](BracketMotion-Current-State.md#final-public-interface-corrections) on the existing branch before closing V1-04. Keep Case 0 footage local, exclude prepared cases from ordinary public builds and avoid suggesting that the public app already contains a usable 3D example. Marketing activity comes after launch.
+
+## 35. 1 January 2027 — V1-04 approved and account direction clarified
+
+Ammar approved [V1-04](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md) through the final interface corrections. Keep the white identity, install-first flow, 24.5-second public film and private Case 0 review film. Approval closes the interface gate. Integration and public release remain separate.
+
+The founder is winding the older product down toward a blog while retaining existing accounts. This supersedes the earlier dual-brand direction. Use BracketMotion for user-facing authentication and email, preserve access and keep data separate. Schedule this within V1-08. The existing API's [use restrictions](https://ai.google.dev/gemini-api/terms) change the earlier Gemini assumption. Discuss [V1-05](BracketMotion-Current-State.md#v1-05-in-view-assistant) using prepared scenes and local viewer actions first. Five gates remain.
