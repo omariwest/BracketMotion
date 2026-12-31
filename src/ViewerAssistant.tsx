@@ -42,7 +42,7 @@ export type AssistantDesk = {
 type Bubble =
   | { kind: "say"; answer: Answer; basis: object | null; again: Operation[] }
   | { kind: "ask"; question: Question }
-  | { kind: "wait" };
+  | { kind: "wait"; at?: readonly string[] }; // `at`: the teeth it stays beside
 type Proposal = { items: readonly Appliance[]; base: Choices & { edits: object }; from: number }; // `from`: its place among the changes
 type Talk = Pick<Setting, "teeth" | "topic" | "hidden" | "question" | "last">;
 
@@ -238,6 +238,8 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
           if (steps.length) {
             const moved = steps.some(({ step }) => step === "look" || step === "view");
             change.moved ||= moved;
+            // The last answer was about the bite being left: this request changed it, not the clinician.
+            if (then && steps.some(({ step }) => step === "bite")) setBubble((shown) => (shown?.kind === "say" ? { kind: "wait", at: shown.answer.at } : shown));
             await perform(() => {
               if (proposed) {
                 const { chains, springs, elastics } = now.current.scene;
@@ -416,7 +418,7 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
   const offered = proposal && standing(proposal.items, scene);
   const stale = bubble?.kind === "say" && bubble.basis && bubble.basis !== desk.changed && !settling.current;
   const answer: Answer | null = bubble?.kind === "ask" ? { text: bubble.question.ask }
-    : bubble?.kind === "wait" ? { text: "Checking…" }
+    : bubble?.kind === "wait" ? { text: "Checking…", at: bubble.at }
     : bubble?.kind === "say" ? (stale ? { text: "The model has changed since this was answered." } : bubble.answer) : null;
   const at = offered ? (answer?.at?.length ? answer.at : offered.at) : answer?.at ?? [];
   const shown = open && Boolean(answer || offered);
@@ -480,7 +482,7 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
       // Until the camera rests this is only a first place.
       if (time - seen.current.since > RESTED_MS) seen.current.placed = asked;
       box.style.translate = `${Math.round(spot.current.x)}px ${Math.round(spot.current.y)}px`;
-      box.dataset.placed = "";
+      box.dataset.placed = box.dataset.placed === undefined ? "" : "again"; // it glides only from a place it had
     }
     const { x, y } = spot.current;
     const nearest = subject.length ? subject.reduce((a, b) => (Math.hypot(a.x - x - size.width / 2, a.y - y - size.height / 2) <= Math.hypot(b.x - x - size.width / 2, b.y - y - size.height / 2) ? a : b)) : null;

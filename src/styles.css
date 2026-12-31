@@ -4121,8 +4121,10 @@ a.app-quiet-button {
 }
 .viewer-assistant__bubble[data-placed] {
   animation: viewer-assistant-in 140ms ease-out;
-  transition: translate 180ms ease;
   visibility: visible;
+}
+.viewer-assistant__bubble[data-placed="again"] {
+  transition: translate 180ms ease;
 }
 @keyframes viewer-assistant-in {
   from { opacity: 0; transform: scale(0.97); }
