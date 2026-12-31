@@ -339,3 +339,9 @@ Ammar approved [the first V1-04 assignment](https://github.com/omariwest/Bracket
 Ammar retired the external concept model from active product paths. Use the approved BracketMotion viewer for all future illustrations and demonstrations. Keep prepared examples separate from clinical records. Until patient geometry exists, show the patient's own photographs without a substitute mesh or fit approval. Preserve historical evidence and existing records.
 
 Keep “Improve my smile.” as an editable suggestion for new cases under the existing clinician review. Remove repetitive fine print from the interface. Keep extended explanations on the appropriate information or legal pages and show actionable states at the point of use. [Correction brief](BracketMotion-Current-State.md#clinical-workflow-corrections).
+
+## 33. 31 December 2026 — Clinical workflow approved, landing page next
+
+Ammar approved [2769b6d](https://github.com/omariwest/BracketMotion/commit/2769b6dc7f1af4990697928ee6a10b9f1a8d0200) after independent review. Retain the editable chief complaint, quieter interface, protected saves, five-photo review when geometry is unavailable and counts only after the bite settles. The Case 1 tooth 37 concern came from measuring relative to the centre of the arch. Its local comparison passes at 30.80°. [Review findings and carry-forward work](BracketMotion-Current-State.md#clinical-workflow-result) include the near-limit tooth 47 and simulated late server write.
+
+The next assignment is [landing page, film and installation](BracketMotion-Current-State.md#landing-page-film-and-installation) under Decision 30. Show real approved appliances, make installation primary, keep interactive work in the installed app and correct the premature patient-specific claims in the page and install metadata. Review of a prepared example does not clear its assets for public promotion. V1-04 remains open. No release, application merge or backend change is approved here.
