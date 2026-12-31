@@ -68,6 +68,7 @@ export type ElasticFinding = {
   fit: ElasticFitState;
   by?: string; // the one tooth without which there would be a path, once confirmed
   tight?: true; // drawn, but touching something within the planner's tolerance
+  naming?: true; // blocked, and the tooth in the way is still being looked for
   checking?: true;
 };
 export type ElasticFitReport = Readonly<Record<string, ElasticFinding>>; // by elasticFitKey

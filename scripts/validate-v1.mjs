@@ -536,6 +536,29 @@ if (/localStorage|sessionStorage|indexedDB|fetch\(|\bmm\b|millimet|recommend|sui
 if (/["'][1-4][1-7]["']/.test(toothAdjust + toothInspector + viewerFindings)) {
   throw new Error("V1-04 validation failed: directions and findings come from the case, never from a named tooth.");
 }
+// V1-05: the assistant is one more hand on the viewer's own controls. It loads
+// with the prepared viewer only, keeps and sends nothing, turns words into typed
+// operations and never into code, and applies an appliance only on Approve.
+const assistant = Object.fromEntries(["ViewerAssistant.tsx", "assistantLanguage.ts", "assistantWords.ts", "assistantGuess.ts", "assistantActions.ts", "assistantUndo.ts", "bubblePlacement.ts"]
+  .map((name) => [name, read(`../src/${name}`)]));
+for (const [source, required] of [
+  [genericViewer, 'const ViewerAssistant = import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1"'],
+  [genericViewer, 'lazy(() => import("./ViewerAssistant").catch(() => ({ default: () => null })))'],
+  [assistant["assistantActions.ts"], "if (!scene.current || scene.resting !== scene.bite) return false;"],
+  [assistant["assistantActions.ts"], "ready: !checking && all.every(({ found }) => canApply(found)),"],
+  [assistant["assistantActions.ts"], "That is a treatment decision, and it is yours."],
+  [assistant["ViewerAssistant.tsx"], "Preview, not applied"],
+]) {
+  if (!source.includes(required)) throw new Error("V1-05 validation failed: missing assistant contract " + required);
+}
+const assistantSource = Object.values(assistant).join("\n");
+if (/localStorage|sessionStorage|indexedDB|fetch\(|XMLHttpRequest|WebSocket|sendBeacon|https?:|\beval\(|new Function|innerHTML|supabase|import\.meta\.env|console\./i.test(assistantSource)) {
+  throw new Error("V1-05 validation failed: a request stays in the viewer and is never stored, sent or run.");
+}
+if (/["'](?:[1-4][1-8]|case\s?\d)["']/i.test(assistantSource)) {
+  throw new Error("V1-05 validation failed: answers come from the model on show, never from a named tooth or case.");
+}
+if (/ViewerAssistant|assistantLanguage/.test(app)) throw new Error("V1-05 validation failed: only the prepared viewer loads the assistant.");
 // D6D-4: stationary research gingiva is bound to the loaded crowns and frame
 // manifest, added unchanged in the common frame, hidden when its arch leaves
 // the rest pose, never pickable when hidden and never recentred like a tooth.

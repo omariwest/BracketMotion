@@ -4009,6 +4009,195 @@ a.app-quiet-button {
   text-align: left;
 }
 
+/* V1-05: the assistant over the model. Its line stands in the strip kept above
+   the teeth; its answer is placed by bubblePlacement.ts. */
+.viewer-assistant {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-size: 0.75rem;
+  pointer-events: none;
+}
+.viewer-assistant > *,
+.viewer-assistant__entry > * {
+  pointer-events: auto;
+}
+.viewer-assistant button {
+  min-height: 28px;
+  padding: 0 10px;
+  border: 1px solid #dbe0e9;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #4a31a3;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 120ms ease;
+}
+.viewer-assistant button:not(:disabled, .is-main):hover {
+  background: #f6f5fb;
+}
+.viewer-assistant__ask,
+.viewer-assistant__entry {
+  position: absolute;
+  top: 6px;
+  right: 12px;
+}
+.viewer-assistant[data-beside] .viewer-assistant__ask,
+.viewer-assistant[data-beside] .viewer-assistant__entry {
+  right: 312px;
+}
+.viewer-assistant .viewer-assistant__ask {
+  display: inline-flex;
+  min-height: 30px;
+  align-items: center;
+  gap: 5px;
+}
+.viewer-assistant__entry {
+  display: flex;
+  width: 300px;
+  height: 32px;
+  align-items: center;
+  padding: 0 2px 0 9px;
+  border: 1px solid #b9a9f2;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #6d4cf5;
+}
+.viewer-assistant__entry:focus-within {
+  border-color: #6d4cf5;
+  box-shadow: 0 0 0 2px rgba(109, 76, 245, 0.18);
+}
+.viewer-assistant__entry input {
+  min-width: 0;
+  height: 100%;
+  flex: 1 1 auto;
+  padding: 0 6px 0 8px;
+  border: 0;
+  background: none;
+  color: #1f2733;
+  font: inherit;
+  font-size: 0.8125rem;
+  outline: none;
+}
+.viewer-assistant__entry input::placeholder {
+  color: #6b7380;
+}
+.viewer-assistant .viewer-assistant__close,
+.viewer-assistant .viewer-assistant__dismiss {
+  display: inline-flex;
+  width: 26px;
+  min-height: 26px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border-color: transparent;
+  color: #5b6472;
+}
+.viewer-assistant__tips {
+  position: absolute;
+  top: 38px;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
+}
+.viewer-assistant__bubble {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: max-content;
+  max-width: 268px;
+  padding: 9px 11px 10px;
+  border: 1px solid #d5dae4;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 6px 20px rgba(31, 39, 51, 0.13);
+  color: #1f2733;
+  line-height: 1.42;
+  visibility: hidden;
+}
+.viewer-assistant__bubble[data-placed] {
+  animation: viewer-assistant-in 140ms ease-out;
+  transition: translate 180ms ease;
+  visibility: visible;
+}
+@keyframes viewer-assistant-in {
+  from { opacity: 0; transform: scale(0.97); }
+}
+.viewer-assistant__bubble p {
+  margin: 0;
+}
+.viewer-assistant__bubble > p {
+  padding-right: 22px;
+}
+.viewer-assistant .viewer-assistant__dismiss {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+}
+.viewer-assistant__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.viewer-assistant__chips .is-main {
+  border-color: #5936d8;
+  background: #6d4cf5;
+  color: #ffffff;
+}
+.viewer-assistant__chips .is-main:disabled {
+  border-color: #dbe0e9;
+  background: #eef0f3;
+  color: #6b7380;
+  cursor: default;
+}
+.viewer-assistant__preview:not(:first-child) {
+  margin-top: 9px;
+  padding-top: 9px;
+  border-top: 1px solid #eceff4;
+}
+.viewer-assistant__preview span {
+  display: block;
+  color: #5b6472;
+  font-size: 0.6875rem;
+}
+.viewer-assistant__preview p + p {
+  margin-top: 3px;
+  color: #4f5866;
+}
+.viewer-assistant .viewer-assistant__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  color: #6d4cf5;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  pointer-events: none;
+}
+.viewer-assistant__line circle {
+  fill: currentColor;
+  stroke: #ffffff;
+}
+.viewer-assistant__line.is-blocked {
+  color: #a33f3f;
+}
+.viewer-assistant__line.is-review {
+  color: #94711f;
+}
+.viewer-assistant__line[hidden] {
+  display: none;
+}
+/* The selected tooth's name gives way to what is being typed. */
+.clinical-viewer__stage:has(.viewer-assistant.is-open) :is(.clinical-viewer__focus-name, .clinical-viewer__focus-more) {
+  display: none;
+}
+
 /* Where there is no room for three columns the rows become a bar of keys along
    the bottom, and the inspector opens over the model only when asked for. Every
    key opens or toggles the same thing as its row; the eye moves to the
@@ -4081,10 +4270,18 @@ a.app-quiet-button {
     bottom: 102px;
     left: 12px;
   }
+  .viewer-assistant[data-beside] .viewer-assistant__ask,
+  .viewer-assistant[data-beside] .viewer-assistant__entry {
+    right: 352px;
+  }
 }
 @media (max-width: 899.98px) {
   .clinical-viewer--preview .clinical-viewer__views {
     left: 132px;
+  }
+  .viewer-assistant[data-beside] .viewer-assistant__ask,
+  .viewer-assistant[data-beside] .viewer-assistant__entry {
+    right: 12px;
   }
   /* A sheet rises from behind the keys: what is below its place is cut off. */
   .clinical-viewer__toolbar [role="dialog"] {
@@ -4108,8 +4305,28 @@ a.app-quiet-button {
 @media (pointer: coarse) {
   .clinical-viewer--preview .clinical-viewer__toolbar [role="dialog"] button,
   .clinical-viewer__tooth-pick select,
-  .clinical-viewer__focusbar button {
+  .clinical-viewer__focusbar button,
+  .viewer-assistant button,
+  .viewer-assistant .viewer-assistant__ask {
+    min-width: 40px;
     min-height: 40px;
+  }
+  .viewer-assistant__entry {
+    height: 42px;
+  }
+  .viewer-assistant__entry input {
+    font-size: 1rem;
+  }
+  .viewer-assistant .viewer-assistant__close,
+  .viewer-assistant .viewer-assistant__dismiss {
+    width: 40px;
+    min-height: 40px;
+  }
+  .viewer-assistant__bubble > p {
+    padding-right: 32px;
+  }
+  .viewer-assistant__tips {
+    top: 48px;
   }
   .clinical-viewer--preview .clinical-viewer__toolbar .clinical-viewer__views button {
     min-height: 36px;
@@ -4159,6 +4376,20 @@ a.app-quiet-button {
   .clinical-viewer__focus-name,
   .clinical-viewer__focus-more {
     display: none;
+  }
+  .viewer-assistant .viewer-assistant__ask,
+  .viewer-assistant .viewer-assistant__entry {
+    right: 8px;
+  }
+  /* Below the selected tooth's buttons; the answer stands along the lower edge. */
+  .viewer-assistant .viewer-assistant__entry {
+    top: 50px;
+    left: 8px;
+    width: auto;
+  }
+  .viewer-assistant__bubble {
+    width: calc(100% - 16px);
+    max-width: none;
   }
 }
 /* On a phone the findings key takes two places, its icon beside the text. */
@@ -4230,6 +4461,10 @@ a.app-quiet-button {
     bottom: 26px;
     left: 176px;
   }
+  .viewer-assistant[data-beside] .viewer-assistant__ask,
+  .viewer-assistant[data-beside] .viewer-assistant__entry {
+    right: 302px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -4238,7 +4473,10 @@ a.app-quiet-button {
   }
   .clinical-viewer__toolbar [role="dialog"],
   .clinical-viewer__unfold .clinical-viewer__icon,
-  .clinical-viewer--preview .clinical-viewer__toolbar button {
+  .clinical-viewer--preview .clinical-viewer__toolbar button,
+  .viewer-assistant button,
+  .viewer-assistant__bubble[data-placed] {
+    animation: none;
     transition: none;
   }
 }

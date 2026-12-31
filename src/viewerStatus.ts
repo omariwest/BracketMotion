@@ -3,6 +3,17 @@ import { CROWN_LIMIT, type Bite, type PartFindings } from "./biteRaisers";
 // V1-04: what the clinician can take off the model for a comparison, and put
 // back, without changing the choice.
 export type HideableAppliance = "ligatures" | "chain" | "spring" | "elastics";
+// V1-05: all of a kind or, for one place, what one arch or patient side carries.
+export type HiddenPart = HideableAppliance
+  | `${Exclude<HideableAppliance, "elastics">}:${"upper" | "lower"}` | `elastics:${"right" | "left"}`;
+const HIDDEN_PLACES: Record<HideableAppliance, readonly HiddenPart[]> = {
+  ligatures: ["ligatures:upper", "ligatures:lower"], chain: ["chain:upper", "chain:lower"],
+  spring: ["spring:upper", "spring:lower"], elastics: ["elastics:right", "elastics:left"],
+};
+// The kinds hidden at one place or, without one, everywhere.
+export const hiddenAt = (hidden: readonly HiddenPart[], place?: "upper" | "lower" | "right" | "left"): HideableAppliance[] =>
+  (Object.keys(HIDDEN_PLACES) as HideableAppliance[]).filter((part) => hidden.includes(part) ||
+    (place ? (hidden as readonly string[]).includes(`${part}:${place}`) : HIDDEN_PLACES[part].every((item) => hidden.includes(item))));
 
 // What the viewer is showing now. A choice outside it is kept, not drawn.
 export type ViewerShown = {
@@ -10,7 +21,7 @@ export type ViewerShown = {
   wire: boolean;
   isolated: "upper" | "lower" | null; // the one arch in view, if only one is
   loaded: boolean; // the approved appliances have arrived
-  hidden?: readonly HideableAppliance[]; // taken off for a comparison
+  hidden?: readonly HiddenPart[]; // taken off for a comparison
 };
 
 // Why something carried by one arch (or, without `arch`, by both) is out of
@@ -18,12 +29,12 @@ export type ViewerShown = {
 // says anything about the arrangement itself.
 export function outOfView(
   shown: ViewerShown,
-  { arch, brackets = true, wire = false, part }: {
-    arch?: "upper" | "lower"; brackets?: boolean; wire?: boolean; part?: HideableAppliance;
+  { arch, side, brackets = true, wire = false, part }: {
+    arch?: "upper" | "lower"; side?: "right" | "left"; brackets?: boolean; wire?: boolean; part?: HideableAppliance;
   },
 ): string | null {
   if (!shown.loaded) return "the brackets and wires have not loaded";
-  if (part && shown.hidden?.includes(part)) return "hidden for comparison";
+  if (part && hiddenAt(shown.hidden ?? [], side ?? arch).includes(part)) return "hidden for comparison";
   if (brackets && !shown.brackets) return "brackets are hidden";
   if (wire && !shown.wire) return "the wire is hidden";
   if (shown.isolated && shown.isolated !== arch) return `only the ${shown.isolated} arch is in view`;

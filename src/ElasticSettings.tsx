@@ -45,7 +45,8 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
 
   const applied = ELASTIC_SIDES.filter((side) => value[side]);
   const inState = (state: string) => applied.filter((side) => foundFor(side, value[side]!)?.state === state).length;
-  const away = outOfView(shown, { part: "elastics" });
+  const awayOf = (side: ElasticSide) => outOfView(shown, { side, part: "elastics" });
+  const awaySides = applied.filter(awayOf);
 
   return (
     <span className="clinical-viewer__elastic clinical-viewer__row">
@@ -58,7 +59,7 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
         <span className="clinical-viewer__row-state">
         {applied.length > 0 ? (
           <AppliedCount count={applied.length} unit="applied" notShown={inState("unavailable")} review={inState("review")}
-            away={away ? applied.length : 0} reason={away} />
+            away={awaySides.length} reason={awaySides[0] && awayOf(awaySides[0])} />
         ) : "None"}
         </span>
       </button>
@@ -69,6 +70,7 @@ export default function ElasticSettings({ value, onChange, present, fit, onProbe
           <InspectorHead title="Elastics" tool="elastics" />
           {ELASTIC_SIDES.map((side) => {
             const chosen = value[side];
+            const away = awayOf(side);
             const found = chosen ? foundFor(side, chosen) : null;
             const blocked = found?.state === "unavailable";
             // The arrangement's own reason comes before the view's.

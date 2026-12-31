@@ -1,5 +1,7 @@
 import {
+  Suspense,
   forwardRef,
+  lazy,
   useCallback,
   useEffect,
   useImperativeHandle,
@@ -172,7 +174,9 @@ import {
 import BiteSettings from "./BiteSettings";
 import { freeAreas, placeView, type Area } from "./viewerFraming";
 import { INSPECTOR_MS, between, eased, prefersStill, swingAt, swingOn, type Swing } from "./viewerMotion";
-import { spanClear, type HideableAppliance, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
+import { hiddenAt, spanClear, type HiddenPart, type HideableAppliance, type SpanFinding, type SpanReport, type ViewerShown } from "./viewerStatus";
+import type { Choices, Evidence } from "./assistantActions";
+import type { AssistantDesk, AssistantEyes, ViewerMoment } from "./ViewerAssistant";
 import { ViewerDockContext, type Inspector, type ViewerDock, type ViewerTool } from "./ViewerPopover";
 import ViewerIcon from "./ViewerIcons";
 import ToothInspector, { type SeenDirection, type ToothPreview } from "./ToothInspector";
@@ -182,6 +186,11 @@ import {
 } from "./toothAdjust";
 import { choiceFindings, neighbourOverlaps, samePair, toothFindings, type ViewerFindings } from "./viewerFindings";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
+
+// V1-05: the assistant comes with the prepared viewer only, after everything the
+// viewer itself needs. Without it every control works as before.
+const ViewerAssistant = import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1"
+  ? lazy(() => import("./ViewerAssistant").catch(() => ({ default: () => null }))) : null;
 
 // Loading longer than this offers another try.
 const SLOW_LOAD_MS = 12000;
@@ -1116,7 +1125,7 @@ const AT_REST = new Matrix4();
 function ApplianceIllustration({
   model, fit, brackets, archwire, wireSpecs, ligatures, chains, springs, spans, onSpans,
   elastics, elasticProbe, onElasticFit,
-  bite, onBite, onBiteRest, lowerTissue, hidden,
+  bite, onBite, onBiteRest, lowerTissue, hidden: taken, token, onLooked,
   researchModel, frameManifest, onDiagnostic, attempt, onAssets,
 }: {
   model: Group;
@@ -1135,7 +1144,9 @@ function ApplianceIllustration({
   bite: Bite | null; // null: no bite control, nothing is checked
   onBite?: (report: ViewerFindings | null) => void; // null while the bite is checked again
   onBiteRest?: (bite: Bite | null) => void; // the bite on the screen, null on the way to it
-  hidden: readonly HideableAppliance[]; // taken off the model for a comparison: still built, checked and avoided
+  hidden: readonly HiddenPart[]; // taken off the model for a comparison: still built, checked and avoided
+  token: object; // stands for everything the checks depend on
+  onLooked?: (token: object) => void; // once they have started from it: what they report is no older
   lowerTissue: Mesh | null;
   researchModel: boolean;
   frameManifest: Map<string, LandmarkFrame> | null;
@@ -1682,6 +1693,8 @@ function ApplianceIllustration({
     return bite === "raised" && state.pads && "rests" in state.pads ? state.hinge : null;
   };
 
+  const looked = useRef({ token, frames: 0, told: false });
+
   useFrame(() => {
     if (!setup) return;
     model.updateWorldMatrix(true, true);
@@ -2116,6 +2129,7 @@ function ApplianceIllustration({
         if (!build.fit || build.elastic !== elastic) continue;
         elasticStates[name] = {
           fit: build.fit, ...(build.by ? { by: build.by } : {}), ...(build.tight ? { tight: true } : {}), ...(state ? {} : { checking: true }),
+          ...(build.fit === "blocked" && build.suspects.length ? { naming: true } : {}),
         };
       }
     }
@@ -2125,16 +2139,25 @@ function ApplianceIllustration({
       elasticFit.current?.(elasticStates);
     }
 
+    // On the second frame of the same: the first may come before the teeth have
+    // been put where they were moved to.
+    if (looked.current.token !== token) looked.current = { token, frames: 0, told: false };
+    else if (++looked.current.frames > 1 && onLooked && !looked.current.told) {
+      looked.current.told = true;
+      onLooked(token);
+    }
+
     // V1-04: a comparison only leaves something undrawn. Everything above has
     // already treated it as it is, so nothing else changes and it comes back as
     // it was.
-    if (!hidden.length) return;
-    for (const item of setup.appliances) if (item.tie && hidden.includes("ligatures")) item.tie.mesh.visible = false;
+    if (!taken.length) return;
     for (const arch of ["upper", "lower"] as const) {
+      const hidden = hiddenAt(taken, arch);
+      for (const item of setup.appliances) if (item.arch === arch && item.tie && hidden.includes("ligatures")) item.tie.mesh.visible = false;
       if (hidden.includes("chain")) setup.chains[arch].visible = false;
       if (hidden.includes("spring")) setup.coils[arch].visible = false;
     }
-    for (const side of ELASTIC_SIDES) if (hidden.includes("elastics")) setup.elastics[side].visible = false;
+    for (const side of ELASTIC_SIDES) if (hiddenAt(taken, side).includes("elastics")) setup.elastics[side].visible = false;
   });
 
   return setup ? <primitive object={setup.group} /> : null;
@@ -2155,9 +2178,23 @@ type Framing = { position: Vector3; target: Vector3; shift: [number, number]; fi
 export type CameraMoves = {
   // To a tooth, or to two that overlap: from their facial side or, to see a
   // movement along that direction, from beside it. Where the camera stood is kept.
-  focus: (fdis: readonly string[], from: "facial" | "beside") => void;
+  // `span`: the first and last tooth of something that runs between them.
+  focus: (fdis: readonly string[], from: "facial" | "beside", span?: boolean) => void;
   back: () => void; // exactly there again
+  // V1-05: where the camera stands or is on its way to, with what it may go back
+  // to, and the way there again later.
+  keep: () => CameraKept | null;
+  restore: (kept: CameraKept) => void;
 };
+type Placed = { nonce: number; view: ViewName; bounds: object; position: Vector3; canvas: string };
+export type CameraKept = { at: Framing; saved: Framing | null; placed: Placed | null; nearest: number };
+
+// Gives the assistant the camera of each frame, once it has been placed.
+function AssistantView({ eyes }: { eyes: RefObject<AssistantEyes | null> }) {
+  const { camera, size } = useThree();
+  useFrame(() => eyes.current?.(camera, size.width, size.height));
+  return null;
+}
 
 function ViewerControls({
   model,
@@ -2200,7 +2237,7 @@ function ViewerControls({
   const selectedRef = useRef<Object3D | null>(selected);
   // The preset the camera stands at or is on its way to, and the canvas it was
   // fitted to.
-  const placedRef = useRef<{ nonce: number; view: ViewName; bounds: object; position: Vector3; canvas: string } | null>(null);
+  const placedRef = useRef<Placed | null>(null);
   const editRef = useRef(onToothEdit);
   useEffect(() => { editRef.current = onToothEdit; }, [onToothEdit]);
   const dragRef = useRef(onDrag);
@@ -2516,13 +2553,16 @@ function ViewerControls({
   useEffect(() => {
     if (!moves || !toolbar) return;
     moves.current = {
-      focus: (fdis, from) => {
+      focus: (fdis, from, span = false) => {
         const ball = new Sphere().makeEmpty();
+        let crown = 0;
         model.traverse((object) => {
           if (!(object instanceof Mesh) || !isTooth(object) || !fdis.includes(fdiForToothId(String(object.userData.structureId || object.name || "")) ?? "")) return;
           object.updateWorldMatrix(true, false);
           if (!object.geometry.boundingSphere) object.geometry.computeBoundingSphere();
-          ball.union(object.geometry.boundingSphere!.clone().applyMatrix4(object.matrixWorld));
+          const own = object.geometry.boundingSphere!.clone().applyMatrix4(object.matrixWorld);
+          crown = Math.max(crown, own.radius);
+          ball.union(own);
         });
         const turned = fdis.flatMap((fdi) => frames?.get(fdi) ?? []);
         if (ball.isEmpty() || turned.length !== fdis.length || !free || !(camera instanceof PerspectiveCamera) || !orbitRef.current) return;
@@ -2538,13 +2578,15 @@ function ViewerControls({
         // The crown and the one on either side, in the middle of the free area.
         const area = freeAreas(free.canvas, free.panel)
           .reduce((a, b) => ((b.right - b.left) * (b.bottom - b.top) > (a.right - a.left) * (a.bottom - a.top) ? b : a));
-        const room = Math.min(area.right - area.left, area.bottom - area.top) / 2;
+        // A span needs its height less than its length.
+        const room = Math.min(area.right - area.left, (area.bottom - area.top) * (span ? 1.3 : 1)) / 2;
+        const reach = span ? ball.radius + crown * 0.9 : ball.radius * (fdis.length > 1 ? 1.5 : 2.3);
         const focal = size.height / 2 / Math.tan((camera.fov * Math.PI) / 360);
         const target = ball.center.clone();
         // A fit under way counts as finished: that is where Back leads.
         savedRef.current ??= flightRef.current?.fitting ? flightRef.current.to : standing();
         awayRef.current?.(true);
-        const position = target.clone().addScaledVector(direction, (focal * ball.radius * (fdis.length > 1 ? 1.5 : 2.3)) / room);
+        const position = target.clone().addScaledVector(direction, (focal * reach) / room);
         orbitRef.current.minDistance = Math.min(orbitRef.current.minDistance, position.distanceTo(target) * 0.5);
         fly({
           target, position,
@@ -2560,6 +2602,20 @@ function ViewerControls({
           awayRef.current?.(false);
           // A preset left in another free area is fitted to this one.
           if (saved.fitted !== fittedRef.current) refitRef.current();
+        } });
+      },
+      keep: () => (orbitRef.current ? {
+        at: flightRef.current?.to ?? standing(), saved: savedRef.current, placed: placedRef.current && { ...placedRef.current }, nearest: orbitRef.current.minDistance,
+      } : null),
+      restore: ({ at, saved, placed, nearest }) => {
+        if (!orbitRef.current) return;
+        savedRef.current = saved;
+        placedRef.current = placed;
+        awayRef.current?.(Boolean(saved));
+        orbitRef.current.minDistance = Math.min(orbitRef.current.minDistance, nearest);
+        fly(at, FLIGHT_MS, { done: () => {
+          orbitRef.current!.minDistance = nearest;
+          if (at.fitted !== fittedRef.current) refitRef.current();
         } });
       },
     };
@@ -3072,40 +3128,54 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
     const [springProbe, setSpringProbe] = useState<CoilSpringArch | null>(null);
     const [spanFit, setSpanFit] = useState<SpanReport>({});
     useEffect(() => { setSpanFit({}); }, [model]);
-    const springLayout = useMemo(() => coilSpringLayout(coilSprings, bracketedFdis), [coilSprings, bracketedFdis]);
+    // V1-05: appliances the assistant is previewing are drawn and checked in place
+    // of the applied ones, which stay as they are until the clinician approves.
+    const [proposed, setProposed] = useState<Choices | null>(null);
+    const drawnChains = proposed?.chains ?? powerChains;
+    const drawnSprings = proposed?.springs ?? coilSprings;
+    const drawnElastics = proposed?.elastics ?? elastics;
+    const [evidence, setEvidence] = useState<Evidence | null>(null); // what an answer is waiting for
+    const springLayout = useMemo(() => coilSpringLayout(drawnSprings, bracketedFdis), [drawnSprings, bracketedFdis]);
     const askedSpans = useMemo(() => {
       const asked = new Map<string, SpanSubject>();
       const ask = (kind: SpanSubject["kind"], arch: GingivaArch, pairs: readonly CoilSpring[]) => pairs.forEach(({ start, end }) => {
         const key = kind === "chain" ? chainIntervalKey(arch, start, end) : coilSpringFitKey(arch, { start, end });
         asked.set(key, { key, kind, arch, start, end });
       });
-      const applied = powerChainLayout(powerChains, bracketedFdis).arches;
+      const applied = powerChainLayout(drawnChains, bracketedFdis).arches;
       POWER_CHAIN_ARCHES.forEach((arch) => ask("chain", arch, chainIntervals(applied[arch]?.teeth ?? [])));
       COIL_SPRING_ARCHES.forEach((arch) => ask("spring", arch, springLayout[arch] ? [springLayout[arch]] : []));
       if (chainProbe) ask("chain", chainProbe, chainIntervals(POWER_CHAIN_SEQUENCE[chainProbe]));
       if (springProbe) ask("spring", springProbe, COIL_SPRING_INTERVALS[springProbe]);
+      evidence?.spans?.forEach((span) => asked.set(span.key, span));
       return [...asked.values()];
-    }, [powerChains, springLayout, bracketedFdis, chainProbe, springProbe]);
+    }, [drawnChains, springLayout, bracketedFdis, chainProbe, springProbe, evidence]);
     // D6H: a chain covers its brackets' individual ligatures while it is on;
     // the stored ligature assignments are never changed by a chain. One that
     // cannot be drawn is left out whole, so its brackets show their own again.
     const chainLayout = useMemo(() => {
-      const { arches } = powerChainLayout(powerChains, bracketedFdis);
+      const { arches } = powerChainLayout(drawnChains, bracketedFdis);
       const clear = POWER_CHAIN_ARCHES.filter((arch) => chainIntervals(arches[arch]?.teeth ?? [])
         .every(({ start, end }) => spanClear(spanFit[chainIntervalKey(arch, start, end)])));
-      return powerChainLayout(Object.fromEntries(clear.map((arch) => [arch, powerChains[arch]])), bracketedFdis);
-    }, [powerChains, bracketedFdis, spanFit]);
+      return powerChainLayout(Object.fromEntries(clear.map((arch) => [arch, drawnChains[arch]])), bracketedFdis);
+    }, [drawnChains, bracketedFdis, spanFit]);
     const shownLigatures = useMemo(() => visibleLigatures(ligatures, chainLayout.covered), [ligatures, chainLayout]);
     const coveredFdis = useMemo(() => bracketedFdis.filter((fdi) => chainLayout.covered.has(fdi)), [bracketedFdis, chainLayout]);
     // What the settings may say is on show: a choice outside it is kept.
-    const [hidden, setHidden] = useState<readonly HideableAppliance[]>([]);
+    const [hidden, setHidden] = useState<readonly HiddenPart[]>([]);
     const shown: ViewerShown = { brackets: showBrackets, wire: showArchwire, isolated: isolatedArch, loaded: assets === "ready", hidden };
     // V1-04: a changed choice is always shown again, so none is ever made unseen.
-    const showAgain = (part: HideableAppliance) => setHidden((now) => (now.includes(part) ? now.filter((item) => item !== part) : now));
+    // Unless the assistant has just put a choice back as it was, hidden or not.
+    const puttingBack = useRef(false);
+    const showAgain = (part: HideableAppliance) => {
+      if (puttingBack.current) return;
+      setHidden((now) => (now.some((item) => item.split(":")[0] === part) ? now.filter((item) => item.split(":")[0] !== part) : now));
+    };
     useEffect(() => showAgain("ligatures"), [ligatures]);
     useEffect(() => showAgain("chain"), [powerChains]);
     useEffect(() => showAgain("spring"), [coilSprings]);
     useEffect(() => showAgain("elastics"), [elastics]);
+    useEffect(() => { puttingBack.current = false; });
     // D6J: teeth present for an elastic's hooks (the tubes too), whether its
     // control is open, and what the scene could draw.
     const presentFdis = useMemo(
@@ -3296,8 +3366,10 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       () => presentFdis.filter((fdi) => !isolatedArch || archForFdi(fdi) === isolatedArch).sort(inArchOrder), [presentFdis, isolatedArch]);
 
     const escape = useRef(() => undefined as void);
+    const assistantEscape = useRef<(() => boolean) | null>(null);
     escape.current = () => {
       if (preview) cancelPreview();
+      else if (!toolbarRef.current?.querySelector('[role="dialog"]')?.contains(document.activeElement) && assistantEscape.current?.()) return;
       else if (pair && away) moves.current?.back();
       else if (closeTool) {
         refocus.current = openTool;
@@ -3315,12 +3387,15 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       return () => document.removeEventListener("keydown", onKey);
     }, [naturalAppearance]);
 
-    const hideable = (part: HideableAppliance, applied: boolean) => (applied ? {
-      [part]: {
-        on: !hidden.includes(part),
-        toggle: () => setHidden((now) => (now.includes(part) ? now.filter((item) => item !== part) : [...now, part])),
-      },
-    } : {});
+    // Its eye is on while any of it is on the model.
+    const hideable = (part: HideableAppliance, places: ReadonlyArray<"upper" | "lower" | "right" | "left">) => {
+      if (!places.length) return {};
+      const on = places.some((place) => !hiddenAt(hidden, place).includes(part));
+      return {
+        [part]: { on, toggle: () => setHidden((now) => [...now.filter((item) => item.split(":")[0] !== part), ...(on ? [part] : [])]) },
+      };
+    };
+    const tiedArches = GINGIVA_ARCHES.filter((arch) => Object.keys(ligatures).some((fdi) => archForFdi(fdi) === arch));
     const dock: ViewerDock = {
       open: openTool, leaving: panel.leaving, arriving: panel.arriving, refocus,
       toggle: (next) => {
@@ -3330,22 +3405,85 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       close: closeTool && (() => { refocus.current = openTool; closeTool(); }),
       layers: {
         ...(onToggleLayer ? { wire: { on: showArchwire, toggle: () => onToggleLayer("archwire") } } : {}),
-        ...hideable("ligatures", Object.keys(ligatures).length > 0),
-        ...hideable("chain", Object.keys(powerChains).length > 0),
-        ...hideable("spring", Object.keys(coilSprings).length > 0),
-        ...hideable("elastics", Object.keys(elastics).length > 0),
+        ...hideable("ligatures", tiedArches),
+        ...hideable("chain", POWER_CHAIN_ARCHES.filter((arch) => powerChains[arch])),
+        ...hideable("spring", COIL_SPRING_ARCHES.filter((arch) => coilSprings[arch])),
+        ...hideable("elastics", ELASTIC_SIDES.filter((side) => elastics[side])),
       },
     };
     const hiddenNow = [
       ...(([["gingiva", "Gums", showGingiva || !tissue], ["brackets", "Brackets", showBrackets], ["archwire", "Archwire", showArchwire]] as const)
         .filter(([, , on]) => !on).map(([layer, name]) => ({ name, show: () => onToggleLayer?.(layer) }))),
-      ...hidden.map((part) => ({
-        name: { ligatures: "Ligatures", chain: "Power chain", spring: "Coil spring", elastics: "Elastics" }[part], show: () => showAgain(part),
-      })),
+      ...hidden.map((item) => {
+        const [part, place] = item.split(":") as [HideableAppliance, string | undefined];
+        const name = { ligatures: "Ligatures", chain: "Power chain", spring: "Coil spring", elastics: "Elastics" }[part];
+        return { name: place ? `${name}, ${place}` : name, show: () => setHidden((now) => now.filter((other) => other !== item)) };
+      }),
     ];
     const heldChoices = useMemo(() => choiceFindings({
       powerChains, coilSprings, elastics, spanFit, elasticFit, bracketed: bracketedFdis, present: presentFdis, bite: inspector.bite,
     }), [powerChains, coilSprings, elastics, spanFit, elasticFit, bracketedFdis, presentFdis, inspector.bite]);
+
+    // V1-05: what the assistant sees of the viewer and may do in it: only what the
+    // controls here do, and to put back what it changed.
+    const looking = useMemo(() => ({}), [model, photoFit, bite, archwires, shownLigatures, chainLayout, springLayout, askedSpans, drawnElastics, elasticProbe, evidence]);
+    const basis = useMemo(() => ({}), [model, photoFit, bite, archwires, ligatures, powerChains, coilSprings, elastics]);
+    const [lookedAt, setLookedAt] = useState<object | null>(null);
+    const eyes = useRef<AssistantEyes | null>(null);
+    const moment = (): ViewerMoment => ({
+      camera: moves.current?.keep() ?? null, view, viewNonce, bothArches, selected: selectedToothFdi, tool, hidden,
+      layers: { gingiva: showGingiva, brackets: showBrackets, archwire: showArchwire }, bite, chains: powerChains, springs: coilSprings, elastics,
+    });
+    const desk: AssistantDesk | null = ViewerAssistant && naturalAppearance && onBiteChange && onToggleLayer && photoFit && model && assets !== "loading" ? {
+      model, wide, away, openTool, eyes, escape: assistantEscape,
+      changed: basis,
+      edits: photoFit.offsets,
+      scene: {
+        teeth: presentFdis, bracketed: bracketedFdis, selected: selectedToothFdi, view, shown,
+        gums: !tissue ? "none" : showGingiva ? "shown" : "hidden", gumsHeld: editedArches,
+        tied: { upper: tiedArches.includes("upper"), lower: tiedArches.includes("lower") },
+        chains: powerChains, springs: coilSprings, elastics,
+        bite: inspector.bite, resting: restingBite, report: biteReport, spanFit, elasticFit, held: heldChoices,
+        failed: assets === "failed", current: lookedAt === looking, moving: Boolean(preview),
+      },
+      moment,
+      put: ({ camera, view: toView, viewNonce: toNonce, bothArches: both, selected: fdi, tool: toTool, hidden: toHidden, layers, bite: toBite, chains, springs, elastics: toElastics }) => {
+        if (camera) moves.current?.restore(camera);
+        if (toView !== undefined) setView(toView);
+        if (toNonce !== undefined) setViewNonce(toNonce);
+        if (both !== undefined) setBothArches(both);
+        if (fdi) selectTooth(fdi);
+        else if (fdi === null) { setSelected(null); onSelectFdi?.(null); }
+        if (toTool !== undefined) setTool(toTool);
+        if (layers) (Object.keys(layers) as Array<keyof typeof layers>).forEach((layer) => { if (layers[layer] !== moment().layers[layer]) onToggleLayer(layer); });
+        if (toBite && toBite !== bite) onBiteChange(toBite);
+        if (chains || springs || toElastics) puttingBack.current = true;
+        if (chains) onPowerChainsChange?.(chains);
+        if (springs) onCoilSpringsChange?.(springs);
+        if (toElastics) onElasticsChange?.(toElastics);
+        if (toHidden) setHidden(toHidden);
+      },
+      look: (fdis, select) => {
+        setBothArches(fdis.some((fdi) => isolatedArch && archForFdi(fdi) !== isolatedArch) || (bothArches && away));
+        if (select && fdis.length === 1) {
+          if (!wide) setTool((now) => (now === "context" ? null : now));
+          selectTooth(fdis[0]);
+        }
+        moves.current?.focus(fdis, "facial", fdis.length > 1);
+      },
+      turnTo: (next) => {
+        setView((now) => next ?? now);
+        setViewNonce((value) => value + 1);
+      },
+      open: setTool,
+      propose: setProposed,
+      apply: ({ chains, springs, elastics: next }) => {
+        if (chains !== powerChains) onPowerChainsChange?.(chains);
+        if (springs !== coilSprings) onCoilSpringsChange?.(springs);
+        if (next !== elastics) onElasticsChange?.(next);
+      },
+      ask: setEvidence,
+    } : null;
 
     useEffect(() => {
       onSelectionChange?.(selectedLabel);
@@ -3451,8 +3589,9 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 brackets={showBrackets} archwire={showArchwire} wireSpecs={archwires}
                 ligatures={shownLigatures} chains={chainLayout.arches}
                 springs={springLayout} spans={askedSpans} onSpans={setSpanFit}
-                elastics={elastics} elasticProbe={elasticProbe} onElasticFit={setElasticFit}
+                elastics={drawnElastics} elasticProbe={elasticProbe || Boolean(evidence?.elastics?.length)} onElasticFit={setElasticFit}
                 bite={onBiteChange ? bite : null} onBite={setBiteReport} onBiteRest={setRestingBite} lowerTissue={tissue?.arches.lower ?? null} hidden={hidden}
+                token={looking} onLooked={evidence ? setLookedAt : undefined}
                 researchModel={researchModel}
                 frameManifest={frameManifest}
                 onDiagnostic={setPlacementError}
@@ -3487,6 +3626,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                   setBothArches(false);
                 }}
               />
+              {desk && <AssistantView eyes={eyes} />}
               {naturalAppearance && <InspectionLighting />}
               {naturalAppearance && (
                 <ToothMarker tooth={selected} arch={selectedToothFdi ? archForFdi(selectedToothFdi) : "upper"}
@@ -3552,6 +3692,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
                 )}
               </div>
             )}
+            {ViewerAssistant && desk && <Suspense fallback={null}><ViewerAssistant desk={desk} /></Suspense>}
             </div>
             {naturalAppearance && (
               <span className="clinical-viewer__sr-only" role="status">
