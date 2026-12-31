@@ -16,8 +16,10 @@ import UiSelect from "./UiSelect";
 import NumberInput from "./NumberInput";
 import { cephAngles, cephLandmarks, type CephPoint, type CephQualityReview, type CephTrace } from "./cephGeometry";
 import {
+  accountLink,
   createBracketMotionCase,
   downloadBracketMotionAvatar,
+  finishAccountLink,
   uploadBracketMotionAvatar,
   removeBracketMotionAvatar,
   invokeBracketMotionClinicalReview,
@@ -25,6 +27,7 @@ import {
   loadBracketMotionCase,
   saveBracketMotionCase,
   supabase,
+  type AccountOutcome,
   type BracketMotionCaseSummary,
   type BracketMotionSession,
 } from "./supabase";
@@ -39,13 +42,14 @@ import type { Bite } from "./biteRaisers";
 import { missingCaseDetails, stepChecks, stepState, type CaseFacts, type StepCheck } from "./caseProgress";
 import { createCaseSaver } from "./caseSaving";
 import { prefersStill } from "./viewerMotion";
+import { APP_WINDOW, installRoute, isAppWindow, type AccountLink, type InstallRoute } from "./appEntry";
+import { FilmDialog, OpeningLoop } from "./ProductFilm";
+import SiteDialog from "./SiteDialog";
 
 const PhotoMatchWorkspace = lazy(() => import("./PhotoMatchWorkspace"));
 const ClinicalViewer = lazy(() => import("./ClinicalViewer"));
 const CephAnalysis = lazy(() => import("./CephAnalysis"));
 const ResearchLandmarkPicker = lazy(() => import("./ResearchLandmarkPicker"));
-
-type Platform = "Windows" | "macOS";
 
 type BeforeInstallPromptEvent = Event & {
   prompt: () => Promise<void>;
@@ -61,207 +65,120 @@ type NavigatorWithInstall = Navigator & {
 
 type InstallContextValue = {
   installed: boolean;
-  installing: boolean;
+  busy: "" | "preparing" | "installing";
   installAvailable: boolean;
-  requestInstall: (platform: Platform) => Promise<void>;
+  requestInstall: () => Promise<void>;
 };
 
 const InstallContext = createContext<InstallContextValue | null>(null);
 
-function isStandaloneMode() {
-  return (
-    window.matchMedia("(display-mode: standalone)").matches ||
-    ("standalone" in window.navigator &&
-      Boolean((window.navigator as Navigator & { standalone?: boolean }).standalone))
-  );
+// Once the workspace is open it stays open: going full screen or moving the
+// window into a tab must not discard the work in it.
+function useAppWindow() {
+  const [appWindow, setAppWindow] = useState(isAppWindow);
+  useEffect(() => {
+    const displayMode = window.matchMedia(APP_WINDOW);
+    const onChange = () => { if (isAppWindow()) setAppWindow(true); };
+    displayMode.addEventListener("change", onChange);
+    return () => displayMode.removeEventListener("change", onChange);
+  }, []);
+  return appWindow;
 }
 
 function supportsWebInstall() {
   return typeof (navigator as NavigatorWithInstall).install === "function";
 }
 
+// Chrome and Edge offer their prompt shortly after the page has loaded.
+const PROMPT_WAIT_MS = 2_500;
+const PROMPT_EXPECTED_MS = 10_000;
+
 function PwaInstallProvider({ children }: { children: React.ReactNode }) {
-  const [installPrompt, setInstallPrompt] =
-    useState<BeforeInstallPromptEvent | null>(null);
-  const [installed, setInstalled] = useState(isStandaloneMode);
-  const [installing, setInstalling] = useState(false);
-  const [guidePlatform, setGuidePlatform] = useState<Platform | null>(null);
-  const installAvailable = supportsWebInstall() || installPrompt !== null;
+  const promptRef = useRef<BeforeInstallPromptEvent | null>(null);
+  const [installAvailable, setInstallAvailable] = useState(supportsWebInstall);
+  // What this tab has seen. It changes the button, never what the tab may open.
+  const [installed, setInstalled] = useState(false);
+  const [busy, setBusy] = useState<InstallContextValue["busy"]>("");
+  const [guideOpen, setGuideOpen] = useState(false);
 
   useEffect(() => {
-    const displayMode = window.matchMedia("(display-mode: standalone)");
-
     const handlePrompt = (event: Event) => {
       event.preventDefault();
-      setInstallPrompt(event as BeforeInstallPromptEvent);
+      promptRef.current = event as BeforeInstallPromptEvent;
+      setInstallAvailable(true);
+      setInstalled(false);
     };
 
     const handleInstalled = () => {
+      promptRef.current = null;
+      setInstallAvailable(supportsWebInstall());
       setInstalled(true);
-      setInstallPrompt(null);
-      setGuidePlatform(null);
-    };
-
-    const handleDisplayMode = () => {
-      setInstalled(isStandaloneMode());
+      setGuideOpen(false);
     };
 
     window.addEventListener("beforeinstallprompt", handlePrompt);
     window.addEventListener("appinstalled", handleInstalled);
-    displayMode.addEventListener("change", handleDisplayMode);
 
     return () => {
       window.removeEventListener("beforeinstallprompt", handlePrompt);
       window.removeEventListener("appinstalled", handleInstalled);
-      displayMode.removeEventListener("change", handleDisplayMode);
     };
   }, []);
 
-  useEffect(() => {
-    if (!guidePlatform) return;
+  const requestInstall = useCallback(async () => {
+    if (busy) return;
+    if (installed) {
+      setGuideOpen(true);
+      return;
+    }
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setGuidePlatform(null);
-    };
-
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [guidePlatform]);
-
-  const requestInstall = useCallback(
-    async (platform: Platform) => {
-      if (installed) {
-        window.location.assign("/app");
-        return;
+    try {
+      const route = installRoute(navigator.userAgent, navigator.maxTouchPoints);
+      if (!supportsWebInstall() && !promptRef.current &&
+          (route === "chrome" || route === "edge") && performance.now() < PROMPT_EXPECTED_MS) {
+        setBusy("preparing");
+        const until = performance.now() + PROMPT_WAIT_MS;
+        while (!promptRef.current && performance.now() < until) {
+          await new Promise((resolve) => setTimeout(resolve, 100));
+        }
       }
 
-      if (installing) return;
-
-      setInstalling(true);
-      setGuidePlatform(null);
-
-      try {
-        const webInstall = (navigator as NavigatorWithInstall).install;
-
-        if (typeof webInstall === "function") {
-          await webInstall.call(navigator);
-          return;
-        }
-
-        if (installPrompt) {
-          const promptEvent = installPrompt;
-          setInstallPrompt(null);
-          await promptEvent.prompt();
-          await promptEvent.userChoice;
-          return;
-        }
-
-        setGuidePlatform(platform);
-      } catch (cause) {
-        if (cause instanceof DOMException && cause.name === "AbortError") {
-          return;
-        }
-
-        console.error("BracketMotion install prompt failed:", cause);
-        setGuidePlatform(platform);
-      } finally {
-        setInstalling(false);
+      if (supportsWebInstall()) {
+        setBusy("installing");
+        await (navigator as NavigatorWithInstall).install?.();
+        setInstalled(true);
+        setGuideOpen(false);
+      } else if (promptRef.current) {
+        // A prompt can be used once. The browser sends another when it is ready.
+        const promptEvent = promptRef.current;
+        promptRef.current = null;
+        setInstallAvailable(false);
+        setBusy("installing");
+        setGuideOpen(false);
+        await promptEvent.prompt();
+        await promptEvent.userChoice;
+      } else {
+        setGuideOpen(true);
       }
-    },
-    [installPrompt, installed, installing],
-  );
+    } catch (cause) {
+      // Cancelled: the button is simply there again.
+      if (cause instanceof DOMException && cause.name === "AbortError") return;
+      console.error("BracketMotion install prompt failed:", cause);
+      setGuideOpen(true);
+    } finally {
+      setBusy("");
+    }
+  }, [busy, installed]);
 
   const value = useMemo(
-    () => ({ installed, installing, installAvailable, requestInstall }),
-    [installed, installing, installAvailable, requestInstall],
+    () => ({ installed, busy, installAvailable, requestInstall }),
+    [installed, busy, installAvailable, requestInstall],
   );
 
   return (
     <InstallContext.Provider value={value}>
       {children}
-
-      {guidePlatform && (
-        <div
-          className="install-dialog-backdrop"
-          role="presentation"
-          onMouseDown={() => setGuidePlatform(null)}
-        >
-          <section
-            className="install-dialog"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="install-dialog-title"
-            onMouseDown={(event) => event.stopPropagation()}
-          >
-            <div className="install-dialog__header">
-              <div>
-                <span>Install BracketMotion</span>
-                <h2 id="install-dialog-title">{guidePlatform}</h2>
-              </div>
-              <button
-                type="button"
-                aria-label="Close install instructions"
-                onClick={() => setGuidePlatform(null)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M18 6 6 18" />
-                  <path d="m6 6 12 12" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="install-dialog__body">
-              {guidePlatform === "Windows" ? (
-                <>
-                  <p>
-                    Chrome or Edge: use the install/app icon in the address bar. If it is
-                    not shown, open the browser menu and choose its install-app option.
-                  </p>
-                  <small>
-                    This browser is not exposing a direct install prompt to BracketMotion.
-                  </small>
-                </>
-              ) : (
-                <>
-                  <p>
-                    Safari: choose <strong>File → Add to Dock</strong> or Share → Add to
-                    Dock. Chrome or Edge: use the install/app icon in the address bar.
-                  </p>
-                  <small>
-                    This browser is not exposing a direct install prompt to BracketMotion.
-                  </small>
-                </>
-              )}
-
-              <div className="install-dialog__actions">
-                <button
-                  className="app-primary-action"
-                  type="button"
-                  aria-disabled={!installAvailable || installing}
-                  onClick={() => {
-                    if (installAvailable && !installing) {
-                      void requestInstall(guidePlatform);
-                    }
-                  }}
-                >
-                  {installing
-                    ? "Installing…"
-                    : installAvailable
-                      ? "Install BracketMotion"
-                      : "Preparing install…"}
-                </button>
-                <button
-                  className="app-quiet-button"
-                  type="button"
-                  onClick={() => setGuidePlatform(null)}
-                >
-                  Close
-                </button>
-              </div>
-            </div>
-          </section>
-        </div>
-      )}
+      {guideOpen && <InstallGuide onClose={() => setGuideOpen(false)} />}
     </InstallContext.Provider>
   );
 }
@@ -274,6 +191,58 @@ function usePwaInstall() {
   return context;
 }
 
+const reopenPlace = () => /Macintosh/.test(navigator.userAgent) ? "Launchpad or your Applications folder"
+  : /Windows/.test(navigator.userAgent) ? "the Start menu" : "your apps";
+
+const installSteps: Record<InstallRoute, string[]> = {
+  chrome: [
+    "Choose the install icon at the right of the address bar.",
+    "No icon? Open the ⋮ menu, choose Cast, save and share, then Install page as app.",
+  ],
+  edge: [
+    "Choose the install icon at the right of the address bar.",
+    "No icon? Open the … menu, find Apps (it may be under More tools), then choose to install this site as an app.",
+  ],
+  safari: ["Open the File menu and choose Add to Dock."],
+  "other-browser": ["This browser cannot install BracketMotion.", "Open bracketmotion.com in Chrome or Edge."],
+  "other-device": [
+    "BracketMotion installs on a Windows or Mac computer.",
+    "Open bracketmotion.com there, in Chrome or Edge.",
+  ],
+};
+
+function InstallGuide({ onClose }: { onClose: () => void }) {
+  const { installed, installAvailable, busy, requestInstall } = usePwaInstall();
+  const route = installRoute(navigator.userAgent, navigator.maxTouchPoints);
+  const canInstall = route !== "other-browser" && route !== "other-device";
+
+  return (
+    <SiteDialog className="install-guide" labelledBy="install-guide-title" onClose={onClose}>
+      <h2 id="install-guide-title">{installed ? "BracketMotion is installed" : "Install BracketMotion"}</h2>
+      {installed ? (
+        <p>Open it from {reopenPlace()}.</p>
+      ) : (
+        <>
+          {canInstall && installSteps[route].length > 1
+            ? <ol>{installSteps[route].map((step) => <li key={step}>{step}</li>)}</ol>
+            : installSteps[route].map((step) => <p key={step}>{step}</p>)}
+          {canInstall && (
+            <p>
+              Already installed? Open BracketMotion from {reopenPlace()}.
+              {route !== "safari" && " Private windows cannot install apps."}
+            </p>
+          )}
+          {installAvailable && (
+            <button className="site-button" type="button" aria-disabled={Boolean(busy)}
+              onClick={() => void requestInstall()}>
+              Install BracketMotion
+            </button>
+          )}
+        </>
+      )}
+    </SiteDialog>
+  );
+}
 function useOnlineStatus() {
   const [online, setOnline] = useState(() => navigator.onLine);
 
@@ -291,74 +260,19 @@ function useOnlineStatus() {
   return online;
 }
 
-function PlatformIcon({ platform }: { platform: Platform }) {
-  if (platform === "Windows") {
-    return (
-      <svg className="platform-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M3 4.2 10.4 3v8H3V4.2Zm8.6-1.4L21 1.5V11h-9.4V2.8ZM3 13h7.4v8L3 19.8V13Zm8.6 0H21v9.5l-9.4-1.3V13Z" />
-      </svg>
-    );
-  }
+function InstallButton() {
+  const { installed, busy, requestInstall } = usePwaInstall();
 
   return (
-    <svg className="platform-icon" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M16.9 12.8c0-2.6 2.1-3.9 2.2-4-1.2-1.8-3.2-2-3.9-2-1.7-.2-3.2 1-4 1-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.5 3.2 2.4 1.3-.1 1.8-.8 3.4-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.6-1-2.6-3.8ZM14.1 5c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2-1.2 3.2 1.2.1 2.5-.6 3.3-1.5Z" />
-    </svg>
-  );
-}
-
-function InstallButton({
-  platform,
-  compact = false,
-  primary = false,
-}: {
-  platform: Platform;
-  compact?: boolean;
-  primary?: boolean;
-}) {
-  const { installed, installing, installAvailable, requestInstall } = usePwaInstall();
-
-  return (
-    <button
-      className={[
-        "install-button",
-        compact ? "install-button--compact" : "",
-        primary ? "install-button--primary" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
-      type="button"
-      aria-disabled={installing}
-      aria-label={
-        installed
-          ? "Open BracketMotion"
-          : installing
-            ? "Installing BracketMotion"
-            : installAvailable
-              ? `Install BracketMotion for ${platform}`
-              : `Show BracketMotion installation steps for ${platform}`
-      }
-      onClick={() => {
-        if (!installing) void requestInstall(platform);
-      }}
-    >
-      <PlatformIcon platform={platform} />
-      <span>
-        {installed
-          ? compact
-            ? "Open"
-            : "Open BracketMotion"
-          : installing
-            ? "Installing…"
-            : installAvailable
-              ? compact
-                ? platform
-                : `Install for ${platform}`
-              : compact
-                ? platform
-                : `Install for ${platform}`}
-      </span>
-    </button>
+    <>
+      <button className="site-button" type="button" aria-disabled={Boolean(busy)}
+        onClick={() => void requestInstall()}>
+        {busy === "preparing" ? "Preparing install…"
+          : busy === "installing" ? "Installing…"
+            : installed ? "How to open BracketMotion" : "Install BracketMotion"}
+      </button>
+      <span className="visually-hidden" role="status">{installed ? "BracketMotion is installed." : ""}</span>
+    </>
   );
 }
 
@@ -369,11 +283,6 @@ function Header() {
         <a className="wordmark" href="/" aria-label="BracketMotion home">
           <span className="wordmark__text">bracket<strong>motion</strong></span>
         </a>
-
-        <div className="header-actions" aria-label="Install BracketMotion">
-          <InstallButton platform="Windows" compact />
-          <InstallButton platform="macOS" compact />
-        </div>
       </div>
     </header>
   );
@@ -383,108 +292,135 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="container footer-inner">
-        <div className="footer-brand">
-          <a className="wordmark wordmark--footer" href="/" aria-label="BracketMotion home">
-            <span className="wordmark__text">bracket<strong>motion</strong></span>
-          </a>
-          <p>Plan the mechanics. See the movement.</p>
-        </div>
-
-        <nav className="footer-links" aria-label="Legal">
+        <p>Photo-guided approximation · clinician review required.</p>
+        <nav className="footer-links" aria-label="Support and legal">
+          <a href="mailto:support@bracketmotion.com">support@bracketmotion.com</a>
           <a href="/privacy">Privacy</a>
           <a href="/terms">Terms</a>
           <a href="/clinical-disclaimer">Clinical Disclaimer</a>
-          <a href="mailto:support@bracketmotion.com">support@bracketmotion.com</a>
         </nav>
       </div>
     </footer>
   );
 }
 
-const workflowSteps = [
-  { number: "1", title: "Case", text: "Bring the patient's records and 3D dentition into one workspace." },
-  { number: "2", title: "Plan", text: "Compare a primary treatment strategy with a clear alternative." },
-  { number: "3", title: "Mechanics", text: "Choose the fixed-appliance mechanics that carry the plan." },
-  { number: "4", title: "Movement", text: "See the planned stages unfold on the patient's own dentition." },
-];
-
 function HomePage() {
+  const [filmOpen, setFilmOpen] = useState(false);
+
   return (
     <>
       <main>
-        <section className="hero">
-          <div className="container hero-inner">
-            <div className="hero-copy">
-              <p className="eyebrow">
-                <span aria-hidden="true" />
-                Built for fixed-appliance orthodontics
-              </p>
-
-              <h1>
-                <span>Plan the mechanics.</span>
-                <strong>See the movement.</strong>
-              </h1>
-
-              <p className="hero-description">
-                Patient-specific treatment planning and mechanics visualization for everyday orthodontics.
-              </p>
-
-              <div className="hero-actions" aria-label="Install options">
-                <InstallButton platform="Windows" primary />
-                <InstallButton platform="macOS" />
-              </div>
+        <section className="hero" aria-labelledby="hero-title">
+          <div className="container hero-copy">
+            <h1 id="hero-title">See how the wire sits.</h1>
+            <p>Explore fixed appliances in 3D, from a single slot to the full arch.</p>
+            <div className="hero-actions">
+              <InstallButton />
+              <button className="site-link" type="button" onClick={() => setFilmOpen(true)}>
+                Watch the film
+              </button>
             </div>
+          </div>
+          <OpeningLoop />
+        </section>
 
-            <div className="demo-stage" aria-hidden="true">
-              <div className="demo-glow" />
-              <div className="demo-frame" />
-            </div>
+        <section className="container workflow" aria-labelledby="workflow-title">
+          <h2 id="workflow-title">Your plan, in the order you work.</h2>
+          <div>
+            <p>
+              Record the case, trace the cephalogram, write the diagnosis and compare treatment plans.
+              Each step waits for your approval.
+            </p>
+            <p>
+              Fitting 3D teeth to a patient’s photographs is still in development.
+              BracketMotion does not predict tooth movement.
+            </p>
           </div>
         </section>
 
-        <section className="workflow" aria-labelledby="workflow-title">
-          <div className="container">
-            <div className="section-heading">
-              <p className="section-kicker">One clinical flow</p>
-              <h2 id="workflow-title">Case to movement, without changing how you practice.</h2>
-            </div>
-
-            <ol className="workflow-grid">
-              {workflowSteps.map((step) => (
-                <li className="workflow-step" key={step.title}>
-                  <div className="workflow-step__top">
-                    <span className="workflow-step__number">{step.number}</span>
-                    <span className="workflow-step__dot" aria-hidden="true" />
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
+        <section className="install" aria-labelledby="install-title">
+          <div className="install__copy">
+            <h2 id="install-title">Install it once.</h2>
+            <p>Then open it like any other app, on Windows or Mac.</p>
+            <InstallButton />
           </div>
-        </section>
-
-        <section className="final-cta" aria-labelledby="final-cta-title">
-          <div className="container final-cta__card">
-            <div className="final-cta__copy">
-              <p className="section-kicker">BracketMotion</p>
-              <h2 id="final-cta-title">The fixed-appliance workflow, made visible.</h2>
-              <p>Install it where you work. Your cases, plans, mechanics and movement stay one step away.</p>
-            </div>
-
-            <div className="final-cta__actions" aria-label="Install BracketMotion">
-              <InstallButton platform="Windows" primary />
-              <InstallButton platform="macOS" />
-            </div>
-          </div>
+          <img src="/film/arch.webp" width={1920} height={1080} loading="lazy"
+            alt="A whole upper fixed appliance with a purple continuous chain, seen from the front." />
         </section>
       </main>
       <Footer />
+      {filmOpen && <FilmDialog onClose={() => setFilmOpen(false)} />}
     </>
   );
 }
 
+// What a browser tab shows in place of the workspace, and where an email or
+// sign-in link lands when it opens in one.
+function AppEntryPage({ account, onContinue }: {
+  account: AccountLink | null;
+  onContinue?: () => void;
+}) {
+  const [outcome, setOutcome] = useState<AccountOutcome | "waiting" | null>(account && "waiting");
 
+  useEffect(() => {
+    if (!account) return;
+    let active = true;
+    void finishAccountLink().then((result) => { if (active) setOutcome(result); });
+    return () => { active = false; };
+  }, [account]);
+
+  const [title, text] = outcome === "waiting" ? ["Checking your link…", ""]
+    : outcome === "ready" ? ["Your account is confirmed.", "Open BracketMotion and sign in if it asks you to."]
+      : outcome === "unreachable" ? [
+        "The account service could not be reached.",
+        "Your account may already be confirmed. Check the connection, open BracketMotion and sign in.",
+      ] : outcome === "failed" ? [
+        "This link did not work.",
+        "It may have expired or been used already. Open BracketMotion and sign in, or create the account again for a new link.",
+      ] : ["BracketMotion opens in its own window.", `Already installed? Open it from ${reopenPlace()}.`];
+
+  return (
+    <div className="site-shell">
+      <Header />
+      <main className="container app-entry">
+        <div aria-live="polite">
+          <h1>{title}</h1>
+          {text && <p>{text}</p>}
+        </div>
+        {outcome !== "waiting" && (
+          <div className="hero-actions">
+            {onContinue
+              ? <button className="site-button" type="button" onClick={onContinue}>Open BracketMotion</button>
+              : <InstallButton />}
+            {!onContinue && <a className="site-link" href="/">See what it does</a>}
+          </div>
+        )}
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+// The installed app opens the workspace. An ordinary tab never mounts it.
+function AppEntry() {
+  const appWindow = useAppWindow();
+  const [noticeRead, setNoticeRead] = useState(false);
+
+  if (!appWindow) return <AppEntryPage account={accountLink} />;
+  if (accountLink === "failed" && !noticeRead) {
+    return <AppEntryPage account={accountLink} onContinue={() => setNoticeRead(true)} />;
+  }
+  return <ClinicalAppPage />;
+}
+
+// The app's own window has no use for the public page.
+function HomeEntry() {
+  const appWindow = useAppWindow();
+  useEffect(() => { if (appWindow) window.location.replace("/app"); }, [appWindow]);
+  if (appWindow) return null;
+  if (accountLink) return <AppEntryPage account={accountLink} />;
+  return <div className="site-shell"><Header /><HomePage /></div>;
+}
 const clinicalFlow = [
   {
     label: "Case", title: "Clinical Records",
@@ -2272,6 +2208,9 @@ function SettingsView({
         {[["/privacy", "Privacy"], ["/terms", "Terms"], ["/clinical-disclaimer", "Clinical disclaimer"]].map(([href, text], index) => (
           <Fragment key={href}>{index > 0 && " · "}<a href={href} target="_blank" rel="noreferrer">{text}</a></Fragment>
         ))}
+        {(import.meta.env.DEV || import.meta.env.VITE_BM_RESEARCH_PREVIEW === "1") && (
+          <> · <a href="/appliance-preview?case=1" target="_blank" rel="noreferrer">Open prepared example</a></>
+        )}
       </p>
     </div>
   );
@@ -3977,7 +3916,6 @@ function NotFoundPage() {
 function RoutedPage() {
   const path = window.location.pathname.replace(/\/+$/, "") || "/";
 
-  if (path === "/") return <HomePage />;
   if (path === "/privacy") return <PrivacyPage />;
   if (path === "/terms") return <TermsPage />;
   if (path === "/clinical-disclaimer") return <ClinicalDisclaimerPage />;
@@ -4232,9 +4170,8 @@ function AppRoutes() {
     }
     if (path === "/appliance-preview") return <ApplianceQuickPreview />;
   }
-  if (path === "/app") {
-    return <ClinicalAppPage />;
-  }
+  if (path === "/app") return <AppEntry />;
+  if (path === "/") return <HomeEntry />;
 
   return (
     <div className="site-shell">

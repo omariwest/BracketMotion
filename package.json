@@ -20,7 +20,8 @@
     "test:availability": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-availability.mjs",
     "test:workspace": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-workspace.mjs",
     "test:case-progress": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-case-progress.mjs",
-    "test:case-saving": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-case-saving.mjs"
+    "test:case-saving": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-case-saving.mjs",
+    "test:app-entry": "node --import ./scripts/node-ts-resolve.mjs --test scripts/test-app-entry.mjs"
   },
   "dependencies": {
     "@react-three/fiber": "^9.7.0",

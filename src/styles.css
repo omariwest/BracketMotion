@@ -1,24 +1,19 @@
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
-
 :root {
   font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   color: #111827;
-  background: #f8fafc;
+  background: #ffffff;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
 
   --ink: #111827;
   --white: #ffffff;
-  --site-bg: #f8fafc;
   --muted: #52525b;
   --subtle: #71717a;
-  --border: #e4e4e7;
   --accent: #6d4cf5;
   --accent-hover: #5936d8;
   --accent-soft: rgba(109, 76, 245, 0.08);
   --content-width: 1280px;
   --gutter: clamp(16px, 2.4vw, 30px);
-  --radius-lg: 30px;
   --transition-fast: 180ms ease;
 }
 
@@ -30,7 +25,7 @@
 
 html {
   min-width: 320px;
-  background: var(--site-bg);
+  background: #ffffff;
 }
 
 body {
@@ -38,10 +33,7 @@ body {
   min-height: 100vh;
   margin: 0;
   color: var(--ink);
-  background:
-    radial-gradient(circle at 78% 8%, rgba(109, 76, 245, 0.075), transparent 28rem),
-    radial-gradient(circle at 18% 32%, rgba(109, 76, 245, 0.025), transparent 22rem),
-    linear-gradient(180deg, #ffffff 0%, #ffffff 56%, #fafaff 82%, #f8fafc 100%);
+  background: #ffffff;
 }
 
 button,
@@ -64,10 +56,9 @@ a {
 
 .site-header {
   position: relative;
-  z-index: 10;
-  padding: 20px 0 10px;
+  z-index: 2;
+  padding: 12px 0 0;
 }
-
 .header-inner {
   display: flex;
   min-height: 52px;
@@ -98,199 +89,282 @@ a {
   font-weight: 800;
 }
 
-.header-actions,
-.hero-actions {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+.wordmark:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
 }
 
-.install-button {
+.site-button,
+.site-link {
   display: inline-flex;
-  min-height: 42px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 0 16px;
-  border: 1px solid rgba(31, 41, 55, 0.27);
-  border-radius: 12px;
-  color: var(--ink);
-  background: rgba(255, 255, 255, 0.94);
-  box-shadow: 0 7px 20px rgba(17, 24, 39, 0.045);
+  border-radius: 10px;
   cursor: pointer;
-  font-size: 0.92rem;
+  font-size: 1rem;
   font-weight: 650;
-  line-height: 1;
-  transition:
-    transform var(--transition-fast),
-    border-color var(--transition-fast),
-    color var(--transition-fast),
-    background var(--transition-fast),
-    box-shadow var(--transition-fast);
+  letter-spacing: -0.015em;
 }
 
-.install-button:hover {
-  transform: none;
-  border-color: rgba(31, 41, 55, 0.39);
-  background: var(--white);
-  box-shadow: 0 10px 25px rgba(17, 24, 39, 0.075);
-}
-
-.install-button[aria-disabled="true"] {
-  transform: none;
-  cursor: progress;
-  opacity: 0.68;
-}
-
-.install-button--compact {
-  min-height: 34px;
-  padding: 0 12px;
-  gap: 8px;
-  font-size: 0.82rem;
-  box-shadow: none;
-}
-
-.install-button--primary {
-  border-color: var(--accent);
+.site-button {
+  padding: 0 20px;
+  border: 0;
   color: #ffffff;
   background: var(--accent);
-  box-shadow: 0 11px 26px rgba(109, 76, 245, 0.22);
+  transition: background var(--transition-fast);
 }
 
-.install-button--primary:hover {
-  border-color: var(--accent-hover);
+.site-button:hover {
   background: var(--accent-hover);
-  box-shadow: 0 14px 30px rgba(109, 76, 245, 0.26);
 }
 
-.platform-icon {
-  width: 17px;
-  height: 17px;
-  flex: 0 0 auto;
-  fill: currentColor;
+.site-button[aria-disabled="true"] {
+  cursor: progress;
+  opacity: 0.72;
 }
 
-.install-button:focus-visible,
-.wordmark:focus-visible {
-  outline: 2px solid rgba(109, 76, 245, 0.15);
+.site-link {
+  padding: 0;
+  border: 0;
+  color: var(--ink);
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-color: #a1a1aa;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+
+.site-link:hover {
+  text-decoration-color: currentColor;
+}
+
+.site-button:focus-visible,
+.site-link:focus-visible,
+.opening__toggle:focus-visible,
+.site-dialog button:focus-visible,
+.site-dialog summary:focus-visible {
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
+/* The film stands on the page without a frame. Its upper third is clear on the
+   left in every frame, and the words stand there. */
 .hero {
-  padding: clamp(58px, 7vw, 94px) 0 90px;
-}
-
-.hero-inner {
-  display: grid;
-  gap: clamp(52px, 6vw, 78px);
+  overflow: clip;
 }
 
 .hero-copy {
-  max-width: 1040px;
-  margin-inline: auto;
-  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding-top: clamp(4px, 1.4vw, 28px);
 }
 
-.eyebrow {
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 26px;
-  padding: 0 14px;
-  border: 1px solid rgba(17, 24, 39, 0.075);
-  border-radius: 999px;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.72);
-  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.025);
-  font-size: 0.77rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-}
-
-.eyebrow > span {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 4px var(--accent-soft);
-}
-
-.hero h1 {
+.hero h1,
+.workflow h2,
+.install h2,
+.app-entry h1 {
   margin: 0;
   color: var(--ink);
-  font-size: clamp(3.65rem, 7.35vw, 7rem);
-  font-weight: 790;
-  line-height: 0.92;
-  letter-spacing: -0.076em;
+  font-size: clamp(2.5rem, 4.7vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.058em;
   text-wrap: balance;
 }
 
-.hero h1 > span,
-.hero h1 strong {
-  display: block;
-}
-
-.hero h1 strong {
-  color: var(--accent);
-  font: inherit;
-}
-
-.hero-description {
-  max-width: 720px;
-  margin: 30px auto 0;
+.hero-copy > p {
+  margin: clamp(10px, 1vw, 18px) 0 0;
   color: var(--muted);
-  font-size: clamp(1.02rem, 1.55vw, 1.15rem);
-  font-weight: 450;
-  line-height: 1.68;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  font-size: clamp(1.05rem, 1.4vw, 1.35rem);
+  line-height: 1.45;
+  letter-spacing: -0.02em;
 }
 
 .hero-actions {
-  justify-content: center;
-  margin-top: 32px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  margin-top: clamp(14px, 1.5vw, 26px);
 }
 
-.demo-stage {
+.opening {
   position: relative;
-  width: min(1180px, 100%);
-  margin-inline: auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  height: min(56.25vw, 118svh);
+  margin-top: max(80px - 23vw, -250px);
 }
 
-.demo-glow {
+.opening img,
+.opening video {
   position: absolute;
-  z-index: 0;
-  inset: 12% 8% -7%;
-  border-radius: 48px;
-  background: rgba(109, 76, 245, 0.095);
-  filter: blur(52px);
-  pointer-events: none;
-}
-
-.demo-frame {
-  position: relative;
-  z-index: 1;
+  inset: 0;
+  display: block;
   width: 100%;
-  min-height: clamp(340px, 48vw, 640px);
-  overflow: hidden;
-  border: 1px solid rgba(17, 24, 39, 0.085);
-  border-radius: var(--radius-lg);
-  background: rgba(255, 255, 255, 0.98);
-  box-shadow:
-    0 34px 90px rgba(31, 25, 63, 0.1),
-    0 3px 12px rgba(17, 24, 39, 0.035);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 60%;
 }
 
+.opening video {
+  opacity: 0;
+}
 
+.opening video.is-shown {
+  opacity: 1;
+}
+
+/* In reach for as long as any of the film is on the screen. */
+.opening__toggle {
+  position: sticky;
+  bottom: 20px;
+  display: grid;
+  margin: 0 var(--gutter) 20px 0;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #d4d4d8;
+  border-radius: 50%;
+  color: var(--ink);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.opening__toggle:hover {
+  border-color: #71717a;
+}
+
+.opening__toggle svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.opening__toggle .is-solid {
+  fill: currentColor;
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+}
 
 .workflow {
-  padding: 30px 0 110px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 28px clamp(32px, 7vw, 120px);
+  padding-block: clamp(72px, 11vw, 176px);
 }
 
-.section-heading {
-  max-width: 760px;
-  margin-bottom: 38px;
+.workflow h2 {
+  font-size: clamp(2.1rem, 3.7vw, 3.75rem);
+  line-height: 1.04;
+}
+
+.workflow p {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+  letter-spacing: -0.018em;
+}
+
+.workflow p + p {
+  margin-top: 1.1em;
+  color: var(--muted);
+}
+
+/* The arch opens upwards; the words stand inside it. */
+.install {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.install__copy {
+  position: relative;
+  z-index: 1;
+  padding-inline: var(--gutter);
+}
+
+.install__copy p {
+  margin: 14px 0 24px;
+  color: var(--muted);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -0.018em;
+}
+
+.install img {
+  display: block;
+  width: min(100%, 1500px);
+  height: auto;
+  margin: -20vw auto 0;
+}
+
+.app-entry {
+  min-height: calc(100svh - 210px);
+  padding-block: clamp(48px, 12vh, 140px);
+}
+
+.app-entry p {
+  max-width: 34em;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.site-footer {
+  border-top: 1px solid #e4e4e7;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 40px;
+  padding-block: 20px;
+}
+
+.footer-inner p {
+  margin: 0;
+  color: #5f5f68;
+  font-size: 0.875rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 24px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.875rem;
+  font-weight: 550;
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.footer-links a:focus-visible {
+  border-radius: 4px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .section-kicker {
@@ -301,166 +375,6 @@ a {
   letter-spacing: 0.09em;
   text-transform: uppercase;
 }
-
-.section-heading h2,
-.final-cta h2 {
-  margin: 0;
-  color: var(--ink);
-  font-size: clamp(2.15rem, 4.2vw, 4rem);
-  font-weight: 780;
-  line-height: 1.02;
-  letter-spacing: -0.06em;
-  text-wrap: balance;
-}
-
-.workflow-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  margin: 0;
-  padding: 1px;
-  list-style: none;
-  border-radius: 24px;
-  overflow: hidden;
-  background: var(--border);
-}
-
-.workflow-step {
-  min-height: 260px;
-  padding: 26px;
-  background: rgba(255, 255, 255, 0.96);
-}
-
-.workflow-step__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 52px;
-}
-
-.workflow-step__number {
-  color: var(--subtle);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-}
-
-.workflow-step__dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 5px var(--accent-soft);
-}
-
-.workflow-step h3 {
-  margin: 0;
-  color: var(--ink);
-  font-size: 1.2rem;
-  font-weight: 760;
-  letter-spacing: -0.04em;
-}
-
-.workflow-step p {
-  margin: 12px 0 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-  line-height: 1.62;
-}
-
-.final-cta {
-  padding: 0 0 84px;
-}
-
-.final-cta__card {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 48px;
-  padding: clamp(32px, 5vw, 58px);
-  border: 1px solid rgba(109, 76, 245, 0.12);
-  border-radius: 30px;
-  background:
-    radial-gradient(circle at 86% 8%, rgba(109, 76, 245, 0.09), transparent 20rem),
-    #ffffff;
-  box-shadow: 0 26px 70px rgba(31, 25, 63, 0.07);
-}
-
-.final-cta__copy {
-  max-width: 720px;
-}
-
-.final-cta__copy > p:last-child {
-  max-width: 620px;
-  margin: 18px 0 0;
-  color: var(--muted);
-  font-size: 0.98rem;
-  line-height: 1.65;
-}
-
-.final-cta__actions {
-  display: flex;
-  flex: 0 0 auto;
-  gap: 10px;
-}
-
-.site-footer {
-  border-top: 1px solid rgba(17, 24, 39, 0.07);
-  background: rgba(248, 250, 252, 0.9);
-}
-
-.footer-inner {
-  display: flex;
-  min-height: 148px;
-  align-items: center;
-  justify-content: space-between;
-  gap: 48px;
-  padding-block: 34px;
-}
-
-.wordmark--footer {
-  display: inline-flex;
-  font-size: 1.18rem;
-}
-
-.footer-brand p {
-  margin: 10px 0 0;
-  color: var(--subtle);
-  font-size: 0.8rem;
-}
-
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 12px 24px;
-}
-
-.footer-links a {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 600;
-  text-decoration: none;
-  transition: color var(--transition-fast);
-}
-
-.footer-links a:hover {
-  color: var(--accent);
-}
-
-.footer-links a:focus-visible {
-  border-radius: 4px;
-  outline: 2px solid rgba(109, 76, 245, 0.15);
-  outline-offset: 3px;
-}
-
-
-
-
-
 /* Clinical application: a bar, the steps of the case down the left, the page on
    white, and what the step still needs on the right. */
 .clinical-app {
@@ -2362,119 +2276,120 @@ a.app-quiet-button {
 
 
 
-/* PWA install + network state */
-.install-dialog-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 60;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  background: rgba(30, 35, 45, 0.34);
-  backdrop-filter: blur(4px);
-}
-
-.install-dialog {
-  width: min(440px, 100%);
-  max-height: min(680px, calc(100vh - 40px));
-  overflow-y: auto;
-  border: 1px solid #dfe2e8;
-  border-radius: 15px;
+/* Dialogs of the public page: the film and the install steps */
+.site-dialog {
+  width: min(480px, calc(100% - 32px));
+  max-width: none;
+  max-height: calc(100dvh - 32px);
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 16px;
+  color: var(--ink);
   background: #ffffff;
-  box-shadow: 0 24px 70px rgba(25, 31, 42, 0.18);
+  box-shadow: 0 30px 90px rgba(17, 24, 39, 0.24);
 }
 
-.install-dialog__header {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 17px 18px 14px;
-  border-bottom: 1px solid #eceef2;
+.site-dialog::backdrop {
+  background: rgba(17, 24, 39, 0.55);
 }
 
-.install-dialog__header span {
-  color: #858d98;
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.site-dialog__body {
+  position: relative;
+  padding: 24px;
 }
 
-.install-dialog__header h2 {
-  margin: 4px 0 0;
-  font-size: 0.95rem;
+.site-dialog h2 {
+  margin: 0;
+  padding-right: 52px;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
 }
 
-.install-dialog__header > button {
+.site-dialog p,
+.site-dialog li {
+  color: #3f3f46;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.site-dialog p,
+.site-dialog ol {
+  margin: 14px 0 0;
+}
+
+.site-dialog ol {
+  padding-left: 1.3em;
+}
+
+.site-dialog li + li {
+  margin-top: 8px;
+}
+
+.site-dialog .site-button {
+  margin-top: 20px;
+}
+
+.site-dialog__close {
+  position: absolute;
+  top: 15px;
+  right: 14px;
   display: grid;
-  width: 30px;
-  height: 30px;
-  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
   place-items: center;
+  padding: 0;
   border: 0;
   border-radius: 50%;
-  color: #69717d;
+  color: var(--ink);
   background: transparent;
   cursor: pointer;
 }
 
-.install-dialog__header > button:hover {
-  background: #f3f4f6;
+.site-dialog__close:hover {
+  background: #f4f4f5;
 }
 
-.install-dialog__header > button svg {
-  width: 16px;
-  height: 16px;
+.site-dialog__close svg {
+  width: 22px;
+  height: 22px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
-.install-dialog__body {
+.film-dialog {
+  width: min(1280px, calc(100% - 32px), calc((100dvh - 190px) * 16 / 9));
+  min-width: min(480px, calc(100% - 32px));
+}
+
+.film-dialog video {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 20px;
+  background: #ffffff;
+}
+
+.film-dialog__failed {
   display: grid;
-  gap: 11px;
-  padding: 16px 18px 18px;
+  aspect-ratio: 16 / 9;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
 }
 
-.install-dialog__body p,
-.install-dialog__body small {
-  margin: 0;
-  color: #69717d;
-  font-size: 0.64rem;
-  line-height: 1.55;
+.film-dialog summary {
+  width: fit-content;
+  margin-top: 14px;
+  padding: 6px 0;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.95rem;
 }
-
-.install-dialog__body small {
-  color: #858d98;
-  font-size: 0.59rem;
-}
-
-.install-dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding-top: 3px;
-}
-
-.install-dialog__actions .app-primary-action,
-.install-dialog__actions .app-quiet-button {
-  width: auto;
-  min-height: 36px;
-}
-
-.install-dialog__actions .app-primary-action[aria-disabled="true"] {
-  cursor: progress;
-  opacity: 0.58;
-}
-
-.install-dialog__header > button:focus-visible,
-.install-dialog__actions button:focus-visible {
-  outline: 2px solid rgba(109, 76, 245, 0.15);
-  outline-offset: 2px;
-}
-
 /* Account + saved-case authentication */
 .auth-dialog-backdrop {
   position: fixed;
@@ -4859,45 +4774,6 @@ a.app-quiet-button {
   .finding-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .header-actions {
-    display: none;
-  }
-
-  .hero {
-    padding-top: 50px;
-  }
-
-  .hero h1 {
-    font-size: clamp(3.65rem, 10.5vw, 6.2rem);
-  }
-
-  .workflow {
-    padding-bottom: 84px;
-  }
-
-  .workflow-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .workflow-step {
-    min-height: 230px;
-  }
-
-  .final-cta__card {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .footer-inner {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 18px;
-  }
-
-  .footer-links {
-    justify-content: flex-start;
-  }
 }
 
 @media (max-width: 640px) {
@@ -4966,26 +4842,6 @@ a.app-quiet-button {
     display: inline;
     margin-right: 4px;
     color: #5b6472;
-  }
-
-  .install-dialog-backdrop {
-    align-items: end;
-    padding: 12px;
-  }
-
-  .install-dialog {
-    width: 100%;
-    max-height: calc(100vh - 24px);
-  }
-
-  .install-dialog__actions {
-    display: grid;
-    grid-template-columns: 1fr;
-  }
-
-  .install-dialog__actions .app-primary-action,
-  .install-dialog__actions .app-quiet-button {
-    width: 100%;
   }
 
   .ai-review-gate {
@@ -5136,116 +4992,12 @@ a.app-quiet-button {
     clip-path: inset(50%);
   }
 
-  .site-header {
-    padding-top: 14px;
-  }
-
-  .header-inner {
-    min-height: 46px;
-  }
-
   .wordmark {
     font-size: 1.22rem;
   }
 
-  .hero {
-    padding: 38px 0 58px;
-  }
-
-  .hero-inner {
-    gap: 48px;
-  }
-
-  .eyebrow {
-    margin-bottom: 22px;
-    font-size: 0.72rem;
-  }
-
-  .hero h1 {
-    font-size: clamp(3rem, 16vw, 4.75rem);
-    line-height: 0.94;
-    letter-spacing: -0.072em;
-  }
-
-  .hero-description {
-    margin-top: 22px;
-    font-size: 0.98rem;
-    line-height: 1.62;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: min(100%, 344px);
-    margin: 26px auto 0;
-  }
-
-  .install-button {
-    width: fit-content;
-    max-width: 100%;
-    min-height: 42px;
-  }
-
-  .demo-frame {
-    min-height: 350px;
-    border-radius: 23px;
-  }
-
-  .demo-glow {
-    inset: 10% 6% -5%;
-    filter: blur(38px);
-  }
-
   .workflow {
-    padding: 14px 0 64px;
-  }
-
-  .section-heading {
-    margin-bottom: 26px;
-  }
-
-  .workflow-grid {
-    grid-template-columns: 1fr;
-    border-radius: 20px;
-  }
-
-  .workflow-step {
-    min-height: 0;
-    padding: 24px 22px;
-  }
-
-  .workflow-step__top {
-    margin-bottom: 30px;
-  }
-
-  .final-cta {
-    padding-bottom: 56px;
-  }
-
-  .final-cta__card {
-    gap: 30px;
-    border-radius: 22px;
-  }
-
-  .final-cta__actions {
-    display: grid;
-    width: 100%;
-    gap: 10px;
-  }
-
-  .footer-inner {
-    min-height: 0;
-    padding-block: 30px;
-  }
-
-  .footer-links {
-    display: grid;
-    gap: 0;
-  }
-
-  .footer-links a {
-    min-height: 42px;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .legal-page {
@@ -5263,6 +5015,25 @@ a.app-quiet-button {
 
   .legal-article h2 {
     margin-top: 32px;
+  }
+}
+
+@media (min-width: 900px) {
+  .install img {
+    margin-top: max(-31vw, -465px);
+  }
+}
+
+/* Upright screens take the square cut, with the slot in the middle of it. */
+@media (max-aspect-ratio: 1/1) {
+  .opening {
+    height: 100vw;
+    margin-top: 0;
+  }
+
+  .opening img,
+  .opening video {
+    object-position: 50% 50%;
   }
 }
 

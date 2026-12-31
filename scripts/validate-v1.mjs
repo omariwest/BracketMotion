@@ -1073,11 +1073,43 @@ requireText(finalBrandMark, "BracketMotion black standalone mark", "final Bracke
 if (finalBrandMark.includes("#6d4cf5")) {
   throw new Error("V1 validation failed: temporary purple favicon artwork is still active.");
 }
+// The public page: what it may promise, and what it may load.
+const home = app.slice(app.indexOf("function HomePage()"), app.indexOf("function AppEntryPage("));
+const film = read("../src/ProductFilm.tsx");
+for (const [source, token, label] of [
+  [home, "See how the wire sits.", "approved headline"],
+  [home, "Watch the film", "film action"],
+  [home, "still in development", "honest 3D fitting status"],
+  [home, "does not predict tooth movement", "movement boundary"],
+  [app, "<p>Photo-guided approximation · clinician review required.</p>", "public clinical boundary"],
+  [app, 'if (!appWindow) return <AppEntryPage account={accountLink} />;', "browser tabs never mount the workspace"],
+  [app, 'if (path === "/app") return <AppEntry />;', "guarded /app route"],
+  [film, "{wanted && !missing && (", "poster before and without the loop"],
+  [film, 'id="film-text"', "text alternative of the silent film"],
+  [film, "Try again", "film failure recovery"],
+]) requireText(source, token, `public page: ${label}`);
+for (const text of [home, index, JSON.stringify(manifest)]) {
+  if (/patient-specific|patient's own dentition|see the movement|movement visualization|predicts? (the )?(movement|force)/i.test(text)) {
+    throw new Error("V1 validation failed: the public page promises patient-matched 3D or simulated treatment.");
+  }
+}
+if (/appliance-preview|\.glb|ClinicalViewer/.test(home + film)) {
+  throw new Error("V1 validation failed: the public page must not load clinical 3D or prepared cases.");
+}
+for (const file of ["opening-wide.mp4", "opening-tall.mp4", "opening-wide.webp", "opening-tall.webp", "opening-wide.jpg", "arch.webp", "bracketmotion-film.mp4"]) {
+  const size = fs.statSync(new URL("../public/film/" + file, import.meta.url)).size;
+  const limit = file === "bracketmotion-film.mp4" ? 12e6 : file.endsWith(".mp4") ? 2.5e6 : 0.2e6;
+  if (size < 5_000 || size > limit) throw new Error(`V1 validation failed: public film file out of bounds (${file}, ${size} bytes).`);
+}
+if (/film/.test(serviceWorker)) {
+  throw new Error("V1 validation failed: the service worker must not cache the films.");
+}
+
 requireText(app, "NavigatorWithInstall", "modern browser install API");
 requireText(app, "beforeinstallprompt", "legacy browser install fallback");
 requireText(app, "installAvailable", "live install readiness state");
-requireText(app, "Preparing install…", "install dialog pending action");
-requireText(app, "Install BracketMotion", "install dialog primary action");
+requireText(app, "Preparing install…", "install button pending state");
+requireText(app, "Install BracketMotion", "install button primary action");
 if (app.includes('<img src="/icons/bracketmotion-icon.svg"')) {
   throw new Error("V1 validation failed: favicon artwork must not be inserted into visible BracketMotion wordmarks.");
 }

@@ -83,13 +83,9 @@ self.addEventListener("fetch", (event) => {
           }
           return response;
         })
-        .catch(async () => {
-          return (
-            (await caches.match(request)) ||
-            (await caches.match("/app")) ||
-            (await caches.match("/"))
-          );
-        }),
+        // Every address is the same page. "/app" is the copy each visit renews;
+        // "/" is only as new as the day this worker was installed.
+        .catch(async () => (await caches.match("/app")) || caches.match("/")),
     );
     return;
   }

@@ -1,8 +1,12 @@
-import { createClient, type Session, type User } from "@supabase/supabase-js";
+import { createClient, isAuthRetryableFetchError, type Session, type User } from "@supabase/supabase-js";
+import { readAccountLink, withoutAccountLink } from "./appEntry";
 
 const SUPABASE_URL = "https://hlvkbqpesiqjxbastxux.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY =
   "sb_publishable_Ua-32KrYhA63EESjA0RxsQ_fytQcdE4";
+
+// Read before the client, which takes the address apart as soon as it exists.
+export const accountLink = readAccountLink(window.location.href);
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
   auth: {
@@ -11,6 +15,19 @@ export const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
     detectSessionInUrl: true,
   },
 });
+
+export type AccountOutcome = "ready" | "failed" | "unreachable";
+
+// How the account link of this page load ended. Whatever happened, nothing it
+// carried stays in the address or the history.
+export async function finishAccountLink(): Promise<AccountOutcome> {
+  const { error } = await supabase.auth.initialize();
+  const { data } = await supabase.auth.getSession();
+  window.history.replaceState(null, "", withoutAccountLink(window.location.href));
+  if (error) return isAuthRetryableFetchError(error) ? "unreachable" : "failed";
+  return data.session ? "ready" : "failed";
+}
+if (accountLink) void finishAccountLink();
 
 export type BracketMotionSession = Session;
 export type BracketMotionUser = User;

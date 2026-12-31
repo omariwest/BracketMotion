@@ -2,11 +2,11 @@
   "id": "/app",
   "name": "BracketMotion",
   "short_name": "BracketMotion",
-  "description": "Patient-specific orthodontic treatment planning and fixed-appliance mechanics visualization.",
+  "description": "A clinician-reviewed workspace for fixed-appliance orthodontics: records, diagnosis, treatment plans and appliances in 3D.",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#f4f5f7",
+  "background_color": "#ffffff",
   "theme_color": "#000000",
   "orientation": "any",
   "icons": [
