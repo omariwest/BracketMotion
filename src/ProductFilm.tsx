@@ -107,7 +107,7 @@ export function FilmDialog({ onClose }: { onClose: () => void }) {
         <video
           key={attempt}
           src={`${FILM}bracketmotion-film.mp4${attempt ? `?again=${attempt}` : ""}`}
-          poster={`${FILM}opening-wide.webp`}
+          poster={`${FILM}film-poster.webp`}
           width={1920} height={1080}
           controls autoPlay muted playsInline
           aria-label="BracketMotion film, silent"
@@ -118,8 +118,8 @@ export function FilmDialog({ onClose }: { onClose: () => void }) {
       <details>
         <summary>Read what the film shows</summary>
         <p id="film-text">
-          The film has no sound. A reflection runs along a polished round archwire into the slot of a
-          metal bracket, and the view draws back along the arch. The empty slot is shown from the side.
+          The film has no sound. The view follows a polished round archwire to a metal bracket, with the
+          wire in its slot. It cuts to the same kind of slot, empty, seen from the side.
           The archwire moves in and seats in the slots. Elastomeric ligatures, in pearl and then purple,
           and a steel ligature hold it there. A purple continuous chain runs from bracket to bracket, and
           the view draws back to the whole upper appliance under the BracketMotion name. The appliances

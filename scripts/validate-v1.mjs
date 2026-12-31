@@ -1026,8 +1026,9 @@ if (manifest.start_url !== "/app" || manifest.display !== "standalone") {
 if (manifest.id !== "/app") {
   throw new Error("V1 validation failed: PWA manifest ID regressed.");
 }
-if (manifest.theme_color !== "#000000") {
-  throw new Error("V1 validation failed: final BracketMotion PWA theme color regressed.");
+if (manifest.theme_color !== "#ffffff" || manifest.background_color !== "#ffffff" ||
+    !index.includes('<meta name="theme-color" content="#ffffff" />')) {
+  throw new Error("V1 validation failed: the page and the installed window share one white theme color.");
 }
 const approvedIconVersion = "?v=black-20261128";
 const approvedFiles = [
@@ -1076,12 +1077,30 @@ if (finalBrandMark.includes("#6d4cf5")) {
 // The public page: what it may promise, and what it may load.
 const home = app.slice(app.indexOf("function HomePage()"), app.indexOf("function AppEntryPage("));
 const film = read("../src/ProductFilm.tsx");
+const viteConfig = read("../vite.config.ts");
+const appEntry = read("../src/appEntry.ts");
 for (const [source, token, label] of [
   [home, "See how the wire sits.", "approved headline"],
+  [home, "A clinical workspace for conventional fixed-appliance orthodontics.", "approved supporting line"],
+  [home, "From records to treatment planning.", "approved workflow heading"],
+  [home, "Install it once.", "approved install heading"],
   [home, "Watch the film", "film action"],
   [home, "still in development", "honest 3D fitting status"],
   [home, "does not predict tooth movement", "movement boundary"],
-  [app, "<p>Photo-guided approximation · clinician review required.</p>", "public clinical boundary"],
+  [app, "<p>Photo-guided approximation&nbsp;· clinician review required.</p>", "public clinical boundary"],
+  [app, "https://www.linkedin.com/company/bracketmotion/", "LinkedIn account"],
+  [app, "https://x.com/BracketMotion", "X account"],
+  [app, "https://www.facebook.com/people/BracketMotion/61597614335653/", "Facebook account"],
+  [app, "https://www.instagram.com/bracket_motion/", "Instagram account"],
+  [app, 'target="_blank" rel="noopener noreferrer" aria-label={`BracketMotion on ${name}, opens in a new tab`}', "safe, named social links"],
+  // A browser that is not supported never reaches an install prompt, whatever it offers.
+  [appEntry, 'export const opensInstallPrompt = (route: InstallRoute) => route === "chrome" || route === "edge";', "supported install browsers"],
+  [app, "if (!opensInstallPrompt(thisRoute())) return;", "install event of an unsupported browser"],
+  [app, "if (installed || !opensInstallPrompt(thisRoute())) {", "eligibility before either install prompt"],
+  [app, "return opensInstallPrompt(thisRoute()) &&", "eligibility of the newer install interface"],
+  // Hiding a route is not enough: an ordinary build does not contain the files.
+  [viteConfig, 'const RESEARCH_FOLDERS = ["appliance-preview", "research"];', "research data left out of ordinary builds"],
+  [viteConfig, 'if (config.env.VITE_BM_RESEARCH_PREVIEW === "1") return;', "research data kept in the gated build"],
   [app, 'if (!appWindow) return <AppEntryPage account={accountLink} />;', "browser tabs never mount the workspace"],
   [app, 'if (path === "/app") return <AppEntry />;', "guarded /app route"],
   [film, "{wanted && !missing && (", "poster before and without the loop"],
@@ -1089,14 +1108,14 @@ for (const [source, token, label] of [
   [film, "Try again", "film failure recovery"],
 ]) requireText(source, token, `public page: ${label}`);
 for (const text of [home, index, JSON.stringify(manifest)]) {
-  if (/patient-specific|patient's own dentition|see the movement|movement visualization|predicts? (the )?(movement|force)/i.test(text)) {
+  if (/patient-specific|patient's own dentition|see the movement|movement visualization|predicts? (the )?(movement|force)|\bin 3D\b/i.test(text)) {
     throw new Error("V1 validation failed: the public page promises patient-matched 3D or simulated treatment.");
   }
 }
 if (/appliance-preview|\.glb|ClinicalViewer/.test(home + film)) {
   throw new Error("V1 validation failed: the public page must not load clinical 3D or prepared cases.");
 }
-for (const file of ["opening-wide.mp4", "opening-tall.mp4", "opening-wide.webp", "opening-tall.webp", "opening-wide.jpg", "arch.webp", "bracketmotion-film.mp4"]) {
+for (const file of ["opening-wide.mp4", "opening-tall.mp4", "opening-wide.webp", "opening-tall.webp", "opening-wide.jpg", "arch.webp", "film-poster.webp", "bracketmotion-film.mp4"]) {
   const size = fs.statSync(new URL("../public/film/" + file, import.meta.url)).size;
   const limit = file === "bracketmotion-film.mp4" ? 12e6 : file.endsWith(".mp4") ? 2.5e6 : 0.2e6;
   if (size < 5_000 || size > limit) throw new Error(`V1 validation failed: public film file out of bounds (${file}, ${size} bytes).`);

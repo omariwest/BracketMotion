@@ -42,7 +42,7 @@ import type { Bite } from "./biteRaisers";
 import { missingCaseDetails, stepChecks, stepState, type CaseFacts, type StepCheck } from "./caseProgress";
 import { createCaseSaver } from "./caseSaving";
 import { prefersStill } from "./viewerMotion";
-import { APP_WINDOW, installRoute, isAppWindow, type AccountLink, type InstallRoute } from "./appEntry";
+import { APP_WINDOW, installRoute, isAppWindow, opensInstallPrompt, type AccountLink, type InstallRoute } from "./appEntry";
 import { FilmDialog, OpeningLoop } from "./ProductFilm";
 import SiteDialog from "./SiteDialog";
 
@@ -85,8 +85,11 @@ function useAppWindow() {
   return appWindow;
 }
 
+const thisRoute = () => installRoute(navigator.userAgent, navigator.maxTouchPoints);
+
 function supportsWebInstall() {
-  return typeof (navigator as NavigatorWithInstall).install === "function";
+  return opensInstallPrompt(thisRoute()) &&
+    typeof (navigator as NavigatorWithInstall).install === "function";
 }
 
 // Chrome and Edge offer their prompt shortly after the page has loaded.
@@ -104,6 +107,7 @@ function PwaInstallProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const handlePrompt = (event: Event) => {
       event.preventDefault();
+      if (!opensInstallPrompt(thisRoute())) return;
       promptRef.current = event as BeforeInstallPromptEvent;
       setInstallAvailable(true);
       setInstalled(false);
@@ -127,15 +131,13 @@ function PwaInstallProvider({ children }: { children: React.ReactNode }) {
 
   const requestInstall = useCallback(async () => {
     if (busy) return;
-    if (installed) {
+    if (installed || !opensInstallPrompt(thisRoute())) {
       setGuideOpen(true);
       return;
     }
 
     try {
-      const route = installRoute(navigator.userAgent, navigator.maxTouchPoints);
-      if (!supportsWebInstall() && !promptRef.current &&
-          (route === "chrome" || route === "edge") && performance.now() < PROMPT_EXPECTED_MS) {
+      if (!supportsWebInstall() && !promptRef.current && performance.now() < PROMPT_EXPECTED_MS) {
         setBusy("preparing");
         const until = performance.now() + PROMPT_WAIT_MS;
         while (!promptRef.current && performance.now() < until) {
@@ -213,7 +215,7 @@ const installSteps: Record<InstallRoute, string[]> = {
 
 function InstallGuide({ onClose }: { onClose: () => void }) {
   const { installed, installAvailable, busy, requestInstall } = usePwaInstall();
-  const route = installRoute(navigator.userAgent, navigator.maxTouchPoints);
+  const route = thisRoute();
   const canInstall = route !== "other-browser" && route !== "other-device";
 
   return (
@@ -288,17 +290,62 @@ function Header() {
   );
 }
 
+const socialAccounts = [
+  { name: "LinkedIn", href: "https://www.linkedin.com/company/bracketmotion/",
+    mark: "M3.2 9h3.9v12H3.2zM5.15 3a2.2 2.2 0 1 1 0 4.4 2.2 2.2 0 0 1 0-4.4zM9.6 9h3.7v1.7h.1c.5-1 1.8-2 3.7-2 3.9 0 4.7 2.5 4.7 5.8V21h-3.9v-5.8c0-1.4 0-3.2-1.9-3.2s-2.3 1.5-2.3 3.1V21H9.6z" },
+  { name: "X", href: "https://x.com/BracketMotion",
+    mark: "M17.7 3h3.2l-7 8 8.2 10h-6.4l-5-6.1L4.9 21H1.7l7.5-8.5L1.3 3h6.6l4.5 5.6zm-1.1 16.2h1.8L6.9 4.7H5z" },
+  { name: "Facebook", href: "https://www.facebook.com/people/BracketMotion/61597614335653/",
+    mark: "M13.9 22v-8.7h2.9l.5-3.6h-3.4V7.5c0-1 .4-1.8 1.8-1.8h1.8V2.4C17.1 2.3 16.2 2 15 2c-2.9 0-4.9 1.8-4.9 5v2.7H7v3.6h3.1V22z" },
+  { name: "Instagram", href: "https://www.instagram.com/bracket_motion/",
+    mark: "M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.5a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z" },
+];
+
+const legalPages = [
+  { name: "Privacy", href: "/privacy" },
+  { name: "Terms", href: "/terms" },
+  { name: "Clinical Disclaimer", href: "/clinical-disclaimer" },
+];
+
+// The four accounts sit on one wire across the page, as brackets do.
 function Footer() {
   return (
     <footer className="site-footer">
-      <div className="container footer-inner">
-        <p>Photo-guided approximation · clinician review required.</p>
-        <nav className="footer-links" aria-label="Support and legal">
-          <a href="mailto:support@bracketmotion.com">support@bracketmotion.com</a>
-          <a href="/privacy">Privacy</a>
-          <a href="/terms">Terms</a>
-          <a href="/clinical-disclaimer">Clinical Disclaimer</a>
+      <div className="container footer-top">
+        <a className="wordmark footer-wordmark" href="/" aria-label="BracketMotion home">
+          <span className="wordmark__text">bracket<strong>motion</strong></span>
+        </a>
+        <nav className="footer-nav" aria-label="Support and legal">
+          <div>
+            <h2>Support</h2>
+            <a href="mailto:support@bracketmotion.com">support@bracketmotion.com</a>
+          </div>
+          <div>
+            <h2>Legal</h2>
+            <ul>
+              {legalPages.map(({ name, href }) => (
+                <li key={href}>
+                  <a href={href} aria-current={window.location.pathname.replace(/\/+$/, "") === href ? "page" : undefined}>{name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
+      </div>
+      <div className="footer-wire">
+        <ul className="container" aria-label="BracketMotion on social media">
+          {socialAccounts.map(({ name, href, mark }) => (
+            <li key={name}>
+              <a href={href} target="_blank" rel="noopener noreferrer" aria-label={`BracketMotion on ${name}, opens in a new tab`}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={mark} /></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div className="container footer-base">
+        <p>© 2026 BracketMotion</p>
+        <p>Photo-guided approximation&nbsp;· clinician review required.</p>
       </div>
     </footer>
   );
@@ -313,7 +360,7 @@ function HomePage() {
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero-copy">
             <h1 id="hero-title">See how the wire sits.</h1>
-            <p>Explore fixed appliances in 3D, from a single slot to the full arch.</p>
+            <p>A clinical workspace for conventional fixed-appliance orthodontics.</p>
             <div className="hero-actions">
               <InstallButton />
               <button className="site-link" type="button" onClick={() => setFilmOpen(true)}>
@@ -325,7 +372,7 @@ function HomePage() {
         </section>
 
         <section className="container workflow" aria-labelledby="workflow-title">
-          <h2 id="workflow-title">Your plan, in the order you work.</h2>
+          <h2 id="workflow-title">From records to treatment planning.</h2>
           <div>
             <p>
               Record the case, trace the cephalogram, write the diagnosis and compare treatment plans.
@@ -3652,12 +3699,14 @@ function LegalLayout({
   updated: string;
   children: React.ReactNode;
 }) {
+  useEffect(() => { document.title = `${title} · BracketMotion`; }, [title]);
+
   return (
     <>
       <main className="legal-page">
         <div className="container legal-content">
           <div className="legal-header">
-            <p className="section-kicker">Legal</p>
+            <a className="site-link" href="/">Back to home</a>
             <h1>{title}</h1>
             <p className="legal-updated">Last updated: {updated}</p>
           </div>
@@ -3683,9 +3732,9 @@ function PrivacyPage() {
       <h2>1. Information we collect</h2>
       <p>Depending on how you use BracketMotion, we may process:</p>
       <ul>
-        <li><strong>Account data:</strong> name, email address, login credentials and account preferences.</li>
-        <li><strong>Clinical case data:</strong> patient labels, age, orthodontic records, measurements, images, treatment notes and related case information you choose to provide.</li>
-        <li><strong>AI inputs and outputs:</strong> case information and clinical images submitted when you explicitly request an AI diagnosis or treatment draft, as well as the responses returned to the application. On explicit diagnosis and treatment draft requests, the selected clinical images (five intraoral views, three facial views and two radiographs) are transmitted to the Google Gemini API; they are not saved as part of your BracketMotion case. Cephalometric tracing sends a resized radiograph for image and landmark checks; the landmarks themselves are detected on your device.</li>
+        <li><strong>Account data:</strong> name, email address, login credentials and account preferences, and a practice name and profile photo if you add them.</li>
+        <li><strong>Clinical case data:</strong> patient labels, age, orthodontic records, measurements, images, treatment notes and related case information you choose to provide. A saved case keeps the text you enter, the drafts and your approvals. Patient photographs and radiographs stay in the open window and are not saved with the case.</li>
+        <li><strong>AI inputs and outputs:</strong> case information and clinical images submitted when you explicitly request an AI diagnosis or treatment draft, as well as the responses returned to the application. A diagnosis request sends resized copies of the five intraoral views, three facial views and two radiographs to the Google Gemini API. A treatment draft request sends the three facial views and two radiographs. They are not saved as part of your BracketMotion case. Cephalometric tracing sends a resized radiograph for image and landmark checks; the landmarks themselves are detected on your device.</li>
         <li><strong>Technical data:</strong> browser, device, IP address, error logs and basic service-usage information needed to operate and secure the platform.</li>
       </ul>
 
@@ -3697,8 +3746,8 @@ function PrivacyPage() {
       <h2>3. How we use information</h2>
       <ul>
         <li>Provide authentication, case storage and saved treatment-planning work.</li>
-        <li>Display, process and visualize uploaded dental models and records.</li>
-        <li>Generate clinician-reviewed AI-assisted summaries, alternatives and draft treatment stages.</li>
+        <li>Display and process the records, photographs and radiographs you add.</li>
+        <li>Generate clinician-reviewed AI-assisted summaries, alternatives and draft treatment plans.</li>
         <li>Maintain security, reliability, support and product performance.</li>
         <li>Comply with applicable legal obligations and investigate misuse when necessary.</li>
       </ul>
@@ -3748,12 +3797,12 @@ function TermsPage() {
   return (
     <LegalLayout
       title="Terms of Use"
-      updated="26 November 2026"
+      updated="31 December 2026"
       intro="These Terms govern access to and use of BracketMotion. By creating an account, installing the PWA or using the service, you agree to these Terms."
     >
       <h2>1. What BracketMotion is</h2>
       <p>
-        BracketMotion is orthodontic decision-support and visualization software for conventional fixed-appliance treatment. It may organize clinical information, generate clinician-reviewed treatment options, stage planned tooth movement and visualize orthodontic mechanics.
+        BracketMotion is orthodontic decision-support and visualization software for conventional fixed-appliance treatment. It may organize clinical information, support cephalometric tracing and generate diagnosis and treatment drafts for clinician review. Fitting 3D teeth to a patient’s photographs is still in development and is not available in this version.
       </p>
 
       <h2>2. Professional use</h2>
@@ -3775,12 +3824,12 @@ function TermsPage() {
 
       <h2>5. AI-assisted features</h2>
       <p>
-        AI-generated summaries, treatment alternatives, reasoning and draft stages are suggestions for clinician review. They may be incomplete, incorrect or inappropriate for a specific patient. You must verify AI output before relying on it, and the clinician—not BracketMotion or an AI model—makes the treatment decision.
+        AI-generated summaries, treatment alternatives, reasoning and other drafts are suggestions for clinician review. They may be incomplete, incorrect or inappropriate for a specific patient. You must verify AI output before relying on it, and the clinician—not BracketMotion or an AI model—makes the treatment decision.
       </p>
 
-      <h2>6. 3D treatment visualization</h2>
+      <h2>6. 3D illustrations</h2>
       <p>
-        Planned positions, animations and mechanics-aware effects are visual decision-support tools. They are not a guarantee that teeth, roots, periodontal tissues or bone will respond exactly as displayed, and they are not a promise of treatment time or clinical outcome.
+        Where BracketMotion shows teeth, appliances or mechanics in 3D, including in its film, they are illustrations for clinician review. They are not a guarantee that teeth, roots, periodontal tissues or bone will respond exactly as displayed, and they are not a promise of treatment time or clinical outcome.
       </p>
 
       <h2>7. Acceptable use</h2>
@@ -3840,12 +3889,12 @@ function ClinicalDisclaimerPage() {
     >
       <h2>1. Clinical decision support, not replacement</h2>
       <p>
-        BracketMotion may help organize diagnostic information, compare treatment strategies, suggest staging and visualize mechanics. The treating clinician remains responsible for diagnosis, treatment objectives, appliance selection, force systems, monitoring, modifications, patient communication and final clinical decisions.
+        BracketMotion may help organize diagnostic information, compare treatment strategies and illustrate fixed appliances. The treating clinician remains responsible for diagnosis, treatment objectives, appliance selection, force systems, monitoring, modifications, patient communication and final clinical decisions.
       </p>
 
-      <h2>2. Planned movement is not biological prediction</h2>
+      <h2>2. Illustrations are not biological prediction</h2>
       <p>
-        The 3D viewer represents planned tooth positions and mechanics-aware movement tendencies. It does not claim to reproduce the complete periodontal ligament, alveolar bone, root morphology, friction, patient compliance or individual biologic response. A displayed movement must not be interpreted as a guarantee that the patient will move by that amount, in that direction, or within a particular time.
+        Fitting 3D teeth to a patient’s photographs is still in development and is not available in this version. Where BracketMotion shows teeth, appliances or mechanics in 3D, it does not claim to reproduce the complete periodontal ligament, alveolar bone, root morphology, friction, patient compliance or individual biologic response. A displayed position or movement must not be interpreted as a guarantee that the patient will move by that amount, in that direction, or within a particular time.
       </p>
 
       <h2>3. AI limitations</h2>
@@ -3902,9 +3951,8 @@ function NotFoundPage() {
       <main className="legal-page">
         <div className="container legal-content">
           <div className="legal-header">
-            <p className="section-kicker">BracketMotion</p>
+            <a className="site-link" href="/">Back to home</a>
             <h1>Page not found.</h1>
-            <p className="legal-updated"><a href="/">Return to BracketMotion</a></p>
           </div>
         </div>
       </main>

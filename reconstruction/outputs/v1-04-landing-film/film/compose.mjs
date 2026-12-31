@@ -51,13 +51,17 @@ if (kind === "loop") {
 } else if (kind === "film") {
   const out = a, dir = `${frames}/words`;
   still(`${out}/arch.webp`, `${frames}/chain_0191.png`, WHITE);
+  // The page has already played the whole opening. The film takes three seconds of it, along the wire to the
+  // seated slot, and cuts from there to the empty one.
+  const FROM = 40;
+  still(`${out}/film-poster.webp`, `${frames}/opening_${String(FROM).padStart(4, "0")}.png`, WHITE);
   const cues = [["slot", "Slot"], ["archwire", "Archwire"], ["ligature", "Ligature"], ["chain", "Continuous chain"]];
   await words(dir, { ...Object.fromEntries(cues.map(([k, t]) => [k, `<p>${t}</p>`])), end: NAME });
   // [shot, frames, words, first and last frame of the words]. "Archwire" waits until the wire has crossed its corner.
-  const cut = [["opening", 192], ["slot", 96, "slot", 8, 96], ["archwire", 96, "archwire", 44, 96], ["ligature", 108, "ligature", 8, 108], ["chain", 192, "chain", 8, 92, "end", 136, 999]];
+  const cut = [["opening", 72], ["slot", 96, "slot", 8, 96], ["archwire", 96, "archwire", 44, 96], ["ligature", 108, "ligature", 8, 108], ["chain", 192, "chain", 8, 92, "end", 136, 999]];
   const inputs = [], graph = []; let n = 0;
   cut.forEach(([name, length, ...say], i) => {
-    inputs.push(...shot(name)); let last = `[s${i}]`;
+    inputs.push(...shot(name, name === "opening" ? FROM : 0)); let last = `[s${i}]`;
     graph.push(`[${n++}]trim=end_frame=${length},setpts=PTS-STARTPTS,${WHITE},format=gbrp${name === "chain" ? ",tpad=stop_mode=clone:stop=24" : ""}${last}`);
     for (let k = 0; k < say.length; k += 3) {
       const [word, from, to] = say.slice(k, k + 3), t = (f) => (f / 24).toFixed(4);

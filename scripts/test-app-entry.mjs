@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { installRoute, prefersPoster, readAccountLink, withoutAccountLink } from "../src/appEntry.ts";
+import { installRoute, opensInstallPrompt, prefersPoster, readAccountLink, withoutAccountLink } from "../src/appEntry.ts";
 
 const APP = "https://bracketmotion.com/app";
 const TOKENS = "#access_token=SECRET&expires_in=3600&refresh_token=SECRET2&token_type=bearer&type=signup";
@@ -37,7 +37,14 @@ for (const [name, ua, touch, route] of [
   ["Chrome on Android", agent("Linux; Android 15; Pixel 9", "Chrome/143.0.0.0 Mobile Safari/537.36"), 5, "other-device"],
   ["Safari on iPhone", agent("iPhone; CPU iPhone OS 18_0 like Mac OS X", "Version/18.0 Mobile/15E148 Safari/604.1"), 5, "other-device"],
   ["Chrome on ChromeOS", agent("X11; CrOS x86_64 14541.0.0", "Chrome/143.0.0.0 Safari/537.36"), 0, "other-device"],
+  ["Chrome on an Android tablet asking for desktop sites", agent("X11; Linux x86_64", "Chrome/143.0.0.0 Safari/537.36"), 5, "other-device"],
+  ["Edge on Android", agent("Linux; Android 15; Pixel 9", "Chrome/143.0.0.0 Mobile Safari/537.36 EdgA/143.0.0.0"), 5, "other-device"],
 ]) test(`install route: ${name}`, () => assert.equal(installRoute(ua, touch), route));
+
+test("only Chrome and Edge on a computer may open an install prompt", () => {
+  const routes = ["chrome", "edge", "safari", "other-browser", "other-device"];
+  assert.deepEqual(routes.filter(opensInstallPrompt), ["chrome", "edge"]);
+});
 
 test("the picture stays still for less motion, less data and slow connections", () => {
   assert.equal(prefersPoster(false), false);

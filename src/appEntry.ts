@@ -44,6 +44,10 @@ export function installRoute(userAgent: string, touchPoints = 0): InstallRoute {
   return mac && /Safari\//.test(userAgent) ? "safari" : "other-browser";
 }
 
+// The browsers whose own install prompt BracketMotion may open. A phone can offer
+// one too: it is left alone, because the workspace needs a computer.
+export const opensInstallPrompt = (route: InstallRoute) => route === "chrome" || route === "edge";
+
 // Still pictures for people who asked for less motion or less data, and for
 // connections on which the loop would arrive late.
 export function prefersPoster(

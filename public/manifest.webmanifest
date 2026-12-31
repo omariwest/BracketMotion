@@ -2,12 +2,12 @@
   "id": "/app",
   "name": "BracketMotion",
   "short_name": "BracketMotion",
-  "description": "A clinician-reviewed workspace for fixed-appliance orthodontics: records, diagnosis, treatment plans and appliances in 3D.",
+  "description": "A clinical workspace for conventional fixed-appliance orthodontics, from records to treatment planning.",
   "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#000000",
+  "theme_color": "#ffffff",
   "orientation": "any",
   "icons": [
     {
