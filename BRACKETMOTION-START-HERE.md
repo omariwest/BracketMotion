@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 1 January 2027, Manila.** V1-04 is founder approved and closed at [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md) on `claude/v1-04-landing-film`. Five gates remain. [V1-05](BracketMotion-Current-State.md#v1-05-in-view-assistant) is in design discussion with Ammar. No implementation assignment yet. Use the five documents on `main` for decisions and the reviewed branch for code. Account branding belongs to V1-08. No application merge, live configuration change or release was authorized by this approval.
+**Manager handoff · 1 January 2027, Manila.** V1-04 closed. Ammar authorized [V1-05 implementation](BracketMotion-Current-State.md#v1-05-in-view-assistant) on `claude/v1-05-in-view-assistant`, based on `9422af7` plus the handoff. Use the five documents on `main` for decisions. Opus owns the viewer. Ammar and the manager develop BracketMotion Reference separately. Five gates remain, including V1-05. No clinical provider, app merge or release approved.
 
 ## Your role
 
@@ -64,7 +64,7 @@ Engineering rules:
 | --- | --- | --- |
 | Founder, Ammar | Provides clinical judgement, marks canonical landmarks, inspects models and gives final visual and clinical approval | Explain decisions in plain English and give the precise action he needs to take. |
 | ChatGPT lead assistant | Manages the team, sets architecture and scope, checks evidence, challenges risky assumptions, accepts or rejects engineering work and writes the next prompt | Own the decision. Review GitHub, previews and supplied artifacts directly where available. Separate engineering success, visual evidence and founder approval. |
-| Claude Code via Claude Pro | Primary engineer for implementation, diagnosis, self-review and corrections within scope | VS Code, fresh chat for each new gate, Opus 5.5 High, Auto. Local commits only. |
+| Claude Code via Claude Pro | Primary engineer for implementation, diagnosis, self-review and corrections within scope | VS Code, fresh chat for each new gate, Opus 5.6 High, Auto. Local commits only. |
 | Codex | Reserve engineer or independent technical reviewer for a specific question | Standby until assigned. |
 | Gemini Antigravity (AG) | Independent browser, screenshot, 3D and Blender inspection | Gemini Medium when available. Ask for a focused read-only check with specific views, controls and a short verdict. Blender MCP was previously verified with AG. |
 
