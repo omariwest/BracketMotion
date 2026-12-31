@@ -15,7 +15,7 @@ Use the latest `BracketMotion-Current-State.md` on `main` for the execution mand
 
 ## Product audience
 
-Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Preserve existing shared Supabase sign-ins and product data separation as the older site moves toward a blog. BracketMotion is the user-facing account identity. Account changes belong to V1-08. Keep V1-05 experiments local to prepared examples unless separately assigned. The V2 loop backlog stays deferred.
+Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Preserve existing shared Supabase sign-ins and product data separation as the older site moves toward a blog. BracketMotion is the user-facing account identity. Account changes belong to V1-08. Implement V1-05 locally on prepared examples. No clinical AI calls. The manager and founder own the reference library separately. The V2 loop backlog stays deferred.
 
 ## Appliance references
 
