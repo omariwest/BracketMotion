@@ -1,0 +1,6 @@
+﻿// node many.mjs <at a time> "script args" ...   each run's output to its own log, a line for each here
+import { spawn } from "node:child_process"; import fs from "node:fs";
+const [n, logs, ...todo] = process.argv.slice(2); fs.mkdirSync(logs, { recursive: true }); const T = Date.now(); let P = 0, F = 0;
+const one = (j) => new Promise((done) => { const t = Date.now(); let x = ""; const p = spawn(process.execPath, j.split(" ")); const k = setTimeout(() => { x += "\nTIMEOUT"; p.kill(); }, 400000); for (const s of [p.stdout, p.stderr]) s.on("data", (d) => { x += d; });
+  p.on("close", (code) => { clearTimeout(k); fs.writeFileSync(`${logs}/${j.replace(/[^\w.-]+/g, "_").slice(0, 80)}.txt`, x); const pass = (x.match(/^PASS/gm) || []).length, bad = x.split("\n").filter((l) => /^FAIL|^TIMEOUT/.test(l)); P += pass; F += bad.length; console.log(`${bad.length || code ? "CHECK" : "ok   "} ${j}: ${pass} pass, ${bad.length} fail, exit ${code}, ${Math.round((Date.now() - t) / 1000)} s`); bad.concat(x.split("\n").filter((l) => /^NOTE/.test(l))).forEach((l) => console.log("   " + l.slice(0, 700))); if (code && !bad.length) console.log(x.slice(-600)); done(); }); });
+await Promise.all(Array.from({ length: +n }, async () => { while (todo.length) await one(todo.shift()); })); console.log(`TOTAL ${P} pass, ${F} fail, ${Math.round((Date.now() - T) / 1000)} s`);

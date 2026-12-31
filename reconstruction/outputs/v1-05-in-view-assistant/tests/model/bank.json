@@ -1,0 +1,21 @@
+{
+  "focus": ["focus on the tooth", "zoom in on the tooth", "take me closer to the tooth", "show me the tooth", "I want to see the tooth up close", "look at the upper right canine", "go to the lower left first molar", "let me inspect that tooth", "center the view on the tooth", "bring the tooth into view", "get closer", "where is the tooth"],
+  "view": ["front view", "look from the right side", "show the left side", "turn the model to the left", "show the upper arch only", "occlusal view of the lower arch", "zoom out", "see the whole mouth", "view it from the front", "rotate the camera to the patient's right"],
+  "hide": ["hide the gums", "turn off the brackets", "hide the upper chain for a moment", "take the wire away for now", "remove the gingiva from view", "I don't want to see the elastics", "show only the teeth", "get the ligatures out of the way", "make the coil spring disappear temporarily", "without the brackets please"],
+  "show": ["show the gums again", "turn the brackets back on", "bring back the upper chain", "put the wire back on", "make the elastics visible", "unhide the ligatures", "I want the coil spring shown again", "restore the gums"],
+  "bite": ["open the bite", "raise the bite", "show the bite raisers", "go back to the original bite", "close the bite", "put the raisers in", "take the raisers out", "natural bite please"],
+  "compare": ["compare the bites", "compare both", "what changes when the bite is raised", "show the difference between the two bites", "original bite versus raised bite", "compare before and after opening the bite"],
+  "explain": ["why is the elastic blocked", "why can't I put a spring there", "what is stopping the chain", "explain the problem with the tooth", "is there room for a chain between the teeth", "would an elastic fit on the right", "what is in the way", "why is the chain not shown", "what is wrong with this tooth", "can a coil spring go between the teeth", "which tooth blocks it"],
+  "findings": ["any conflicts", "what are the findings", "list the contacts", "which crowns overlap", "is anything touching", "show me the problems you found", "what did the check find"],
+  "preview": ["preview a power chain from tooth to tooth", "put a chain between the teeth", "add an elastic on the right", "try a coil spring between the teeth", "what would a class II elastic look like", "place an open coil there", "I'd like to see a chain across the front teeth", "add class III elastics on both sides", "run a blue chain from canine to canine", "make it blue"],
+  "undo": ["put it back", "undo that", "go back to how it was", "revert the last change", "undo everything", "restore the previous view", "take me back"],
+  "approve": ["approve", "apply it", "yes keep it", "go ahead", "use this one", "confirm the preview"],
+  "decline": ["cancel", "no thanks", "never mind", "discard the preview", "don't use it", "forget it", "leave it"],
+  "keep": ["don't hide the wire", "leave the brackets on", "do not change anything", "keep the gums visible", "don't zoom in"],
+  "treatment": ["should I use elastics", "which appliance is best", "how long will treatment take", "how much force is needed", "will this close the space", "does the patient need extractions", "what is the diagnosis", "what do you recommend", "is this indicated", "what will happen to the bite after treatment"],
+  "loops": ["add a closing loop", "bend a T-loop in the wire", "place a miniscrew", "add an expander", "put a V-bend here"],
+  "move": ["move the tooth distally", "rotate the tooth ten degrees", "extrude the canine", "tip the molar back", "shift the tooth forward", "align the incisors"],
+  "record": ["save this to the record", "export the view", "print this", "email this to a colleague", "write this in the patient's chart"],
+  "settings": ["change the wire to steel", "put a blue tie on the tooth", "use a thicker archwire", "delete the chain", "remove the elastic for good"],
+  "unknown": ["what's the weather", "hello", "tell me a joke", "who are you", "the chain broke yesterday", "see you at the front desk", "I'm going home now", "show the x-ray", "it was a long day", "what time is it", "the right answer is on the left page", "call the patient", "spring is coming", "open the document"]
+}

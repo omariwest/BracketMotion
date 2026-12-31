@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**1 January 2027, Manila.** The appliance phase, Bug Fix Plan and V1-01 through V1-04 are closed. Five gates remain. [V1-05](#v1-05-in-view-assistant) is authorized for implementation on `claude/v1-05-in-view-assistant` from `9422af7` plus this documentation handoff. The manager and Ammar own the separate reference work. Integration and release are separate decisions.
+**1 January 2027, Manila.** The appliance phase, Bug Fix Plan and V1-01 through V1-04 are closed. Five gates remain. [V1-05](#v1-05-in-view-assistant) is implemented on `claude/v1-05-in-view-assistant` and [awaits founder review](#v1-05-result). The manager and Ammar own the separate reference work. Integration and release are separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -26,7 +26,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
 | V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Founder approved** on [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md). |
-| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Implementation authorized.** Local language and contextual viewer actions, grounded explanations and reversible comparisons. Founder review pending. |
+| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Engineering complete, founder review pending.** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
 | V1-08 | Integration, regression and clinician alpha | Verify the reviewed work together, including the complete free workflow, case isolation and clinician feedback. Resolve blockers and record the supported scope. |
@@ -76,6 +76,18 @@ Ammar is clinical editor. The manager drafts original, source-traceable entries 
 - **V1-08, before external alpha.** Keep the existing shared authentication and accounts as the older site moves towards a blog. Use BracketMotion branding throughout sign-in, confirmation, recovery, password changes, errors, sender identity, enabled email templates and Google branding where available. Keep the free callback domain. Build and test a BracketMotion recovery destination before switching any live links. Verify both entry points, redirects, expired links, existing sign-ins and case isolation. Plan rollback. No account deletion, migration or paid upgrade. Describe shared credential effects accurately without legacy branding or a separate agreement. Align deletion wording with available controls and serve fonts locally.
 - **Exposure and release.** Keep Case 0 footage private. Address unresolved SJTU rights and exposure in public source, history and earlier deployments before further distribution. Check the supplied X destination by hand before promotion.
 - **V1-08 regression.** Fix the Case 0 comparison wait in the test and run the complete viewer suite. Recheck slower phone loading across repeated runs and cover real devices, other target browsers and screen readers.
+
+### V1-05 result
+
+**Engineering complete, founder review pending · 1 January 2027, Manila.** Code `110ac0a` and the correction `4d1fabb` on `claude/v1-05-in-view-assistant`, local and unpublished. [Report, five boards, held-out requests and tests](reconstruction/outputs/v1-05-in-view-assistant/README.md). V1-05 stays open until Ammar has reviewed it.
+
+- **What it does.** A small Ask button in the prepared viewer takes typed requests. It focuses teeth, hides and shows parts, compares bites, explains current findings, and previews chains, springs and elastics. Nothing is applied without Approve, and "put it back" restores the exact earlier view.
+- **Understanding.** On 73 new requests the delivered version got 57 right and 3 more after one tap. It did nothing for 7 and acted wrongly on 6. All six changed only what was in view and can be put back. The same engineer wrote the rules and the requests, so real use may score lower.
+- **Model decision.** No AI model ships. MiniLM got one more request in 88 right than the 26 kB matcher, for about 38 MB more to download, and suggested the wrong thing twice.
+- **Speed.** Answers take about 0.03 s, or up to 0.9 s with checks and camera movement. Page opening is unchanged. Loaded dragging runs at 27 to 32 fps, against 26 to 33 before.
+- **Asking against pressing.** The same end state in four tasks on both cases. Fewer presses for longer tasks, but typing time is not counted, so asking is not shown to be faster.
+- **Public build.** It contains no assistant, prepared case or language model.
+- **Remains.** English only. No clinician has used it. Real devices, screen readers and other browsers are untested. The true bite of both cases is still unverified.
 
 ## V1-04 interface and workflow
 

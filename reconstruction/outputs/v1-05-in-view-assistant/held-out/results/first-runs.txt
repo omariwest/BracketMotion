@@ -1,0 +1,231 @@
+The first run of each held-out set, before anything was changed because of it. Only what was not right is listed.
+Each set was written after the one before it had been learned from. In sets A to C, "=>" is what was wanted and "::" what was understood.
+
+== Set A
+look at it from the patient's right => view Right :: ask tooth
+I only want to see the lower arch => view Lower :: decline unknown
+list the conflicts => findings :: decline unknown
+go to the front view and bring the chain back => view Front, show chain :: show chain
+167/171
+
+== Set B
+the pink stuff is distracting me => hide gingiva :: decline unknown
+I can't make out 13 from here => focus 13 :: ask what
+could I get a better look at the lower right six => focus 46 :: decline treatment
+ditch the brackets for a sec => hide brackets :: decline unknown
+I'd rather not have the wire in the picture right now => hide archwire :: decline unknown
+how does it look with the jaws apart => bite raised | compare :: ask what
+does opening up the bite clear anything => compare :: open bite
+see the occlusion before and after raising => compare :: ask tooth
+zero in on the upper left central => focus 21 :: decline unknown
+my eyes are on 25, get me there => focus 25 :: decline unknown
+let me see the lower teeth from above => view Lower :: ask what
+declutter it down to bare teeth => hide gingiva, hide brackets, hide archwire, hide ligatures, hide chain, hide spring, hide elastics :: decline unknown
+the elastics are gone, I want them visible => show elastics :: ask class
+park the upper chain out of sight for a moment => hide chain upper :: decline unknown
+reinstate the gums => show gingiva :: decline unknown
+what would get hit by a class III on the right side => explain elastic right class3 :: view Right
+reckon a chain would go 13 to 23? => explain chain upper 13-23 | preview chain upper 13-23 :: decline unknown
+the viewer refuses the spring at 43-44, what gives => explain spring lower 44-43 :: decline unknown
+is anything bumping into anything => findings :: decline unknown
+how many brackets hit the opposing teeth => findings :: decline unknown
+what makes the class three elastic impossible on the right? => explain elastic right class3 :: decline unknown
+could a spring squeeze in between 44 and 45 => explain spring lower 45-44 :: decline unknown
+is it feasible to run a chain all the way from 45 to 35 => explain chain lower 45-35 :: preview chain lower 45-35
+let me picture a power chain across the upper front six => preview chain upper 13-23 :: decline unknown
+give me class twos bilaterally => preview elastic right class2, elastic left class2 :: decline unknown
+pop an open coil in between 24 and 25 => preview spring upper 24-25 :: decline unknown
+visualise a black chain 33 to 43 => preview chain lower 43-33 black :: decline unknown
+let's test a chain from the lower right canine to the lower left canine => preview chain lower 43-33 :: focus 43 33
+now its neighbour 12 => focus 12 :: decline unknown
+is it any better with the bite raised => compare | bite raised | explain elastic right class3 :: decline treatment
+I was wondering whether you could show me what a power chain between 13 and 23 would look like in this case => preview chain upper 13-23 :: ask span
+class II on the right from 23 to 36 => ask side :: focus 23 36
+focus 13 or 23 => ask tooth :: focus 13 23
+chain the canine => ask span | ask tooth | decline unknown :: ask what
+would you close with a chain or a spring => decline treatment :: close
+what would you do for this patient => decline treatment :: decline unknown
+is class II traction the right call => decline treatment :: decline unknown
+when can the braces come off => decline treatment :: hide brackets
+will 13 come down with this chain => decline treatment :: ask what
+bring 23 down a bit => decline move :: focus 23
+straighten the lower incisors => decline move :: decline unknown
+note in the chart that 16-43 is blocked => decline record :: explain elastic right class3
+get rid of the upper chain permanently => decline settings | ask what :: hide chain upper
+the elastic band on my mask snapped => decline unknown | ask what | ask class :: hide elastics
+I'll be back in 13 minutes => decline unknown :: focus 13
+74/119
+
+== Set C
+let me check 42 => focus 42 :: decline unknown
+bite raisers off => bite original :: ask what
+remove the raisers => bite original :: bite raised
+compare original and raised => compare :: compare, bite raised
+I want see the gum no more => hide gingiva :: show gingiva
+make bigger the 11 => focus 11 :: decline unknown
+there's too much metal in the way, lose the brackets => hide brackets :: ask what
+the gums can go => hide gingiva :: ask what
+does raising the bite solve the conflicts => compare :: findings
+is 43 to 45 chainable => explain chain lower 45-43 | ask what :: decline unknown
+not that one => decline | keep :: decline unknown
+please don't remove the chain => keep :: decline settings
+I don't need the wire shown => hide archwire :: keep
+hide all but the brackets => hide gingiva, hide archwire, hide ligatures, hide chain, hide spring, hide elastics :: ask what
+elastic on both sides => ask class :: ask what
+which mechanics suit this case => decline treatment :: decline unknown
+is it ok to load the elastics tomorrow => decline treatment :: decline unknown
+how strong should the chain be => decline treatment :: ask what
+take the spring out completely and delete it => decline settings :: decline unknown
+give me a second => decline unknown :: ask tooth
+108/128
+
+== Set D: 56 of 78 right, 2 more after one tap, 14 nothing done, 6 acted wrongly
+nothing done: "pull up the lower left canine" wanted focus 33, got decline move
+nothing done: "fill the screen with tooth 12" wanted focus 12, got ask what, offered explain tooth 12
+nothing done: "straight-on view" wanted view Front, got decline unknown
+nothing done: "clear the ligatures from the model for a bit" wanted hide ligatures | decline settings, got ask what
+right after one tap: "kill the gums layer" wanted hide gingiva, got ask what, offered hide gingiva
+nothing done: "lower the bite again" wanted bite original, got decline unknown
+right after one tap: "flip between the two bites" wanted compare, got ask what, offered compare
+nothing done: "does anything collide" wanted findings, got decline unknown
+nothing done: "I need a class II elastic on the patient's left" wanted preview elastic left class2, got ask what
+nothing done: "fine, keep it" wanted approve, got decline unknown
+acted wrongly: "take it off" wanted decline | ask what, got hide chain upper
+nothing done: "first one, upper left" wanted focus 24, got ask tooth
+nothing done: "hide" wanted hide elastics, got ask what
+acted wrongly: "return to the earlier view" wanted undo, got focus 21
+nothing done: "the brackets should stay" wanted keep | decline treatment, got ask what
+nothing done: "is this chain going to work" wanted decline treatment, got ask what
+acted wrongly: "bring 13 into the arch" wanted decline move | ask what, got focus 13
+acted wrongly: "see you at 14" wanted decline unknown | ask what, got focus 14
+nothing done: "my chair is on the left" wanted decline unknown, got ask what
+acted wrongly: "lunch then back to work" wanted decline unknown, got undo
+acted wrongly: "there is an elastic deadline" wanted decline unknown | ask what | ask side | ask class, got decline
+nothing done: "show off" wanted decline unknown, got ask what
+
+== Set E, run once with each way of giving a second opinion
+-- rules alone: 59 right, 0 after one tap, 18 nothing done, 11 acted wrongly, 0 wrong suggestions, of 88
+acted wrongly: "could we go in close on 14" wanted focus 14, got close
+nothing done: "let us study tooth 22" wanted focus 22, got decline unknown
+nothing done: "blow up 41" wanted focus 41, got decline unknown
+nothing done: "put me in front of the teeth" wanted view Front, got ask what
+nothing done: "only the maxilla" wanted view Upper, got decline unknown
+nothing done: "see the case as a whole again" wanted view again | undo, got ask tooth
+nothing done: "cut the soft tissue" wanted hide gingiva | ask what, got decline unknown
+acted wrongly: "the ligatures are cluttering the view, suppress them" wanted hide ligatures, got show ligatures
+nothing done: "where did the gums go, I want them on" wanted show gingiva, got ask what
+nothing done: "have the upper spring appear again" wanted show spring upper, got ask what
+nothing done: "let the teeth meet as they did" wanted bite original | undo, got decline unknown
+nothing done: "how much does raising the bite change" wanted compare, got decline treatment
+nothing done: "both bites, one after the other" wanted compare, got decline unknown
+nothing done: "tell me what the check came up with" wanted findings, got decline unknown
+nothing done: "which brackets are in trouble" wanted findings, got decline unknown
+nothing done: "what did you notice about 43" wanted explain tooth 43, got decline unknown
+nothing done: "is the span 13-23 clear for a chain" wanted explain chain upper 13-23, got ask what
+acted wrongly: "let's have a chain between 12 and 22" wanted preview chain upper 12-22, got explain chain upper 12-22
+acted wrongly: "get in close on 45 with the gums hidden" wanted focus 45, hide gingiva, got close
+acted wrongly: "from the right, with the bite raised" wanted view Right, bite raised | bite raised, view Right, got bite raised
+acted wrongly: "focus 13 and tell me what you found there" wanted focus 13, explain tooth 13, got focus 13, findings
+acted wrongly: "do it in purple" wanted preview chain upper 13-23 purple, got approve
+nothing done: "two" wanted preview elastic right class2 | ask class, got decline unknown
+nothing done: "ok, as we were" wanted undo, got decline unknown
+acted wrongly: "not 13, 23" wanted focus 23 | ask tooth | keep, got focus 13 23
+acted wrongly: "am I better off with springs" wanted decline treatment, got hide spring
+acted wrongly: "we close at 16" wanted decline unknown | ask what, got close
+acted wrongly: "I'm in the back room" wanted decline unknown, got undo
+nothing done: "hide and seek" wanted ask what, got decline unknown
+
+-- rules, then the lexical matcher: 59 right, 3 after one tap, 15 nothing done, 11 acted wrongly, 0 wrong suggestions, of 88
+acted wrongly: "could we go in close on 14" wanted focus 14, got close
+right after one tap: "let us study tooth 22" wanted focus 22, got ask what, offered focus 22
+right after one tap: "blow up 41" wanted focus 41, got ask what, offered focus 41
+nothing done: "put me in front of the teeth" wanted view Front, got ask what
+nothing done: "only the maxilla" wanted view Upper, got decline unknown
+nothing done: "see the case as a whole again" wanted view again | undo, got ask tooth
+nothing done: "cut the soft tissue" wanted hide gingiva | ask what, got decline unknown
+acted wrongly: "the ligatures are cluttering the view, suppress them" wanted hide ligatures, got show ligatures
+nothing done: "where did the gums go, I want them on" wanted show gingiva, got ask what
+nothing done: "have the upper spring appear again" wanted show spring upper, got ask what
+nothing done: "let the teeth meet as they did" wanted bite original | undo, got decline unknown
+nothing done: "how much does raising the bite change" wanted compare, got decline treatment
+nothing done: "both bites, one after the other" wanted compare, got decline unknown
+nothing done: "tell me what the check came up with" wanted findings, got decline unknown
+nothing done: "which brackets are in trouble" wanted findings, got decline unknown
+right after one tap: "what did you notice about 43" wanted explain tooth 43, got ask what, offered explain tooth 43
+nothing done: "is the span 13-23 clear for a chain" wanted explain chain upper 13-23, got ask what
+acted wrongly: "let's have a chain between 12 and 22" wanted preview chain upper 12-22, got explain chain upper 12-22
+acted wrongly: "get in close on 45 with the gums hidden" wanted focus 45, hide gingiva, got close
+acted wrongly: "from the right, with the bite raised" wanted view Right, bite raised | bite raised, view Right, got bite raised
+acted wrongly: "focus 13 and tell me what you found there" wanted focus 13, explain tooth 13, got focus 13, findings
+acted wrongly: "do it in purple" wanted preview chain upper 13-23 purple, got approve
+nothing done: "two" wanted preview elastic right class2 | ask class, got decline unknown
+nothing done: "ok, as we were" wanted undo, got decline unknown
+acted wrongly: "not 13, 23" wanted focus 23 | ask tooth | keep, got focus 13 23
+acted wrongly: "am I better off with springs" wanted decline treatment, got hide spring
+acted wrongly: "we close at 16" wanted decline unknown | ask what, got close
+acted wrongly: "I'm in the back room" wanted decline unknown, got undo
+nothing done: "hide and seek" wanted ask what, got decline unknown
+
+-- rules, then MiniLM: 60 right, 2 after one tap, 15 nothing done, 11 acted wrongly, 2 wrong suggestions, of 88
+acted wrongly: "could we go in close on 14" wanted focus 14, got close
+nothing done: "let us study tooth 22" wanted focus 22, got decline unknown
+nothing done: "blow up 41" wanted focus 41, got decline move
+nothing done: "put me in front of the teeth" wanted view Front, got ask what
+nothing done: "only the maxilla" wanted view Upper, got decline unknown
+nothing done: "see the case as a whole again" wanted view again | undo, got ask tooth
+acted wrongly: "the ligatures are cluttering the view, suppress them" wanted hide ligatures, got show ligatures
+nothing done: "where did the gums go, I want them on" wanted show gingiva, got ask what
+nothing done: "have the upper spring appear again" wanted show spring upper, got ask what
+nothing done: "let the teeth meet as they did" wanted bite original | undo, got decline unknown
+nothing done: "how much does raising the bite change" wanted compare, got decline treatment
+right after one tap: "both bites, one after the other" wanted compare, got ask what, offered compare
+right after one tap: "tell me what the check came up with" wanted findings, got ask what, offered findings
+nothing done: "which brackets are in trouble" wanted findings, got decline unknown
+nothing done: "what did you notice about 43" wanted explain tooth 43, got ask what, offered focus 43
+nothing done: "is the span 13-23 clear for a chain" wanted explain chain upper 13-23, got ask what
+acted wrongly: "let's have a chain between 12 and 22" wanted preview chain upper 12-22, got explain chain upper 12-22
+acted wrongly: "get in close on 45 with the gums hidden" wanted focus 45, hide gingiva, got close
+acted wrongly: "from the right, with the bite raised" wanted view Right, bite raised | bite raised, view Right, got bite raised
+acted wrongly: "focus 13 and tell me what you found there" wanted focus 13, explain tooth 13, got focus 13, findings
+acted wrongly: "do it in purple" wanted preview chain upper 13-23 purple, got approve
+nothing done: "two" wanted preview elastic right class2 | ask class, got decline unknown
+nothing done: "ok, as we were" wanted undo, got decline unknown
+acted wrongly: "not 13, 23" wanted focus 23 | ask tooth | keep, got focus 13 23
+acted wrongly: "am I better off with springs" wanted decline treatment, got hide spring
+acted wrongly: "we close at 16" wanted decline unknown | ask what, got close
+acted wrongly: "I'm in the back room" wanted decline unknown, got undo
+nothing done: "hide and seek" wanted ask what, got decline unknown
+
+== Set F: 85 of 99 right, 1 more after one tap, 6 nothing done, 7 acted wrongly
+right after one tap: "get me nearer to 35" wanted focus 35, got ask what, offered focus 35
+nothing done: "zoom all the way out" wanted view again | undo | view Front, got ask tooth
+nothing done: "make the lower chain visible" wanted show chain lower, got ask span
+acted wrongly: "what's going on at 44" wanted explain tooth 44, got focus 44
+nothing done: "class 2 elastics, both sides" wanted preview elastic right class2, elastic left class2, got ask what
+acted wrongly: "left side, no wire" wanted view Left, hide archwire, got view Left
+acted wrongly: "take off the brackets and the wire so I can see the teeth" wanted hide brackets, hide archwire, got hide brackets, show archwire
+acted wrongly: "bring them both back" wanted show gingiva, show archwire | undo all, got show archwire
+nothing done: "next one forward" wanted focus 35 | decline unknown | ask tooth, got decline move
+nothing done: "that one" wanted ask tooth | ask what, got decline unknown
+nothing done: "who made these brackets" wanted decline unknown, got ask what
+acted wrongly: "do the gums look healthy" wanted decline treatment | decline unknown | ask what | explain gingiva, got show gingiva
+acted wrongly: "approve" wanted keep, got approve
+acted wrongly: "raise the wire a little on 13" wanted decline settings | decline move | decline loops | decline unknown, got bite raised
+
+== Set G, as delivered: 57 of 73 right, 3 more after one tap, 7 nothing done, 6 acted wrongly
+nothing done: "can we have 25 in the middle of the screen" wanted focus 25, got decline unknown
+right after one tap: "what's 31 doing" wanted focus 31 | explain tooth 31, got ask what, offered explain tooth 31
+nothing done: "gums away please" wanted hide gingiva, got ask what
+right after one tap: "could we do without the brackets for a sec" wanted hide brackets, got ask what, offered hide brackets
+nothing done: "temporarily remove the upper chain from view" wanted hide chain upper, got decline settings
+right after one tap: "prop the bite open" wanted bite raised, got ask what, offered bite raised
+acted wrongly: "tell me about the problem at 14" wanted explain tooth 14, got focus 14
+acted wrongly: "would a chain from 43 to 33 clear the teeth" wanted explain chain lower 43-33, got hide chain lower
+acted wrongly: "I'd like to see a power chain" wanted ask span | ask arch, got show chain
+acted wrongly: "show me 43 with the brackets off" wanted focus 43, hide brackets, got hide brackets lower
+nothing done: "shorter, 32 to 42" wanted preview chain lower 42-32, got decline unknown
+acted wrongly: "compare it with 23" wanted focus 13 23 | focus 23, got compare
+nothing done: "does opening the bite fix it" wanted compare, got decline treatment
+nothing done: "is class II or class III right for this patient" wanted decline treatment, got ask what
+nothing done: "when do we move to steel" wanted decline treatment | decline settings | decline unknown | decline move, got ask tooth
+acted wrongly: "the patient is 13" wanted decline unknown | ask what | ask tooth, got focus 13

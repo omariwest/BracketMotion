@@ -1,0 +1,69 @@
+Measured 1 January 2027 on one laptop, Chrome, 1366 x 768. before = 9422af7, after = this branch.
+Opening and dragging were measured on 110ac0a. The correction 4d1fabb changes only the assistant's own file and styles.
+Answers and tasks were measured on 4d1fabb.
+
+== Opening the page
+case 0 before: bite counted 3589 (3220-4134) ms, crowns counted 3862 (3490-4421) ms, Ask shown 0 (0-0) ms, 12262441 (12262441-12262441) bytes in 18 (18-18) files, n=6
+case 0 after: bite counted 3570 (3399-3695) ms, crowns counted 3845 (3671-3969) ms, Ask shown 1913 (1832-1948) ms, 12381740 (12381740-12381740) bytes in 19 (19-19) files, n=6
+case 1 before: bite counted 3239 (3157-3281) ms, crowns counted 3522 (3443-3578) ms, Ask shown 0 (0-0) ms, 12283662 (12283662-12283662) bytes in 18 (18-18) files, n=6
+case 1 after: bite counted 3237 (3106-3322) ms, crowns counted 3523 (3405-3628) ms, Ask shown 1880 (1783-1950) ms, 12402961 (12402961-12402961) bytes in 19 (19-19) files, n=6
+
+== Dragging with everything applied
+case 0 | 1366x768@1 | everything applied, continuous drag of 14 (Right view) | before 26.3 fps (median 17, p95 117, max 200 ms; frames over 50 ms 23%, over 100 ms 9 of 116) | after 29.0 fps (median 17, p95 100, max 150 ms; frames over 50 ms 21%, over 100 ms 4 of 127)
+case 0 | 1366x768@1 | everything applied, continuous drag of 24 (Left view) | before 28.6 fps (median 17, p95 100, max 150 ms; frames over 50 ms 22%, over 100 ms 6 of 125) | after 28.8 fps (median 17, p95 116, max 183 ms; frames over 50 ms 21%, over 100 ms 7 of 128)
+case 0 | 1366x768@1 | everything applied, continuous drag of 46 (Right view) | before 30.0 fps (median 17, p95 100, max 150 ms; frames over 50 ms 21%, over 100 ms 5 of 132) | after 31.6 fps (median 17, p95 100, max 133 ms; frames over 50 ms 21%, over 100 ms 3 of 138)
+case 1 | 1366x768@1 | everything applied, continuous drag of 14 (Right view) | before 26.5 fps (median 17, p95 117, max 183 ms; frames over 50 ms 22%, over 100 ms 14 of 117) | after 27.4 fps (median 17, p95 117, max 200 ms; frames over 50 ms 21%, over 100 ms 10 of 121)
+case 1 | 1366x768@1 | everything applied, continuous drag of 24 (Left view) | before 27.8 fps (median 17, p95 117, max 150 ms; frames over 50 ms 22%, over 100 ms 11 of 123) | after 27.5 fps (median 17, p95 117, max 150 ms; frames over 50 ms 23%, over 100 ms 9 of 122)
+case 1 | 1366x768@1 | everything applied, continuous drag of 46 (Right view) | before 32.9 fps (median 17, p95 83, max 117 ms; frames over 50 ms 21%, over 100 ms 3 of 144) | after 30.8 fps (median 17, p95 100, max 150 ms; frames over 50 ms 21%, over 100 ms 7 of 136)
+
+== Answers
+NOTE its file: [{"start":1676,"ms":5,"bytes":110868}]
+NOTE first answer 48 ms
+NOTE later answers {"n":24,"lost":0,"median":32,"p95":33,"max":85}
+NOTE answers that read the checks and move the camera {"n":8,"lost":0,"median":634,"p95":903,"max":903}
+PASS every one was answered
+PASS no error in the console
+== gated latency 0: 2 pass, 0 fail
+NOTE its file: [{"start":1606,"ms":6,"bytes":110868}]
+NOTE first answer 44 ms
+NOTE later answers {"n":24,"lost":0,"median":32,"p95":33,"max":72}
+NOTE answers that read the checks and move the camera {"n":8,"lost":0,"median":100,"p95":724,"max":724}
+PASS every one was answered
+PASS no error in the console
+== gated latency 1: 2 pass, 0 fail
+
+== The same tasks by hand and by asking
+NOTE {"case":"0","task":"see both bites and return","manual":{"presses":2,"typed":0,"ms":[1227,1172],"errors":0},"asked":{"presses":3,"typed":13,"ms":[1550,1509],"errors":0}}
+PASS see both bites and return: both ways give the same
+NOTE both end: 0
+NOTE {"case":"0","task":"why 16-43 cannot be shown, at the tooth","manual":{"presses":2,"typed":0,"ms":[925,983],"errors":0},"asked":{"presses":2,"typed":20,"ms":[884,901],"errors":0}}
+PASS why 16-43 cannot be shown, at the tooth: both ways give the same
+NOTE both end: 44
+NOTE {"case":"0","task":"purple upper chain 13 to 23, seen and applied","manual":{"presses":6,"typed":0,"ms":[990,947],"errors":0},"asked":{"presses":3,"typed":36,"ms":[677,681],"errors":0}}
+PASS purple upper chain 13 to 23, seen and applied: both ways give the same
+NOTE both end: Power chain 6 brackets engaged
+NOTE {"case":"0","task":"look at 13 without gums and wire, then all back","manual":{"presses":8,"typed":0,"ms":[3720,3394],"errors":0},"asked":{"presses":3,"typed":46,"ms":[2940,2943],"errors":0}}
+PASS look at 13 without gums and wire, then all back: both ways give the same
+NOTE both end: Gums=false Brackets=true Archwire=false then Gums=true Brackets=true Archwire=true
+PASS no error in the console
+== gated manual 0: 5 pass, 0 fail
+NOTE {"case":"1","task":"see both bites and return","manual":{"presses":2,"typed":0,"ms":[1205,1160],"errors":0},"asked":{"presses":3,"typed":13,"ms":[1536,1522],"errors":0}}
+PASS see both bites and return: both ways give the same
+NOTE both end: 0
+NOTE {"case":"1","task":"why 16-43 cannot be shown, at the tooth","manual":{"presses":1,"typed":0,"ms":[742,1049],"errors":0},"asked":{"presses":2,"typed":20,"ms":[733,824],"errors":0}}
+PASS why 16-43 cannot be shown, at the tooth: both ways give the same
+NOTE both end: none
+NOTE {"case":"1","task":"purple upper chain 13 to 23, seen and applied","manual":{"presses":6,"typed":0,"ms":[975,909],"errors":0},"asked":{"presses":3,"typed":36,"ms":[705,658],"errors":0}}
+PASS purple upper chain 13 to 23, seen and applied: both ways give the same
+NOTE both end: Power chain 6 brackets engaged
+NOTE {"case":"1","task":"look at 13 without gums and wire, then all back","manual":{"presses":8,"typed":0,"ms":[3632,3559],"errors":0},"asked":{"presses":3,"typed":46,"ms":[3046,3004],"errors":0}}
+PASS look at 13 without gums and wire, then all back: both ways give the same
+NOTE both end: Gums=false Brackets=true Archwire=false then Gums=true Brackets=true Archwire=true
+PASS no error in the console
+== gated manual 1: 5 pass, 0 fail
+
+== Size in bytes, plain and gzipped
+ViewerAssistant 0 -> 110868 (47878)
+ClinicalViewer 253584 (86506) -> 257838 (88292)
+styles 84988 (16323) -> 89323 (17053)
+index 578292 (168239) -> 578313 (168247)
