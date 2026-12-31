@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**31 December 2026, Manila.** Ammar approved the viewer and [clinical workflow corrections](#clinical-workflow-result). Continue [landing page, film and installation](#landing-page-film-and-installation) within V1-04. Six gates remain from V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
+**31 December 2026, Manila.** Ammar approved the viewer and [clinical workflow corrections](#clinical-workflow-result). The [landing page, film and installation](#landing-page-film-and-installation-result) are built on `claude/v1-04-landing-film` and await founder review. Six gates remain from V1-04 through V1-09, including this approval. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -25,7 +25,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
-| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | Viewer and clinical workflow approved. [Landing page, film and installation](#landing-page-film-and-installation) next. |
+| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | Viewer and clinical workflow approved. [Landing page, film and installation](#landing-page-film-and-installation-result) built, **founder review pending**. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
@@ -36,7 +36,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 ### Landing page, film and installation
 
-**Active V1-04 assignment · 31 December 2026.** Ammar approved the [clinical workflow](#clinical-workflow-result). Start a fresh Claude Code conversation, Opus 5.5 High, Auto. One implementation owner and one end-of-task review. The manager directs and independently checks the result. AG is available only for a specific unresolved visual or device question. Ammar gives final approval. Do not advance to V1-05.
+**Brief · built, founder review pending.** See the [result](#landing-page-film-and-installation-result). Ammar approved the [clinical workflow](#clinical-workflow-result). Start a fresh Claude Code conversation, Opus 5.5 High, Auto. One implementation owner and one end-of-task review. The manager directs and independently checks the result. AG is available only for a specific unresolved visual or device question. Ammar gives final approval. Do not advance to V1-05.
 
 **Base.** Read the five handoff files on updated `main` for decisions. Use the clean, updated `claude/v1-04-clinical-workflow` for code. Confirm its tip is the manager handoff specified in the prompt and only documentation has changed since [2769b6d](https://github.com/omariwest/BracketMotion/commit/2769b6dc7f1af4990697928ee6a10b9f1a8d0200). Create and switch to `claude/v1-04-landing-film` there. Preserve local work. No branch from main, merge, push, deployment or changes to shared services.
 
@@ -50,6 +50,17 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 6. **Prove it on the final code.** Run project validation, TypeScript, production build and relevant regressions. Exercise ordinary browser, direct links, installation accepted and dismissed, unavailable install, standalone, offline/update, mocked account callback success and failure, public build without research flags and a gated build. Use synthetic accounts. Preserve the clinical suite in standalone mode and add negative tests for ordinary tabs. Distinguish real installs from emulation. Inspect desktop at 1366 and 1920, tablet, and phone at 360 and 390 pixels, including short landscape, keyboard, touch, reduced motion, slow network, autoplay refusal and missing video. Check poster-to-film framing, first/last frames, compression, controls, text contrast and cropping at working size. Fix within scope and retest. Report failures, retries and untested hardware honestly.
 
 **Delivery.** Commit locally on the new branch. Put a short report, reproducible checks, rights notes, media sizes and concise evidence under `reconstruction/outputs/v1-04-landing-film/`. Include desktop and phone boards, a film contact sheet, the playable public-safe media paths, review-only paths if needed, installation state evidence and the final code SHA in the handoff. Keep large masters, raw frames, local accounts and credentials out of Git. Keep routine validation meaningful when wording changes. Stop your own temporary servers and return one review package. No redesign of approved clinical screens or changes to patient fitting, geometry, clinical rules, account storage or the future assistant.
+
+### Landing page, film and installation result
+
+**Built 31 December 2026 on `claude/v1-04-landing-film` · founder review pending.** Local commits only. Code `dda4d7e`. [Report, boards and checks](reconstruction/outputs/v1-04-landing-film/README.md).
+
+- **Page.** An 8-second loop of our own appliances leads the page, then one explanation of the real workflow, the install step and a compact footer. Promises of patient-matched 3D and simulated treatment are gone.
+- **Film.** 29.5 seconds, silent, fetched only on request: slot, archwire, ligature, continuous chain, the whole arch. It holds our own appliances only, on a drawn curve. No case, tooth or patient.
+- **Case 0 review film.** Local only, outside the repository, because public rights are unconfirmed: `D:\Business\BracketMotion\BracketMotion-Review-Media\v1-04-landing-film\bracketmotion-case0-review-film.mp4`.
+- **Installation.** `/app` in an ordinary tab offers installation or reopening and never mounts the workspace. The installed window opens it, also offline. Account links are handled first and cleared from the address. Display mode is a user experience choice, not access control.
+- **Decide before release.** The public build has no 3D example, so "Explore fixed appliances in 3D" is not met there until an example with settled rights ships or the line changes. The prepared models in `public/appliance-preview` can still be downloaded by address from every build. The Terms still mention staging planned tooth movement.
+- **Untested.** Edge, Safari, Firefox, macOS, real phones and tablets, and a screen reader.
 
 ### Clinical workflow corrections
 
