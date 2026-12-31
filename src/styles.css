@@ -3202,6 +3202,10 @@ a {
 }
 
 /* Photo-first clinician 3D workspace. */
+.case-photo-review{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:16px;min-width:0}
+.case-photo-review>img{display:block;width:100%;height:clamp(150px,48vh,620px);object-fit:contain}
+.case-photo-review>div{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.case-photo-review button[aria-pressed=true]{background:#ede9fe;color:#5035af}
 .photo-match{display:flex;flex-direction:column;min-width:0;min-height:100%;height:100%;gap:8px;overflow-y:auto;padding:9px;background:#f2f4f8;color:#27303b}
 .photo-match__header,.photo-match__header-actions,.photo-match__rail-title,.photo-match__panel-heading,.photo-match__arch>div{display:flex;min-width:0;align-items:center;justify-content:space-between;gap:10px}
 .photo-match__header,.photo-match__header-actions{flex-wrap:wrap}

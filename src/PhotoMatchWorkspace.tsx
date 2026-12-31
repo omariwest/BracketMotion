@@ -67,6 +67,36 @@ export default function PhotoMatchWorkspace({
         : [...fit.absent, selectedFdi],
     });
   };
+  const [photoKey, setPhotoKey] = useState<string | null>(null);
+  // Observations and offsets alone cannot identify a mesh for this patient.
+  if (!modelUrl) {
+    const current = photos.find((photo) => photo.key === photoKey) ?? photos[0];
+    return (
+      <div className="photo-match">
+        <header className="photo-match__header">
+          <h2>{isStages ? "Mechanics" : "3D Setup"}</h2>
+          <div className="photo-match__header-actions">
+            <span className="photo-match__state" role="status">Patient 3D unavailable</span>
+          </div>
+        </header>
+        {error && <div className="case-photo-error" role="alert">{error}</div>}
+        {current ? (
+          <section className="case-photo-review" aria-label="Patient photographs">
+            <img src={current.previewUrl} alt={current.title} />
+            <div role="group" aria-label="Choose photograph">
+              {photos.map((photo) => (
+                <button type="button" key={photo.key} className="app-quiet-button"
+                  aria-pressed={photo.key === current.key} onClick={() => setPhotoKey(photo.key)}>
+                  {photo.title}
+                </button>
+              ))}
+            </div>
+          </section>
+        ) : <p role="status">No intraoral photographs</p>}
+      </div>
+    );
+  }
+
   const fitLabel = fit?.approved ? "Clinician approved" :
     fit?.source === "five_intraoral_photos" ? "Photo draft · review required" :
     fit ? "Manual reference draft" : "Unmatched reference";
@@ -221,9 +251,6 @@ export default function PhotoMatchWorkspace({
                 {fit.approved ? "Fit approved" : "Approve 3D fit"}
               </button>
             </div>
-          )}
-          {isStages && (
-            <p className="photo-match__notice">Illustration only. No force or movement prediction.</p>
           )}
         </aside>
       </div>

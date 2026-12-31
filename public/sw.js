@@ -1,4 +1,4 @@
-const CACHE_NAME = "bracketmotion-shell-v4";
+const CACHE_NAME = "bracketmotion-shell-v5";
 const STATIC_SHELL = [
   "/",
   "/manifest.webmanifest?v=black-20261128",

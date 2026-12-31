@@ -29,9 +29,6 @@ import { TransformControls } from "three/addons/controls/TransformControls.js";
 import { fdiForToothId, type PhotoMatchState, type PhotoToothOffset } from "./photoMatch";
 // Canonical founder-approved appliance inputs only. Historical appliance iterations are archived.
 
-const MODEL_URL =
-  "https://raw.githubusercontent.com/organui/teeth-3d/f2cfe96f19dba7ec3982f2b06e6a34a1f6670450/public/models/teeth.glb";
-
 type ViewName = "Front" | "Right" | "Left" | "Upper" | "Lower";
 type TransformMode = "translate" | "rotate";
 
@@ -57,7 +54,7 @@ type Props = {
   showGingiva?: boolean;
   showBrackets?: boolean;
   showArchwire?: boolean;
-  modelUrl?: string; // Research-only local blob URL; normal product keeps its reference model
+  modelUrl: string;
   frameManifestUrl?: string; // Optional validated P3 appliance frame manifest
 };
 
@@ -1009,7 +1006,8 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         setPlacementError(null);
 
         try {
-          const response = await fetch(modelUrl || MODEL_URL);
+          if (!modelUrl) throw new Error("No model is available for this case.");
+          const response = await fetch(modelUrl);
           if (!response.ok) {
             throw new Error(`Model request failed with HTTP ${response.status}.`);
           }
@@ -1078,7 +1076,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
       });
     }, [model, showGingiva]);
 
-    // Changes are visual suggestions on a generic source model, not a patient-specific mesh.
+    // Edits are relative to the supplied geometry.
     useEffect(() => {
       if (!model || !photoFit) return;
       model.traverse((object) => {
@@ -1269,16 +1267,11 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
             </div>
             )}
 
-            {researchModel ? (
+            {researchModel && (
               <a className="clinical-viewer__credit"
                 href="https://github.com/SJTUzhou/3D-Teeth-Reconstruction-from-Five-Intra-oral-Images"
                 target="_blank" rel="noreferrer">
                 Public research approximation · SJTU five-photo model · clinician correction required
-              </a>
-            ) : (
-              <a className="clinical-viewer__credit"
-                href="https://github.com/organui/teeth-3d" target="_blank" rel="noreferrer">
-                Generic dental reference: BodyParts3D / DBCLS · CC BY-SA 2.1 JP · adapted by OrganUI
               </a>
             )}
 

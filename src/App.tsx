@@ -2945,7 +2945,7 @@ function ClinicalAppPage() {
       setSetupApproved(false);
       } catch {
       if (request === photoMatchRequestRef.current) {
-        setPhotoMatchError("The photographic match could not be prepared. Try again or start from the generic reference.");
+        setPhotoMatchError("Could not prepare the photo draft. Try again.");
       }
     } finally {
       if (request === photoMatchRequestRef.current) setPhotoMatchLoading(false);
@@ -3887,6 +3887,11 @@ function ClinicalDisclaimerPage() {
       <p>
         Treatment decisions should be based on an adequate clinical examination and appropriate records. BracketMotion cannot detect every pathology, periodontal limitation, root condition, growth issue, compliance factor or other circumstance that may change treatment.
       </p>
+
+      <p>
+        Suggested record entries, including the chief complaint, are editable drafts. Confirm the patient’s own account before approving the record. Prepared examples are separate from patient records.
+      </p>
+      <p>Appliances and stages are visual examples. Illustration only. No force or movement prediction.</p>
 
       <h2>5. Sources and references</h2>
       <p>

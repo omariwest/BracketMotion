@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**31 December 2026, Manila · Ammar approved the [V1-04 prepared-case viewer](#v1-04-interface-and-workflow).** Next is the wider clinical workspace including the viewer refinements below. V1-04 remains open. Six V1 gates remain, V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
+**31 December 2026, Manila.** The prepared viewer is approved. Continue [clinical workflow corrections](#clinical-workflow-corrections) on `claude/v1-04-clinical-workflow`. Six gates remain from V1-04 through V1-09. The appliance phase, Bug Fix Plan and V1-03 stay closed. Integration and release remain separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -25,7 +25,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-01 | Bite raisers and bite opening | Approved on `claude/v1-01-bite-raisers` at `b60dd71`. Retain original and raised views, camera and exact restoration. |
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
-| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Viewer approved.** Apply the founder refinements and test the viewer with the existing intake, records, diagnosis, drafts, Patients, Settings and verified account flows together. Preserve manual review and the free core path. |
+| V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | Viewer approved. [Clinical workflow corrections](#clinical-workflow-corrections) in progress. |
 | V1-05 | In-view assistant | Prove the limited focus, explain and reversible preview actions on a prepared example. Compare with manual actions. Retain the manual workflow if the assistant adds no value. |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
@@ -33,6 +33,19 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-09 | Small beta and release decision | Assess actual clinician use, limitations and remaining risks. A separate release decision follows the evidence. |
 
 ## V1-04 interface and workflow
+
+### Clinical workflow corrections
+
+**Active assignment · 31 December 2026.** Continue on `claude/v1-04-clinical-workflow` after pulling the manager correction following [affbb6b](https://github.com/omariwest/BracketMotion/commit/affbb6b7551dbbc0353aa179ef4593cffcab6fa9). The original assignment below is historical. Keep the approved viewer and overall workflow. Complete these corrections together for one review.
+
+1. **Save integrity first.** The manager reproduced a race in the save effect. Start with A saved, edit B, let its write start, then restore A before B finishes. The screen can say Saved while storage holds B. Also test A → B → C with B delayed. Serialize or coalesce writes per case, preserving the latest intended value even on a revert. Compare with the last confirmed write, represent pending and failed states truthfully and keep Retry. Ignoring an old response alone cannot prevent an old write. Cover navigation, case changes, sign-out, offline failure and retry with deterministic delayed writes and a persisted-value assertion. No cross-case or cross-account writes.
+2. **Draft record.** Keep the editable chief complaint “Improve my smile.” on new cases. Preserve saved values and intentional edits. No helper, extra checkbox or extra click. An untouched suggestion is a draft through the existing clinician review. Check AI inputs, summaries and exports for accidental presentation as the patient's own verified words. Do not change the backend or silently rewrite records.
+3. **One visual identity.** The concept model has been retired. Use the approved prepared viewer for demonstrations. Keep examples isolated from patient data and behind existing access controls. Verify photo review when geometry is absent, including returning to records. Remove stale instructions that promise a fit, approval or progression without geometry. Never use an example as a patient's mesh. Test failed loads and both prepared cases. Preserve free manual clinical work and all real approval gates. Five-photo fitting stays at V1-07.
+4. **Clean interface.** Move routine explanatory and disclaimer text to the appropriate existing information or legal pages. Remove redundant helper text across the current workflow without redesigning it. Retain concise live states, missing requirements, error recovery, meaningful consent, essential warnings, required credits and accessible labels. Keep the ten-image diagnosis gate. During bite animation suppress stale counts or clearly distinguish the target from the current pose. Verify both endpoints, reversal, reduced motion and rapid input. Preserve centring, inspector transitions and expandable findings.
+5. **Movement and missing coverage.** Investigate Case 1 FDI 37. The global radial check gave about 65°, while local estimates were near 31°. Independently estimate the local facial direction from neighbouring crowns, examine both sides and endpoints, verify all offered directions in both cases, and prove a reversed axis fails. Keep the existing 35° local bound and approved assets. Do not dismiss the failure, relax a limit or disable a direction to pass. Report a genuine frame defect separately if found. Run the three previously unreached Case 0 blocked spring checks deterministically.
+6. **Evidence.** Use synthetic records only. Run validation, production build, relevant Node and Python suites, plus browser regression on the final code. Test desktop, tablet and phone widths, keyboard and touch emulation. Update superseded checks to assert the replacement behavior and preserve all unrelated protections. Give exact failures, skipped checks and untested devices. Put a short report and fresh boards under `reconstruction/outputs/v1-04-clinical-workflow/`. Keep old evidence historical. No new gate, landing page, AI feature, backend changes, deployment, merge or push. Commit locally on this same branch and report the SHA for founder review.
+
+### Prepared viewer result
 
 **First assignment · founder approved 31 December 2026.** Viewer implementation `d886e61` and [review evidence](https://github.com/omariwest/BracketMotion/blob/795eb6c4264c6e207070e59243ade76a5266fa96/reconstruction/outputs/v1-04-viewer-workspace/README.md) published at [795eb6c](https://github.com/omariwest/BracketMotion/commit/795eb6c4264c6e207070e59243ade76a5266fa96). The report predates approval. The manager independently reran all 169 Node tests and inspected all six boards.
 
@@ -45,7 +58,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 
 The viewer counts neighbouring overlaps above 0.10 model units. The V1-03 audit compared depths above 0.20. The same Case 1 crowns give 17 and 15 respectively, with 12/13 and 33/34 between the cutoffs. Preserve both definitions.
 
-### Next assignment within V1-04
+### Original assignment within V1-04
 
 Create `claude/v1-04-clinical-workflow` from the clean updated `claude/v1-04-viewer-workspace` after verifying only manager documentation changed since `795eb6c`. Use the stable branch for decisions only. One implementation owner, internal milestones, one founder review. Keep the approved viewer. Apply the following changes within this assignment.
 
