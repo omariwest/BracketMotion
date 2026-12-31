@@ -274,8 +274,6 @@ export default function PhotoMatchWorkspace({
               )}
             </div>
           )}
-          {isStages && (
-          )}
         </aside>
       </div>
     </div>
