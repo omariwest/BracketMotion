@@ -12,7 +12,7 @@
 
 ## V1 execution sequence
 
-**1 January 2027, Manila.** The appliance phase, Bug Fix Plan and V1-01 through V1-04 are closed. Five gates remain. [V1-05](#v1-05-in-view-assistant) is implemented on `claude/v1-05-in-view-assistant` and [awaits founder review](#v1-05-result). The manager and Ammar own the separate reference work. Integration and release are separate decisions.
+**1 January 2027, Manila.** The appliance phase, Bug Fix Plan and V1-01 through V1-04 are closed. Five gates remain. [V1-05](#v1-05-in-view-assistant) is implemented on `claude/v1-05-in-view-assistant` and [paused with an approval blocker](#bug-fix-plan). The manager and Ammar own the separate reference work. Integration and release are separate decisions.
 
 Keep one sequence in this file. Finish the current step, verify it and get founder review before advancing. A small repair needed to pass the current step stays inside it. Record unrelated findings in the [Bug Fix Plan](#bug-fix-plan) or [V2 backlog](#v2-backlog) and continue. Reopen an approved decision only for a demonstrated regression, a blocker or a new founder decision. Record any change to the order and its reason here. No automatic merge, deployment or release.
 
@@ -26,7 +26,7 @@ The V1 numbers below start **after BFP-3**. They organize the remaining work und
 | V1-02 | [Appliance availability](#v1-02-appliance-availability) | **Founder approved** on `af46d84` after V1-02a. Preserve the three states, Inspect, saved choices and recovery. |
 | V1-03 | [Reconstruction integrity review](#v1-03-reconstruction-integrity-review) | **Founder approved** on [227b82c](https://github.com/omariwest/BracketMotion/blob/227b82cf0f69cecd57916bb49f98d90f7391f4bc/reconstruction/outputs/v1-03-reconstruction-integrity/README.md). The audit covers two prepared cases. Their true bite remains unverified. |
 | V1-04 | [Site-wide interface and workflow](#v1-04-interface-and-workflow) | **Founder approved** on [45039fd](https://github.com/omariwest/BracketMotion/blob/45039fde27495161511284581b45d6a1a626544a/reconstruction/outputs/v1-04-landing-film/corrections/README.md). |
-| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Engineering complete, founder review pending.** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
+| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Paused with an [approval blocker](#bug-fix-plan).** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
 | V1-08 | Integration, regression and clinician alpha | Verify the reviewed work together, including the complete free workflow, case isolation and clinician feedback. Resolve blockers and record the supported scope. |
@@ -66,7 +66,7 @@ Commit implementation locally, then the evidence and result in a second commit. 
 
 ### BracketMotion Reference and provider decision
 
-Ammar is clinical editor. The manager drafts original, source-traceable entries with him in parallel, separately from Opus. Keep drafts private. Organize by clinical question across records, diagnosis, cephalometry, planning, anchorage, wires, appliances, space closure, finishing and complications. Use original writing, independently checked references and synthetic examples. No textbook indexing or chapter replication. Only reviewed material with appropriate rights can enter retrieval. Start with local exact and semantic search where useful. Consider Supabase hybrid search when evidence justifies it. At V1-08 evaluate retrieval, citations, missing evidence, independent cases and clinician performance before any clinical use.
+Ammar is clinical editor. The manager drafts original, source-traceable entries with him in parallel, separately from Opus. Publish approved original entries in [BracketMotion Knowledge](BracketMotion-Knowledge/). Keep drafts private. Organize by clinical question across records, diagnosis, cephalometry, planning, anchorage, wires, appliances, space closure, finishing and complications. Use original writing, independently checked references and synthetic examples. No textbook indexing or chapter replication. Only reviewed material with appropriate rights can enter retrieval. Start with local exact and semantic search where useful. Consider Supabase hybrid search when evidence justifies it. At V1-08 evaluate retrieval, citations, missing evidence, independent cases and clinician performance before any clinical use.
 
 **Provider boundary.** V1-05 uses neither Gemini nor Groq. The existing Gemini configuration remains unchanged and is outside this assignment. Groq is an unselected benchmark candidate for synthetic nonclinical text tasks only. Its [agreement, section 4.3](https://console.groq.com/docs/legal/services-agreement) advises against medical advice. No provider is approved for patient-specific diagnoses, treatment recommendations or real clinical data. At V1-08 review existing draft functions, intended use, permitted models, image support, privacy and validation. Keep unsupported paths disabled for clinical use. A separate release decision remains required.
 
@@ -79,9 +79,9 @@ Ammar is clinical editor. The manager drafts original, source-traceable entries 
 
 ### V1-05 result
 
-**Engineering complete, founder review pending · 1 January 2027, Manila.** Code `110ac0a` and the correction `4d1fabb` on `claude/v1-05-in-view-assistant`, local and unpublished. [Report, five boards, held-out requests and tests](reconstruction/outputs/v1-05-in-view-assistant/README.md). V1-05 stays open until Ammar has reviewed it.
+**Implementation delivered, corrections pending · 1 January 2027, Manila.** Code `110ac0a` and the correction `4d1fabb` on `claude/v1-05-in-view-assistant`, published to the task branch. [Report, five boards, held-out requests and tests](reconstruction/outputs/v1-05-in-view-assistant/README.md). V1-05 stays open pending the [manager findings](#bug-fix-plan) and founder review.
 
-- **What it does.** A small Ask button in the prepared viewer takes typed requests. It focuses teeth, hides and shows parts, compares bites, explains current findings, and previews chains, springs and elastics. Nothing is applied without Approve, and "put it back" restores the exact earlier view.
+- **What it does.** A small Ask button in the prepared viewer takes typed requests. It focuses teeth, hides and shows parts, compares bites, explains current findings, and previews chains, springs and elastics. “Put it back” restores the prior view. The [manager review](#bug-fix-plan) found ambiguous text can trigger approval.
 - **Understanding.** On 73 new requests the delivered version got 57 right and 3 more after one tap. It did nothing for 7 and acted wrongly on 6. All six changed only what was in view and can be put back. The same engineer wrote the rules and the requests, so real use may score lower.
 - **Model decision.** No AI model ships. MiniLM got one more request in 88 right than the 26 kB matcher, for about 38 MB more to download, and suggested the wrong thing twice.
 - **Speed.** Answers take about 0.03 s, or up to 0.9 s with checks and camera movement. Page opening is unchanged. Loaded dragging runs at 27 to 32 fps, against 26 to 33 before.
@@ -574,6 +574,17 @@ Ammar approved the direction on 29 December. Use the following details when the 
 - **Visible limitations.** The R2 tissue compromises and the Case 0 strap-up and wire observations are unchanged and not concealed. At extreme zoom, fine molar mesh structure is visible. A palatal vault tilted away from the viewer renders a deeper coral.
 
 ## Bug Fix Plan
+
+### V1-05 manager review · 1 January 2027
+
+**Opus paused. Approval blocker open.** The manager reran all 22 assistant tests successfully and reproduced the final 73-turn evaluation on [3498c77](https://github.com/omariwest/BracketMotion/tree/3498c7744c70e9a7f3d2c49078b81d8434c4abae/reconstruction/outputs/v1-05-in-view-assistant). Additional language tests exposed the following issues. No fixes have been applied.
+
+- **Blocker · unintended approval.** After “preview a chain from 13 to 23”, each of “Is it approved?”, “How do I approve this?”, “Can I approve?”, “Yes or no?” and “Maybe yes” independently produced the approve operation. The [viewer](src/ViewerAssistant.tsx#L157-L171) can apply a ready preview on that operation. Reproduced at the interpreter and traced through the viewer code. Browser confirmation remains open. Require an unambiguous affirmative command or the Approve button. Preserve the pending preview and existing assignments on questions, uncertainty and negation. Test explicit approval, decline, stale selection, case switch and undo as controls.
+- **Incorrect view changes.** A question about whether 43–33 would clear the teeth hid the lower chain. A patient's age triggered tooth focus. “Compare it with 23” compared bites. Resolve the target and intent before acting. Ask or leave the scene unchanged on ambiguity.
+- **Incomplete requests.** “Show me 43 with the brackets off” lost focus. A question about a problem at 14 only focused the tooth. An unspecified power chain request tried to show one. Cover all six [set G](reconstruction/outputs/v1-05-in-view-assistant/held-out/requests-g.json) errors in regression tests and evaluate fresh wording separately. Leave the layout, geometry and model choice alone.
+- **Later verification.** Check the landscape phone bubble near appliance ends, real devices, keyboard and screen-reader use during integration. The current phone and tablet boards are emulated.
+
+### Earlier findings
 
 **Founder decision · 27 December 2026.** Record issues as found and keep moving. After the planned model work, reproduce the remaining issues and make a short prioritized fix plan. Keep this list in Current State. Fix regressions in the active task. Escalate a genuine blocker before reopening a closed stage.
 

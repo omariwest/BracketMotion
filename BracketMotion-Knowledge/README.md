@@ -1,0 +1,18 @@
+# BracketMotion Knowledge
+
+## 01 · Patient records and examination
+
+These original references document how BracketMotion should preserve a clinician’s observations, patient reports and uncertainty. Each entry includes a synthetic example, sources and checks for future integration.
+
+| Entry | Clinical question or topic |
+| --- | --- |
+| 01.01 | [Whose words are in the chief complaint field?](BracketMotion-Reference-01-Chief-Concern.md) |
+| 01.02 | [What can the record say when medical history is incomplete?](BracketMotion-Reference-01-02-Medical-History.md) |
+| 01.03 | [Dental history and previous orthodontic treatment](BracketMotion-Reference-01-03-Dental-History.md) |
+| 01.04 | [Motivation, expectations and practical barriers](BracketMotion-Reference-01-04-Patient-Expectations.md) |
+| 01.05 | [Growth status and skeletal maturity](BracketMotion-Reference-01-05-Growth-Status.md) |
+| 01.06 | [Oral health before appliance placement](BracketMotion-Reference-01-06-Oral-Health.md) |
+| 01.07 | [Dental relationships within and between the arches](BracketMotion-Reference-01-07-Dental-Relationships.md) |
+| 01.08 | [Jaw and occlusal function](BracketMotion-Reference-01-08-Jaw-Function.md) |
+
+Ammar Omer approved these entries for editorial use. They are excluded from live retrieval. Publication does not enable clinical features or establish clinical validation. Keep patient records and textbook files out of this folder.
