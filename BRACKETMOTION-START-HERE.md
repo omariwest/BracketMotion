@@ -12,7 +12,7 @@
 
 Build for busy orthodontists worldwide who use conventional fixed brackets, especially clinics relying on photos without a digital planning platform. Recruit by daily workflow and unmet need. Geography never determines eligibility. Keep the core workflow free and usable on ordinary clinic computers. LightForce and SureSmile are design references. Converting their users is outside the launch strategy.
 
-**Manager handoff · 1 January 2027, Manila.** V1-04 closed. Ammar authorized [V1-05 implementation](BracketMotion-Current-State.md#v1-05-in-view-assistant) on `claude/v1-05-in-view-assistant`, based on `9422af7` plus the handoff. Use the five documents on `main` for decisions. Opus owns the viewer. Ammar and the manager develop BracketMotion Reference separately. Five gates remain, including V1-05. No clinical provider, app merge or release approved.
+**Manager handoff · 1 January 2027, Manila.** V1-04 closed. Opus delivered the [V1-05 viewer assistant](BracketMotion-Current-State.md#v1-05-in-view-assistant) at `3498c77`. Ammar paused Opus. The [approval blocker](BracketMotion-Current-State.md#bug-fix-plan) is open. Five gates remain. The public site was released separately. Check the production warning before updating main. The manager and Ammar own [BracketMotion Knowledge](BracketMotion-Knowledge/).
 
 ## Your role
 
@@ -47,7 +47,7 @@ Engineering rules:
 
 ## Manager and team handoff
 
-**Takeover order:** Read this file, [Current State](BracketMotion-Current-State.md), [Product Identity](BracketMotion-Product-Identity.md), [Decision History](BracketMotion-Decision-History.md) and [AGENTS.md](AGENTS.md) on `main`. Then check the task branch and commit named in Current State. A research branch may contain an older snapshot of these documents. Use the current handoff on `main` for the active mandate and the named task branch for its code. Resolve any divergence before editing.
+**Takeover order.** Read this file, [Current State](BracketMotion-Current-State.md), [Product Identity](BracketMotion-Product-Identity.md), [Decision History](BracketMotion-Decision-History.md) and [AGENTS.md](AGENTS.md). Check main for the integrated state and the named task branch for newer work. During cleanup, `codex/phase-1-cleanup` carries the reviewed V1-05 findings and pause. Reconcile the latest founder message with both heads before dispatch. A historical prompt never authorizes a restart.
 
 ### Judgement to carry forward
 
