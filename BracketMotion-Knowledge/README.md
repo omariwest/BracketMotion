@@ -17,4 +17,10 @@ These original references document how BracketMotion should preserve a clinician
 | 01.09 | [Facial proportions, soft tissues and smile assessment](BracketMotion-Reference-01-09-Facial-and-Smile-Assessment.md) |
 | 01.10 | [Diagnostic record selection and quality](BracketMotion-Reference-01-10-Diagnostic-Record-Selection-and-Quality.md) |
 
+## 02 · Diagnosis
+
+| Entry | Clinical question or topic |
+| --- | --- |
+| 02.01 | [Combining dental and skeletal findings](BracketMotion-Reference-02-01-Dental-and-Skeletal-Findings.md) |
+
 Ammar Omer approved these entries for editorial use. They are excluded from live retrieval. Publication does not enable clinical features or establish clinical validation. Keep patient records and textbook files out of this folder.

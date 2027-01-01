@@ -67,7 +67,7 @@ Ammar is clinical editor. The manager drafts original, source-traceable entries 
 
 **Provider boundary.** V1-05 uses neither Gemini nor Groq. The existing Gemini configuration remains unchanged and is outside this assignment. Groq is an unselected benchmark candidate for synthetic nonclinical text tasks only. Its [agreement, section 4.3](https://console.groq.com/docs/legal/services-agreement) advises against medical advice. No provider is approved for patient-specific diagnoses, treatment recommendations or real clinical data. At V1-08 review existing draft functions, intended use, permitted models, image support, privacy and validation. Keep unsupported paths disabled for clinical use. A separate release decision remains required.
 
-The [ten approved entries](BracketMotion-Knowledge/) through 01.10 remain outside live retrieval. Ammar approved 01.10 for editorial use on 2 January 2027. Keep original textbooks, patient material, work-in-progress entries and manager records out of the public collection.
+The [eleven approved entries](BracketMotion-Knowledge/) through 02.01 remain outside live retrieval. Ammar approved 01.10 and 02.01 for editorial use on 2 January 2027. Keep original textbooks, patient material, work-in-progress entries and manager records out of the public collection.
 
 ## V1-04 interface and workflow
 
