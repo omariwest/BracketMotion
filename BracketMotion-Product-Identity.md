@@ -65,7 +65,7 @@ The assistant uses the current case, tooth, view and appliance state to focus, e
 
 Keep editable diagnosis and treatment drafts distinct from actions in the viewer. A later study may link clinician-reviewed options to explicitly labelled illustrations of mechanics, including midline or space-closure alternatives. A visible space or midline difference alone cannot justify a specific prescription. Never silently apply a suggestion or imply a predicted result. Require separate clinical evaluation before enabling patient-specific guidance. Run viewer actions and language matching locally. Any future language provider must permit the intended use. Naming and provider choice remain open. Evaluate accuracy, privacy, latency and cost on our tasks.
 
-**BracketMotion Reference.** The founder is clinical editor of an original reference library. The [approved entries](BracketMotion-Knowledge/) are editorial material. Live retrieval remains disabled pending evaluation and authorization. Any future explanation must show its sources. Keep measured case facts separate. An unreviewed entry cannot drive an action or appear as clinical guidance. The [current provider decision](BracketMotion-Current-State.md#bracketmotion-reference-and-provider-decision) applies.
+**BracketMotion Reference.** The planned primary evidence source is a searchable collection of licensed open orthodontic literature. Keep the [thirteen approved entries](BracketMotion-Knowledge/) as editorial guidance. Cite sources for clinical claims and distinguish measured findings from inferences. Ground viewer actions in current geometry and the clinician’s instructions. The clinician reviews, edits and approves any diagnosis or treatment plan. Live retrieval remains disabled pending evaluation and authorization. See the [current decision](BracketMotion-Current-State.md#bracketmotion-reference-and-provider-decision).
 
 ## The Canva principle, translated to orthodontics
 
@@ -134,7 +134,7 @@ Reuse is a product/implementation decision; do **not** blindly import DentAIstud
 
 ## Clinical references and intellectual property
 
-- *Contemporary Orthodontics*, 7th ed. (Proffit / Fields / Larson / Sarver): primary conventional biomechanics and clinical reference.
+- *Contemporary Orthodontics*, 7th ed. (Proffit / Fields / Larson / Sarver) remains a private editorial reference for conventional biomechanics. Exclude textbook content from the AI index and training data.
 - Sandra Khong Tai, *Clear Aligner Technique*, 2nd ed.: understand aligner workflows and digital concepts; **not** an instruction to turn BracketMotion V1 into aligner software.
 - Sam Altman, *How to Start a Startup* materials: founder principles, narrow starting audience, user feedback, distribution, execution. This is business inspiration, not a clinical source.
 
