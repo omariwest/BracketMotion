@@ -14,5 +14,6 @@ These original references document how BracketMotion should preserve a clinician
 | 01.06 | [Oral health before appliance placement](BracketMotion-Reference-01-06-Oral-Health.md) |
 | 01.07 | [Dental relationships within and between the arches](BracketMotion-Reference-01-07-Dental-Relationships.md) |
 | 01.08 | [Jaw and occlusal function](BracketMotion-Reference-01-08-Jaw-Function.md) |
+| 01.09 | [Facial proportions, soft tissues and smile assessment](BracketMotion-Reference-01-09-Facial-and-Smile-Assessment.md) |
 
 Ammar Omer approved these entries for editorial use. They are excluded from live retrieval. Publication does not enable clinical features or establish clinical validation. Keep patient records and textbook files out of this folder.
