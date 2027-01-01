@@ -22,5 +22,6 @@ These original references document how BracketMotion should preserve a clinician
 | Entry | Clinical question or topic |
 | --- | --- |
 | 02.01 | [Combining dental and skeletal findings](BracketMotion-Reference-02-01-Dental-and-Skeletal-Findings.md) |
+| 02.02 | [Clinical problem list and patient priorities](BracketMotion-Reference-02-02-Clinical-Problem-List-and-Patient-Priorities.md) |
 
 Ammar Omer approved these entries for editorial use. They are excluded from live retrieval. Publication does not enable clinical features or establish clinical validation. Keep patient records and textbook files out of this folder.
