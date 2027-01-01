@@ -1,8 +1,8 @@
 # BracketMotion — Current State
 
-**1 January 2027 · Manila · V1-05 paused.** Opus delivered the prepared viewer assistant. The manager reproduced an [unintended approval](#bug-fix-plan). No correction has shipped. Ammar has paused engineering. Do not dispatch Opus, start V1-06, merge or deploy on the strength of an older assignment.
+**2 January 2027 · Manila · V1-05 correction authorized.** Ammar resumed the existing gate for [one correction assignment](#v1-05-correction-assignment). The [approval blocker](#bug-fix-plan) and founder review remain open. No V1-06, merge or deployment.
 
-The active cleanup branch is `codex/phase-1-cleanup`. Its parent work includes [V1-05 at 3498c77](https://github.com/omariwest/BracketMotion/commit/3498c7744c70e9a7f3d2c49078b81d8434c4abae). Check the latest founder instruction, branch head and local changes before resuming. This branch leaves the original Opus branch intact.
+`codex/phase-1-cleanup` holds the current decisions and review. Opus works locally on `claude/v1-05-in-view-assistant` from [3498c77](https://github.com/omariwest/BracketMotion/commit/3498c7744c70e9a7f3d2c49078b81d8434c4abae). Read this brief from the cleanup commit without merging branches or restoring removed outputs.
 
 **Production warning.** The founder authorized the public website separately. On 1 January [the V1-04 site and crawl changes](https://github.com/omariwest/BracketMotion/commit/2883563c6c7fa38b3b6137b913360084b7b62fdc) went live from `codex/public-site-crawl`. The older main tree can replace it on a push, even a documentation push. Before integration, verify the Vercel domain, deployment SHA and branch. Reconcile index.html, robots.txt, sitemap.xml and vercel.json with subsequent work. Check canonical URLs, icons, the film and installation. Build with the research flag off and verify both example model URLs return no model bytes. Indexing controls do not protect files. Public site approval gives no clinical clearance.
 
@@ -12,7 +12,7 @@ Five gates remain, including V1-05. Ammar approved the appliance phase, the orig
 
 | Order | Work | Finish when |
 | --- | --- | --- |
-| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **Paused with an [approval blocker](#bug-fix-plan).** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
+| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **[Correction authorized](#v1-05-correction-assignment).** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
 | V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
 | V1-08 | Integration, regression and clinician alpha | Verify the reviewed work together, including the complete free workflow, case isolation and clinician feedback. Resolve blockers and record the supported scope. |
@@ -34,12 +34,22 @@ One local English text control and a dismissible bubble act on the current prepa
 
 ### V1-05 manager review · 1 January 2027
 
-**Opus paused. Approval blocker open.** The manager reran all 22 assistant tests successfully and reproduced the final 73-turn evaluation on [3498c77](https://github.com/omariwest/BracketMotion/tree/3498c7744c70e9a7f3d2c49078b81d8434c4abae/reconstruction/outputs/v1-05-in-view-assistant). Additional language tests exposed the following issues. No fixes have been applied.
+**Approval blocker open.** The manager reran all 22 assistant tests successfully and reproduced the final 73-turn evaluation on [3498c77](https://github.com/omariwest/BracketMotion/tree/3498c7744c70e9a7f3d2c49078b81d8434c4abae/reconstruction/outputs/v1-05-in-view-assistant). Additional language tests exposed the following issues. No fixes have been applied.
 
 - **Blocker · unintended approval.** After “preview a chain from 13 to 23”, each of “Is it approved?”, “How do I approve this?”, “Can I approve?”, “Yes or no?” and “Maybe yes” independently produced the approve operation. The [viewer](src/ViewerAssistant.tsx#L157-L171) can apply a ready preview on that operation. Reproduced at the interpreter and traced through the viewer code. Browser confirmation remains open. Require an unambiguous affirmative command or the Approve button. Preserve the pending preview and existing assignments on questions, uncertainty and negation. Test explicit approval, decline, stale selection, case switch and undo as controls.
 - **Incorrect view changes.** A question about whether 43–33 would clear the teeth hid the lower chain. A patient's age triggered tooth focus. “Compare it with 23” compared bites. Resolve the target and intent before acting. Ask or leave the scene unchanged on ambiguity.
 - **Incomplete requests.** “Show me 43 with the brackets off” lost focus. A question about a problem at 14 only focused the tooth. An unspecified power chain request tried to show one. Cover all six [set G](reconstruction/outputs/v1-05-in-view-assistant/held-out/requests-g.json) errors in regression tests and evaluate fresh wording separately. Leave the layout, geometry and model choice alone.
 - **Later verification.** Check the landscape phone bubble near appliance ends, real devices, keyboard and screen-reader use during integration. The current phone and tablet boards are emulated.
+
+### V1-05 correction assignment
+
+Opus is the sole implementation owner. Verify the branch, clean working tree and full starting SHA `3498c7744c70e9a7f3d2c49078b81d8434c4abae`. Preserve unrelated local changes. This is a single repair of the delivered assistant. Use the manager findings above and the demonstrations below as acceptance checks.
+
+1. Reproduce the unintended approval on the baseline. Test all five phrases independently against a fresh, ready preview. Trace the interpreted command and the resulting browser state. A question, uncertain response or negated approval must leave the preview pending and the assignment unchanged. Allow a clear affirmative command or the Approve button only for a current valid preview. Preserve deliberate decline, cancel and undo. Test positive and negative controls with changed selection, stale context and case switches.
+2. Fix the underlying interpretation errors including all six wrong actions in set G. Distinguish clearance from removal, age from tooth numbers and tooth comparisons from bite comparisons. Preserve both parts of combined commands. Ask for missing targets and explain only current findings. Avoid matching specific test sentences or cases.
+3. Preserve the original expected outcomes and delivery evidence. Rerun all 73 turns as regression checks and report a separate fresh set of phrasings with expected outcomes fixed before testing. Include ambiguous, negative and clearly authorized requests. Report wrong actions separately from clarifications and inaction.
+4. Verify the demonstrations below, run `npm run validate:v1`, `./node_modules/.bin/tsc -b`, both builds and the relevant Node, Python and viewer suites. Inspect the resulting scenes. Repair regressions introduced by this change. Preserve the current local matcher, layout, frozen geometry, manual controls and public build exclusion. Use only prepared cases and synthetic requests. No remote AI, backend, knowledge, clinical workflow or V2 changes.
+5. Commit locally on the existing Opus branch. Keep concise before and after evidence, reproducible checks and the correction report under `reconstruction/outputs/v1-05-in-view-assistant/corrections/`. Keep restricted media outside Git. Leave the five project documents to the manager. Return the implementation and final SHAs, changed files, results, outstanding limitations and any decision needed from Ammar. Stop only your own temporary processes. No push, merge, deployment or V1-06.
 
 ### Required demonstrations
 
@@ -48,7 +58,7 @@ One local English text control and a dismissible bubble act on the current prepa
 - Demonstrate a valid clinician-selected span, a Review state and a blocked route. Show approve and undo, decline, changed selection mid-preview and a case switch during a pending request. Cover each supported appliance family.
 - Test ambiguous “show the canine”, “don't hide the wire”, a wrong-side trap, a follow-up with no antecedent, an unsupported treatment question and a request for V2 loops. No wrong tooth, silent clinical action, unsafe execution or invented finding is acceptable.
 
-When authorized, keep the repair inside V1-05. Verify camera, layers, selection, bite and assignments across decline, cancel and undo. Respect intervening manual edits. Invalidate stale results on changes of patient, fit or target. Exercise both cases in development and gated builds. Distinguish new failures, skipped fixtures, retries and emulated devices. Compare ordinary and gated packaging. Keep restricted footage outside Git.
+Verify camera, layers, selection, bite and assignments across decline, cancel and undo. Respect intervening manual edits. Invalidate stale results on changes of patient, fit or target. Exercise both cases in development and gated builds. Distinguish new failures, skipped fixtures, retries and emulated devices. Compare ordinary and gated packaging. Keep restricted footage outside Git.
 
 ## Follow-up from the V1-04 approval
 
