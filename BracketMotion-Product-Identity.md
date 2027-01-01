@@ -4,7 +4,7 @@
 > **Status.** D6K is approved for the illustrative viewer on two prepared cases. New-patient photo fitting still needs validation. Dynamic gingival adaptation remains unapproved. The core V1 workflow requires no scan.
 > **Product:** BracketMotion  
 > **Positioning:** *Five intraoral photos → clinician-reviewed 3D illustration → clear fixed-appliance treatment options and mechanics.*  
-> **Task execution:** `BracketMotion-Current-State.md` is the single living execution source of truth on `omariwest/BracketMotion` branch `main`.  
+> **Task execution:** [Current State](BracketMotion-Current-State.md) carries the execution record. Follow the branch reconciliation instructions in [Start Here](BRACKETMOTION-START-HERE.md) before acting.  
 > **Takeover:** Read `BRACKETMOTION-START-HERE.md` first. Historical master plans are preserved only in Git history and the `bracketmotion-archive-v135` snapshot.
 
 ## Why BracketMotion exists
@@ -65,7 +65,7 @@ The assistant uses the current case, tooth, view and appliance state to focus, e
 
 Keep editable diagnosis and treatment drafts distinct from actions in the viewer. A later study may link clinician-reviewed options to explicitly labelled illustrations of mechanics, including midline or space-closure alternatives. A visible space or midline difference alone cannot justify a specific prescription. Never silently apply a suggestion or imply a predicted result. Require separate clinical evaluation before enabling patient-specific guidance. Run viewer actions and language matching locally. Any future language provider must permit the intended use. Naming and provider choice remain open. Evaluate accuracy, privacy, latency and cost on our tasks.
 
-**BracketMotion Reference.** The founder is clinical editor of an original reference library. Retrieve approved entries to support explanations and show their sources. Keep measured case facts separate. An unreviewed entry cannot drive an action or appear as clinical guidance. The [current provider decision](BracketMotion-Current-State.md#bracketmotion-reference-and-provider-decision) applies.
+**BracketMotion Reference.** The founder is clinical editor of an original reference library. The [approved entries](BracketMotion-Knowledge/) are editorial material. Live retrieval remains disabled pending evaluation and authorization. Any future explanation must show its sources. Keep measured case facts separate. An unreviewed entry cannot drive an action or appear as clinical guidance. The [current provider decision](BracketMotion-Current-State.md#bracketmotion-reference-and-provider-decision) applies.
 
 ## The Canva principle, translated to orthodontics
 

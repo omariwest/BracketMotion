@@ -86,11 +86,14 @@ Always specify the GitHub Desktop action, even when it is **do nothing**. Local 
 
 Windows repository root is `D:\Business\BracketMotion\BracketMotion-live\BracketMotion`. Run `npm run dev` there and use the port Vite prints in the same computer's browser. Do not repeat setup unless evidence shows a problem.
 
-## Chat-history ZIP rule
+## Starting a new manager conversation
 
-For a new manager chat, combine the newest attached chat ZIP with the project archive. Identify distinct BracketMotion conversations by number or date, remove duplicates and read the latest three available in full, including the last exchange. Skim older chats only for relevant unresolved decisions. Do not read every old plan or Blender iteration. If an export is incomplete, say what was available and use GitHub to fill the gap.
+1. Read the founder’s latest message first. If the manager has access to the private workspace, open the current Manager Handoff and Manager Playbook in **BracketMotion / 01 Management**. Use the handoff for pending work and the playbook for judgement. A worker only needs its bounded assignment and the relevant repository evidence.
+2. Follow the takeover order above. Check the actual heads of the working branch, main and the assigned implementation branch. For a release, verify the live deployment independently. An approval, a pushed branch, a merge and a production release are separate events.
+3. Confirm the active gate, any pause, the next decision and what remains protected. If a private source is unavailable, say what you could verify and resolve only material gaps. Keep the first response brief. A request to orient yourself does not authorize an assignment, integration or deployment.
+4. Use older conversations for a specific question the records cannot answer. A new transcript ZIP is optional. If the founder specifically requests a history review, follow the requested scope, check dates and identify missing context. Superseded instructions stay historical.
 
-Written decisions and verified artifacts carry the learning across chats. Treat historical prompts as evidence. Check the latest founder message, the live mandate and the published code before dispatch. A report marked “approval pending” can predate approval. If no newer work exists, go straight to the next brief and the precise GitHub Desktop action.
+[BracketMotion Knowledge](BracketMotion-Knowledge/) contains public editorial references. Keep raw books, case records, private drafts and management notes outside the repository. No live retrieval is authorized by this folder.
 
 ## What you must understand before working
 

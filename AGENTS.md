@@ -11,11 +11,11 @@ Before changing code, 3D assets, Blender files, deployment settings, or document
 3. `BracketMotion-Product-Identity.md`
 4. `BracketMotion-Decision-History.md`
 
-Use the latest `BracketMotion-Current-State.md` on `main` for the execution mandate. Research branches may carry older handoffs. Check the assigned branch and base SHA before editing. Keep read-only reviews and planning separate from implementation.
+Use [Start Here](BRACKETMOTION-START-HERE.md) to locate the current handoff. Compare the integrated state on `main` with the designated working branch and the latest explicit assignment. Preserve any later pause. Check the assigned branch and base SHA before editing. Keep read-only reviews and planning separate from implementation.
 
 ## Product audience
 
-Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Preserve existing shared Supabase sign-ins and product data separation as the older site moves toward a blog. BracketMotion is the user-facing account identity. Account changes belong to V1-08. Implement V1-05 locally on prepared examples. No clinical AI calls. The manager and founder own the reference library separately. The V2 loop backlog stays deferred.
+Prioritize busy conventional fixed-bracket clinics worldwide by workflow and unmet need. Never restrict access by country. Protect the free core workflow and clinician control on ordinary hardware. Check [Product Identity](BracketMotion-Product-Identity.md#who-we-serve) before proposing paid, scanner-dependent or vendor-specific requirements. Preserve existing shared Supabase sign-ins and product data separation as the older site moves toward a blog. BracketMotion is the user-facing account identity. Account changes belong to V1-08. V1-05 is paused. If resumed, keep it local to prepared examples. No clinical AI calls. The manager and founder own the reference library separately. The V2 loop backlog stays deferred.
 
 ## Appliance references
 
