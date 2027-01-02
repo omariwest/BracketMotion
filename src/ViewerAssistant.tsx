@@ -73,7 +73,7 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
   const doing = useRef<{ index: number | null; moved: boolean } | null>(null); // what it has changed so far
   const cancelled = useRef(0);
   const settling = useRef(false); // what changes now is the assistant's doing
-  const selected = useRef(scene.selected);
+  const selected = useRef(scene.selected); // as the assistant last left or saw it
   const rootRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const askRef = useRef<HTMLButtonElement | null>(null);
@@ -100,21 +100,28 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
     await frames(2);
     for (let i = 0; i < 30 && now.current === from; i++) await frames(1);
     if (change) {
-      const after = now.current.moment();
+      // A tooth picked by hand in the meantime is not of this request's doing.
+      const after = { ...now.current.moment(), selected: selected.current };
       if (before) {
         change.index = changesNow.current.length;
         keepChanges([...changesNow.current, { before, after, moved: change.moved }]);
       } else keepChanges(changesNow.current.map((item, i) => (i === change.index ? { ...item, after, moved: item.moved || change.moved } : item)));
     }
-    selected.current = now.current.scene.selected;
     settling.current = false;
+    noticed();
   };
 
   const carry = (steps: readonly Step[]) => {
     for (const step of steps) {
       const { put, look, turnTo, wide } = now.current;
-      if (step.step === "look") look(step.teeth, !proposalNow.current && !steps.some((other) => other.step === "propose"));
-      else if (step.step === "select") put({ selected: step.fdi, ...(wide ? {} : { tool: null }) });
+      if (step.step === "look") {
+        const select = !proposalNow.current && !steps.some((other) => other.step === "propose");
+        if (select && step.teeth.length === 1) selected.current = step.teeth[0];
+        look(step.teeth, select);
+      } else if (step.step === "select") {
+        selected.current = step.fdi;
+        put({ selected: step.fdi, ...(wide ? {} : { tool: null }) });
+      }
       else if (step.step === "view") turnTo(step.view);
       else if (step.step === "hidden") put({ hidden: step.hidden });
       else if (step.step === "layers") put({ layers: { ...now.current.moment().layers, ...step.layers } });
@@ -141,7 +148,10 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
   const takeBack = async (list: readonly Change[]) => {
     const { put, left } = takenBack([...list].reverse(), now.current.moment());
     keepChanges(changesNow.current.slice(0, changesNow.current.length - list.length));
-    await perform(() => now.current.put(put), null);
+    await perform(() => {
+      if (put.selected !== undefined) selected.current = put.selected;
+      now.current.put(put);
+    }, null);
     return left;
   };
   const withdraw = () => {
@@ -155,8 +165,13 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
     return takeBack(changesNow.current.slice(from));
   };
   const approve = async (): Promise<Answer> => {
-    const { items, from } = proposalNow.current!;
+    const { items, base, from } = proposalNow.current!;
     const here = now.current.scene;
+    // Only over what it was previewed on. What has changed since is the clinician's.
+    if (now.current.edits !== base.edits || here.chains !== base.chains || here.springs !== base.springs || here.elastics !== base.elastics || here.selected !== selected.current) {
+      withdraw();
+      return { text: "Preview withdrawn: the model has changed since. Nothing was applied." };
+    }
     const found = standing(items, here);
     if (!found.ready) return { text: found.text, tone: found.tone };
     const next = withAppliances(items, here);
@@ -303,8 +318,11 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
       finish([{ text: "Left as it is." }], [], "");
       return true;
     }
-    // Comparing the bites is about whatever was asked about before.
-    if (reading.operations.some(({ op }) => op === "compare")) talk.current.topic = before;
+    // Comparing the bites is about the tooth named with it, or whatever was asked about before.
+    if (reading.operations.some(({ op }) => op === "compare")) {
+      const named = reading.operations.find((operation) => operation.op === "focus");
+      talk.current.topic = named?.op === "focus" && named.teeth.length === 1 ? { kind: "tooth", fdi: named.teeth[0] } : before;
+    }
     void carryOut(reading.operations);
     return true;
   };
@@ -388,25 +406,28 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
       const answer = { text: `Preview withdrawn: ${why}.` };
       setBubble({ kind: "say", answer, basis: null, again: [] });
       setSpoken(answer.text);
-    } else if (bubble?.kind === "wait") {
-      setBubble(null);
+    } else {
+      setBubble((shown) => (shown?.kind === "wait" ? null : shown));
       now.current.ask(null);
     }
     run.current++;
   };
-  useEffect(() => {
-    if (settling.current || scene.selected === selected.current) return;
-    selected.current = scene.selected;
-    talk.current = { ...talk.current, question: null, ...(scene.selected ? { teeth: [scene.selected], topic: { kind: "tooth", fdi: scene.selected } as const } : {}) };
-    if (bubble?.kind === "ask") setBubble(null);
-    overtaken("another tooth was selected");
-  }, [scene.selected]);
-  useEffect(() => {
+  // Looked at on every change, and once more when a change of the assistant's own has settled.
+  const noticed = () => {
+    const { scene: here, edits } = now.current;
+    if (here.selected !== selected.current) {
+      selected.current = here.selected;
+      talk.current = { ...talk.current, question: null, ...(here.selected ? { teeth: [here.selected], topic: { kind: "tooth", fdi: here.selected } as const } : {}) };
+      setBubble((shown) => (shown?.kind === "ask" ? null : shown));
+      overtaken("another tooth was selected");
+      return;
+    }
     const base = proposalNow.current?.base;
-    if (!base || settling.current) return;
-    if (desk.edits !== base.edits) overtaken("a tooth was moved");
-    else if (scene.chains !== base.chains || scene.springs !== base.springs || scene.elastics !== base.elastics) overtaken("the applied appliances changed");
-  }, [desk.edits, scene.chains, scene.springs, scene.elastics]);
+    if (!base) return;
+    if (edits !== base.edits) overtaken("a tooth was moved");
+    else if (here.chains !== base.chains || here.springs !== base.springs || here.elastics !== base.elastics) overtaken("the applied appliances changed");
+  };
+  useEffect(() => { if (!settling.current) noticed(); }, [scene.selected, desk.edits, scene.chains, scene.springs, scene.elastics]);
   // On a narrow window the settings and the answer do not share the model.
   useEffect(() => {
     if (desk.openTool && !desk.wide && open && !settling.current && !proposalNow.current) shut();

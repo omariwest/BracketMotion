@@ -32,7 +32,7 @@ export type Operation =
   | { op: "open"; tool: Part | "tooth" | "bite" }
   | { op: "approve" } | { op: "decline" } | { op: "undo"; all: boolean } | { op: "close" };
 
-export type Refusal = "treatment" | "loops" | "move" | "record" | "settings" | "tooth" | "span" | "unknown";
+export type Refusal = "treatment" | "loops" | "move" | "record" | "settings" | "tooth" | "span" | "approval" | "unknown";
 export type Need = "tooth" | "span" | "arch" | "side" | "class" | "what";
 
 // A tooth named rather than numbered: any part of the name may be missing.
@@ -54,6 +54,7 @@ export type Draft = {
   two?: boolean; // them both
   flip?: boolean; // the other side
   place?: number; // the first, the second one
+  beside?: boolean; // together with the tooth spoken of
 };
 export type Choice = { label: string; draft: Draft };
 export type Question = { need: Need; ask: string; draft: Draft; choices: Choice[]; among?: string[] };
@@ -92,7 +93,11 @@ const ALONE = /^(on|at|to|tooth|and|focus|inspect|show|select|the)$/;
 export function wordsOf(text: string): string[] {
   let said = text.slice(0, 400).toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
     .replace(/[\u2018\u2019\u201b`\u00b4]/g, "'").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/["\u201c\u201d()[\]{}]/g, " ");
+  // An age, a time, a date or a room is no tooth.
   said = said
+    .replace(/\b\d{1,2}\s*-?\s*(?:years?|yrs?|months?)\b(?:\s*-?\s*olds?\b)?|\b\d{1,2}\s*(?:yo|y\/o)\b|\b\d{1,2}[:.]\d\d\s*(?:am|pm)\b|\b\d{1,2}:\d\d\b|\b\d{1,2}\s*(?:am|pm|o'clock)\b|\b\d\d(?:st|nd|rd|th)\b/g, " <n> ")
+    .replace(/\b(aged?(?:\s+(?:is|of|was))?|(?:room|chair|bay|page|case|patient|appointment|slide|step|visit|bed|ward)(?:\s+(?:no|number))?)\s+\d\d\b/g, "$1 <n> ")
+    .replace(/\b((?:(?:patient|boy|girl|child|kid|teenager|son|daughter|man|woman|lady|he|she|who)\s+(?:(?:has|have|will|only|just)\s+)*(?:is|was|be|turns?|turned|turning)|he's|she's|who's)(?:\s+(?:now|just|only|about|around|nearly|almost|over|under|turning|aged))*)\s+\d\d\b(?!\s*(?:-|to)\s*\d)/g, "$1 <n> ")
     .replace(/\b(?:class|cl)[\s.-]*(iii|ii|i|three|two|one|[123])(?:'?s)?\b/g, (_, name: string) => ` class${CLASS[name]} `)
     .replace(/(?:\b0?|)\.?0?\d{2}\s*(?:x|by|\u00d7)\s*\.?0?\d{2}\b/g, " <n> ").replace(/(^|\s)0?\.0\d{2}\b/g, " <n> ")
     .replace(/\b(\d+(?:\.\d+)?|half|two|three|four|five|ten|fifteen|twenty)\s*(?:mm|cm|millimet\w*|degrees?|deg|\u00b0|grams?|g|oz|ounces?|newtons?|n|cn|weeks?|months?|days?|hours?|minutes?|mins?|years?|%|percent|patients|people|visits|times|cases)(?![a-z])/g, " <n> ")
@@ -138,6 +143,7 @@ const COMMAND = new Set<string>(COMMANDS);
 // the like; "13 and 23" and "the gums and the wires" stay together.
 function clauses(said: readonly Item[]): Item[][] {
   const out: Item[][] = [[]];
+  const part = (item: Item) => { if (item.concept === "stop") out[out.length - 1].push(item); out.push([]); };
   // "Take the wire off so I can see the teeth": what it is for is not a second
   // request, unless it names a tooth.
   const so = said.findIndex(({ text }, i) => text === "so" && /^(i|we|that)$/.test(said[i + 1]?.text ?? "") && said.slice(0, i).some(({ concept }) => COMMAND.has(concept)));
@@ -151,11 +157,11 @@ function clauses(said: readonly Item[]): Item[][] {
     }
     const joins = item.concept === "and" || item.concept === "stop" || item.concept === "without" || (item.concept === "word" && item.text === "but");
     const rest = all.slice(i + 1);
-    // "Go to 45 with the gums hidden"
-    const hidden = item.text === "with" ? rest.findIndex(({ text }) => text === "hidden") : -1;
-    if (hidden >= 0 && rest.slice(0, hidden).some(({ concept }) => isPart(concept)) && !rest.slice(0, hidden).some(({ concept }) => COMMAND.has(concept) || concept === "stop")) {
-      out.push([{ concept: "hide", text: "hidden" }]);
-      return;
+    // "Go to 45 with the gums hidden", "show 43 with the bite raised": how it is to
+    // be seen is a request of its own.
+    if (item.text === "with" && out[out.length - 1].some(({ concept }) => SEEN.has(concept) || isPart(concept)) && !out[out.length - 1].some(({ concept }) => ASKED.has(concept))) {
+      const how = stateIn(rest);
+      if (how) { out.push(how === "as said" ? [] : [{ concept: how, text: how }]); return; }
     }
     if (!joins) { out[out.length - 1].push(item); return; }
     const until = rest.findIndex((next) => next.concept === "and" || next.concept === "stop" || next.concept === "without" || next.text === "but");
@@ -171,13 +177,40 @@ function clauses(said: readonly Item[]): Item[][] {
     const bites = out[out.length - 1].some(({ concept }) => concept === "compare" || concept === "differs") && !next.some(({ concept }) => COMMAND.has(concept) && concept !== "raise" && concept !== "original");
     if (pair || bites) out[out.length - 1].push(item);
     else if (item.concept === "without") out.push([{ concept: "hide", text: "without" }]);
-    else if (here && next.some(({ concept }) => COMMAND.has(concept) || concept === "view" || concept === "from")) out.push([]);
+    else if (here && next.some(({ concept }) => COMMAND.has(concept) || concept === "view" || concept === "from")) part(item);
     else if (item.text === "but" && next.some(({ concept }) => concept === "not")) out[out.length - 1].push({ concept: "except", text: "but not" });
     else if (item.text === "but" && out[out.length - 1].some(({ concept }) => concept === "all")) out[out.length - 1].push({ concept: "except", text: "but" });
-    else if (item.concept === "stop" && /[.;?!]/.test(item.text) && here) out.push([]);
+    else if (item.concept === "stop" && /[.;?!]/.test(item.text) && here) part(item);
     else out[out.length - 1].push(item);
   });
-  return out.filter((clause) => clause.some(({ concept }) => concept !== "stop" && concept !== "and" && concept !== "word"));
+  return out.flatMap(lookAndHide).filter((clause) => clause.some(({ concept }) => concept !== "stop" && concept !== "and" && concept !== "word"));
+}
+const SEEN = new Set<string>(["fdi", "digit", "central", "lateral", "incisor", "canine", "premolar", "molar", "frontteeth", "view", "front", "occlusal", "from", "upper", "lower", "right", "left"]);
+const ASKED = new Set<string>(["why", "check", "findings", "compare", "differs", "whatif", "inway", "hide", "off"]);
+
+// After "with": a part that is away or on show, or a bite. What the clause then
+// has to begin with, or null if it says something else.
+function stateIn(rest: readonly Item[]): "as said" | "hide" | "show" | null {
+  const until = rest.findIndex(({ concept, text }) => concept === "off" || concept === "hide" || concept === "raise" || concept === "original" || /^(hidden|gone|removed|out|on|visible|shown|showing)$/.test(text));
+  if (until < 0) return null;
+  const { concept, text } = rest[until];
+  const before = rest.slice(0, until);
+  if (before.some((item) => item.concept === "stop" || COMMAND.has(item.concept))) return null;
+  if (concept === "raise" || concept === "original") return "as said";
+  if (!before.some((item) => isPart(item.concept) || item.concept === "all")) return null;
+  return concept === "off" || concept === "hide" ? "as said" : /^(on|visible|shown|showing)$/.test(text) ? "show" : "hide";
+}
+
+// "Show me 43, brackets off" without the comma: a tooth to look at, then a part
+// to take away.
+function lookAndHide(clause: Item[]): Item[][] {
+  const look = clause.findIndex(({ concept }) => concept === "focus" || concept === "show" || concept === "select");
+  const tooth = clause.findIndex(({ concept }, i) => i > look && (concept === "fdi" || concept === "digit" || DIGITS[concept]));
+  const thing = clause.findIndex(({ concept }, i) => i > tooth && isPart(concept));
+  const away = clause.findIndex(({ concept }, i) => i > thing && (concept === "off" || concept === "hide"));
+  if (look < 0 || tooth < 0 || thing < 0 || away < 0 || clause.slice(0, tooth).some(({ concept }) => isPart(concept) || concept === "not") || clause.some(({ concept }) => concept === "why" || concept === "check" || concept === "preview" || concept === "not")) return [clause];
+  const from = /^(the|a)$/.test(clause[thing - 1].concept) ? thing - 1 : thing;
+  return [clause.slice(0, from), clause.slice(from)];
 }
 
 const DIGITS: Partial<Record<string, string[]>> = {
@@ -267,7 +300,41 @@ export function elasticBetween(a: string, b: string): { side: Side; elastic: Ela
   return null;
 }
 
-type Clause = { draft: Draft; negated: boolean; unsure: number; stray: boolean; asks: boolean; refusal: Refusal | null; tool?: Part | "tooth" | "bite"; conflict: string[] | null };
+type Clause = {
+  draft: Draft; negated: boolean; unsure: number; stray: boolean; asks: boolean; refusal: Refusal | null; tool?: Part | "tooth" | "bite"; conflict: string[] | null;
+  wonders: boolean; // it asks about the act, or whether something is so, and does not ask for it
+  prose: boolean; // it says something of a tooth, beyond naming it
+  spoken: string;
+  explicit: boolean; // assent that names the act: "approve", "apply"
+};
+
+// ---------------------------------------------------------------------------
+// Approving, the one thing here that applies anything. A sentence is no approval
+// for having "approve" or "yes" in it: all of it has to be assent, what the
+// assent is given to, and courtesy. Whatever else is said leaves the preview open.
+const COURTESY = new Set("ok okay fine good great perfect nice cool excellent thanks very well just i i'll let's lets looks that's now please".split(" "));
+const DOUBT = /^(\?|if|when|once|unless|until|till?|after|before|maybe|perhaps|guess|suppose|think|probably|possibly|might|could|should|would|wonder|wondering|whether|unsure|not|no|nope|nah|neither|none|never|don't|dont|can't|cannot|won't|isn't|but|or|wait|later|yet|actually)$/;
+const hesitant = (words: readonly string[]) => words.some((word) => DOUBT.test(word));
+const EXPLICIT = /^(approve|accept|confirm|commit|apply)/;
+function assents(clause: readonly Item[], { proposal, question, topic }: Setting): boolean {
+  const said = clause.filter(({ concept }) => concept !== "stop");
+  const given = said.filter(({ concept }) => concept === "approve" || concept === "yes" || concept === "apply");
+  if (!given.length || said.some(({ text }) => text === "correct")) return false;
+  // "Approved", alone, is assent; "that's approved" says how things stand.
+  if (given.some(({ text }) => /^(approved|confirmed)$/.test(text)) && given.length < said.length) return false;
+  // "Yes" and "do it" answer what was said last. If that was not the preview, they are not about it.
+  if (proposal && !given.some(({ text }) => EXPLICIT.test(text)) && (question || !topic || !APPLIED.includes(partOf(topic)?.part as Part) || topic.kind === "part")) return false;
+  const at = topic && topic.kind !== "part" ? partOf(topic) : null;
+  return said.every(({ concept, text }, i) => given.includes(said[i]) || concept === "that" || concept === "the" || COURTESY.has(text)
+    || (text === "preview" && /^(the|that)$/.test(said[i - 1]?.concept ?? ""))
+    || (proposal && at && (concept === at.part || concept === at.arch || concept === at.side || (concept === "colour" && topic?.kind === "chain" && topic.colour === text))));
+}
+
+const ASKS_WHETHER = /^(?:(?:and|so|ok|okay|then|now) )*(?:is|are|was|were|isn't|aren't|does|doesn't|did|didn't|has|would|will|wouldn't|won't|should) (?!you\b|u\b|i\b|we\b|it be\b)/;
+const ASKS_ABOUT = /^(?:(?:and|so|ok|okay|then|now) )*(?:is|are|was|were|has|did|do|does|how|when|what|who|where|why|which|should|shall|must|may|might|(?:can|could|would|will) (?:i|we|it|this|that|they))\b/;
+// Words a tooth may be named among. With any other it is spoken about.
+const NAMING = new Set(`ok okay so well just actually at on in of for with i i'd i'll me my we us let's lets go get got going come next want wants need needs like would could hi hey hello
+ thanks thank you quick quickly real over up down out what's about how mean say said here's that's it's one ones over-to straight then now also first around area region mouth side patient's yours or neighbour neighbours neighbor`.trim().split(/\s+/));
 
 function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   // "13, not 23": what follows a late "not" is left out of the request.
@@ -280,7 +347,10 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
     .flatMap((item): Item[] => [{ concept: "except", text: "not" }, item])] : instead ? [...whole.slice(0, refusedAt), ...whole.slice(refusedAt + 2)] : whole;
   const has = (...concepts: Array<Item["concept"]>) => clause.some(({ concept }) => concepts.includes(concept));
   const at = (concept: Item["concept"]) => clause.findIndex((item) => item.concept === concept);
-  const told = teethIn(clause);
+  // "Would a chain from 43 to 33 clear 44": what it might touch is not one of its ends.
+  const meets = clause.findIndex(({ concept, text }) => (concept === "check" && /^clears?$/.test(text)) || (concept === "findings" && /^(touch|hit|bump|collid|clash|overlap|interfer|crash|run)/.test(text)));
+  const ends = meets < 0 ? 0 : clause.slice(0, meets).filter(({ concept }) => concept === "fdi" || concept === "digit" || DIGITS[concept]).length;
+  const told = teethIn(ends >= 2 || clause.slice(0, Math.max(meets, 0)).some(({ concept }) => concept === "upper" || concept === "lower") ? clause.slice(0, meets) : clause);
   const cut = at("except");
   const parts = [...new Set((cut < 0 ? clause : clause.slice(0, cut)).map(({ concept }) => concept).filter(isPart))];
   const except = cut < 0 ? [] : [...new Set(clause.slice(cut).map(({ concept }) => concept).filter(isPart))];
@@ -311,7 +381,11 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   if (or > 0 && told.numbers.length === 2 && told.numbersAt[0] < or && told.numbersAt[1] > or) conflict = told.numbers;
   // "I'm in the back room": a word of another meaning beside "back".
   const stray = has("back") && has("check");
-  const result = (intent: Intent, more: Partial<Draft> = {}): Clause => ({ draft: { ...draft, intent, ...more }, negated, unsure, stray, asks: has("why", "check", "findings"), refusal: null, conflict });
+  const spoken = clause.map(({ text }) => text).join(" ");
+  const polite = /\b(can|could|would|will) (you|u)\b|\bplease\b/.test(spoken);
+  const wonders = (!polite && (ASKS_ABOUT.test(spoken) || has("stop") && clause.some(({ text }) => text === "?"))) || ASKS_WHETHER.test(spoken);
+  const prose = clause.some(({ concept, text }) => concept === "word" && !NAMING.has(text));
+  const result = (intent: Intent, more: Partial<Draft> = {}): Clause => ({ draft: { ...draft, intent, ...more }, negated, unsure, stray, asks: has("why", "check", "findings"), refusal: null, conflict, wonders, prose, spoken, explicit: clause.some(({ text }) => EXPLICIT.test(text)) });
   const refuse = (refusal: Refusal, tool?: Clause["tool"]): Clause => ({ ...result("fragment"), refusal, tool });
 
   if (instead && !spec) return { ...result("keep"), negated: false };
@@ -329,7 +403,7 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   if (says("raise", "raising") && !has("bite") && (spec || parts.length)) return parts.includes("archwire") ? refuse("settings", "archwire") : refuse("move", "tooth");
   if (has("raise") && has("off", "remove", "hide", "away") && !parts.length && !spec) return result("bite", { raised: false });
   if ((has("differs") || (has("raise") && has("findings"))) && biteWords && !has("treatment")) return result("compare", { that: false });
-  if (has("treatment") && !has("findings") && !(has("view") && !has("force" as Concept))) return refuse("treatment");
+  if (has("treatment") && !(has("view") && !has("force" as Concept))) return refuse("treatment");
   if (says("will") && appliance && !has("check", "preview", "why", "off", "show")) return refuse("treatment");
   if (spec && says("bring") && !has("focus", "show", "back") && !appliance) return refuse("move", "tooth");
   if (spec && says("bring", "pull", "push", "get") && says("down", "forward", "forwards", "inward", "outward", "over") && !appliance) return refuse("move", "tooth");
@@ -345,25 +419,41 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   }
   if (has("undo") && parts.length && !spec && !has("why")) return result("show");
   if (has("undo") && !parts.length && !spec) return result("undo", { all: has("all") || clause.some(({ text }) => /everything|all back/.test(text)) });
+  if (!spec && assents(clause, setting)) return result("approve");
   // "Do it in purple" changes what is shown; it does not accept it.
-  if (has("approve") && !appliance && (spec || colour || elastic || told.side || told.arch)) return result("fragment");
-  if (has("approve") && !appliance) return result("approve");
-  if (has("yes") && !appliance && !spec && !has("hide", "show", "focus", "decline")) return result("approve");
+  if (has("approve") && !appliance && (spec || colour || elastic || told.side || told.arch || has("other", "sides"))) return result("fragment");
+  if (has("approve") && (!appliance || (setting.proposal && !spec))) return refuse("approval");
+  if (has("yes") && !appliance && !spec && !has("hide", "show", "focus", "decline")) return refuse(setting.proposal ? "approval" : "unknown");
   if (has("decline") || (has("no") && !has("why", "findings") && !COMMANDS.some((command) => has(command)) && !parts.length && !spec)) return result("decline");
   if (says("both bites", "two bites") && !clause.some(({ concept }) => COMMAND.has(concept) && concept !== "compare")) return result("compare", { that: false });
-  if (has("compare")) return told.numbers.length === 2 ? result("focus") : result("compare", { that: !biteWords });
+  if (has("compare")) {
+    if (told.numbers.length === 2 && !biteWords) return result("focus");
+    // "Compare it with 23" is about two teeth, not two bites.
+    if (!biteWords && !parts.length && (spec || has("other"))) return result("focus", { beside: true, ...(told.both === "sides" ? { named: told.named.map((tooth) => ({ ...tooth, plural: true })) } : {}) });
+    return result("compare", { that: !biteWords });
+  }
   if (has("occlusal") && told.arch && !spec && !appliance) return result("view", viewOf(clause, told));
   // "class II 13–46 cannot go in", "is there room", "can 44 and 45 take a spring".
   const holds = /(^|(?<!let's|to|we|i) )(take|hold|accept|have) an?\b/.test(clause.map(({ text }) => text).join(" ")) && spec && appliance && !has("off", "focus");
-  const polite = has("can") && !clause.some(({ text }) => /^(can|could|may) (i|we)$/.test(text));
+  const mayPreview = has("can") && !clause.some(({ text }) => /^(can|could|may) (i|we)$/.test(text));
+  // "A power chain" is one still to be chosen; "the power chain" is the one applied.
+  const some = clause.some(({ concept, text }, i) => concept === "a" && text !== "any" && APPLIED.includes(clause.slice(i + 1).find((item) => !/^(colour|class|upper|lower|right|left|word)$/.test(item.concept))?.concept as Part));
+  const clearance = meets >= 0 && clause[meets].concept === "check";
   if (has("inway") && !has("why")) {
     if (parts.length && !spec) return result("hide");
     if (!has("hide", "off", "away")) return result("explain");
   }
-  if (has("why") || (has("findings") && spec) || holds || (has("check") && (appliance || has("bite")) && !has("show", "focus", "hide") && !(polite && has("preview")))) return result("explain");
+  // "Could I get a chain on the lower": with no ends named there is nothing to check yet.
+  if (some && has("check") && !clearance && !spec && !has("class", "why", "findings")) return result("preview");
+  if (has("why") || (has("findings") && spec) || holds || (has("check") && (appliance || has("bite")) && !has("show", "focus", "hide") && !(mayPreview && has("preview")))) return result("explain");
+  if (clearance && (parts.length || spec || (pointed && setting.topic))) return result("explain");
+  // "Any problem with the wire", "tell me about the lower chain".
+  if (has("findings") && parts.some((part) => part === "archwire" || APPLIED.includes(part))) return result("explain");
   if (has("findings")) return pointed && setting.selected ? result("explain") : result("findings");
 
   if (has("change") && has("archwire") && !has("off")) return refuse("settings", "archwire");
+  // Taken away for a moment, or from view, is hidden.
+  if (has("remove") && parts.length && (has("temporary") || / (from|out of) (the )?(view|sight|picture|screen)\b/.test(spoken))) return result("hide");
   const tieOnly = parts.length === 1 && parts[0] === "ligatures";
   if (has("remove") || (has("away") && has("off", "remove") && !has("temporary") && parts.some((part) => APPLIED.includes(part)))) {
     if (parts.some((part) => !["gingiva", "brackets", "archwire"].includes(part))) return refuse("settings", parts.find((part) => !["gingiva", "brackets", "archwire"].includes(part)));
@@ -383,6 +473,7 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   if (alone && !has("preview") && (has("teeth") || parts.length || has("arch") || (told.arch && !spec))) {
     return has("teeth") || parts.length ? result("only") : result("view", viewOf(clause, told));
   }
+  if (some && has("show", "focus") && !has("back", "again")) return result("preview");
   if (has("raise") && !(has("original") && !has("bite"))) return result("bite", { raised: true });
   if (has("original")) return result("bite", { raised: false });
   if (has("open") && has("bite")) return result("bite", { raised: true });
@@ -392,13 +483,13 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   if (has("change") && has("show") && parts.length && !spec && !colour) return result("show"); // "make it visible"
   if (has("preview", "apply") || (has("change") && (appliance || colour || pointed))) {
     if (has("back") && parts.length && !spec) return result("show");
-    if (has("apply") && !appliance && !spec) return result("approve");
+    if (has("apply") && !appliance && !spec) return refuse("approval");
     if (appliance) return result("preview");
     if (has("ligatures")) return refuse("settings", "ligatures");
     if (!spec && !parts.length && (colour || has("other", "sides") || told.side || told.arch || has("class"))) return result("fragment");
     if (has("focus") || (has("show") && spec)) return result("focus");
     // "Put" on two teeth, or on nothing in particular, says too little.
-    if (spec || !parts.length) return result(pointed && !spec ? "keep" : "preview", {});
+    if (spec || !parts.length) return result(pointed && !spec && !says("preview", "try", "try out", "draw", "test", "simulate", "illustrate", "demonstrate", "add") ? "keep" : "preview", {});
     return result("show");
   }
   if (has("show", "back")) {
@@ -433,7 +524,9 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
   }
   if (has("close")) return spec || parts.length || told.arch || told.side ? refuse("unknown") : result("close");
   // "I need a class II elastic on the left" asks to see one.
-  if (appliance && (spec || has("class")) && says("need", "want", "like", "love") && !says("needs")) return result("preview");
+  if (appliance && (spec || has("class") || some) && says("need", "want", "like", "love") && !says("needs")) return result("preview");
+  // "Can a chain go from 45 to 35"
+  if (appliance && (spec || has("class")) && /^(?:(?:and|so|ok|okay|then|now) )*(?:can|could|will|would) (?!you\b|u\b|i\b|we\b)/.test(spoken)) return result("explain");
   return result("fragment");
 }
 
@@ -584,7 +677,11 @@ function settle(draft: Draft, setting: Setting): Settled {
     case "open": return only({ op: "open", tool: draft.parts[0] });
     case "keep": return { operations: [] };
     case "compare":
-      if (draft.that && !setting.topic) return which("what", "Compare the original bite with the bite raisers?", [{ label: "Compare bites", draft: { ...draft, that: false } }]);
+      if (draft.that && (!setting.topic || draft.parts.length || draft.arch || draft.side || draft.both)) {
+        return which("what", "Compare the original bite with the bite raisers?", [{ label: "Compare bites", draft: { ...draft, that: false, teeth: [], named: [], parts: [], arch: undefined, side: undefined, both: undefined } }]);
+      }
+      // "Compare 44 in both bites"
+      if (draft.teeth.length === 1) return { operations: [{ op: "focus", teeth: draft.teeth }, { op: "compare" }] };
       return only({ op: "compare" });
     case "view":
       if (draft.view !== undefined) return only({ op: "view", view: draft.view });
@@ -616,6 +713,12 @@ function settle(draft: Draft, setting: Setting): Settled {
       if ("question" in found) return { operations: [], question: found.question };
       if ("refusal" in found) return { operations: [], refusal: found.refusal };
       let { teeth } = found;
+      if (draft.beside && teeth.length < 2) {
+        const spoken = setting.topic?.kind === "tooth" ? setting.topic.fdi : setting.teeth.length === 1 ? setting.teeth[0] : setting.selected;
+        const other = teeth[0] ?? (draft.flip && spoken ? mirrored(spoken) : undefined);
+        if (!spoken || !other || spoken === other) return { operations: [], question: question("tooth", other ?? spoken ? `Compare ${other ?? spoken} with which tooth?` : "Compare which two teeth?", { ...draft, teeth: other ?? spoken ? [(other ?? spoken)!] : [], named: [], that: undefined, flip: undefined }) };
+        teeth = [spoken, other];
+      }
       if (!teeth.length) {
         if (setting.selected) teeth = [setting.selected];
         else if (setting.teeth.length === 1) teeth = [...setting.teeth];
@@ -643,6 +746,11 @@ function settle(draft: Draft, setting: Setting): Settled {
       return which("what", "Explain what?");
     }
     case "preview": {
+      // "Ok, preview it", of the one just explained.
+      const { topic } = setting;
+      if (draft.that && !draft.parts.length && !draft.teeth.length && !draft.named.length && !draft.elastic && !draft.flip && (topic?.kind === "chain" || topic?.kind === "spring" || topic?.kind === "elastic")) {
+        return only({ op: "preview", appliances: [topic.kind === "chain" && draft.colour ? { ...topic, colour: draft.colour } : topic] });
+      }
       const found = appliancesOf(draft, setting, false);
       if ("question" in found) return { operations: [], question: found.question };
       if ("refusal" in found) return { operations: [], refusal: found.refusal };
@@ -727,6 +835,12 @@ function again(last: Draft, said: Draft): Draft | null {
 }
 
 const NOTHING: Reading = { operations: [], kept: [], question: null, refusal: null, last: null };
+// Assent was spoken of and not given.
+const pending = ({ proposal }: Setting): Reading => ({
+  ...NOTHING, refusal: { kind: "approval", say: proposal ? "Nothing is applied yet. Press Approve or type \u201capprove\u201d." : "There is no preview to approve." },
+});
+const offer = (meant: Draft, operations: readonly Operation[]): Reading =>
+  ({ ...NOTHING, question: question("what", "Did you mean this?", meant, [{ label: operations.map(shortly).join(", "), draft: meant }]) });
 
 // An operation in as few words as a button has.
 export function shortly(operation: Operation): string {
@@ -741,6 +855,7 @@ export function shortly(operation: Operation): string {
     case "explain": return operation.about.kind === "tooth" ? `Explain ${operation.about.fdi}` : operation.about.kind === "part" || operation.about.kind === "bite" ? "Explain" : `Explain ${spanLabel(operation.about)}`;
     case "preview": return `Preview ${operation.appliances.map(spanLabel).join(" and ")}`;
     case "undo": return "Put it back";
+    case "decline": return "Decline the preview";
     case "open": return "Open settings";
     default: return "";
   }
@@ -767,7 +882,7 @@ export function secondOpinion(reading: Reading, words: readonly string[], settin
   if (conflict || (empty(draft) && !draft.that && !["findings", "compare"].includes(meant.intent))) return reading;
   const done = settle(told, setting);
   if (done.question || done.refusal || !done.operations.length) return reading;
-  return { ...NOTHING, question: question("what", "Did you mean this?", told, [{ label: done.operations.map(shortly).join(", "), draft: told }]) };
+  return offer(told, done.operations);
 }
 
 // Reads one request. `setting` holds what was said and shown before it.
@@ -781,7 +896,7 @@ export function read(text: string, setting: Setting): Reading {
 export function understand(words: readonly string[], setting: Setting): Reading {
   const asked = setting.question;
   // "Yes" to the one thing that was offered.
-  if (asked?.choices.length === 1 && !setting.proposal && words.every((word) => /^(yes|yep|yeah|yup|sure|ok|okay|please|correct|do|it|that|exactly|[,.!])$/.test(word)) && words.length) return choose(asked.choices[0], setting);
+  if (asked?.choices.length === 1 && words.some((word) => /^[a-z]/.test(word) && !/^(it|that|please)$/.test(word)) && words.every((word) => /^(yes|yep|yeah|yup|sure|ok|okay|please|correct|do|it|that|exactly|[,.!])$/.test(word)) && words.length) return choose(asked.choices[0], setting);
   const all = items(words);
   const said = clauses(all).map((clause) => clauseOf(clause, setting));
   if (!said.length) return { ...NOTHING, refusal: { kind: "unknown" } };
@@ -810,10 +925,11 @@ export function understand(words: readonly string[], setting: Setting): Reading 
       kept.push(...(draft.parts.length ? draft.parts.map((part) => PART_NAME[part]) : [""]));
       continue;
     }
+    if (clause.refusal === "approval") return pending(setting);
     if (clause.refusal) return { ...NOTHING, refusal: { kind: clause.refusal, tool: clause.tool } };
     if (unsure > 0 && unsure * 2 >= length - unsure) return { ...NOTHING, refusal: { kind: "unknown" } };
     // "Are the wires hidden?" and "does it show?" are questions, not commands.
-    if (!i && /^(is|are|was|were|isn't|aren't|does|doesn't|did|didn't)$/.test(words[0]) && ["show", "hide", "only", "bite", "view"].includes(draft.intent)) return { ...NOTHING, refusal: { kind: "unknown" } };
+    if (ASKS_WHETHER.test(clause.spoken) && ["show", "hide", "only", "bite", "view"].includes(draft.intent)) return { ...NOTHING, refusal: { kind: "unknown" } };
     if (clause.negated) {
       // "I don't want to see the gums" asks for them to go; any other "don't"
       // leaves things as they are.
@@ -841,6 +957,12 @@ export function understand(words: readonly string[], setting: Setting): Reading 
       if (empty(draft) || clause.unsure > 1) return { ...NOTHING, refusal: { kind: "unknown" } };
       const filled: Draft | null = !i && setting.question && !clause.unsure ? answered(setting.question, draft) : null;
       const next = filled ?? (before && !clause.unsure ? again(before, draft) : null);
+      // Something is said of a tooth, and nothing asked for: offered, not done.
+      if (!filled && clause.prose && !clause.unsure && (draft.teeth.length || draft.named.length) && !draft.parts.length && !draft.elastic) {
+        const meant: Draft = { ...draft, intent: "focus" };
+        const done = settle(meant, now);
+        return done.operations.length ? offer(meant, done.operations) : { ...NOTHING, question: done.question ?? null, refusal: done.refusal ?? null };
+      }
       const about = appliancesOf(draft, setting, false);
       if (next) draft = next;
       // What it is about is clear and what to do is not: one question, no guess.
@@ -859,6 +981,22 @@ export function understand(words: readonly string[], setting: Setting): Reading 
       const filled = answered(setting.question, draft);
       if (filled && !empty(draft)) draft = filled;
     } else if (draft.that && draft.intent === "preview" && !draft.parts.length && setting.last?.intent === "preview") draft = again(setting.last, draft) ?? draft;
+    if (draft.intent === "approve") {
+      // Doubt anywhere in the request, or an end to the preview, and it is not approved.
+      if (hesitant(words) || said.some((other) => ["decline", "undo"].includes(other.draft.intent))) return pending(setting);
+      // "Yes, hide the gums" agrees to hiding the gums.
+      if (!clause.explicit && said.some((other) => other.draft.intent !== "approve")) continue;
+      // What this same request puts on show has not been seen yet.
+      if (operations.some(({ op }) => op === "preview" || op === "bite" || op === "compare")) continue;
+      if (!setting.proposal) return pending(setting);
+    }
+    // "Can I undo this?" asks about it: one button, and nothing until it is pressed.
+    if (clause.wonders && (draft.intent === "undo" || draft.intent === "decline")) {
+      if (draft.intent === "decline" && !setting.proposal) return { ...NOTHING, refusal: { kind: "unknown" } };
+      const meant: Draft = setting.proposal ? { ...draft, intent: "decline" } : draft;
+      return offer(meant, settle(meant, now).operations);
+    }
+    if (clause.wonders && draft.intent === "close") return { ...NOTHING, refusal: { kind: "unknown" } };
     // Nothing that acts on no more than a word may leave some of the request unread.
     if (["undo", "approve", "decline", "close"].includes(draft.intent) && (clause.unsure || clause.stray)) return { ...NOTHING, refusal: { kind: "unknown" } };
     // "Focus 13 and tell me what you found there."

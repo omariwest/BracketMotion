@@ -17,12 +17,12 @@ export type Concept =
   | "central" | "lateral" | "incisor" | "canine" | "premolar" | "molar" | "frontteeth" | "first" | "second" | "third";
 
 const PHRASES: Record<Concept, string> = {
-  focus: "in close|go in close|get in close|up close|study|blow up|let's have a look at|let's have a look|let's have a closer look at|pull up|fill the screen with|fill the view with|bigger|larger|enlarge|magnify|let me check|check out|check on|into focus|in focus|focus|focus in|focus on|focusing|zoom|zoom in|zoom into|zoom to|zooming|zoom on|closer|closer to|nearer|nearer to|close up|closeup|close-up|look at|looking at|a look at|look closely at|get in tight on|go to|go in on|move to|move in on|move closer|jump to|take me to|bring up|navigate to|center|center on|centre|centre on|inspect|inspecting|examine|highlight|find|locate|make out|better look|a better look at|better look at|closer look|closer look at|a closer look at|zero in|zero in on|get me to|get me there|get me closer to|bring me to|walk me to|eyes on|where is|where's|where are|point to|point out|home in on",
+  focus: "let me have a look at|let me have a closer look at|in close|go in close|get in close|up close|study|blow up|let's have a look at|let's have a look|let's have a closer look at|pull up|fill the screen with|fill the view with|bigger|larger|enlarge|magnify|let me check|check out|check on|into focus|in focus|focus|focus in|focus on|focusing|zoom|zoom in|zoom into|zoom to|zooming|zoom on|closer|closer to|nearer|nearer to|close up|closeup|close-up|look at|looking at|a look at|look closely at|get in tight on|go to|go in on|move to|move in on|move closer|jump to|take me to|bring up|navigate to|center|center on|centre|centre on|inspect|inspecting|examine|highlight|find|locate|make out|better look|a better look at|better look at|closer look|closer look at|a closer look at|zero in|zero in on|get me to|get me there|get me closer to|bring me to|walk me to|eyes on|where is|where's|where are|point to|point out|home in on",
   select: "select|pick|choose|selecting|pick out",
-  show: "where did|appear|appears|come back|comes back|shown|displayed|show|show me|showing|see|seeing|display|displaying|view|reveal|unhide|bring back|turn on|switch on|turn back on|switch back on|put on show|look|have a look|visible|make visible|give me|reinstate|want to see|like to see|want to look at|see the|let me see|let's see|visible again|reappear|uncover",
+  show: "let me have a look|where did|appear|appears|come back|comes back|shown|displayed|show|show me|showing|see|seeing|display|displaying|view|reveal|unhide|bring back|turn on|switch on|turn back on|switch back on|put on show|look|have a look|visible|make visible|give me|reinstate|want to see|like to see|want to look at|see the|let me see|let's see|visible again|reappear|uncover",
   hide: "suppress|clutter|cluttering|cluttering up|cluttering the view|hide|hiding|hide away|conceal|turn off|switch off|toggle off|get rid of|clear away|lose|fade|fade out|drop|blank|blank out|get out of the way|out of the way|invisible|dim|strip|strip away|ditch|out of sight|out of view|out of the picture|rather not have|rather not see|not have|distracting|bothering|annoying|in my way|disappear|vanish|unclutter|clear the|clear out|kill|no more|no longer|any more|can go",
   off: "off",
-  away: "take off|take away|take out|taking off|take|taking",
+  away: "away|take off|take away|take out|taking off|take|taking",
   back: "back|back on|back in|put back",
   only: "only|nothing but|on its own|alone|by itself|solely|isolate|bare|declutter|nothing else",
   remove: "remove|removing|delete|deleting|erase|scrap|permanently|for good|forever",
@@ -31,8 +31,8 @@ const PHRASES: Record<Concept, string> = {
   apply: "apply|applying",
   change: "change|changing|swap|switch|switch to|make|set|convert|recolour|recolor|replace|upgrade|swap out",
   why: "why|why's|how come|explain|what's stopping|what is stopping|what stops|what's blocking|what is blocking|what blocks|blocking|blocked|what's in the way|what is in the way|what prevents|what's preventing|preventing|prevents|reason|what's wrong|what is wrong|what's the problem|what is the problem|what's the matter|what's the issue|what is the issue|obstructing|obstructed|obstruction|unavailable|greyed out|grayed out|what's up with|refuses|refuse|refused|rejects|rejected|impossible|not possible|isn't possible|won't go|won't fit|will not go|will not fit|can't go|doesn't go|doesn't fit|hit by|get hit by|gets hit by|fails|failing|denied|stopped|stopping|ruled out",
-  check: "clear for|can i|could i|can we|could we|may i|is there room|enough room|room|room for|space for|feasible|doable|would go|will go|would it go|go in|squeeze|squeeze in|reckon|workable|is it possible|possible|fit|fits|available|allowed|able",
-  findings: "what's going on|what is going on|going on at|came up with|come up with|trouble|notice|noticed|conflict|conflicts|collision|collisions|colliding|contacts|contact|clash|clashes|clashing|overlap|overlaps|overlapping|interference|interferences|findings|finding|problems|issues|did you find|what did you find|found|anything wrong|touching|hit|hits|hitting|bump|bumps|bumping|bumping into|colliding|collide|collides|crash|crashing|interfere|interferes|interfering|report|what should i look at|worth checking",
+  check: "clear for|clearance|can i|could i|can we|could we|may i|is there room|enough room|room|room for|space for|feasible|doable|would go|will go|would it go|go in|squeeze|squeeze in|reckon|workable|is it possible|possible|fit|fits|available|allowed|able",
+  findings: "run into|runs into|running into|did it find|did they find|did we find|did the check find|did the checks find|was found|tell me about|tell me more about|talk me through|describe|problem|issue|concern|concerns|something off|something is off|is off|looks off|seems off|touch|touches|what's going on|what is going on|going on at|came up with|come up with|trouble|notice|noticed|conflict|conflicts|collision|collisions|colliding|contacts|contact|clash|clashes|clashing|overlap|overlaps|overlapping|interference|interferences|findings|finding|problems|issues|did you find|what did you find|found|anything wrong|touching|hit|hits|hitting|bump|bumps|bumping|bumping into|colliding|collide|collides|crash|crashing|interfere|interferes|interfering|report|what should i look at|worth checking",
   compare: "compare|comparing|comparison|contrast|side by side|versus|vs|toggle between|flip between|switch between|against",
   raise: "opening the bite|opening up the bite|open up the bite|jaws apart|jaws open|bite open|wedge open|raise|raised|raising|raise the bite|raisers|raiser|bite raisers|bite raiser|bite turbos|turbos|bite blocks|open bite|open the bite|opened|disocclude|bite up",
   original: "teeth meet|let the teeth meet|lower the bite|bring the bite back|original|original bite|close the bite|closed bite|natural bite|normal bite|unraised|starting bite|without raisers|without the raisers|as reconstructed",
@@ -189,18 +189,42 @@ export function corrected(word: string): string {
 
 export type Item = { concept: Concept | "fdi" | "digit" | "colour" | "class" | "measure" | "stop" | "word"; text: string };
 
+const PLACED = new Set(["chain", "spring", "elastics", "ligatures", "gingiva", "brackets", "archwire", "attachment", "fdi", "digit", "class", "tooth", "teeth", "that"]);
+
+// "Clear" has three senses: to take away, to pass without touching, and a
+// colour. Said of an appliance or a tooth, in a question or as "clears", it is the
+// second; of the bite it asks what changes. The other two are in the lists above.
+function clearing(before: readonly Item[], words: readonly string[], i: number): "check" | "differs" | null {
+  // "... and clear the gums" is a request of its own.
+  const apart = /^(the|away|out)$/.test(words[i + 1] ?? "");
+  const from = before.map(({ concept, text }) => (concept === "stop" && /[.;?!]/.test(text)) || (apart && concept === "and")).lastIndexOf(true) + 1;
+  const said = before.slice(from);
+  const asks = words[i - 1] === "to" || (from === 0 || said.length > 0) && words.slice(0, i).some((word, k) => /^(would|will|does|do|did|is|are|can|could|should|if|whether|won't|doesn't|wouldn't|can't)$/.test(word) && !/^(you|u|i|we)$/.test(words[k + 1]));
+  if (!asks && words[i] !== "clears") return null;
+  if (said.some(({ concept }) => concept === "raise" || concept === "original" || concept === "bite")) return "differs";
+  return said.some(({ concept }) => PLACED.has(concept)) ? "check" : null;
+}
+
 // The words of a request as what they mean, in order.
 export function items(words: readonly string[]): Item[] {
   const out: Item[] = [];
   for (let i = 0; i < words.length;) {
     const word = words[i];
+    const sense = word === "clear" || word === "clears" ? clearing(out, words, i) : null;
+    if (sense) {
+      out.push({ concept: sense, text: word });
+      i++;
+      continue;
+    }
     if (/^#\d\d$/.test(word)) out.push({ concept: "fdi", text: word.slice(1) });
     else if (/^digit\d$/.test(word)) out.push({ concept: "digit", text: word.slice(5) });
     else if (/^class\d$/.test(word)) out.push({ concept: "class", text: word });
     else if (word === "<n>") out.push({ concept: "measure", text: word });
     else if (/^[,;.?!]$/.test(word)) out.push({ concept: "stop", text: word });
     else {
-      const entry = ENTRIES.get(word)?.find(({ words: phrase }) => phrase.every((part, k) => words[i + k] === part));
+      const entry = ENTRIES.get(word)?.find(({ words: phrase }) => phrase.every((part, k) => words[i + k] === part)
+        // "The gums can go", and "a spring can go between 44 and 45".
+        && !(phrase[1] === "go" && phrase[0] === "can" && /^(between|from|in|on|at|to|there|here|with|across|over)$/.test(words[i + 2] ?? "")));
       if (entry) {
         out.push({ concept: entry.concept, text: entry.words.join(" ") });
         i += entry.words.length;

@@ -10,7 +10,7 @@ import { NEW, conversation, understood } from "./assistant-reader.mjs";
 import { learn, moduleOf } from "./train-assistant-guess.mjs";
 import { decide, declined, describeProposal, evidenceFor, foreseen, hasEvidence, previewOf, suggestions, withAppliances } from "../src/assistantActions.ts";
 import { HASHED, features, guess } from "../src/assistantGuess.ts";
-import { read, understand, wordsOf } from "../src/assistantLanguage.ts";
+import { read, remember, understand, wordsOf } from "../src/assistantLanguage.ts";
 import { takenBack } from "../src/assistantUndo.ts";
 import { leader, placeBubble } from "../src/bubblePlacement.ts";
 import { INTERARCH_ELASTIC_ENDS } from "../src/interarchElastics.ts";
@@ -90,9 +90,95 @@ test("whatever is typed becomes typed operations or none", () => {
 });
 
 test("an approval has to be the whole of what was said", () => {
-  const open = { ...NEW, proposal: true, last: read("preview a chain from 13 to 23", NEW).last };
-  for (const said of ["approve", "yes", "keep it"]) assert.equal(understood(read(said, open)), "approve", said);
-  for (const said of ["do it in purple", "approve 14", "yes but shorter", "is it approved by the lab"]) assert.ok(!read(said, open).operations.some(({ op }) => op === "approve"), said);
+  for (const said of ["approve", "yes", "keep it"]) assert.equal(understood(read(said, OPEN)), "approve", said);
+  for (const said of ["do it in purple", "approve 14", "yes but shorter", "is it approved by the lab"]) assert.ok(!approves(said), said);
+});
+
+// A preview of 13-23 is open and was the last thing spoken of.
+const PREVIEWED = read("preview a purple chain from 13 to 23", NEW);
+const OPEN = { ...remember(NEW, PREVIEWED), proposal: true };
+const approves = (said, setting = OPEN) => read(said, setting).operations.some(({ op }) => op === "approve");
+
+test("a clear instruction approves the open preview", () => {
+  for (const said of ["Approve", "approve it", "Approve this preview.", "please approve it", "I approve", "approved", "yes", "Yes!", "yes please", "yep, do it", "sure", "go ahead", "accept it", "confirm", "apply it now", "Looks good, apply it",
+    "ok, approve", "keep this", "approve the chain", "apply the purple chain", "approve the upper chain"]) assert.equal(understood(read(said, OPEN)), "approve", said);
+  assert.equal(understood(read("approve it and hide the gums", OPEN)), "approve, hide gingiva");
+});
+
+test("a question, a doubt, a condition or a refusal never approves", () => {
+  const assent = ["approve", "approve it", "approve this", "apply it", "accept it", "yes", "do it", "keep it", "go ahead", "confirm it"];
+  const around = ["is it ok to #", "is this #", "can I #", "can you # ?", "could I #", "should I #", "shall I #", "may we #", "do I #", "how do I #", "what does # do", "when do I #", "who can #", "why # ", "did you #", "have you #", "would you #",
+    "#?", "maybe #", "perhaps #", "# maybe", "I think #", "I guess #", "probably #", "not sure, #", "I might #", "I would #", "I'd rather not #", "don't #", "do not #", "never #", "I can't #", "I won't #", "not #", "no, #", "# no", "#, no wait", "#. Actually no",
+    "# or not", "# if it clears 44", "# when the wire is off", "if I # what happens", "# unless it hits 12", "# once the bite is raised", "# but shorter", "# but not yet", "# later", "#, wait", "before I #", "# after I check", "#, decline", "# and undo it", "tell me how to #", "I have not decided to #"];
+  for (const word of assent) for (const frame of around) {
+    const said = frame.replace("#", word);
+    assert.ok(!approves(said), said);
+  }
+  for (const said of ["Is it approved?", "is it approved", "How do I approve this?", "Can I approve?", "Yes or no?", "Maybe yes", "I'm not sure", "are you sure", "has it been approved", "it's approved", "that's approved", "that's correct", "yes, preview it", "approve nothing", "approve the spring", "approve the lower chain", "apply the blue chain"]) assert.ok(!approves(said), said);
+  // And what is asked about it is answered, with the preview as it was.
+  for (const said of ["Is it approved?", "How do I approve this?", "Can I approve?", "Yes or no?", "Maybe yes"]) assert.match(read(said, OPEN).refusal.say, /Nothing is applied yet/, said);
+});
+
+test("yes answers what was said last, and only that", () => {
+  // Another question stands: it is not about the preview.
+  const asked = { ...remember(OPEN, read("show the canine", OPEN)), proposal: true };
+  assert.ok(asked.question && !approves("yes", asked) && !approves("do it", asked));
+  assert.ok(approves("approve", asked), "the act named is still the act");
+  // Something else was talked about since.
+  for (const said of ["what did you find", "hide the gums", "tell me about 44"]) assert.ok(!approves("yes", { ...remember(OPEN, read(said, OPEN)), proposal: true }), said);
+  // It agrees to what comes with it.
+  assert.equal(understood(read("yes, hide the gums", OPEN)), "hide gingiva");
+  assert.equal(understood(read("go ahead and hide the wire", OPEN)), "hide archwire");
+});
+
+test("nothing is approved that was not on show before, or with no preview", () => {
+  assert.equal(understood(read("preview a chain from 12 to 22 and approve it", OPEN)), "preview chain upper 12-22");
+  assert.equal(understood(read("raise the bite and approve it", OPEN)), "bite raised");
+  assert.equal(understood(read("preview a chain from 12 to 22 and approve it", NEW)), "preview chain upper 12-22");
+  for (const said of ["approve", "yes", "do it", "preview a chain from 12 to 22 and apply it"]) assert.ok(!approves(said, NEW), said);
+});
+
+test("asking about undo, cancel or decline offers it and does nothing", () => {
+  for (const said of ["can I undo this?", "how do I cancel", "undo?", "how do I undo", "is it possible to undo"]) {
+    const reading = read(said, OPEN);
+    assert.equal(reading.operations.length, 0, said);
+    if (reading.question) {
+      assert.deepEqual(reading.question.choices.map(({ label }) => label), ["Decline the preview"], said);
+      assert.equal(understood(read("yes", { ...remember(OPEN, reading), proposal: true })), "decline", said);
+    }
+  }
+  for (const [said, got] of [["undo", "undo"], ["undo that", "undo"], ["can you put it back?", "undo"], ["please undo it", "undo"], ["no", "decline"], ["no thanks", "decline"], ["cancel", "decline"], ["decline", "decline"]]) assert.equal(understood(read(said, OPEN)), got, said);
+});
+
+test("clearing something is told from being clear of it", () => {
+  for (const [said, got] of [["would a chain from 43 to 33 clear the teeth", "explain chain lower 43-33"], ["does the 16-43 elastic clear 44", "explain elastic right class3"], ["is the lower chain clear of the upper teeth", "explain chain lower"], ["will the upper chain clear the lower teeth", "explain chain upper"],
+    ["clear the gums", "hide gingiva"], ["clear the chain away", "hide chain"], ["go to 13 and clear the gums", "focus 13, hide gingiva"], ["does opening the bite clear the teeth", "compare"], ["preview a clear chain from 13 to 23", "preview chain upper 13-23 pearl"]]) assert.equal(understood(read(said, NEW)), got, said);
+  assert.equal(understood(read("is it clear", OPEN)), "explain chain upper 13-23 purple");
+});
+
+test("an age, a time or a room is not a tooth", () => {
+  for (const said of ["the patient is 13", "she is 14", "he just turned 13", "he's 16", "a 13-year-old girl", "13 yo female", "aged 12", "the appointment is at 14:30", "chair 12 is free", "on the 13th", "patient was 14 when we started", "see them at 11 am"]) {
+    const reading = read(said, NEW);
+    assert.equal(reading.operations.length, 0, `${said}: ${understood(reading)}`);
+  }
+  for (const [said, got] of [["show me the patient's 13", "focus 13"], ["the patient is 13, show me 23", "decline unknown"], ["13", "focus 13"], ["what about 14", "focus 14"]]) assert.equal(understood(read(said, NEW)), got, said);
+});
+
+test("comparing teeth is told from comparing bites", () => {
+  const on13 = { ...remember(NEW, read("focus 13", NEW)), selected: "13" };
+  for (const [said, got] of [["compare it with 23", "focus 13 23"], ["compare with the other side", "focus 13 23"], ["compare it with the upper left canine", "focus 13 23"], ["compare it with the lower arch", "ask what"], ["compare bites", "compare"], ["compare 44 in both bites", "focus 44, compare"]]) assert.equal(understood(read(said, on13)), got, said);
+  assert.equal(understood(read("compare it with 23", NEW)), "ask tooth");
+  assert.equal(understood(conversation({ turns: [["compare it with 23", ""], ["24", ""]] })[1].reading), "focus 23 24");
+});
+
+test("both parts of a request are kept", () => {
+  for (const [said, got] of [["show me 43 with the brackets off", "focus 43, hide brackets"], ["zoom into 24 with the gums hidden", "focus 24, hide gingiva"], ["look at 36 with the wire gone", "focus 36, hide archwire"], ["show 13 with the bite raised", "focus 13, bite raised"],
+    ["front view with the wires off", "view Front, hide archwire"], ["show me 43 brackets off", "focus 43, hide brackets"], ["close up of 22 with everything hidden", "focus 22, hide gingiva, hide brackets, hide archwire, hide ligatures, hide chain, hide spring, hide elastics"], ["what's different with the bite raised", "compare"]]) assert.equal(understood(read(said, NEW)), got, said);
+});
+
+test("a problem at a tooth is explained, and an appliance not yet chosen is asked for", () => {
+  for (const [said, got] of [["tell me about the problem at 14", "explain tooth 14"], ["is there an issue at 44", "explain tooth 44"], ["tell me about the lower chain", "explain chain lower"], ["what's the best way to treat the problem at 14", "decline treatment"],
+    ["I'd like to see a power chain", "ask span"], ["show me some elastics", "ask class"], ["could I get a chain on the lower", "ask span"], ["can a chain go from 45 to 35", "explain chain lower 45-35"], ["does 16-43 run into anything", "explain elastic right class3"], ["can I see a coil spring", "ask span"], ["show the power chain", "show chain"]]) assert.equal(understood(read(said, NEW)), got, said);
 });
 
 // ---------------------------------------------------------------------------

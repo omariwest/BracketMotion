@@ -42,6 +42,8 @@ export function conversation({ selected = null, chains = {}, turns }, understand
       if (operation.op === "focus" && operation.teeth.length === 1) setting = { ...setting, selected: operation.teeth[0] };
       if (operation.op === "select") setting = { ...setting, selected: operation.fdi };
       if (operation.op === "preview") setting = { ...setting, proposal: true };
+      // Each of these ends a preview that is open.
+      if (["approve", "decline", "undo"].includes(operation.op)) setting = { ...setting, proposal: false };
     }
     const got = understood(reading);
     // What its one button would do, where it asked "Did you mean this?"
