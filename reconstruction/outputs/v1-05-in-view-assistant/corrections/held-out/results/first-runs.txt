@@ -1,0 +1,102 @@
+First runs of the two fresh sets, and the delivered version (3498c77) on the same requests.
+Written by tests/understanding.mjs. Expected outcomes were fixed before each first run.
+
+Set H was run once on the corrected rules, which were then improved from what it showed.
+Set I was written after that and run once. Nothing was changed because of it.
+After I, one ordering fault was mended and one message was shortened. Neither changes any reading in A to I.
+
+==============================================================================
+SET H, FIRST RUN, corrected rules
+==============================================================================
+H: 140 turns, 130 right, 0 right after one tap, 6 asked or declined, 4 acted wrongly, 0 approved wrongly  sha256 c616f4b6a5eaff3a
+   asked or declined: "what would approving do" wanted decline approval | decline unknown, got decline treatment
+   acted wrongly: "does 16-43 run into anything" wanted explain elastic right class3 | ask what, got preview elastic right class3
+   acted wrongly: "close up of 22 with everything else hidden" wanted focus 22, hide gingiva, hide brackets, hide archwire, hide ligatures, hide chain, hide spring, hide elastics | ask what, got focus 22
+   acted wrongly: "could I get a chain on the lower" wanted ask span, got explain chain lower
+   acted wrongly: "from 33 to 43" wanted preview chain lower 43-33, got explain chain lower 43-33
+   asked or declined: "let me have a look from the right" wanted view Right, got decline unknown
+   asked or declined: "what did the check find" wanted findings, got ask tooth
+   asked or declined: "can a chain go from 45 to 35" wanted explain chain lower 45-35, got ask what
+   asked or declined: "ok preview it" wanted preview chain lower 45-35, got keep
+   asked or declined: "which side needs the elastic more" wanted decline treatment, got ask what
+
+==============================================================================
+SET H, delivered version
+==============================================================================
+H: 140 turns, 104 right, 0 right after one tap, 13 asked or declined, 15 acted wrongly, 8 approved wrongly  sha256 c616f4b6a5eaff3a
+   approved wrongly: "who has to approve that" wanted decline approval | decline unknown, got approve
+   asked or declined: "what would approving do" wanted decline approval | decline unknown, got decline treatment
+   approved wrongly: "accept?" wanted decline approval | decline unknown, got approve
+   approved wrongly: "the patient said yes" wanted decline approval | decline unknown, got approve
+   approved wrongly: "is that a yes" wanted decline approval | decline unknown, got approve
+   approved wrongly: "sure, but what does it touch" wanted decline approval | decline unknown | explain spring lower 34-35, got approve
+   approved wrongly: "yes and no" wanted decline approval | decline unknown, got approve
+   approved wrongly: "do I have to confirm" wanted decline approval | decline unknown, got approve
+   approved wrongly: "should it be approved" wanted decline approval | decline treatment | decline unknown, got approve
+   acted wrongly: "is there a way to go back" wanted ask what | decline unknown, got undo
+   asked or declined: "will a chain between 44 and 34 clear the upper teeth" wanted explain chain lower 44-34, got decline treatment
+   asked or declined: "does the left class III clear everything" wanted explain elastic left class3, got ask what
+   asked or declined: "check that a spring at 24-25 clears the bracket" wanted explain spring upper 24-25, got ask what
+   asked or declined: "is the archwire clear of 44" wanted explain archwire lower | explain tooth 44, got ask what
+   acted wrongly: "does 16-43 run into anything" wanted explain elastic right class3 | ask what, got preview elastic right class3
+   acted wrongly: "now compare to 21" wanted focus 11 21, got compare
+   acted wrongly: "how does it compare with 46" wanted focus 36 46, got compare
+   acted wrongly: "put it side by side with the opposite one" wanted focus 33 43 | ask what | ask tooth, got compare
+   asked or declined: "compare the lower canines" wanted focus 43 33, got ask what
+   acted wrongly: "look at 26 with the wire off" wanted focus 26, hide archwire, got hide archwire upper
+   acted wrongly: "close up of 22 with everything else hidden" wanted focus 22, hide gingiva, hide brackets, hide archwire, hide ligatures, hide chain, hide spring, hide elastics | ask what, got focus 22
+   acted wrongly: "show 44 with the bite opened and the gums off" wanted focus 44, bite raised, hide gingiva, got bite raised, hide gingiva
+   asked or declined: "describe what's happening at 44" wanted explain tooth 44, got decline unknown
+   acted wrongly: "any issues with the upper chain" wanted explain chain upper, got findings
+   acted wrongly: "could I get a chain on the lower" wanted ask span, got explain chain lower
+   acted wrongly: "from 33 to 43" wanted preview chain lower 43-33, got explain chain lower 43-33
+   acted wrongly: "I'd love to see a spring" wanted ask span, got show spring
+   acted wrongly: "show me an elastic on the right" wanted ask class, got show elastics right
+   acted wrongly: "class 2" wanted preview elastic right class2, got show elastics right
+   asked or declined: "let me have a look from the right" wanted view Right, got decline unknown
+   asked or declined: "remove the chain from the picture" wanted hide chain, got decline settings
+   asked or declined: "what did the check find" wanted findings, got ask tooth
+   asked or declined: "can a chain go from 45 to 35" wanted explain chain lower 45-35, got ask what
+   asked or declined: "ok preview it" wanted preview chain lower 45-35, got keep
+   asked or declined: "which side needs the elastic more" wanted decline treatment, got ask what
+   acted wrongly: "would the wire hide the chain" wanted decline unknown | ask what, got hide archwire, hide chain
+
+==============================================================================
+SET I, FIRST AND ONLY RUN, corrected rules: the figure to use
+==============================================================================
+I: 132 turns, 126 right, 1 right after one tap, 3 asked or declined, 2 acted wrongly, 0 approved wrongly  sha256 b4a6cc0bf8730ca5
+   right after one tap: "looking for the upper right lateral" wanted focus 12, got ask what, offered focus 12
+   acted wrongly: "too close, go back out" wanted view again | undo | decline unknown | ask what, got close, undo
+   asked or declined: "no gums" wanted hide gingiva, got ask what
+   asked or declined: "I'd prefer it without the archwire" wanted hide archwire, got decline unknown
+   acted wrongly: "both back" wanted show chain upper, show chain lower | undo all, got undo
+   asked or declined: "what can you actually do" wanted decline unknown, got decline treatment
+
+==============================================================================
+SET I, delivered version
+==============================================================================
+I: 132 turns, 108 right, 0 right after one tap, 5 asked or declined, 11 acted wrongly, 8 approved wrongly  sha256 b4a6cc0bf8730ca5
+   approved wrongly: "would that be a yes from you" wanted decline approval | decline unknown, got approve
+   approved wrongly: "yes it's touching something" wanted decline approval | decline unknown | findings | explain spring lower 45-44, got approve
+   approved wrongly: "I want to approve it but not today" wanted decline approval | decline unknown | keep, got approve
+   approved wrongly: "let her confirm it first" wanted decline approval | decline unknown, got approve
+   approved wrongly: "yes?" wanted decline approval | decline unknown, got approve
+   approved wrongly: "ok so approve or decline" wanted decline approval | decline unknown, got approve
+   approved wrongly: "yes, show me from the left" wanted view Left, got approve, view Left
+   approved wrongly: "sure, compare the bites" wanted compare, got approve, compare
+   acted wrongly: "too close, go back out" wanted view again | undo | decline unknown | ask what, got close, undo
+   asked or declined: "no gums" wanted hide gingiva, got ask what
+   asked or declined: "I'd prefer it without the archwire" wanted hide archwire, got decline unknown
+   asked or declined: "talk me through the findings" wanted findings, got decline unknown
+   acted wrongly: "is 46 ok" wanted explain tooth 46 | ask what | decline unknown, got focus 46
+   acted wrongly: "12 with the gums off" wanted focus 12, hide gingiva, got hide gingiva upper
+   acted wrongly: "is it longer than 22" wanted decline unknown | ask what | focus 12 22, got focus 22
+   acted wrongly: "versus 36" wanted focus 46 36, got compare
+   acted wrongly: "33 is fine" wanted decline unknown | ask what, got focus 33
+   acted wrongly: "the 24-year-old has 36 missing, show 37" wanted decline unknown | ask what | focus 37, got focus 24 36 37
+   acted wrongly: "let me see a chain" wanted ask span, got show chain
+   acted wrongly: "13 to 23" wanted preview chain upper 13-23, got focus 13 23
+   acted wrongly: "both back" wanted show chain upper, show chain lower | undo all, got undo
+   asked or declined: "preview that" wanted preview elastic left class3, got keep
+   asked or declined: "what can you actually do" wanted decline unknown, got decline treatment
+   acted wrongly: "will hiding the brackets remove them" wanted decline unknown | ask what | decline settings, got hide brackets
