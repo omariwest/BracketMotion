@@ -67,6 +67,6 @@ V1-02 closed the prepared-case appliance work. V1-03 traced much of the 43–44 
 
 ## 36 · Local assistant and clinical references
 
-The viewer uses local typed actions on prepared geometry. A larger semantic model offered little additional benefit in the tested pipeline. The [approval ambiguity](BracketMotion-Current-State.md#bug-fix-plan) remains open. Keep the manual path available. No provider has been selected for clinical use.
+The viewer uses local typed actions on prepared geometry. A larger semantic model offered little additional benefit in the tested pipeline. On 2 January 2027 Ammar advanced to [V1-06](BracketMotion-Current-State.md#v1-06-cephalometry-review) and carried the [remaining assistant issues](BracketMotion-Current-State.md#bug-fix-plan) to V1-08. Keep the manual path available. No provider has been selected for clinical use.
 
 Ammar authorized [public original reference entries](BracketMotion-Knowledge/) and retained the thirteen through 02.03. On 2 January 2027 he chose automatic collection and retrieval of licensed open orthodontic literature as the primary reference strategy. The [offline pilot](reconstruction/outputs/open-evidence-pilot/README.md) located relevant studies on three topics. It did not evaluate patient-specific drafting. The [integration and provider decision](BracketMotion-Current-State.md#bracketmotion-reference-and-provider-decision) remains separate. [V2 loops](BracketMotion-Current-State.md#v2-backlog) remain deferred.

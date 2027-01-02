@@ -1,64 +1,43 @@
 # BracketMotion — Current State
 
-**2 January 2027 · Manila · V1-05 correction authorized.** Ammar resumed the existing gate for [one correction assignment](#v1-05-correction-assignment). The [approval blocker](#bug-fix-plan) and founder review remain open. No V1-06, merge or deployment.
+**2 January 2027 · Manila · [V1-06 cephalometry review](#v1-06-cephalometry-review) authorized.** Ammar accepted V1-05 for progression with the [remaining issues](#bug-fix-plan) carried to V1-08. No clinical release, merge or deployment.
 
-`codex/phase-1-cleanup` holds the current decisions and review. Opus works locally on `claude/v1-05-in-view-assistant` from [3498c77](https://github.com/omariwest/BracketMotion/commit/3498c7744c70e9a7f3d2c49078b81d8434c4abae). Read this brief from the cleanup commit without merging branches or restoring removed outputs.
+Opus is the sole implementation owner on `claude/v1-06-cephalometry-review` from `455f0641d468d328ad20f35af492144b3df8e390`. The manager maintains the governing documents on `codex/phase-1-cleanup`. Read the five files there at the brief commit supplied by the manager using `git show`. The implementation branch retains earlier versions. Keep the two branches separate.
 
 **Production warning.** The founder authorized the public website separately. On 1 January [the V1-04 site and crawl changes](https://github.com/omariwest/BracketMotion/commit/2883563c6c7fa38b3b6137b913360084b7b62fdc) went live from `codex/public-site-crawl`. The older main tree can replace it on a push, even a documentation push. Before integration, verify the Vercel domain, deployment SHA and branch. Reconcile index.html, robots.txt, sitemap.xml and vercel.json with subsequent work. Check canonical URLs, icons, the film and installation. Build with the research flag off and verify both example model URLs return no model bytes. Indexing controls do not protect files. Public site approval gives no clinical clearance.
 
 ## V1 execution sequence
 
-Five gates remain, including V1-05. Ammar approved the appliance phase, the original Bug Fix Plan and V1-01 through V1-04. The [decision history](BracketMotion-Decision-History.md) explains the choices. Keep the [free core and clinical boundaries](BracketMotion-Product-Identity.md) intact.
+Four gates remain, including V1-06. Ammar approved the appliance phase, the original Bug Fix Plan and V1-01 through V1-05 for progression. The [decision history](BracketMotion-Decision-History.md) explains the choices. Keep the [free core and clinical boundaries](BracketMotion-Product-Identity.md) intact.
 
 | Order | Work | Finish when |
 | --- | --- | --- |
-| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | **[Correction authorized](#v1-05-correction-assignment).** Local language and contextual viewer actions, grounded explanations and reversible comparisons. See the [result](#v1-05-result). |
-| V1-06 | Cephalometry review | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
+| V1-05 | [In-view assistant](#v1-05-in-view-assistant) | Accepted for progression. Keep the remaining corrections in V1-08. |
+| V1-06 | [Cephalometry review](#v1-06-cephalometry-review) | Check the existing landmark workflow, licences, clinician correction and evidence. Record the supported scope or defer unsupported automation. |
 | V1-07 | Five-photo fitting | Evaluate feasibility and implement the supported path. Verify unseen permitted cases, fit correction, consent, privacy and failure handling before any patient-matched claims. A failed fit must be identifiable. |
 | V1-08 | Integration, regression and clinician alpha | Verify the reviewed work together, including the complete free workflow, case isolation and clinician feedback. Resolve blockers and record the supported scope. |
 | V1-09 | Small beta and release decision | Assess actual clinician use, limitations and remaining risks. A separate release decision follows the evidence. |
 
+## V1-06 cephalometry review
+
+Review the existing CephViT path end to end. Establish what the orthodontist can reliably inspect, correct and approve. Fix demonstrated defects within that path only. Preserve working behavior and the approved interface.
+
+1. **Trace the existing implementation.** Inspect `scripts/fetch-ceph-model.mjs`, `src/cephInference.worker.ts`, `src/cephGeometry.ts`, `src/CephAnalysis.tsx` and the associated record and draft paths in `src/App.tsx`. Trace preprocessing, model input, landmark order, heatmap decoding, image coordinate mapping and runtime dependencies. Verify asset size and SHA. Keep the existing release, model and hosting intact.
+2. **Check provenance and evidence.** Cite primary sources separately for the code, weights, converted ONNX file and any evaluation data. Document intended use, reuse and redistribution terms and unresolved conditions. Distinguish published results from tests of this exact conversion. Use only locally permitted examples with independent reference landmarks for accuracy comparisons. If unavailable, say so and complete the engineering review with synthetic fixtures. No unsupported accuracy claims, training or replacement model.
+3. **Verify calculations independently.** Exercise all 29 landmark identities and 16 angular measurements with known coordinates and independent expectations. Include signed ANB, acute and obtuse conventions, scale and translation, image aspect ratio, invalid points and degenerate axes. Verify that dragging a point with zoom or resize updates the correct coordinates and dependent results. No uncalibrated millimetres.
+4. **Verify clinician control.** Demonstrate a lateral image, a correction, recalculation, approval and a further edit that invalidates approval. Check replacement, deletion, case switching, late results, wrong image type, model failure and missing review service. Ensure only current, approved results for the matching case and image can enter a draft. Verify the behavior when no cephalogram is supplied. Use test doubles for remote modality and landmark review. Keep real service calls off and preserve production checks. No patient data, backend edits, provider decisions, knowledge ingestion, viewer work or five-photo fitting.
+5. **Deliver once.** Use existing checks and add focused regression tests for defects. Run V1 validation, TypeScript, relevant tests, the build and browser checks as available. Verify results visually. Separate real inference from mocked responses, observed failures from skipped checks and engineering results from clinical evidence. Correct in-scope regressions. Place a concise report and focused before and after evidence under `reconstruction/outputs/v1-06-cephalometry-review/`. Keep restricted images, weights and private records outside Git. State what is supported, what needs clinician correction and what remains unverified or deferred.
+
+Commit locally only on the assigned branch. Return changed files, implementation and final SHAs, evidence paths, results and any founder decision needed. Stop only your temporary processes. No push, merge, deploy or V1-07.
+
 ## V1-05 in-view assistant
 
-One local English text control and a dismissible bubble act on the current prepared scene. Keep manual controls usable offline. Each request must resolve to a supported typed action or a short question or refusal. Preserve patient side, negation, follow-ups and compound requests. No record changes, remote calls, treatment selection or arbitrary execution.
-
-### V1-05 result
-
-[Opus report, tests and five boards](reconstruction/outputs/v1-05-in-view-assistant/README.md) · [Original scope and verification requirements](https://github.com/omariwest/BracketMotion/blob/87c67cf90a6bfec454bae91b15a041b83be21c67/BracketMotion-Current-State.md#L35-L65)
-
-- Implementation `110ac0a` and correction `4d1fabb` use local rules and a 26 kB suggestion matcher. MiniLM added about 38 MB for one more direct success in 88. No hosted or generative model ships.
-- The manager inspected all five boards and reran the 22 assistant tests. On the final 73 synthetic requests, 57 were correct on first reading, three after clarification, seven did nothing and six produced unintended view changes. The engineer wrote both parser and requests. This is not a clinician benchmark.
-- The engineer measured about 32 ms per warm answer and up to 0.9 seconds for checks and camera movement. Long tasks used fewer controls. Typing time and real clinician performance remain unmeasured. The public build excludes the prepared assistant.
+Ammar accepted the prepared viewer for progression on 2 January 2027. [First correction](https://github.com/omariwest/BracketMotion/blob/455f0641d468d328ad20f35af492144b3df8e390/reconstruction/outputs/v1-05-in-view-assistant/corrections/README.md) · [Follow-up](https://github.com/omariwest/BracketMotion/blob/455f0641d468d328ad20f35af492144b3df8e390/reconstruction/outputs/v1-05-in-view-assistant/corrections/follow-up/README.md) · [Comparison board](https://github.com/omariwest/BracketMotion/blob/455f0641d468d328ad20f35af492144b3df8e390/reconstruction/outputs/v1-05-in-view-assistant/corrections/follow-up/v1-05-follow-up-board.jpg). At `455f064` the manager independently reproduced 38 passing assistant tests, 1,130 recorded language turns and 45 isolated assignment checks. The isolated checks used Three.js r185. Opus supplied the browser evidence. Navigation preserved applied chains and deliberate Undo restored the previous assignment in the reported sequences.
 
 ## Bug Fix Plan
 
-### V1-05 manager review · 1 January 2027
-
-**Approval blocker open.** The manager reran all 22 assistant tests successfully and reproduced the final 73-turn evaluation on [3498c77](https://github.com/omariwest/BracketMotion/tree/3498c7744c70e9a7f3d2c49078b81d8434c4abae/reconstruction/outputs/v1-05-in-view-assistant). Additional language tests exposed the following issues. No fixes have been applied.
-
-- **Blocker · unintended approval.** After “preview a chain from 13 to 23”, each of “Is it approved?”, “How do I approve this?”, “Can I approve?”, “Yes or no?” and “Maybe yes” independently produced the approve operation. The [viewer](src/ViewerAssistant.tsx#L157-L171) can apply a ready preview on that operation. Reproduced at the interpreter and traced through the viewer code. Browser confirmation remains open. Require an unambiguous affirmative command or the Approve button. Preserve the pending preview and existing assignments on questions, uncertainty and negation. Test explicit approval, decline, stale selection, case switch and undo as controls.
-- **Incorrect view changes.** A question about whether 43–33 would clear the teeth hid the lower chain. A patient's age triggered tooth focus. “Compare it with 23” compared bites. Resolve the target and intent before acting. Ask or leave the scene unchanged on ambiguity.
-- **Incomplete requests.** “Show me 43 with the brackets off” lost focus. A question about a problem at 14 only focused the tooth. An unspecified power chain request tried to show one. Cover all six [set G](reconstruction/outputs/v1-05-in-view-assistant/held-out/requests-g.json) errors in regression tests and evaluate fresh wording separately. Leave the layout, geometry and model choice alone.
-- **Later verification.** Check the landscape phone bubble near appliance ends, real devices, keyboard and screen-reader use during integration. The current phone and tablet boards are emulated.
-
-### V1-05 correction assignment
-
-Opus is the sole implementation owner. Verify the branch, clean working tree and full starting SHA `3498c7744c70e9a7f3d2c49078b81d8434c4abae`. Preserve unrelated local changes. This is a single repair of the delivered assistant. Use the manager findings above and the demonstrations below as acceptance checks.
-
-1. Reproduce the unintended approval on the baseline. Test all five phrases independently against a fresh, ready preview. Trace the interpreted command and the resulting browser state. A question, uncertain response or negated approval must leave the preview pending and the assignment unchanged. Allow a clear affirmative command or the Approve button only for a current valid preview. Preserve deliberate decline, cancel and undo. Test positive and negative controls with changed selection, stale context and case switches.
-2. Fix the underlying interpretation errors including all six wrong actions in set G. Distinguish clearance from removal, age from tooth numbers and tooth comparisons from bite comparisons. Preserve both parts of combined commands. Ask for missing targets and explain only current findings. Avoid matching specific test sentences or cases.
-3. Preserve the original expected outcomes and delivery evidence. Rerun all 73 turns as regression checks and report a separate fresh set of phrasings with expected outcomes fixed before testing. Include ambiguous, negative and clearly authorized requests. Report wrong actions separately from clarifications and inaction.
-4. Verify the demonstrations below, run `npm run validate:v1`, `./node_modules/.bin/tsc -b`, both builds and the relevant Node, Python and viewer suites. Inspect the resulting scenes. Repair regressions introduced by this change. Preserve the current local matcher, layout, frozen geometry, manual controls and public build exclusion. Use only prepared cases and synthetic requests. No remote AI, backend, knowledge, clinical workflow or V2 changes.
-5. Commit locally on the existing Opus branch. Keep concise before and after evidence, reproducible checks and the correction report under `reconstruction/outputs/v1-05-in-view-assistant/corrections/`. Keep restricted media outside Git. Leave the five project documents to the manager. Return the implementation and final SHAs, changed files, results, outstanding limitations and any decision needed from Ammar. Stop only your own temporary processes. No push, merge, deployment or V1-06.
-
-### Required demonstrations
-
-- With an upper chain present, “Focus 13 and hide the upper chain for a moment.” Then “Put it back.” Verify the exact original camera, selection, assignment, bite and visible state. Repeat with no chain present. Never create one in response to a hide request.
-- Case 0, “Why is 16–43 blocked?” Inspect tooth 44, compare bites and return. The seven attachment conflicts clear in the raised comparison and the obstruction remains. Repeat on Case 1, after a relevant edit and with a missing or stale report. Use the actual current result each time.
-- Demonstrate a valid clinician-selected span, a Review state and a blocked route. Show approve and undo, decline, changed selection mid-preview and a case switch during a pending request. Cover each supported appliance family.
-- Test ambiguous “show the canine”, “don't hide the wire”, a wrong-side trap, a follow-up with no antecedent, an unsupported treatment question and a request for V2 loops. No wrong tooth, silent clinical action, unsafe execution or invented finding is acceptable.
-
-Verify camera, layers, selection, bite and assignments across decline, cancel and undo. Respect intervening manual edits. Invalidate stale results on changes of patient, fit or target. Exercise both cases in development and gated builds. Distinguish new failures, skipped fixtures, retries and emulated devices. Compare ordinary and gated packaging. Keep restricted footage outside Git.
+- **V1-08 · before external testing.** In the isolated viewer, begin with 12–22 applied, preview 13–23, ask why 16–43 is blocked and type “yes apply it” or “sure apply it” without punctuation. The old preview can still be applied. Require the correct subject for implicit assent with and without punctuation. Verify explicit approval, immediate assent, decline and undo in both prepared cases. A local experiment with `given.some` instead of `given.every` in the pointed check in `assents` passed the isolated checks. It is not shipped. Do not reopen this during V1-06.
+- **V1-08 · regression.** Wait for an actual ready preview before testing keyboard dismissal. Recheck ambiguous references such as “both back” and “does this one touch anything”, and landscape bubble overlap, real devices and accessibility. Preserve the original tests and reports.
 
 ## Follow-up from the V1-04 approval
 
