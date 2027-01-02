@@ -24,6 +24,22 @@ export type Change = { before: ViewerMoment; after: ViewerMoment; moved: boolean
 const same = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b);
 const NAMES = { bite: "the bite", hidden: "what is hidden", chains: "the power chains", springs: "the coil springs", elastics: "the elastics" } as const;
 
+// Whether taking it back would change what is applied.
+export const reassigned = ({ before, after }: Change) => !same([before.chains, before.springs, before.elastics], [after.chains, after.springs, after.elastics]);
+
+// Whether there is anything left in it to take back.
+export const spent = (change: Change) => !change.moved && !Object.keys(takenBack([change], change.after).put).length;
+
+// The camera alone, to where it was before the latest change that moved it, and
+// that change without its camera move. What else it did stays done. Null if no
+// view of the assistant's is left to go back from. `closeUp`: what it left was one.
+export function viewBefore(changes: readonly Change[], now: ViewerMoment): { put: Partial<ViewerMoment>; changes: Change[]; closeUp: boolean } | null {
+  const i = changes.map(({ moved }) => moved).lastIndexOf(true);
+  if (i < 0 || now.viewNonce !== changes[i].after.viewNonce) return null;
+  const { camera, view, viewNonce, bothArches } = changes[i].before;
+  return { put: { camera, view, viewNonce, bothArches }, closeUp: Boolean(changes[i].after.camera?.saved), changes: changes.map((change, k) => (k === i ? { ...change, moved: false } : change)) };
+}
+
 // What to put back for these changes, the latest first, and what was left.
 export function takenBack(changes: readonly Change[], now: ViewerMoment): { put: Partial<ViewerMoment>; left: string[] } {
   const put: Partial<ViewerMoment> = {};

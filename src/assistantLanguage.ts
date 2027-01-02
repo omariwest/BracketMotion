@@ -23,6 +23,7 @@ export type Operation =
   | { op: "focus"; teeth: string[] }
   | { op: "select"; fdi: string }
   | { op: "view"; view: ViewName | null } // null: the preset in use, afresh
+  | { op: "back" } // the camera alone, to where it was before
   | { op: "visible"; parts: PartAt[]; on: boolean; every?: true } // `every`: those that are there
   | { op: "bite"; raised: boolean }
   | { op: "compare" }
@@ -30,7 +31,7 @@ export type Operation =
   | { op: "findings" }
   | { op: "preview"; appliances: Appliance[] }
   | { op: "open"; tool: Part | "tooth" | "bite" }
-  | { op: "approve" } | { op: "decline" } | { op: "undo"; all: boolean } | { op: "close" };
+  | { op: "approve" } | { op: "decline" } | { op: "undo"; all: boolean; loose?: true } | { op: "close" }; // `loose`: "go back", which may mean no more than the view
 
 export type Refusal = "treatment" | "loops" | "move" | "record" | "settings" | "tooth" | "span" | "approval" | "unknown";
 export type Need = "tooth" | "span" | "arch" | "side" | "class" | "what";
@@ -38,7 +39,7 @@ export type Need = "tooth" | "span" | "arch" | "side" | "class" | "what";
 // A tooth named rather than numbered: any part of the name may be missing.
 type Named = { digits: string[]; arch?: Arch; side?: Side; plural?: boolean };
 type Intent = "focus" | "select" | "view" | "show" | "hide" | "only" | "bite" | "compare" | "explain" | "findings" | "preview"
-  | "undo" | "approve" | "decline" | "close" | "open" | "fragment" | "keep";
+  | "back" | "undo" | "approve" | "decline" | "close" | "open" | "fragment" | "keep";
 export type Draft = {
   intent: Intent;
   teeth: string[];
@@ -50,6 +51,7 @@ export type Draft = {
   view?: ViewName | null;
   raised?: boolean;
   all?: boolean; // undo: all of it
+  loose?: true; // undo: said as going back
   that?: boolean; // it, that one
   two?: boolean; // them both
   flip?: boolean; // the other side
@@ -64,6 +66,7 @@ export type Reading = {
   question: Question | null;
   refusal: { kind: Refusal; say?: string; tool?: Part | "tooth" | "bite" } | null;
   last: Draft | null; // for "same on the left"
+  apart?: true; // it did nothing, and was not plainly about the open preview
 };
 
 // What the conversation and the scene lend to a reading. Nothing is kept
@@ -77,6 +80,8 @@ export type Setting = {
   question: Question | null;
   last: Draft | null;
   proposal: boolean; // an appliance is being previewed
+  previewed?: readonly Appliance[]; // and this is what it shows
+  spoken?: readonly Appliance[] | null; // the appliances the last exchange was about, and nothing else
   chains: PowerChainAssignments;
 };
 
@@ -315,19 +320,71 @@ type Clause = {
 const COURTESY = new Set("ok okay fine good great perfect nice cool excellent thanks very well just i i'll let's lets looks that's now please".split(" "));
 const DOUBT = /^(\?|if|when|once|unless|until|till?|after|before|maybe|perhaps|guess|suppose|think|probably|possibly|might|could|should|would|wonder|wondering|whether|unsure|not|no|nope|nah|neither|none|never|don't|dont|can't|cannot|won't|isn't|but|or|wait|later|yet|actually)$/;
 const hesitant = (words: readonly string[]) => words.some((word) => DOUBT.test(word));
-const EXPLICIT = /^(approve|accept|confirm|commit|apply)/;
-function assents(clause: readonly Item[], { proposal, question, topic }: Setting): boolean {
+const EXPLICIT = /^(approv|accept|confirm|commit|apply)/;
+// The same appliance; a colour counts where both have one.
+const alike = (a: Appliance, b: Appliance) => (a.kind === "elastic" || b.kind === "elastic"
+  ? a.kind === "elastic" && b.kind === "elastic" && a.side === b.side && a.elastic === b.elastic : a.kind === b.kind && a.arch === b.arch && a.start === b.start && a.end === b.end && (a.kind !== "chain" || b.kind !== "chain" || !a.colour || !b.colour || a.colour === b.colour));
+const sameOnes = (a: readonly Appliance[], b: readonly Appliance[]) => a.length > 0 && a.length === b.length && a.every((item) => b.some((other) => alike(item, other)));
+function assents(clause: readonly Item[], { proposal, previewed = [], spoken, question }: Setting): boolean {
   const said = clause.filter(({ concept }) => concept !== "stop");
   const given = said.filter(({ concept }) => concept === "approve" || concept === "yes" || concept === "apply");
   if (!given.length || said.some(({ text }) => text === "correct")) return false;
   // "Approved", alone, is assent; "that's approved" says how things stand.
   if (given.some(({ text }) => /^(approved|confirmed)$/.test(text)) && given.length < said.length) return false;
-  // "Yes" and "do it" answer what was said last. If that was not the preview, they are not about it.
-  if (proposal && !given.some(({ text }) => EXPLICIT.test(text)) && (question || !topic || !APPLIED.includes(partOf(topic)?.part as Part) || topic.kind === "part")) return false;
-  const at = topic && topic.kind !== "part" ? partOf(topic) : null;
+  // "Yes" and "do it" answer what was said last, and "apply it" is about that too.
+  // Only if that was this very preview, all of it, do they approve it.
+  const implied = !given.some(({ text }) => EXPLICIT.test(text));
+  const pointed = given.every(({ concept }) => concept === "apply") && said.some(({ concept }) => concept === "that");
+  if (proposal && ((implied && question) || ((implied || pointed) && !sameOnes(spoken ?? [], previewed)))) return false;
   return said.every(({ concept, text }, i) => given.includes(said[i]) || concept === "that" || concept === "the" || COURTESY.has(text)
     || (text === "preview" && /^(the|that)$/.test(said[i - 1]?.concept ?? ""))
-    || (proposal && at && (concept === at.part || concept === at.arch || concept === at.side || (concept === "colour" && topic?.kind === "chain" && topic.colour === text))));
+    || (proposal && names(said[i], previewed)));
+}
+// What is named has to be what is previewed.
+const names = ({ concept, text }: Item, previewed: readonly Appliance[]) => previewed.length > 0 && previewed.every((item) => {
+  const at = partOf(item)!;
+  return concept === at.part || concept === at.arch || concept === at.side || (concept === "colour" && item.kind === "chain" && item.colour === text);
+});
+// Whether what was said stays with the preview: it names nothing else the viewer
+// knows, and holds no word it does not know unless it speaks of approving.
+const SMALL = new Set<string>(["approve", "yes", "no", "not", "apply", "decline", "undo", "keep", "preview", "the", "that", "stop", "can", "a", "same", "and", "last", "here", "to", "again", "temporary", "check", "whatif", "back"]);
+function staysWith(said: readonly Item[], { previewed = [] }: Setting): boolean {
+  const approving = ({ concept, text }: Item) => concept === "approve" || concept === "yes" || concept === "apply" || (concept === "word" && EXPLICIT.test(text));
+  const sided = previewed.some(({ kind }) => kind === "elastic"); // "that's the last step, right?"
+  return said.every((item) => SMALL.has(item.concept) || names(item, previewed) || (!sided && (item.concept === "right" || item.concept === "left")) || (item.concept === "word" && (isKnown(item.text) || said.some(approving))));
+}
+
+// ---------------------------------------------------------------------------
+// Going back. Said with a place to go to, "go back", "return", "previous" and the
+// like move the view there and undo nothing: what is applied stays applied.
+const GOING = /^(go back|go back to before|return|return to|previous|previous view|earlier|earlier view|last view|back up|back to where|back to before|where i was|where we were)$/;
+const TAKING = /^(undo|undoing|reverse|roll back|rollback)$/;
+const ZOOM = /^zoom/;
+function backTo(clause: readonly Item[], told: { arch?: Arch; side?: Side }): Partial<Draft> & { intent: Intent } | null {
+  const has = (...concepts: Array<Item["concept"]>) => clause.some(({ concept }) => concepts.includes(concept));
+  const says = (pattern: RegExp) => clause.some(({ text }) => pattern.test(text));
+  if (has("all", "except", "why", "findings", "hide", "off", "not", "change")) return null;
+  const going = clause.some(({ concept, text }) => concept === "undo" && GOING.test(text));
+  const zooming = clause.some(({ concept, text }) => concept === "focus" && ZOOM.test(text));
+  // "The view from the back" goes nowhere.
+  const back = clause.findIndex(({ concept }, i) => concept === "back" && !["the", "a", "from"].includes(clause[i - 1]?.concept));
+  const again = has("undo") || back >= 0;
+  if (!again && !(zooming && says(/^out$/))) return null;
+  const sight = clause.findIndex(({ concept, text }) => /^(view|angle|perspective|camera|position)$/.test(text) || (concept === "undo" && /view$/.test(text)));
+  const turning = zooming || has("turn") || clause.some(({ concept, text }) => concept === "move" && /^(mov|rotat)/.test(text));
+  const placed = viewOf(clause, told).view;
+  const named = has("front", "occlusal") || (placed !== undefined && (going || sight >= 0 || turning || has("arch")));
+  // "Undo the zoom" is about the camera. "Undo" with no such word is not for here.
+  if (says(TAKING)) return sight >= 0 || turning || has("front", "occlusal") ? { intent: "back" } : null;
+  if ((has("undo") || turning) && named) return { intent: "view", ...viewOf(clause, told) };
+  if (has("zoomout") || says(/^out$/) || (zooming && !says(/^(back in|in|zoom in|zoom into)$/))) return { intent: "view", view: null, ...viewOf(clause, told) };
+  if (zooming) return { intent: "focus" };
+  if (going && has("original")) return { intent: "bite", raised: false };
+  if (going && has("raise") && !says(/before/)) return { intent: "bite", raised: true };
+  if (going && has("tooth")) return says(/^(previous|earlier)$/) ? null : { intent: "focus" };
+  if (sight >= 0 && says(/^reset$/)) return { intent: "view", view: null };
+  if (going && sight < 0 && has("view")) return { intent: "view", view: null };
+  return (sight >= 0 && (has("undo") || sight < back)) || turning ? { intent: "back" } : null;
 }
 
 const ASKS_WHETHER = /^(?:(?:and|so|ok|okay|then|now) )*(?:is|are|was|were|isn't|aren't|does|doesn't|did|didn't|has|would|will|wouldn't|won't|should) (?!you\b|u\b|i\b|we\b|it be\b)/;
@@ -418,7 +475,9 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
     if (has("settings")) return refuse("unknown");
   }
   if (has("undo") && parts.length && !spec && !has("why")) return result("show");
-  if (has("undo") && !parts.length && !spec) return result("undo", { all: has("all") || clause.some(({ text }) => /everything|all back/.test(text)) });
+  const there = !parts.length && !spec ? backTo(clause, told) : null;
+  if (there) return result(there.intent, there);
+  if (has("undo") && !parts.length && !spec) return result("undo", { ...(clause.some(({ concept, text }) => concept === "undo" && GOING.test(text)) ? { loose: true } : {}), all: has("all") || clause.some(({ text }) => /everything|all back/.test(text)) });
   if (!spec && assents(clause, setting)) return result("approve");
   // "Do it in purple" changes what is shown; it does not accept it.
   if (has("approve") && !appliance && (spec || colour || elastic || told.side || told.arch || has("other", "sides"))) return result("fragment");
@@ -504,7 +563,7 @@ function clauseOf(whole: readonly Item[], setting: Setting): Clause {
     if (spec) return result("focus");
     if (viewWords || told.arch || told.side) return result("view", viewOf(clause, told));
     if (pointed && has("again", "back")) return result("show");
-    return result(has("back") && !pointed ? "undo" : "focus");
+    return has("back") && !pointed ? result("undo", { loose: true }) : result("focus");
   }
   if (has("zoomout")) return result("view", { view: null });
   if (has("focus", "select")) {
@@ -668,7 +727,8 @@ function settle(draft: Draft, setting: Setting): Settled {
   const only = (operation: Operation): Settled => ({ operations: [operation] });
   const which = (need: Need, ask: string, choices: Choice[] = []): Settled => ({ operations: [], question: question(need, ask, draft, choices) });
   switch (draft.intent) {
-    case "undo": return only({ op: "undo", all: Boolean(draft.all) });
+    case "back": return only({ op: "back" });
+    case "undo": return only({ op: "undo", all: Boolean(draft.all), ...(draft.loose ? { loose: true } : {}) });
     case "approve": return only({ op: "approve" });
     case "decline": return only({ op: "decline" });
     case "close": return only({ op: "close" });
@@ -837,7 +897,7 @@ function again(last: Draft, said: Draft): Draft | null {
 const NOTHING: Reading = { operations: [], kept: [], question: null, refusal: null, last: null };
 // Assent was spoken of and not given.
 const pending = ({ proposal }: Setting): Reading => ({
-  ...NOTHING, refusal: { kind: "approval", say: proposal ? "Nothing is applied yet. Press Approve or type \u201capprove\u201d." : "There is no preview to approve." },
+  ...NOTHING, refusal: { kind: "approval", say: proposal ? "This preview is still awaiting approval. Press Approve or type \u201capprove\u201d." : "There is no preview to approve." },
 });
 const offer = (meant: Draft, operations: readonly Operation[]): Reading =>
   ({ ...NOTHING, question: question("what", "Did you mean this?", meant, [{ label: operations.map(shortly).join(", "), draft: meant }]) });
@@ -854,6 +914,7 @@ export function shortly(operation: Operation): string {
     case "findings": return "List findings";
     case "explain": return operation.about.kind === "tooth" ? `Explain ${operation.about.fdi}` : operation.about.kind === "part" || operation.about.kind === "bite" ? "Explain" : `Explain ${spanLabel(operation.about)}`;
     case "preview": return `Preview ${operation.appliances.map(spanLabel).join(" and ")}`;
+    case "back": return "Previous view";
     case "undo": return "Put it back";
     case "decline": return "Decline the preview";
     case "open": return "Open settings";
@@ -888,8 +949,9 @@ export function secondOpinion(reading: Reading, words: readonly string[], settin
 // Reads one request. `setting` holds what was said and shown before it.
 export function read(text: string, setting: Setting): Reading {
   const words = wordsOf(text);
-  const reading = understand(words, setting);
-  return unplaced(reading, setting) ? secondOpinion(reading, words, setting, guess(words)) : reading;
+  const rules = understand(words, setting);
+  const reading = unplaced(rules, setting) ? secondOpinion(rules, words, setting, guess(words)) : rules;
+  return !setting.proposal || reading.operations.length || staysWith(items(words), setting) ? reading : { ...reading, apart: true };
 }
 
 // The rules alone.
@@ -929,7 +991,7 @@ export function understand(words: readonly string[], setting: Setting): Reading 
     if (clause.refusal) return { ...NOTHING, refusal: { kind: clause.refusal, tool: clause.tool } };
     if (unsure > 0 && unsure * 2 >= length - unsure) return { ...NOTHING, refusal: { kind: "unknown" } };
     // "Are the wires hidden?" and "does it show?" are questions, not commands.
-    if (ASKS_WHETHER.test(clause.spoken) && ["show", "hide", "only", "bite", "view"].includes(draft.intent)) return { ...NOTHING, refusal: { kind: "unknown" } };
+    if (ASKS_WHETHER.test(clause.spoken) && ["show", "hide", "only", "bite", "view", "back"].includes(draft.intent)) return { ...NOTHING, refusal: { kind: "unknown" } };
     if (clause.negated) {
       // "I don't want to see the gums" asks for them to go; any other "don't"
       // leaves things as they are.
@@ -986,8 +1048,8 @@ export function understand(words: readonly string[], setting: Setting): Reading 
       if (hesitant(words) || said.some((other) => ["decline", "undo"].includes(other.draft.intent))) return pending(setting);
       // "Yes, hide the gums" agrees to hiding the gums.
       if (!clause.explicit && said.some((other) => other.draft.intent !== "approve")) continue;
-      // What this same request puts on show has not been seen yet.
-      if (operations.some(({ op }) => op === "preview" || op === "bite" || op === "compare")) continue;
+      // What this same request puts on show, or asks about, has not been seen yet.
+      if (operations.some(({ op }) => op === "preview" || op === "bite" || op === "compare" || op === "explain" || op === "findings")) continue;
       if (!setting.proposal) return pending(setting);
     }
     // "Can I undo this?" asks about it: one button, and nothing until it is pressed.
@@ -1006,7 +1068,7 @@ export function understand(words: readonly string[], setting: Setting): Reading 
     if (done.question) return { ...NOTHING, question: done.question };
     operations.push(...done.operations);
     now = { ...remember(now, { ...NOTHING, operations: done.operations }), question: setting.question, last: setting.last };
-    if (draft.intent !== "undo" && draft.intent !== "approve" && draft.intent !== "decline") last = draft;
+    if (draft.intent !== "back" && draft.intent !== "undo" && draft.intent !== "approve" && draft.intent !== "decline") last = draft;
   }
   const unique = operations.filter((operation, i) => operations.findIndex((other) => JSON.stringify(other) === JSON.stringify(operation)) === i);
   return { operations: unique, kept, question: null, refusal: null, last };
@@ -1021,7 +1083,15 @@ export function choose(choice: Choice, setting: Setting): Reading {
 // What the next request may refer back to.
 export function remember(setting: Setting, reading: Reading): Setting {
   const next: Setting = { ...setting, question: reading.question, last: reading.last ?? setting.last };
+  // Another subject, or a question about anything but ending the preview, and "yes"
+  // is no longer about it. Another view of the same thing changes nothing.
+  if (reading.apart || (reading.question && !["decline", "undo"].includes(reading.question.draft.intent))) next.spoken = null;
+  let explained = false;
   for (const operation of reading.operations) {
+    if (operation.op === "preview") next.spoken = next.previewed = operation.appliances;
+    else if (operation.op === "explain" && ["chain", "spring", "elastic"].includes(operation.about.kind)) next.spoken = [...(explained ? next.spoken ?? [] : []), operation.about as Appliance];
+    else if (operation.op !== "view" && operation.op !== "back") next.spoken = null;
+    explained = operation.op === "explain";
     if (operation.op === "focus" || operation.op === "select") {
       next.teeth = operation.op === "focus" ? operation.teeth : [operation.fdi];
       next.topic = next.teeth.length === 1 ? { kind: "tooth", fdi: next.teeth[0] } : null;

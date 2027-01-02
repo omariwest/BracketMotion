@@ -18,6 +18,7 @@ export function described(operation) {
     case "explain": return `explain ${operation.about.kind === "tooth" ? `tooth ${operation.about.fdi}` : operation.about.kind === "part" ? part(operation.about.at)
       : operation.about.kind === "bite" ? "bite" : appliance(operation.about)}`;
     case "preview": return `preview ${operation.appliances.map(appliance).join(", ")}`;
+    case "back": return "view back";
     case "undo": return operation.all ? "undo all" : "undo";
     case "open": return `open ${operation.tool}`;
     default: return operation.op;

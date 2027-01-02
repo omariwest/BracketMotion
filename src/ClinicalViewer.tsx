@@ -3475,6 +3475,7 @@ const ClinicalViewer = forwardRef<ClinicalViewerHandle, Props>(
         setView((now) => next ?? now);
         setViewNonce((value) => value + 1);
       },
+      back: () => moves.current?.back(),
       open: setTool,
       propose: setProposed,
       apply: ({ chains, springs, elastics: next }) => {

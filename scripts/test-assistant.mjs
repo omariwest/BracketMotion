@@ -11,7 +11,7 @@ import { learn, moduleOf } from "./train-assistant-guess.mjs";
 import { decide, declined, describeProposal, evidenceFor, foreseen, hasEvidence, previewOf, suggestions, withAppliances } from "../src/assistantActions.ts";
 import { HASHED, features, guess } from "../src/assistantGuess.ts";
 import { read, remember, understand, wordsOf } from "../src/assistantLanguage.ts";
-import { takenBack } from "../src/assistantUndo.ts";
+import { reassigned, spent, takenBack, viewBefore } from "../src/assistantUndo.ts";
 import { leader, placeBubble } from "../src/bubblePlacement.ts";
 import { INTERARCH_ELASTIC_ENDS } from "../src/interarchElastics.ts";
 
@@ -116,7 +116,7 @@ test("a question, a doubt, a condition or a refusal never approves", () => {
   }
   for (const said of ["Is it approved?", "is it approved", "How do I approve this?", "Can I approve?", "Yes or no?", "Maybe yes", "I'm not sure", "are you sure", "has it been approved", "it's approved", "that's approved", "that's correct", "yes, preview it", "approve nothing", "approve the spring", "approve the lower chain", "apply the blue chain"]) assert.ok(!approves(said), said);
   // And what is asked about it is answered, with the preview as it was.
-  for (const said of ["Is it approved?", "How do I approve this?", "Can I approve?", "Yes or no?", "Maybe yes"]) assert.match(read(said, OPEN).refusal.say, /Nothing is applied yet/, said);
+  for (const said of ["Is it approved?", "How do I approve this?", "Can I approve?", "Yes or no?", "Maybe yes"]) assert.match(read(said, OPEN).refusal.say, /^This preview is still awaiting approval\./, said);
 });
 
 test("yes answers what was said last, and only that", () => {
@@ -129,6 +129,77 @@ test("yes answers what was said last, and only that", () => {
   // It agrees to what comes with it.
   assert.equal(understood(read("yes, hide the gums", OPEN)), "hide gingiva");
   assert.equal(understood(read("go ahead and hide the wire", OPEN)), "hide archwire");
+});
+
+// What one thing said leaves for the next, with the preview still open.
+const since = (...said) => said.reduce((setting, text) => ({ ...remember(setting, read(text, setting)), proposal: true }), OPEN);
+const LEANING = ["yes", "yes please", "do it", "go ahead", "keep it", "apply it", "sure, apply that"];
+
+test("another subject ends what yes would have meant, for every appliance", () => {
+  const others = ["why is 16-43 blocked?", "would a chain from 43 to 33 clear the teeth", "would a blue chain from 13 to 23 fit", "can a spring go between 44 and 45", "explain the 13 to 46 elastic", "which elastic should I use", "add a T-loop between 13 and 14",
+    "don't hide the wire", "what about a lingual button", "is the elastic approved?", "show the canine", "tell me about 44", "hide the gums", "compare bites"];
+  for (const other of others) {
+    const setting = since(other);
+    for (const said of LEANING) assert.ok(!approves(said, setting), `${other} / ${said}`);
+    // The act by its name, or the preview by its own, is as clear as before.
+    for (const said of ["approve", "approve it", "approve this preview", "approve the chain", "apply the preview", "apply the purple chain"]) assert.equal(understood(read(said, setting)), "approve", `${other} / ${said}`);
+    for (const said of ["approve the elastic", "approve the lower chain", "apply the spring", "approve the blue chain"]) assert.ok(!approves(said, setting), `${other} / ${said}`);
+  }
+  // Nor does a second yes, after being told that it still waits.
+  assert.ok(!approves("yes", since("why is 16-43 blocked?", "yes")));
+  // The same with each family on preview.
+  for (const shown of ["preview a spring between 13 and 14", "preview the 23-36 elastic", "preview class II elastics on both sides"]) {
+    const open = { ...remember(NEW, read(shown, NEW)), proposal: true };
+    assert.ok(approves("yes", open), shown);
+    for (const other of ["would a chain from 43 to 33 fit", "why is 16-43 blocked", "can a spring go between 44 and 45"]) assert.ok(!approves("yes", { ...remember(open, read(other, open)), proposal: true }), `${shown} / ${other}`);
+  }
+  // One of two is not both.
+  const two = { ...remember(NEW, read("preview class II elastics on both sides", NEW)), proposal: true };
+  assert.ok(!approves("yes", { ...remember(two, read("does the 13-46 elastic fit", two)), proposal: true }));
+});
+
+test("yes still answers the preview when nothing else came between", () => {
+  for (const between of ["is it clear", "would a chain from 13 to 23 fit", "is it approved?", "I'll approve it tomorrow", "front view", "zoom back out", "previous view", "thanks", "hmm"]) for (const said of LEANING) assert.ok(approves(said, since(between)), `${between} / ${said}`);
+  // And once it is previewed afresh.
+  assert.ok(approves("yes", since("why is 16-43 blocked?", "preview a chain from 12 to 22")));
+});
+
+test("approving in the same breath as asking about something waits", () => {
+  for (const said of ["check 16-43 and approve it", "why is 16-43 blocked, and apply it"]) assert.ok(!approves(said), said);
+});
+
+test("going back to a view is no undo", () => {
+  const at = { ...remember(NEW, read("focus 13", NEW)), selected: "13" };
+  for (const [said, got] of [["zoom back out", "view again"], ["previous view", "view back"], ["return to front view", "view Front"], ["go back to front", "view Front"], ["zoom back", "view again"], ["go back out", "view again"], ["return to the whole model", "view again"],
+    ["go back to the right side", "view Right"], ["return to the upper arch", "view Upper"], ["zoom back out to the front view", "view Front"], ["pan back to the left side", "view Left"], ["back to the previous angle", "view back"], ["restore the view", "view back"], ["undo the zoom", "view back"],
+    ["undo the front view", "view back"], ["rotate back", "view back"], ["bring the camera back", "view back"], ["reset the angle", "view again"], ["too close, go back out", "view again"], ["go back to the original bite", "bite original"], ["go back to the tooth", "focus 13"],
+    ["go back to the front and hide the gums", "view Front, hide gingiva"], ["can we go back to the front view?", "view Front"]]) assert.equal(understood(read(said, at)), got, said);
+});
+
+test("undo is still undo, and going back is marked as the looser of the two", () => {
+  const undo = (said) => read(said, NEW).operations;
+  for (const said of ["undo", "undo that", "undo it please", "put it back", "take that back", "revert", "restore it", "roll back", "reset", "undo the last change", "back to how it was", "can you put it back?"]) assert.deepEqual(undo(said), [{ op: "undo", all: false }], said);
+  for (const said of ["undo everything", "put everything back", "reset everything"]) assert.deepEqual(undo(said), [{ op: "undo", all: true }], said);
+  for (const said of ["go back", "back", "take me back", "return", "go back one step", "turn back the last change", "take me back to where I was"]) assert.deepEqual(undo(said), [{ op: "undo", all: false, loose: true }], said);
+});
+
+test("the previous view moves the camera and nothing else", () => {
+  const moment = (more) => ({ camera: { saved: null }, view: "Front", viewNonce: 0, bothArches: false, selected: null, tool: null, hidden: [], layers: { gingiva: true, brackets: true, archwire: true }, bite: "original", chains: {}, springs: {}, elastics: {}, ...more });
+  const start = moment({}), chains = { upper: { start: "13", end: "23", colour: "purple" } };
+  const left = moment({ view: "Left", viewNonce: 1 }), approved = moment({ view: "Left", viewNonce: 1, camera: { saved: {} }, chains });
+  const list = [{ before: start, after: left, moved: true }, { before: left, after: approved, moved: true }];
+  const first = viewBefore(list, approved);
+  assert.deepEqual(Object.keys(first.put).sort(), ["bothArches", "camera", "view", "viewNonce"]);
+  assert.equal(first.put.view, "Left"); assert.ok(first.closeUp);
+  // Undo afterwards still takes the chain away.
+  assert.ok(!spent(first.changes[1]) && reassigned(first.changes[1]));
+  const now = { ...approved, ...first.put };
+  assert.deepEqual(takenBack([first.changes[1]], now).put.chains, {});
+  const second = viewBefore(first.changes, now);
+  assert.equal(second.put.view, "Front"); assert.ok(!("chains" in second.put) && spent(second.changes[0]));
+  assert.equal(viewBefore(second.changes, { ...now, ...second.put }), null);
+  // A view chosen by hand since is not one of the assistant's to leave.
+  assert.equal(viewBefore(list, { ...approved, viewNonce: 7 }), null);
 });
 
 test("nothing is approved that was not on show before, or with no preview", () => {

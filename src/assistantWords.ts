@@ -38,7 +38,7 @@ const PHRASES: Record<Concept, string> = {
   original: "teeth meet|let the teeth meet|lower the bite|bring the bite back|original|original bite|close the bite|closed bite|natural bite|normal bite|unraised|starting bite|without raisers|without the raisers|as reconstructed",
   differs: "how much does|before and after|with and without|any better|better|clear anything|clears anything|clear up|clears|help|helps|improve|improves|change when|changes when|changes if|changes|different|difference|differences|differ|differs",
   inway: "in the way|in our way|blocking my view|covering",
-  undo: "as we were|undo|undoing|revert|restore|reverse|roll back|rollback|put it back|put that back|put them back|put everything back|put all back|go back|back to before|back to how it was|how it was|as it was|as before|like before|the way it was|go back to before|where i was|where we were|back to where|previous|previous view|earlier view|earlier|return|return to|back up|reset|take it back|take that back",
+  undo: "as we were|undo|undoing|revert|restore|reverse|roll back|rollback|put it back|put that back|put them back|put everything back|put all back|go back|back to before|back to how it was|how it was|as it was|as before|like before|the way it was|go back to before|where i was|where we were|back to where|previous|previous view|earlier view|last view|earlier|return|return to|back up|reset|take it back|take that back",
   approve: "i'll take it|approve|approved|accept|confirm|confirmed|go ahead|keep it|keep this|keep that|do it|commit|use it|use this|use that one",
   yes: "yes|yep|yeah|yup|sure|correct|affirmative|please do",
   decline: "decline|cancel|cancel that|cancel it|never mind|nevermind|forget it|forget that|abort|reject|discard|drop it|scrap it|scrap that|leave it|changed my mind|dismiss it",
@@ -46,7 +46,7 @@ const PHRASES: Record<Concept, string> = {
   close: "close|dismiss|go away|goodbye|bye|that's all|that is all|i'm done",
   open: "open|open up|opening",
   settings: "settings|options|controls|panel|menu|inspector",
-  zoomout: "zoom all the way out|all the way out|as a whole|zoom out|zooming out|pull back|step back|further away|whole model|full view|see everything|whole mouth|whole thing|entire model|fit the view|reset the view|reset view|reset the camera|recenter|recentre",
+  zoomout: "too close|zoom all the way out|all the way out|as a whole|zoom out|zooming out|pull back|step back|further away|whole model|full view|see everything|whole mouth|whole thing|entire model|fit the view|reset the view|reset view|reset the camera|recenter|recentre",
   help: "help|what can you do|what can i do|what can i ask|how does this work|commands",
   whatif: "what if|what happens|what would happen|what will happen|happens|if",
   move: "move|moving|shift|shifting|distalize|distalise|mesialize|mesialise|rotate|rotating|derotate|tip|tipping|torque|torquing|intrude|extrude|retract|protract|procline|retrocline|upright|align|level|translate|nudge|push|pull|drag|distally|mesially|buccally|lingually|palatally|straighten|straightening|reposition|bring down|pull down|push back|uncrowd",
@@ -114,7 +114,7 @@ export const ELASTIC_CLASS_WORDS = { class2: "class2", class3: "class3", class1:
 
 // Everyday words that carry nothing the viewer needs. A word outside these and
 // the lists above counts against having understood.
-const PLAIN = `ok okay please thanks thank you i i'd i'm i'll me my we we're us let's let lets just really quickly quick slowly gently carefully little bit
+const PLAIN = `hm hmm um uh er ah oh ok okay please thanks thank you i i'd i'm i'll me my we we're us let's let lets just really quickly quick slowly gently carefully little bit
  of in on at with for so be been am was were do did done has have having had get gets getting got go goes going come comes
  would could will shall might must need needs like love want wants wanted hello hi hey there's it's that's what's what which who where when how
  here's now then first already still yet even right-away immediately straight up down out over under near next beside along around round

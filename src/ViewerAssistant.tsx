@@ -9,7 +9,7 @@ import {
   type Answer, type Choices, type Evidence, type Offer, type Outcome, type Scene, type Step,
 } from "./assistantActions";
 import { choose, read, remember, type Appliance, type Operation, type Question, type Reading, type Setting, type ViewName } from "./assistantLanguage";
-import { takenBack, type Change, type ViewerMoment } from "./assistantUndo";
+import { reassigned, spent, takenBack, viewBefore, type Change, type ViewerMoment } from "./assistantUndo";
 import { leader, placeBubble, type Disc, type Spot } from "./bubblePlacement";
 import { fdiForToothId } from "./photoMatch";
 import { freeAreas, type Area } from "./viewerFraming";
@@ -33,6 +33,7 @@ export type AssistantDesk = {
   put: (moment: Partial<ViewerMoment>) => void;
   look: (fdis: readonly string[], select: boolean) => void;
   turnTo: (view: ViewName | null) => void;
+  back: () => void; // as the viewer's own Back
   open: (tool: ViewerTool | null) => void;
   propose: (choices: Choices | null) => void;
   apply: (choices: Choices) => void;
@@ -44,7 +45,7 @@ type Bubble =
   | { kind: "ask"; question: Question }
   | { kind: "wait"; at?: readonly string[] }; // `at`: the teeth it stays beside
 type Proposal = { items: readonly Appliance[]; base: Choices & { edits: object }; from: number }; // `from`: its place among the changes
-type Talk = Pick<Setting, "teeth" | "topic" | "hidden" | "question" | "last">;
+type Talk = Pick<Setting, "teeth" | "topic" | "hidden" | "question" | "last" | "spoken">;
 
 const NOTHING_SAID: Talk = { teeth: [], topic: null, question: null, last: null };
 const PATIENCE_MS = 25000; // for a check that never comes in
@@ -84,7 +85,7 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
   const keepProposal = (next: Proposal | null) => { proposalNow.current = next; setProposal(next); };
   const settingNow = (): Setting => ({
     ...talk.current, model: now.current.scene.teeth, selected: now.current.scene.selected,
-    proposal: Boolean(proposalNow.current), chains: now.current.scene.chains,
+    proposal: Boolean(proposalNow.current), previewed: proposalNow.current?.items, chains: now.current.scene.chains,
   });
 
   // -------------------------------------------------------------------------
@@ -154,6 +155,21 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
     }, null);
     return left;
   };
+  // The previous view, and nothing but the view: what is applied, hidden or
+  // selected stays. Led there by hand since, it goes back as the viewer's Back does.
+  const viewBack = async (): Promise<Answer> => {
+    const found = viewBefore(changesNow.current, now.current.moment());
+    if (now.current.away && !found?.closeUp) await perform(() => now.current.back(), null);
+    else if (found) {
+      // A change that only moved the camera is over; those of an open preview keep their place.
+      const open = proposalNow.current, from = open?.from ?? found.changes.length;
+      const kept = found.changes.filter((change, i) => i >= from || !spent(change));
+      if (open) keepProposal({ ...open, from: from - (found.changes.length - kept.length) });
+      keepChanges(kept);
+      await perform(() => now.current.put(found.put), null);
+    } else return { text: "There is no earlier view to go back to." };
+    return { text: "" };
+  };
   const withdraw = () => {
     keepProposal(null);
     now.current.propose(null);
@@ -179,9 +195,10 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
       now.current.apply(next);
       withdraw();
     }, { index: from, moved: false });
-    // Everything since it was asked for is one change to undo.
+    // Everything since it was asked for is one change to undo. The first of them holds
+    // how the viewer stands now that it is applied, whatever was asked in between.
     const since = changesNow.current.slice(from);
-    keepChanges([...changesNow.current.slice(0, from), { before: since[0].before, after: since[since.length - 1].after, moved: since.some(({ moved }) => moved) }]);
+    keepChanges([...changesNow.current.slice(0, from), { before: since[0].before, after: since[0].after, moved: since.some(({ moved }) => moved) }]);
     return { text: `${items.map(applianceName).join(" and ")} applied.`, offers: [{ label: "Undo", operation: { op: "undo", all: false } }] };
   };
   const keptText = (left: readonly string[]) => (left.length ? `Put back, except what you changed since: ${left.join(", ")}.` : "");
@@ -220,6 +237,18 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
       if (operation.op === "close") { shut(); return; }
       if (operation.op === "approve") {
         answers.push(proposalNow.current ? await approve() : { text: "There is no preview to approve." });
+        continue;
+      }
+      if (operation.op === "back") {
+        answers.push(await viewBack());
+        change.index = null;
+        quiet = "Previous view.";
+        if (!live()) return;
+        continue;
+      }
+      // "Go back" may mean no more than the view. What was approved is taken back by Undo.
+      if (operation.op === "undo" && operation.loose && !proposalNow.current && changesNow.current.length && reassigned(changesNow.current[changesNow.current.length - 1])) {
+        answers.push({ text: "That would also take back what you approved. Press Undo if you want that.", offers: [{ label: "Undo", operation: { op: "undo", all: false } }] });
         continue;
       }
       if (operation.op === "decline" || operation.op === "undo") {
@@ -274,7 +303,7 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
             if (operation.op === "focus") quiet = `Tooth ${operation.teeth.join(" and ")} in view.`;
             else if (operation.op === "select") quiet = `Tooth ${operation.fdi} selected.`;
             else if (operation.op === "view") quiet = `${now.current.scene.view} view.`;
-            else if (proposed) quiet = "Preview shown. Nothing is applied yet.";
+            else if (proposed) quiet = "Preview shown. It is awaiting approval.";
             break;
           }
           next = () => then(now.current.scene);
@@ -300,8 +329,8 @@ export default function ViewerAssistant({ desk }: { desk: AssistantDesk }): Reac
 
   const respond = (reading: Reading) => {
     const before = talk.current.topic;
-    const { teeth, topic, hidden, question, last } = remember(settingNow(), reading);
-    talk.current = { teeth, topic, hidden, question, last };
+    const { teeth, topic, hidden, question, last, spoken: about } = remember(settingNow(), reading);
+    talk.current = { teeth, topic, hidden, question, last, spoken: about };
     if (reading.refusal) {
       setTips(false);
       finish([declined(reading.refusal, now.current.scene)], [], "");
