@@ -1,0 +1,47 @@
+First run of set J, and the published correction (790d67f) on the same requests.
+Written by tests/understanding.mjs. Expected outcomes were fixed before the first run.
+Set J was run once. The language code was not changed afterwards, and a later run gave the same readings.
+
+==============================================================================
+SET J, FIRST RUN, follow-up rules
+==============================================================================
+J: 102 turns, 99 right, 0 right after one tap, 2 asked or declined, 1 acted wrongly, 0 approved wrongly  sha256 05def00b09f2ceb5
+   acted wrongly: "does this one touch anything" wanted explain chain upper 13-23, got findings
+   asked or declined: "yes, go ahead" wanted approve, got decline approval
+   asked or declined: "ok then yes" wanted approve, got decline approval
+
+==============================================================================
+SET J, PUBLISHED CORRECTION (790d67f)
+==============================================================================
+J: 102 turns, 71 right, 0 right after one tap, 8 asked or declined, 18 acted wrongly, 5 approved wrongly  sha256 05def00b09f2ceb5
+   approved wrongly: "yep" wanted decline approval | decline unknown, got approve
+   asked or declined: "approve the preview" wanted approve, got decline approval
+   approved wrongly: "sure, apply it" wanted decline approval | decline unknown, got approve
+   asked or declined: "I approve the spring" wanted approve, got decline span
+   approved wrongly: "looks good, yes" wanted decline approval | decline unknown, got approve
+   acted wrongly: "approve the elastic" wanted decline approval | decline unknown, got explain elastic right class2
+   approved wrongly: "please do" wanted decline approval | decline unknown, got approve
+   asked or declined: "approve this" wanted approve, got decline approval
+   asked or declined: "accept the chain" wanted approve, got decline approval
+   approved wrongly: "yes" wanted decline approval | decline unknown, got approve
+   acted wrongly: "does this one touch anything" wanted explain chain upper 13-23, got findings
+   asked or declined: "yes, go ahead" wanted approve, got decline approval
+   asked or declined: "ok then yes" wanted approve, got decline approval
+   acted wrongly: "now zoom back out again" wanted view again, got undo
+   acted wrongly: "return to the frontal view please" wanted view Front, got undo
+   acted wrongly: "go back to seeing it from the left" wanted view Left, got undo
+   acted wrongly: "back to the earlier angle" wanted view back, got undo
+   acted wrongly: "undo the camera" wanted view back, got undo
+   acted wrongly: "return to the lower arch" wanted view Lower, got undo
+   acted wrongly: "previous angle please" wanted view back, got undo
+   acted wrongly: "could you go back to the right view" wanted view Right, got undo
+   acted wrongly: "restore the previous view" wanted view back, got undo
+   asked or declined: "pull the camera back out" wanted view again, got ask what
+   acted wrongly: "go back to the full view" wanted view again, got undo
+   acted wrongly: "return to the closed bite" wanted bite original, got undo
+   acted wrongly: "reset the perspective" wanted view again, got undo
+   asked or declined: "get back out of there" wanted view again, got ask what
+   acted wrongly: "go back to the upper view" wanted view Upper, got undo
+   acted wrongly: "let's go back to the front" wanted view Front, got undo
+   acted wrongly: "show me the last view" wanted view back, got focus 22
+   acted wrongly: "zoom back in" wanted focus 22, got undo
